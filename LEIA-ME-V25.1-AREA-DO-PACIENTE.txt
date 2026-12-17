@@ -1,0 +1,41 @@
+V25.1 — ÁREA DO PACIENTE (VERSÃO DE TESTE)
+
+Base: V25 Sessão 2FA Segurança.
+
+NOVIDADES
+- Nova rota /paciente e página paciente.html.
+- Convite individual gerado pelo painel na ficha do paciente.
+- Convite com token aleatório, armazenado no D1 apenas como hash, validade de 48 horas e uso único.
+- Ativação com senha de no mínimo 10 caracteres.
+- Senhas armazenadas com PBKDF2-HMAC-SHA256 (210.000 iterações) e salt individual.
+- Sessão de paciente separada da sessão administrativa, em cookie HttpOnly, Secure e SameSite=Lax, com validade de 8 horas.
+- Portal mostra apenas dados do próprio paciente: pacotes, sessões e solicitações.
+- Solicitação de atendimento cria um lead associado ao paciente e aparece em Solicitações no painel. O status permanece pendente até a Yasmim alterar no painel.
+- Data preferida e turno são registrados no campo turno do lead, para aparecerem na lista administrativa existente.
+- Rate limit por IP nas ativações, logins e solicitações.
+- Migrações aditivas: cria tabelas portal_* e adiciona leads.paciente_id. Não apaga nem recria tabelas existentes.
+
+FLUXO DE TESTE
+1. Fazer backup do D1 antes de qualquer publicação.
+2. Publicar em ambiente Preview conectado a um banco D1 SEPARADO, com dados fictícios.
+3. Fazer login administrativo, cadastrar paciente fictício e criar um pacote.
+4. Abrir Pacientes, selecionar o paciente e clicar em “Convidar para Área do Paciente”.
+5. Abrir o WhatsApp de teste, acessar o link e criar senha com pelo menos 10 caracteres.
+6. Entrar em /paciente, conferir o pacote e enviar solicitação com data/turno.
+7. No painel, abrir Solicitações, conferir que a solicitação chegou como “Novo” e mudar para “Agendado”, preenchendo agendado.
+8. Atualizar /paciente e confirmar que o paciente vê o novo status e a data informada.
+9. Criar um segundo paciente fictício e verificar que a conta 1 não consegue ver dados da conta 2.
+10. Testar convite expirado/reutilizado, senha incorreta, logout e limites de solicitação.
+
+LIMITAÇÕES CONHECIDAS / ANTES DE PRODUÇÃO
+- O portal ainda não envia e-mail/SMS de recuperação de senha. Se o paciente esquecer a senha, é necessário implementar fluxo de redefinição administrado com segurança antes de produção.
+- Não há agenda com horários livres nem reserva automática. O paciente envia uma preferência de data/turno; a Yasmim confirma manualmente no painel, conforme solicitado.
+- O status e a data confirmada são refletidos pelo campo de status e agendado do lead existente.
+- O cálculo de sessões disponíveis é informativo e considera sessões registradas vinculadas ao pacote. A confirmação da sessão realizada continua sendo responsabilidade exclusiva do painel administrativo.
+- A integração foi verificada estaticamente e por checagem de sintaxe JavaScript. Este pacote não foi executado contra uma instância Cloudflare/D1 real neste ambiente. Deve ser tratado como candidato de homologação, não como versão de produção certificada.
+
+SEGURANÇA / COMPATIBILIDADE
+- Não alterar variáveis ADMIN_KEY, ADMIN_USER, SESSION_SECRET, TURNSTILE_SECRET, TURNSTILE_SITEKEY ou ADMIN_TOTP_SECRET.
+- Não conectar Preview ao D1 de produção.
+- O Worker administrativo V25 foi estendido; autenticação admin, Turnstile, 2FA e cookie administrativo foram mantidos no código.
+- As tabelas portal_convites, portal_contas, portal_sessoes e portal_rate são novas. leads.paciente_id é coluna aditiva.

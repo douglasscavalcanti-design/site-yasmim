@@ -1,0 +1,51 @@
+import { makeD1 } from './d1shim.mjs';
+import fs from 'node:fs';
+const ROOT=new URL('../',import.meta.url).pathname,TMP=fs.mkdtempSync('/tmp/yasmim-financeiro-');
+fs.copyFileSync(ROOT+'_worker.js',TMP+'/worker.mjs');const worker=(await import(TMP+'/worker.mjs')).default;
+const ORIGIN='https://yasmim.test',SECRET='f'.repeat(40),db=makeD1(TMP+'/db.sqlite'),env={DB:db,ADMIN_USER:'admin',ADMIN_KEY:'k'.repeat(20),SESSION_SECRET:SECRET,ASSETS:{fetch:async()=>new Response('nf',{status:404})}};
+const enc=new TextEncoder();async function hmac(key,msg){const k=await crypto.subtle.importKey('raw',enc.encode(key),{name:'HMAC',hash:'SHA-256'},false,['sign']);return [...new Uint8Array(await crypto.subtle.sign('HMAC',k,enc.encode(msg)))].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const i=Date.now(),e=i+3600000,ADM='__Host-ya='+i+'.'+e+'.'+await hmac(SECRET,'adm|'+i+'|'+e);let seq=0;
+async function call(method,path,{body,cookie,admin=false}={}){const headers={'cf-connecting-ip':'10.2.0.'+(++seq)};let reqBody;if(body instanceof FormData){const rr=new Response(body);headers['content-type']=rr.headers.get('content-type');reqBody=new Uint8Array(await rr.arrayBuffer());headers['content-length']=String(reqBody.length);headers.origin=ORIGIN;headers['sec-fetch-site']='same-origin'}else if(body!==undefined){headers['content-type']='application/json';headers.origin=ORIGIN;headers['sec-fetch-site']='same-origin';reqBody=JSON.stringify(body)}if(cookie)headers.cookie=cookie;if(admin)headers.cookie=ADM;const r=await worker.fetch(new Request(ORIGIN+path,{method,headers,body:reqBody}),env,{waitUntil(){}});let json={};if((r.headers.get('content-type')||'').includes('json'))try{json=await r.json()}catch{};const sc=r.headers.get('set-cookie')||'',m=sc.match(/__Host-yp=([a-f0-9]{64})/);return {status:r.status,json,cookie:m?'__Host-yp='+m[1]:cookie,response:r}}
+let pass=0,fail=0;function ck(n,v){console.log((v?'OK ':'FALHA ')+n);if(v)pass++;else fail++}
+const p=await call('POST','/api/admin/paciente',{admin:true,body:{nome:'Paciente Financeiro',whatsapp:'5581988880001'}}),pid=p.json.id;
+const inv=await call('POST','/api/admin/convite',{admin:true,body:{paciente_id:pid}}),raw=inv.json.url.split('ativar=')[1];
+const act=await call('POST','/api/paciente/ativar',{body:{token:raw,senha:'SenhaFinanceira#2026'}}),cookie=act.cookie;
+const pack=await call('POST','/api/admin/pacote',{admin:true,body:{paciente_id:pid,nome:'Pacote Massagem + Ventosa',total:10,valor:700,servico:'Massagem relaxante + Ventosaterapia'}});
+let data=await call('GET','/api/paciente/dados',{cookie});const packData=data.json.pacotes[0],packLedger=data.json.lancamentos.find(x=>x.tipo==='pacote');
+ck('pacote cria lançamento financeiro detalhado e aparece no portal',pack.status===200&&packData.pagamento_status==='pendente'&&packLedger.valor===700&&packLedger.sessoes===10&&packLedger.descricao.includes('Pacote Massagem'));
+const wrongService=await call('POST','/api/paciente/agendar',{cookie,body:{servico:'Liberação miofascial + Ventosaterapia',data:new Date(Date.now()+4*86400000).toISOString().slice(0,10),turno:'Tarde',pacote_id:packData.id}});ck('pacote só pode ser usado no serviço contratado',wrongService.status===409&&wrongService.json.erro==='pacote_nao_cobre_servico');
+const blocked=await call('POST','/api/paciente/agendar',{cookie,body:{servico:'Massagem relaxante + Ventosaterapia',data:new Date(Date.now()+4*86400000).toISOString().slice(0,10),turno:'Tarde',pacote_id:packData.id}});
+ck('pacote pendente não pode ser utilizado antes da confirmação',blocked.status===409&&blocked.json.erro==='pacote_pendente_pagamento');
+const paid=await call('POST','/api/admin/lancamento',{admin:true,body:{id:packLedger.id,status:'pago',forma_pagamento:'Pix'}});
+data=await call('GET','/api/paciente/dados',{cookie});
+ck('confirmação administrativa sincroniza pagamento e libera pacote',paid.status===200&&data.json.pacotes[0].pagamento_status==='pago'&&data.json.lancamentos.find(x=>x.id===packLedger.id).forma_pagamento==='Pix');
+const d=new Date(Date.now()+5*86400000).toISOString().slice(0,10);
+const booked=await call('POST','/api/paciente/agendar',{cookie,body:{servico:'Massagem relaxante + Ventosaterapia',data:d,turno:'Manhã',pacote_id:packData.id}});
+const lead=db.raw.prepare('SELECT * FROM leads WHERE paciente_id=? ORDER BY id DESC LIMIT 1').get(pid);
+ck('paciente solicita atendimento utilizando pacote e não gera nova cobrança',booked.status===200&&lead.pacote_id===packData.id&&lead.valor===0);
+const done=await call('POST','/api/admin/lead',{admin:true,body:{id:lead.id,status:'Concluído',agendado:d+'T09:00'}});
+const sessions=db.raw.prepare('SELECT COUNT(*) n FROM sessoes WHERE lead_id=?').get(lead.id).n;await call('POST','/api/admin/lead',{admin:true,body:{id:lead.id,status:'Concluído',agendado:d+'T09:00'}});const sessionsAfterRetry=db.raw.prepare('SELECT COUNT(*) n FROM sessoes WHERE lead_id=?').get(lead.id).n;
+ck('concluir solicitação gera sessão e consome pacote uma única vez',done.status===200&&sessions===1&&sessionsAfterRetry===1);
+const avulso=await call('POST','/api/paciente/agendar',{cookie,body:{servico:'Massagem relaxante + Ventosaterapia',data:new Date(Date.now()+6*86400000).toISOString().slice(0,10),turno:'Tarde'}});
+data=await call('GET','/api/paciente/dados',{cookie});const charge=data.json.lancamentos.find(x=>x.descricao==='Massagem relaxante + Ventosaterapia'&&x.tipo==='avulso');
+ck('atendimento avulso gera cobrança com valor cadastrado no servidor',avulso.status===200&&charge&&charge.valor===50&&charge.status==='pendente');
+{const fd0=new FormData();fd0.append('lancamento_id',String(charge.id));fd0.append('arquivo',new Blob([new Uint8Array([137,80,78,71,13,10,26,10])],{type:'image/png'}),'pix.png');const antes=await call('POST','/api/paciente/comprovante',{cookie,body:fd0});ck('V28: comprovante recusado antes da confirmação do horário',antes.status===409);
+const lid=Number(String(charge.referencia||'').split(':')[1]);await call('POST','/api/admin/lead',{admin:true,body:{id:lid,status:'Agendado',agendado:'',notas:''}})}
+const fd=new FormData();fd.append('lancamento_id',String(charge.id));fd.append('arquivo',new Blob([new Uint8Array([137,80,78,71,13,10,26,10])],{type:'image/png'}),'pix.png');
+const sent=await call('POST','/api/paciente/comprovante',{cookie,body:fd});
+data=await call('GET','/api/paciente/dados',{cookie});const proof=data.json.comprovantes.find(x=>x.lancamento_id===charge.id);
+ck('paciente envia comprovante e administração recebe o arquivo',sent.status===200&&proof&&proof.enviado_por==='paciente'&&data.json.lancamentos.find(x=>x.id===charge.id).status==='comprovante_enviado');
+const adminData=await call('GET','/api/admin/dados',{admin:true});const adminProof=adminData.json.comprovantes.find(x=>x.id===proof.id);
+const adminFile=await call('GET','/api/admin/comprovante/'+proof.id,{admin:true});
+ck('painel administrativo lista e abre comprovante com acesso protegido',!!adminProof&&adminFile.status===200&&(adminFile.response.headers.get('content-type')||'').includes('image/png'));
+const other=await call('POST','/api/admin/paciente',{admin:true,body:{nome:'Paciente sem acesso ao arquivo',whatsapp:'5581977770002'}}),otherInvite=await call('POST','/api/admin/convite',{admin:true,body:{paciente_id:other.json.id}}),otherAct=await call('POST','/api/paciente/ativar',{body:{token:otherInvite.json.url.split('ativar=')[1],senha:'OutraSenhaFinanceira#2026'}}),otherFile=await call('GET','/api/paciente/comprovante/'+proof.id,{cookie:otherAct.cookie});ck('comprovante não pode ser acessado por outro paciente',otherFile.status===404);
+const avLead=db.raw.prepare("SELECT id FROM leads WHERE paciente_id=? AND servico='Massagem relaxante + Ventosaterapia' ORDER BY id DESC LIMIT 1").get(pid);const completedAv=await call('POST','/api/admin/lead',{admin:true,body:{id:avLead.id,status:'Concluído',agendado:d+'T15:00'}});
+const confirm=await call('POST','/api/admin/lancamento',{admin:true,body:{id:charge.id,status:'pago',forma_pagamento:'Pix'}});
+data=await call('GET','/api/paciente/dados',{cookie});const avSession=db.raw.prepare('SELECT pago FROM sessoes WHERE lead_id=?').get(avLead.id);
+ck('baixa financeira atualiza portal e histórico de atendimento',completedAv.status===200&&confirm.status===200&&data.json.lancamentos.find(x=>x.id===charge.id).status==='pago'&&avSession.pago===1);
+const second=await call('POST','/api/admin/lancamento',{admin:true,body:{criar:1,paciente_id:pid,descricao:'Sessão única — liberação miofascial',tipo:'avulso',valor:80,sessoes:1,pago:0}}),adminCharge=second.json.id;
+const fd2=new FormData();fd2.append('lancamento_id',String(adminCharge));fd2.append('arquivo',new Blob([new Uint8Array([37,80,68,70,45])],{type:'application/pdf'}),'recibo.pdf');
+const adminUpload=await call('POST','/api/admin/comprovante',{admin:true,body:fd2});data=await call('GET','/api/paciente/dados',{cookie});const adminSentProof=data.json.comprovantes.find(x=>x.lancamento_id===adminCharge);
+const patientFile=adminSentProof?await call('GET','/api/paciente/comprovante/'+adminSentProof.id,{cookie}):{status:0};
+ck('administradora anexa comprovante e ele aparece para o paciente',adminUpload.status===200&&adminSentProof&&adminSentProof.enviado_por==='administracao'&&patientFile.status===200);
+console.log(`\n${pass} passaram; ${fail} falharam.`);if(fail)process.exit(1);

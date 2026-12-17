@@ -1,0 +1,1015 @@
+---
+titulo: Manual de Uso e Administração da Plataforma
+subtitulo: Yasmim Araújo – Práticas Integrativas
+versao: "28"
+data: 17/12/2026
+---
+
+# Como usar este manual
+
+Este manual foi escrito a partir da análise da plataforma real da Yasmim Araújo (site público, painel administrativo e Área do Paciente). Cada tela e cada botão citado existe na versão documentada. Quando algo **não existe** no sistema, o manual diz isso claramente, para que ninguém espere um recurso que não está disponível.
+
+Os nomes de menus e botões aparecem **em negrito**, exatamente como estão na tela. As imagens usam **dados de exemplo** (pacientes fictícios como “Paciente Exemplo Um”); as telas são reais, mas nenhum dado de paciente verdadeiro aparece neste documento.
+
+| Aviso | Significado |
+|---|---|
+| Cuidados importantes | Pontos em que um erro pode causar prejuízo, constrangimento ou perda de dados. |
+| Pendência de validação | Algo que ainda precisa ser testado no ambiente real (Cloudflare) ou confirmado por você ou por um profissional. |
+| Não existe no sistema | Recurso que o sistema não possui. Veja a lista completa no Catálogo de Funcionalidades. |
+
+> [!NOTE]
+> **Versão documentada e pendência de validação**
+>
+> Este manual descreve a **versão 26.6**: o código testado da 26.5 acrescido da pasta **docs/** (esta documentação) e do bloqueio de /docs no site público. Se você usa em produção outro pacote também chamado “V26.6”, envie-o para conferência.
+>
+> Todos os testes foram feitos em ambiente de simulação. A conferência final no endereço real (https://yasmim-araujo.pages.dev) ainda deve ser feita por você, com a lista do capítulo 14.
+
+## Onde fica esta documentação
+
+Esta documentação faz parte do projeto, na pasta **docs/**, dentro do ZIP de cada versão. Ela tem arquivos em Markdown (editáveis), PDF e Word. A pasta **não aparece no site**: o endereço /docs responde “não encontrado”. Ao enviar o ZIP de uma versão para uma nova conversa, a documentação segue junto e continua de onde parou.
+
+> [!TIP]
+> **Regra de ouro da documentação**
+>
+> Toda funcionalidade criada, alterada ou removida precisa atualizar este Manual, o Catálogo de Funcionalidades e o Histórico de Versões. Uma novidade só é considerada concluída quando a documentação correspondente estiver atualizada.
+
+# 1. Conhecendo o sistema
+
+## 1.1 O que é a plataforma
+
+A plataforma é o site de **Yasmim Araújo – Práticas Integrativas**, um atendimento domiciliar (a Yasmim vai até a casa do paciente). Ela reúne três partes que trabalham juntas:
+
+| Parte | Endereço | Quem usa | Para que serve |
+|---|---|---|---|
+| **Site público** | / (página inicial) | Qualquer pessoa | Apresentar os atendimentos, receber solicitações, mensagens e avaliações. |
+| **Painel administrativo** | /admin | Somente a Yasmim | Gerir solicitações, pacientes, pacotes, financeiro, avaliações, mensagens, indicações e QR codes. |
+| **Área do Paciente** | /paciente | Pacientes cadastrados por ela | O paciente vê pacotes, histórico e pagamentos, pede agendamentos e envia comprovantes. |
+
+O endereço completo hoje é **https://yasmim-araujo.pages.dev**. Quando houver domínio próprio, os endereços acima continuam os mesmos, apenas com o novo domínio na frente.
+
+## 1.2 O que a plataforma faz e o que NÃO faz
+
+| A plataforma FAZ | A plataforma NÃO faz |
+|---|---|
+| Recebe solicitações de atendimento pelo site e guarda no painel. | Não tem agenda automática: ela não bloqueia horários nem avisa conflito de horários. |
+| Permite marcar uma solicitação como “Agendado” com data e hora. | Não confirma nada sozinha para o paciente: a confirmação é feita pela Yasmim (normalmente por WhatsApp). |
+| Controla pacotes de sessões e o saldo de cada paciente. | Não cobra do cartão e não tem gateway de pagamento. |
+| Gera um código Pix “copia e cola” para um valor. | Não sabe se o Pix foi pago. O pagamento só é confirmado quando a Yasmim marca. |
+| Guarda comprovantes enviados pelo paciente para conferência. | O comprovante não é prova de pagamento: ele só ajuda na conferência. |
+| Mostra estatísticas anônimas de visitas ao site. | Não identifica quem visitou o site; visitas não são pacientes. |
+| Exibe avaliações aprovadas por ela. | Não avisa por e-mail, Telegram ou push quando chega solicitação nova. Você precisa abrir o painel. |
+
+## 1.3 Fluxo geral, do primeiro contato ao pós-atendimento
+
+1. A pessoa acessa o site e envia o formulário **Solicite seu atendimento** (ou chama pelo WhatsApp).
+2. A solicitação aparece em **Solicitações** com o status **Novo** (e um número vermelho no menu).
+3. A Yasmim responde pelo botão **WhatsApp**, combina data e horário e muda o status para **Agendado**, preenchendo a data e a hora.
+4. Se a pessoa ainda não é paciente, usa **Cadastrar paciente**. A ficha do paciente guarda pacotes, atendimentos e pagamentos.
+5. Após o atendimento, registra-se o atendimento (**Registrar atendimento**) e o status passa para **Concluído**.
+6. O pagamento é feito fora do sistema (Pix, dinheiro etc.). A Yasmim confere e marca como pago em **Financeiro**.
+7. Com o status Concluído, o botão **Pedir avaliação** envia ao paciente uma mensagem convidando a avaliar.
+
+![Site público: início](img/s01_home.png "maxW=620 maxH=330")
+
+*Figura – Site público: início. Dados de exemplo (pessoas fictícias); a tela é real.*
+
+# 2. Acessando o painel
+
+### Entrar no painel
+
+**O que é?** A porta de entrada da área administrativa. Só a Yasmim deve entrar.
+
+**Onde encontrar?** Digite o endereço do site seguido de **/admin** (exemplo: https://yasmim-araujo.pages.dev/admin). O botão “Ver site” dentro do painel volta para o site.
+
+**Como utilizar?**
+
+1. Abra o endereço /admin no navegador.
+2. Preencha **E-mail ou usuário** e **Senha**.
+3. Se o 2FA estiver ligado, aparece o campo **Código do app autenticador (2FA)**: digite os 6 números que o aplicativo mostra naquele momento.
+4. Marque **Manter conectado por até 3 dias** apenas em aparelho seu e de uso pessoal.
+5. Clique em **Entrar**.
+
+**O que acontece depois?** O painel abre no **Dashboard**. Uma tela “Carregando” aparece rapidamente e, se houver falha de conexão, surge o botão **Tentar de novo**.
+
+**Cuidados importantes**
+
+- Nunca marque “Manter conectado” em computador compartilhado ou de terceiros.
+- Sem marcar, a sessão dura 8 horas. Após 30 minutos sem usar, o painel sai sozinho por segurança.
+- Não envie a senha, o código do 2FA nem a chave do autenticador por WhatsApp ou em prints.
+
+**Se apresentar problema:** veja o capítulo 13 (“Não consigo entrar”, “Erro ao verificar sessão”).
+
+![Tela de login do painel](img/a01_login.png "maxW=620 maxH=560")
+
+*Figura – Tela de login do painel. Dados de exemplo (pessoas fictícias); a tela é real.*
+
+| Nº | O que é |
+|---|---|
+| 1 | Usuário (ou e-mail) do painel |
+| 2 | Senha do painel |
+| 3 | Botão Entrar |
+
+### Esqueci a senha
+
+**O que é?** O link “Esqueci a senha” explica como recuperar o acesso.
+
+**Onde encontrar?** Na tela de login, ao lado de “Manter conectado”.
+
+**O que acontece depois?** A senha do painel **não é trocada pelo próprio painel**. Ela é uma configuração do Cloudflare (variável ADMIN_KEY). Para trocá-la é preciso acessar o Cloudflare ou chamar o suporte técnico.
+
+**Cuidados importantes**
+
+- Não existe, hoje, e-mail automático de recuperação para a senha do painel.
+- O mesmo vale para o autenticador (2FA): se o celular for perdido, é necessário suporte técnico para gerar um novo.
+
+### Sair do painel e alternar tema
+
+**O que é?** Botões na base do menu lateral.
+
+**Onde encontrar?** Menu lateral esquerdo: **Ver site**, **Tema escuro** (alterna claro/escuro) e **Sair**.
+
+**Como utilizar?**
+
+1. Ao terminar, clique em **Sair**.
+
+**Cuidados importantes**
+
+- Sempre clique em Sair ao usar um computador que não é só seu.
+
+> [!TIP]
+> **Navegador e celular**
+>
+> O painel funciona em computador e celular. No celular o menu é recolhido e a ficha do paciente tem o botão **← Pacientes** para voltar à lista.
+
+# 3. Conhecendo o painel
+
+O menu lateral é dividido em grupos. Os números vermelhos indicam pendências: em **Solicitações** (pedidos novos) e em **Financeiro** (comprovantes a conferir).
+
+| Menu | Grupo | Para que serve | Capítulo |
+|---|---|---|---|
+| Dashboard | — | Visão geral do dia e das estatísticas. | 3 e 11 |
+| Solicitações | Atendimento | Pedidos feitos pelo site ou pela Área do Paciente. | 5 e 6 |
+| Pacientes | Atendimento | Fichas, pacotes, histórico e acesso à Área do Paciente. | 4 |
+| Financeiro | Gestão | Cobranças, Pix, comprovantes e recebimentos. | 7 |
+| Avaliações | Relacionamento | Aprovar, ocultar ou apagar avaliações. | 3.4 |
+| Mensagens | Relacionamento | Mensagens enviadas pelo formulário de contato. | 3.5 |
+| Indicações e QR | Relacionamento | Benefício “Indique e ganhe”, códigos de indicação e QR codes. | 3.6 |
+| Ver site / Tema escuro / Sair | Rodapé do menu | Atalhos de uso do painel. | 2 |
+
+## 3.1 Dashboard
+
+### Dashboard
+
+**O que é?** A tela inicial. Mostra o que precisa de atenção hoje e os números do período escolhido.
+
+**Onde encontrar?** Menu **Dashboard**.
+
+**Como utilizar?**
+
+1. Escolha o período em **7 dias**, **30 dias** ou **90 dias** (canto superior direito).
+2. Leia primeiro o cartão **Hoje · precisa da sua atenção**: solicitação nova, comprovante para conferir, atendimento de hoje ou amanhã e valores a receber. Cada linha tem um botão (Abrir, Conferir, WhatsApp, Ver) que leva direto à tela certa.
+3. Passe o mouse (ou toque) nos gráficos **Receita por mês** e **Desempenho diário** para ver os valores.
+
+**O que acontece depois?** Os números mudam conforme o período. O cartão “Hoje” sempre mostra a situação atual.
+
+**Cuidados importantes**
+
+- Visitantes são visitas anônimas ao site, **não são pacientes** nem pessoas identificadas.
+- O valor “Pendente no período” é o que foi lançado e ainda não marcado como pago.
+
+**Se apresentar problema:** se os gráficos ficarem vazios, confira o período e veja o capítulo 13.
+
+![Dashboard](img/a02_dashboard.png "maxW=620 maxH=700")
+
+*Figura – Dashboard. Dados de exemplo (pessoas fictícias); a tela é real.*
+
+| Nº | O que é |
+|---|---|
+| 1 | Período de análise: 7, 30 ou 90 dias |
+| 2 | Período selecionado |
+
+## 3.2 Solicitações
+
+Detalhado nos capítulos 5 e 6.
+
+## 3.3 Pacientes e Financeiro
+
+Detalhados nos capítulos 4 e 7.
+
+## 3.4 Avaliações
+
+### Avaliações
+
+**O que é?** Lista as avaliações enviadas pelo formulário **Avalie nosso atendimento** do site. Toda avaliação nova chega como **Aguardando** e não aparece no site até ser aprovada.
+
+**Onde encontrar?** Menu **Avaliações**.
+
+**Como utilizar?**
+
+1. Leia a nota (estrelas), o nome, o atendimento e o comentário.
+2. Para publicar no site, clique em **Aprovar e publicar**.
+3. Para retirar do site sem apagar, clique em **Ocultar**.
+4. Para excluir de vez, clique em **Apagar**.
+
+**O que acontece depois?** Aprovadas aparecem na seção **Avaliações** do site (até as 20 mais recentes). O status passa para **Publicada**.
+
+**Cuidados importantes**
+
+- Antes de aprovar, confira se o comentário não revela dados de saúde ou identifica outra pessoa. A política de privacidade pede cuidado com isso.
+- Apagar não tem desfazer.
+
+![Avaliações](img/a10_avaliacoes.png "maxW=620 maxH=330")
+
+*Figura – Avaliações. Dados de exemplo (pessoas fictícias); a tela é real.*
+
+| Nº | O que é |
+|---|---|
+| 1 | Aprovar e publicar no site |
+| 2 | Apagar |
+
+## 3.5 Mensagens
+
+### Mensagens
+
+**O que é?** Mensagens enviadas pelo formulário **Enviar mensagem** da seção Contato do site (nome, WhatsApp ou e-mail, mensagem).
+
+**Onde encontrar?** Menu **Mensagens**.
+
+**Como utilizar?**
+
+1. Leia a mensagem. As novas têm a etiqueta **Nova**.
+2. Responda pelo botão **WhatsApp** (se a pessoa deixou telefone) ou por e-mail (se deixou e-mail).
+3. Clique em **Marcar como lida** quando terminar.
+4. **Apagar** remove a mensagem.
+
+**Cuidados importantes**
+
+- Responda apenas ao contato que a pessoa deixou. Não guarde mais dados do que o necessário.
+
+![Mensagens](img/a11_mensagens.png "maxW=620 maxH=280")
+
+*Figura – Mensagens. Dados de exemplo (pessoas fictícias); a tela é real.*
+
+| Nº | O que é |
+|---|---|
+| 1 | Responder pelo WhatsApp |
+| 2 | Marcar como lida |
+
+## 3.6 Indicações e QR
+
+### Indique e ganhe, códigos de indicação e QR code
+
+**O que é?** Três blocos: (1) texto do benefício “Indique e ganhe” que pode aparecer no site; (2) códigos de indicação de 5 caracteres para pacientes; (3) QR codes do site para saber de onde vêm os pedidos.
+
+**Onde encontrar?** Menu **Indicações e QR**.
+
+**Como utilizar?**
+
+1. **Benefício:** escreva o texto, marque **Mostrar no site** e clique em **Salvar**. Enquanto estiver desmarcado, a seção não aparece no site.
+2. **Código:** informe nome e WhatsApp do paciente e clique em **Gerar código**. O código novo aparece na lista “Códigos criados”, com a quantidade de indicados e de atendimentos concluídos. Use **WhatsApp** para enviar o código ou **Excluir** para remover.
+3. **QR code:** escolha a origem (Instagram (bio), Panfleto, Cartão de visita, Adesivo, WhatsApp, Google ou Outro) e clique em **Baixar PNG**. O QR leva ao site com a marca daquela origem (ex.: /?o=instagram).
+
+**O que acontece depois?** Quem preencher o código de indicação no formulário do site fica registrado na solicitação (“Indicação: nome (código)”). A origem do QR aparece nas estatísticas.
+
+**Cuidados importantes**
+
+- O sistema registra e conta as indicações; **a concessão do benefício é combinada por você com o paciente**: não há cálculo automático de desconto.
+- Ao excluir um código, ele deixa de valer.
+
+![Indicações e QR](img/a12_indicacoes.png "maxW=620 maxH=470")
+
+*Figura – Indicações e QR. Dados de exemplo (pessoas fictícias); a tela é real.*
+
+| Nº | O que é |
+|---|---|
+| 1 | Benefício "Indique e ganhe" (site) |
+| 2 | Gerar código de indicação |
+| 3 | QR code por origem |
+
+# 4. Gerenciamento de pacientes
+
+Paciente é quem tem ficha cadastrada. Quem apenas enviou uma solicitação ainda não é paciente até você usar **Cadastrar paciente**.
+
+### Lista de pacientes e ficha
+
+**O que é?** A lista à esquerda mostra todos os pacientes; ao clicar em um, a ficha abre à direita com indicadores (atendimentos, saldo de pacotes, valor em aberto, próximo atendimento) e abas.
+
+**Onde encontrar?** Menu **Pacientes**.
+
+**Como utilizar?**
+
+1. Use **Buscar por nome ou WhatsApp**.
+2. Clique no paciente. Um selo vermelho **Conferir** indica comprovante aguardando conferência.
+3. Use as abas **Resumo**, **Pacotes**, **Financeiro**, **Histórico** e **Contato e acesso**.
+4. Na aba **Resumo**, “Precisa de atenção” lista pendências (por exemplo, paciente sem acesso à Área do Paciente, com botão **Convidar**) e “Ações rápidas” oferece **Registrar atendimento**, **Novo pacote** e **Novo lançamento**.
+
+**Cuidados importantes**
+
+- Para corrigir nome, endereço ou bairro use **Editar dados** (Resumo, bloco “Dados”).
+- O WhatsApp do paciente é o login dele na Área do Paciente. Alterar esse número afeta o acesso.
+
+![Pacientes: lista e ficha](img/a04_pacientes.png "maxW=620 maxH=500")
+
+*Figura – Pacientes: lista e ficha. Dados de exemplo (pessoas fictícias); a tela é real.*
+
+| Nº | O que é |
+|---|---|
+| 1 | Busca por nome ou WhatsApp |
+| 2 | Novo paciente |
+| 3 | Lista de pacientes |
+| 4 | Abas da ficha: Resumo, Pacotes, Financeiro, Histórico, Contato e acesso |
+| 5 | Pendências do paciente |
+| 6 | Registrar atendimento |
+
+### Novo paciente
+
+**O que é?** Cadastro manual de um paciente.
+
+**Onde encontrar?** Menu **Pacientes**, botão **+ Novo**; ou na solicitação, botão **Cadastrar paciente**.
+
+**Como utilizar?**
+
+1. Informe **Nome**, **WhatsApp**, **Endereço**, **Bairro** e, se quiser, **Observações administrativas**.
+2. Salve.
+
+**Cuidados importantes**
+
+- Observações administrativas são só suas; evite registrar dados clínicos detalhados. O sistema não é um prontuário.
+- Evite cadastrar a mesma pessoa duas vezes; o sistema usa o WhatsApp para reconhecer o paciente.
+
+### Pacotes de sessões
+
+**O que é?** Um pacote reúne várias sessões pagas juntas (por exemplo, “Pacote 5 sessões”). O sistema controla quantas foram usadas e quantas restam.
+
+**Onde encontrar?** Ficha do paciente → aba **Pacotes**.
+
+**Como utilizar?**
+
+1. Clique em **+ Novo pacote** e preencha **Nome do pacote**, **Serviço incluído** (opcional), **Nº de sessões incluídas** e **Valor total (R$)**.
+2. Acompanhe a barra de progresso (“1 de 5 sessões usadas · 4 restantes”).
+3. **Editar** altera os dados; o menu **⋯** oferece **Desativar pacote / Reativar pacote** e **Arquivar pacote** (se já tem sessões) ou **Excluir pacote** (se não tem nenhuma).
+
+**O que acontece depois?** Criar um pacote gera automaticamente um lançamento financeiro do tipo pacote, com status “A receber”. As sessões do pacote ficam como “No pacote” e não geram cobrança extra.
+
+**Cuidados importantes**
+
+- Pacote com sessões registradas **não é apagado**: é arquivado e o histórico é preservado.
+- O paciente só consegue usar o pacote na Área do Paciente se ele estiver ativo, pago e com sessões restantes.
+
+![Ficha do paciente: Pacotes](img/a05_pacotes.png "maxW=620 maxH=480")
+
+*Figura – Ficha do paciente: Pacotes. Dados de exemplo (pessoas fictícias); a tela é real.*
+
+| Nº | O que é |
+|---|---|
+| 1 | Cartão do pacote com progresso de sessões |
+| 2 | Editar pacote |
+| 3 | Menu ⋯: Desativar, Arquivar, Excluir |
+
+### Registrar atendimento
+
+**O que é?** Registra que uma sessão foi realizada. É o que faz o saldo do pacote diminuir e o histórico crescer.
+
+**Onde encontrar?** Ficha do paciente → **Registrar atendimento** (aba Resumo, aba Histórico ou dentro do pacote).
+
+**Como utilizar?**
+
+1. Escolha o **Paciente** (já preenchido), **Serviço**, **Data do atendimento** e, se for sessão de pacote, o **Pacote**.
+2. Se for avulso, confira o **Valor (R$)** e, se já foi pago, marque como pago.
+3. Salve.
+
+**O que acontece depois?** A sessão aparece em **Histórico**. Se for de pacote, o saldo diminui. Se for avulsa, nasce um lançamento em **Financeiro**.
+
+**Cuidados importantes**
+
+- Registre apenas atendimentos que **realmente aconteceram**.
+- Para corrigir um registro errado, use o menu **⋯** da linha no Histórico (marcar como pago ou excluir).
+
+![Ficha do paciente: Histórico](img/a06_hist.png "maxW=620 maxH=420")
+
+*Figura – Ficha do paciente: Histórico. Dados de exemplo (pessoas fictícias); a tela é real.*
+
+### Contato e acesso (Área do Paciente)
+
+**O que é?** Reúne o acesso do paciente à Área do Paciente e ferramentas de contato.
+
+**Onde encontrar?** Ficha do paciente → aba **Contato e acesso**.
+
+**Como utilizar?**
+
+1. **Convidar para a Área do Paciente:** gera um link de ativação. O link vale **48 horas** e só pode ser usado **uma vez**. Envie ao paciente por WhatsApp.
+2. **Redefinir e enviar novo convite:** se o paciente esqueceu a senha, a senha antiga deixa de funcionar e um novo link é gerado (válido por 24 horas).
+3. **Lembrete de atendimento:** escolha data e hora e clique em **Enviar pelo WhatsApp**: abre o WhatsApp com a mensagem pronta.
+4. **Cobrança via Pix:** informe o valor e gere o código “copia e cola” (capítulo 7).
+
+**Cuidados importantes**
+
+- O link de convite é como uma chave: envie só ao próprio paciente, no número dele.
+- O envio por WhatsApp é feito por você; o sistema apenas prepara a mensagem.
+
+![Ficha do paciente: Contato e acesso](img/a07_acesso.png "maxW=620 maxH=480")
+
+*Figura – Ficha do paciente: Contato e acesso. Dados de exemplo (pessoas fictícias); a tela é real.*
+
+# 5. Agendamentos e atendimentos
+
+> [!WARNING]
+> **Atenção: a agenda só funciona com os horários que você abrir**
+>
+> Tudo começa **fechado**. O site só mostra os horários que você abriu em **Meus horários**, e o sistema impede dois pedidos no mesmo horário. Pedidos feitos só com o turno (sem escolher horário) continuam existindo, e nesses casos “agendar” é mudar o estado para **Confirmado** e preencher data e hora, conferindo conflitos você mesma.
+>
+> Uma solicitação **Nova** é só um pedido. **Somente “Agendado”** significa que você confirmou data e horário.
+
+| Status | O que significa | Quem muda |
+|---|---|---|
+| Aguardando confirmação | Pedido recebido; ninguém respondeu ainda. Se a pessoa escolheu um horário, ele fica reservado até o prazo (padrão 12 h). Aparece como “Novo” no banco de dados e nos números do painel. | Automático (site ou Área do Paciente). |
+| Em contato | Você já conversou ou está conversando com a pessoa. O horário continua reservado até o prazo. | Yasmim |
+| Confirmado | Data e horário combinados (e deslocamento informado). A reserva deixa de expirar. Aparece como “Agendado” nos relatórios e no banco de dados. | Yasmim |
+| Concluído | Atendimento realizado. | Yasmim |
+| Cancelado | Pedido cancelado (pela pessoa, por você, ou porque a reserva ficou sem resposta além do prazo). | Yasmim, o paciente (enquanto estiver Aguardando ou Confirmado) ou o sistema |
+| Não compareceu | A pessoa faltou. O horário é liberado; nenhuma cobrança é cancelada automaticamente. | Yasmim |
+
+### Agendar um atendimento
+
+**O que é?** Anotar data e hora combinadas para uma solicitação.
+
+**Onde encontrar?** Menu **Solicitações**.
+
+**Como utilizar?**
+
+1. Abra a solicitação e clique em **WhatsApp** para combinar (a mensagem já vem preenchida).
+2. No campo de data e hora, escolha o dia e o horário.
+3. Mude o status para **Agendado**.
+4. Use o campo **Anotações** para lembretes (ex.: “portão azul”).
+5. Clique em **Salvar**.
+
+**O que acontece depois?** O atendimento passa a aparecer no Dashboard, em **Hoje · precisa da sua atenção**, quando for hoje ou amanhã, e em “Próximos atendimentos”. Para o paciente cadastrado, aparece em “Próximos atendimentos” na Área do Paciente.
+
+**Cuidados importantes**
+
+- Confira sua própria agenda antes de salvar: o sistema não avisa conflito.
+- Se esquecer de apertar **Salvar**, nada é gravado.
+
+### Concluir e pedir avaliação
+
+**O que é?** Depois do atendimento, marque Concluído; só então aparece o botão **Pedir avaliação**.
+
+**Onde encontrar?** Menu **Solicitações**.
+
+**Como utilizar?**
+
+1. Mude o status para **Concluído** e **Salvar**.
+2. Clique em **Pedir avaliação**: abre o WhatsApp com mensagem convidando o paciente a avaliar.
+3. Registre também o atendimento na ficha (capítulo 4).
+
+**Cuidados importantes**
+
+- A mensagem leva ao formulário de avaliação do próprio site. O sistema **não possui** integração com o link de avaliações do Google (veja o Catálogo).
+- Registrar o atendimento na ficha é um passo separado de marcar a solicitação como Concluído.
+
+Na **Área do Paciente**, o paciente pode pedir novos horários (capítulo 8). Esses pedidos chegam em **Solicitações** como **Novo**, com origem “Área do Paciente”, e dependem da sua confirmação.
+
+# 6. Solicitações
+
+### Tela Solicitações
+
+**O que é?** Lista todos os pedidos que chegam pelo formulário do site e pela Área do Paciente, do mais recente para o mais antigo.
+
+**Onde encontrar?** Menu **Solicitações** (o número vermelho mostra quantas são novas).
+
+**Como utilizar?**
+
+1. Use os filtros: **Buscar por nome ou WhatsApp**, **Todos os serviços**, **Todos os bairros** e **Todos os status**.
+2. Leia os dados: nome, WhatsApp, serviço, turno, origem, endereço e bairro, observação, data em que a pessoa **aceitou a política de privacidade** e, se houver, a indicação.
+3. Altere o status, a data/hora e as **Anotações**, e clique em **Salvar**.
+4. **WhatsApp** abre a conversa com mensagem pronta.
+5. **Cadastrar paciente** (aparece quando a pessoa ainda não é paciente) cria a ficha.
+6. **Apagar** remove a solicitação.
+7. **Exportar CSV** baixa uma planilha com os dados.
+
+**O que acontece depois?** A mudança de status vale para o painel e, se o paciente estiver cadastrado, aparece na Área do Paciente.
+
+**Cuidados importantes**
+
+- **Exportar CSV** gera um arquivo com dados pessoais: o sistema pede confirmação. Guarde em local seguro e apague quando não precisar mais.
+- **Apagar** não tem desfazer. Prefira **Cancelado** para manter histórico.
+- Pedidos repetidos do mesmo número em menos de 10 minutos são bloqueados pelo site, para evitar duplicidade.
+
+**Se apresentar problema:** se uma solicitação não aparece, veja o capítulo 13.
+
+![Solicitações](img/a03_solicitacoes.png "maxW=620 maxH=560")
+
+*Figura – Solicitações. Dados de exemplo (pessoas fictícias); a tela é real.*
+
+| Nº | O que é |
+|---|---|
+| 1 | Busca por nome ou WhatsApp |
+| 2 | Filtro por status |
+| 3 | Exportar CSV (arquivo com dados pessoais) |
+| 4 | Status da solicitação |
+| 5 | Data e horário do atendimento |
+| 6 | Anotações internas |
+| 7 | Salvar |
+| 8 | Abrir conversa no WhatsApp |
+| 9 | Cadastrar paciente |
+| 10 | Apagar solicitação |
+
+**Campos do formulário público “Solicite seu atendimento”:** Nome completo, WhatsApp, Endereço de atendimento, Bairro, Serviço que procura (Massagem relaxante + Ventosaterapia; Liberação miofascial + Ventosaterapia; Ventosa + Liberação + Dry needling; Quero mais informações), Turno preferido (Manhã, Tarde, Noite), Como conheceu a Yasmim? (opcional), Código de indicação (opcional), Observações (opcional), aceite da política de privacidade e verificação anti-robô. O botão é **Enviar solicitação**.
+
+![Site público: solicitar atendimento](img/s02_form.png "maxW=620 maxH=430")
+
+*Figura – Site público: solicitar atendimento. Dados de exemplo (pessoas fictícias); a tela é real.*
+
+> [!NOTE]
+> **Cuidados importantes**
+>
+> O aceite da política de privacidade é obrigatório e fica registrado com data e hora.
+>
+> O formulário orienta a **não detalhar problemas de saúde**: isso deve ser conversado pelo WhatsApp.
+>
+> O site possui verificação anti-robô (Cloudflare Turnstile). Se ela falhar, o envio é recusado por segurança.
+
+### Meus horários (abrir e fechar a agenda)
+
+**O que é?** A tela onde você decide **quais horários podem ser pedidos pelo site**. Tudo começa fechado: só aparece para o paciente o que você abrir.
+
+**Onde encontrar?** Menu **Meus horários** (entre Solicitações e Pacientes).
+
+**Como utilizar?**
+
+1. Use **‹** e **›** para escolher a semana.
+2. Toque num horário para **abri-lo** (fica escuro). Toque de novo para **fechá-lo** (fica claro). O que você abre aparece no site na hora.
+3. **Repetir semana passada** copia os horários da semana anterior para a semana que está na tela.
+4. **Fechar a semana** fecha todos os horários abertos dela.
+5. Em **Ajustes da agenda**, defina o **intervalo entre atendimentos** (padrão 30 min), a **antecedência mínima** para reservar (padrão 12 h) e o **prazo da reserva sem resposta** (padrão 12 h). Cada atendimento dura 60 minutos.
+6. Horários em **vinho** têm pedido ou atendimento. **Fechar um horário já reservado não cancela o atendimento**: o painel avisa, e você remarca ou cancela em **Solicitações**.
+7. Em **Últimas mudanças** aparece quem mudou o quê e quando (paciente, Yasmim ou sistema).
+
+![Meus horários](img/doc-painel-horarios.png "maxW=620 maxH=420")
+
+*Figura – Meus horários. Dados de exemplo (pessoa fictícia); a tela é real.*
+
+| Nº | O que é |
+|---|---|
+| 1 | Semana exibida e botões ‹ › |
+| 2 | Horário aberto (escuro) |
+| 3 | Horário com pedido ou atendimento (vinho) |
+| 4 | Horário fechado (claro) |
+
+**Como o paciente escolhe?** No formulário “Solicite seu atendimento” aparece o calendário do mês, em que só os dias com horário aberto podem ser tocados, com os horários de manhã, tarde e noite. Quem não achar horário bom ainda pode informar o **turno**. O pedido com horário diz ao paciente que o horário fica **reservado, mas ainda não é uma confirmação**. Se alguém reservar o mesmo horário antes, o site avisa e pede para escolher outro.
+
+![Calendário no site](img/doc-site-calendario.png "maxW=420 maxH=420")
+
+*Figura – Calendário do site. A tela é real.*
+
+**Confirmar um pedido com horário:** em **Solicitações**, o pedido mostra “Horário escolhido”. Preencha o **Deslocamento (R$)** (valor a combinar), mude o estado para **Confirmado** e clique em **Salvar**. A data e a hora do atendimento são gravadas sozinhas. O pagamento por Pix só vem depois, e é sempre conferido por você.
+
+![Solicitação com horário](img/doc-painel-solicitacao.png "maxW=620 maxH=330")
+
+*Figura – Solicitação com horário escolhido e campo de deslocamento.*
+
+**O que o paciente recebe.** Quando o paciente tem cadastro (Área do Paciente), tudo sobre o agendamento dele aparece em **Minhas solicitações**: o horário reservado e até quando ele fica guardado, a confirmação com data, hora e deslocamento, e um registro de cada mudança (reserva, confirmação, remarcação, expiração, cancelamento). Um paciente nunca vê o agendamento de outro. Quem pede pelo site sem cadastro recebe a resposta pelo WhatsApp: ao clicar em **WhatsApp** na solicitação, a mensagem já vai pronta com o horário e, depois de confirmado, com o deslocamento.
+
+**Agendar pela Área do Paciente.** Na aba **Agendar**, o campo **Horário disponível** lista os horários abertos. Ao escolher um, a data e o turno somem, o horário fica reservado e vale a mesma regra do site: ninguém mais consegue pedir aquele horário.
+
+![Paciente vê a confirmação](img/doc-paciente-solicitacao.png "maxW=620 maxH=300")
+
+*Figura – Área do Paciente: solicitação confirmada, com deslocamento e registro das mudanças. Dados de exemplo (pessoa fictícia); a tela é real.*
+
+**Pagamento depois da confirmação.** Ao salvar um pedido como **Confirmado**, o sistema gera, na área do paciente, a cobrança do atendimento e, se houver, uma cobrança separada do **deslocamento**. Antes da confirmação, o paciente vê o valor como “Aguardando confirmação” e **não consegue** enviar comprovante. Depois, ele paga pelo Pix (chave copia e cola), anexa o comprovante em **Financeiro** e o pedido mostra, no seu painel, “Pagamento: … (comprovante enviado, conferir)” com o botão **Conferir comprovante**. Nada fica como pago sem você conferir.
+
+> [!WARNING]
+> **Pedido feito pelo site, sem cadastro**
+>
+> A cobrança só aparece para o paciente se ele tiver cadastro com o **mesmo WhatsApp** do pedido. Se não tiver, o pedido mostra um aviso: clique em **Cadastrar paciente**, envie o convite da Área do Paciente e salve o pedido de novo.
+
+| Regra | O que acontece |
+|---|---|
+| Dois pacientes no mesmo horário | O sistema não permite, mesmo com pedidos ao mesmo tempo. |
+| Reserva sem resposta | Passado o prazo, o pedido vira Cancelado e o horário volta a ficar livre no site. |
+| Horário no passado ou perto demais | Não aparece e não pode ser reservado. |
+
+# 7. Pagamentos e Pix
+
+> [!WARNING]
+> **Leia antes de usar o Financeiro**
+>
+> **O sistema não recebe nem confirma pagamento sozinho.** O paciente paga pelo aplicativo do banco dele. A confirmação é **sempre manual**: só você, depois de ver o dinheiro na sua conta, marca como pago.
+>
+> **O comprovante enviado pelo paciente NÃO é prova de pagamento.** É apenas um arquivo para ajudar na conferência. Comprovantes podem ser errados, antigos ou falsos. Sempre confira no extrato do seu banco.
+>
+> Este manual **não reproduz** chaves Pix, senhas ou códigos reais.
+
+## 7.1 Conceitos do Financeiro
+
+| Situação (como aparece) | Significado | O que fazer |
+|---|---|---|
+| A receber (pendente) | Cobrança lançada, ainda sem pagamento confirmado. | Cobrar e, ao receber, usar **Receber**. |
+| Conferir (comprovante enviado) | O paciente anexou um comprovante. | Abrir o comprovante, comparar com seu extrato e usar **Conferir** → confirmar. |
+| Pago | Você confirmou o recebimento. | Nada. (Pode reverter em ⋯ → marcar pendente, se errou.) |
+| No pacote (incluído no pacote) | Sessão coberta por pacote já lançado. | Nada: a cobrança está no lançamento do pacote. |
+| Sem registro | Registro antigo, sem situação de pagamento. | Revisar se necessário. |
+| Cancelado | Cobrança cancelada. | Nada. |
+
+## 7.2 Cadastrar a chave Pix
+
+### Chave Pix para cobranças
+
+**O que é?** Sua chave Pix cadastrada no sistema. Ela é usada para gerar o código “copia e cola” e é mostrada ao paciente na Área do Paciente.
+
+**Onde encontrar?** Menu **Financeiro**, botão **Cadastrar chave Pix** (depois de cadastrada, mostra **Chave Pix ✓**).
+
+**Como utilizar?**
+
+1. Escolha o **Tipo da chave** (Celular, CPF, CNPJ, E-mail ou Chave aleatória).
+2. Digite a **Chave** e o **Nome do recebedor**.
+3. Clique em **Salvar chave**.
+
+**O que acontece depois?** O paciente cadastrado passa a ver a chave em “Como pagar com Pix”, na Área do Paciente.
+
+**Cuidados importantes**
+
+- Confira a chave duas vezes: uma chave errada leva o dinheiro para outra pessoa.
+- A chave fica visível para pacientes que têm acesso à Área do Paciente. Use uma chave que você aceita compartilhar.
+
+## 7.3 Cobrar, conferir e receber
+
+### Novo lançamento
+
+**O que é?** Cria manualmente uma cobrança ou registro financeiro.
+
+**Onde encontrar?** Financeiro → **+ Novo lançamento** (ou na ficha do paciente → **Novo lançamento**).
+
+**Como utilizar?**
+
+1. Escolha o **Paciente**, o **Tipo**, a **Descrição** e o **Valor (R$)**.
+2. Salve. O lançamento nasce como “A receber”.
+
+**Cuidados importantes**
+
+- Lançamentos de pacote e de sessões de pacote são criados automaticamente; evite duplicar.
+
+### Gerar cobrança Pix (copia e cola)
+
+**O que é?** Gera um código Pix “copia e cola” com o valor informado, usando sua chave.
+
+**Onde encontrar?** Ficha do paciente → **Contato e acesso** → **Cobrança via Pix**.
+
+**Como utilizar?**
+
+1. Confirme o **Valor da cobrança (R$)** (o sistema sugere o valor em aberto).
+2. Gere o código.
+3. Use **Copiar** ou envie pelo **WhatsApp**.
+
+**O que acontece depois?** O paciente paga no aplicativo do banco. **Nada muda no sistema** até você ou o paciente registrar o pagamento/comprovante e você confirmar.
+
+**Cuidados importantes**
+
+- Confira o valor antes de enviar.
+- Gerar o código **não** cria lançamento nem marca pagamento.
+
+### Conferir comprovante e confirmar recebimento
+
+**O que é?** O momento em que você decide se o pagamento foi realmente recebido.
+
+**Onde encontrar?** Financeiro, linhas com situação **Conferir** (botão **Conferir**); ou lançamentos **A receber** (botão **Receber**).
+
+**Como utilizar?**
+
+1. Clique em **Conferir**. Abra o comprovante com **Abrir** (ou **Baixar**).
+2. Compare **valor, data e nome** com o extrato do seu banco.
+3. Se estiver certo, informe a **Forma de pagamento** e clique em **Confirmar pagamento**.
+4. Se não receber, não confirme: entre em contato com o paciente.
+
+**O que acontece depois?** O lançamento fica **Pago**, o Dashboard atualiza “Recebido” e, se for pacote, o pacote passa a poder ser usado pelo paciente.
+
+**Cuidados importantes**
+
+- Nunca confirme só pelo comprovante.
+- Se confirmou por engano, use o menu **⋯** → marcar como pendente.
+
+![Financeiro](img/a08_financeiro.png "maxW=620 maxH=400")
+
+*Figura – Financeiro. Dados de exemplo (pessoas fictícias); a tela é real.*
+
+| Nº | O que é |
+|---|---|
+| 1 | Cadastrar/ver a chave Pix |
+| 2 | Novo lançamento manual |
+| 3 | Indicadores: A receber, Para conferir, Recebido no mês, Total recebido |
+| 4 | Filtros por situação |
+| 5 | Busca |
+| 6 | Ação principal da linha (Conferir / Receber / Detalhes) |
+| 7 | Menu ⋯: detalhes, anexar comprovante, cancelar, apagar |
+
+![Conferir comprovante](img/a09_conferir.png "maxW=620 maxH=400")
+
+*Figura – Conferir comprovante. Dados de exemplo (pessoas fictícias); a tela é real.*
+
+### Anexar comprovante e apagar lançamentos
+
+**O que é?** Você pode anexar um comprovante em nome do paciente e excluir lançamentos incorretos.
+
+**Onde encontrar?** Financeiro → menu **⋯** da linha (**detalhes**, **anexar comprovante**, **abrir ficha**, **marcar pendente**, **cancelar**, **apagar**).
+
+**Como utilizar?**
+
+1. Para anexar: ⋯ → anexar comprovante e escolha PDF, JPG, PNG ou WebP (até 900 KB).
+2. Para apagar: ⋯ → apagar e confirme.
+
+**Cuidados importantes**
+
+- Lançamento “No pacote” criado automaticamente **não pode ser apagado** isoladamente; e lançamento de pacote **ativo** também não. O sistema avisa.
+- Apagar um lançamento **pago** exige confirmação extra.
+- Comprovantes enviados antes da versão 26 podem não abrir; o sistema pede para anexar novamente.
+
+**Se apresentar problema:** se o comprovante abrir em branco ou der erro, peça ao paciente para reenviar (capítulo 13).
+
+# 8. Área do paciente
+
+A Área do Paciente é um espaço reservado para quem a Yasmim cadastrou. Ela **não tem link no site público**: o paciente só chega até ela pelo convite que você envia (capítulo 4) ou pelo endereço **/paciente**.
+
+### Como o paciente ativa e entra
+
+**O que é?** Primeiro acesso por convite e depois login com WhatsApp e senha.
+
+**Onde encontrar?** Endereço /paciente.
+
+**Como utilizar?**
+
+1. Você envia o link de convite (ficha → Contato e acesso → Convidar).
+2. O paciente abre o link, cria uma **senha com no mínimo 10 caracteres**, confirma e clica em **Ativar meu acesso**.
+3. Nas próximas vezes: informa **WhatsApp cadastrado** e **Senha** e clica em **Entrar na minha área**.
+
+**Cuidados importantes**
+
+- O link vale 48 horas e só funciona uma vez.
+- O paciente precisa usar exatamente o WhatsApp que está no cadastro.
+
+![Área do Paciente: acesso](img/p01_login.png "maxW=280 maxH=560")
+
+*Figura – Área do Paciente: acesso. Dados de exemplo (pessoas fictícias); a tela é real.*
+
+**O que o paciente encontra** (menu superior da área): **Visão geral**, **Agendar**, **Meus pacotes**, **Atendimentos**, **Financeiro**, **Meu perfil** e **Sair**.
+
+| Página | O que mostra / permite |
+|---|---|
+| Visão geral | Sessões disponíveis, pacotes ativos, solicitações pendentes, atendimentos registrados, próximos atendimentos e avisos. |
+| Agendar (“Central de agendamento”) | Pedir atendimento: escolher forma de uso (avulso ou pacote), tipo de atendimento, data preferida, turno e observações. Mostra o **valor previsto**. Lista “Minhas solicitações” com status e botão **Solicitar cancelamento** enquanto estiver Novo ou Agendado. |
+| Meus pacotes | Pacotes, sessões usadas e restantes. |
+| Atendimentos | Histórico de atendimentos realizados. |
+| Financeiro | Em aberto e já pago; “Como pagar com Pix” (copiar chave); botões **Anexar comprovante**, Abrir e Baixar. |
+| Meu perfil | Editar nome, endereço e bairro; **Alterar senha**. O telefone só é alterado pela Yasmim. |
+
+![Área do Paciente: Visão geral](img/p02_home.png "maxW=250 maxH=420")
+
+*Figura – Área do Paciente: Visão geral. Dados de exemplo (pessoas fictícias); a tela é real.*
+
+![Área do Paciente: Agendar](img/p03_agendar.png "maxW=250 maxH=520")
+
+*Figura – Área do Paciente: Agendar. Dados de exemplo (pessoas fictícias); a tela é real.*
+
+![Área do Paciente: Financeiro](img/p06_fin.png "maxW=250 maxH=520")
+
+*Figura – Área do Paciente: Financeiro. Dados de exemplo (pessoas fictícias); a tela é real.*
+
+> [!NOTE]
+> **Cuidados importantes**
+>
+> Um pedido feito na Área do Paciente **não é um agendamento confirmado**: ele chega em Solicitações como **Novo** e só vale quando você confirma (capítulo 5).
+>
+> O paciente pode pedir até 5 solicitações por hora.
+>
+> Usar pacote exige que ele esteja ativo, pago, com sessões restantes e que cubra o serviço.
+>
+> Comprovante enviado pelo paciente vira **Conferir** no seu Financeiro: ele ainda não é pagamento (capítulo 7).
+
+## 8.1 Orientações de suporte ao paciente
+
+| Situação | O que orientar |
+|---|---|
+| Esqueci a senha | Não existe “esqueci a senha” automático. A Yasmim faz **Redefinir e enviar novo convite** na ficha e envia o novo link (válido por 24 h). |
+| Link de convite não funciona | Pode ter expirado (48 h) ou já ter sido usado. Gerar novo convite. |
+| Não consigo entrar | Conferir se o WhatsApp digitado é o cadastrado e a senha (mín. 10 caracteres). Após várias tentativas erradas o acesso é bloqueado por um tempo. |
+| Meu pacote não aparece | Conferir na ficha se o pacote está ativo e vinculado ao paciente correto. |
+| Enviei o comprovante e continua “Em conferência” | Normal: aguarda a confirmação manual da Yasmim. |
+| Quer mudar o telefone | Só a Yasmim altera, na ficha (Editar dados). |
+
+### Etapas, avisos e notificações no celular
+
+**O que é?** Cada pedido mostra ao paciente em que etapa está: **Agendamento solicitado · aguardando confirmação** → **Agendamento confirmado · aguardando pagamento** → **Pagamento enviado · em conferência** → **Pagamento confirmado · aguardando o atendimento** → **Atendimento concluído**. No seu painel, cada solicitação mostra a mesma etapa (“Etapa: …”).
+
+**Avisos.** O sistema escreve um aviso para o paciente quando você confirma (com o valor a pagar), remarca, cancela, marca “Não compareceu”, conclui, confirma um pagamento, ou quando a reserva expira. Os avisos aparecem em **Visão geral → Últimos avisos**.
+
+**Notificações no celular.** Em **Visão geral**, o paciente pode tocar em **Ativar notificações**. A partir daí, cada aviso também chega no celular dele, mesmo com o site fechado, e tocar abre a Área do Paciente. No iPhone, ele precisa antes adicionar o site à Tela de Início (Compartilhar → Adicionar à Tela de Início) e abrir por lá. Você não precisa fazer nada: as notificações saem sozinhas quando você salva a mudança.
+
+![Avisos na Área do Paciente](img/doc-paciente-avisos.png "maxW=620 maxH=480")
+
+*Figura – Visão geral do paciente com etapas, últimos avisos e notificações. Dados de exemplo (pessoa fictícia); a tela é real.*
+
+> [!NOTE]
+> **Privacidade**
+>
+> A notificação é enviada **vazia** pelos serviços do Google/Apple; o texto só é buscado pelo próprio aparelho do paciente, com a sessão dele. Nenhum dado de saúde é enviado. Se ele sair da conta, o aparelho mostra apenas “Você tem uma novidade na Área do Paciente”.
+
+# 9. Serviços, tratamentos e preços
+
+Os serviços e preços são exibidos no site e usados no formulário e na Área do Paciente.
+
+| Serviço (como aparece no site) | Duração | Preço |
+|---|---|---|
+| Relaxamento Terapêutico (Massagem relaxante + Ventosaterapia) | 60 min | R$ 50 |
+| Alívio e Recuperação (Liberação miofascial + Ventosaterapia) | 60 min | R$ 80 |
+| Recuperação Integrada (Ventosa + Liberação + Dry needling; inclui avaliação individual) | 60 min | R$ 100 |
+
+> [!WARNING]
+> **Como alterar serviços e preços**
+>
+> Hoje **não existe tela no painel** para editar serviços ou preços. Eles estão no código do site (e a tabela de valores da Área do Paciente também). **Qualquer mudança exige intervenção técnica** com novo envio do site ao Cloudflare.
+>
+> Ao mudar um preço, é preciso alterar o site, o formulário, a Área do Paciente e esta documentação (Manual, Catálogo e Histórico de Versões).
+
+> [!TIP]
+> **Pendência de validação profissional**
+>
+> Um dos serviços cita **Dry needling**. Essa técnica tem regras profissionais específicas no Brasil. Antes de manter, divulgar ou vender, confirme com o conselho profissional e com a situação de registro da Yasmim. O texto do perfil no Google foi, de propósito, escrito sem citar essa técnica.
+>
+> O site apresenta “Práticas Integrativas”. Quando houver registro profissional (CREFITO), nome, categoria e textos poderão ser atualizados.
+
+# 10. WhatsApp
+
+O WhatsApp é o principal canal de atendimento. O sistema **não envia** mensagens sozinho: ele abre o WhatsApp (Web ou aplicativo) com o texto pronto e **você decide se envia**.
+
+| Onde | O que faz |
+|---|---|
+| Site: botões “Agendar pelo WhatsApp” e ícone flutuante | A pessoa abre conversa com o número da Yasmim. Cada clique é contado em “Cliques no WhatsApp”. |
+| Solicitações → **WhatsApp** | Abre conversa com o paciente, com mensagem inicial pronta. |
+| Solicitações → **Pedir avaliação** | Mensagem convidando a avaliar (só quando Concluído). |
+| Ficha → Contato e acesso → **Enviar pelo WhatsApp** | Lembrete de atendimento. |
+| Ficha → **Convidar** / **Redefinir** | Envia o link de acesso à Área do Paciente. |
+| Financeiro/Pix → **WhatsApp** | Envia o código Pix copia e cola. |
+| Indicações → **WhatsApp** | Envia o código de indicação ao paciente. |
+| Mensagens → **WhatsApp** | Responde a quem escreveu pelo site. |
+
+> [!NOTE]
+> **Cuidados importantes**
+>
+> Confira o texto e o destinatário antes de enviar.
+>
+> O WhatsApp precisa estar disponível no aparelho ou no navegador onde você está.
+>
+> Não envie dados de saúde detalhados por mensagens em grupo ou para número errado.
+
+# 11. Estatísticas
+
+As estatísticas ficam no **Dashboard**. Escolha 7, 30 ou 90 dias. Elas ajudam a entender de onde vêm os pedidos e como está o financeiro.
+
+| Indicador | O que significa | Cuidado na leitura |
+|---|---|---|
+| Visitantes | Visitas anônimas únicas ao site no período. | Não é número de pessoas nem de pacientes; a mesma pessoa pode voltar. |
+| Solicitações | Formulários enviados no período. | Inclui pedidos da Área do Paciente. |
+| Cliques no WhatsApp | Quantas vezes botões de WhatsApp foram tocados no site. | Clique não é conversa nem pedido. |
+| Conversão visita → solicitação | Percentual de visitas que viraram solicitação. | Com poucos dados, varia muito. |
+| Avaliação média | Média das avaliações aprovadas. | Poucas avaliações distorcem a média. |
+| Pacientes cadastrados / Pacotes ativos | Totais atuais. | Não dependem do período. |
+| Atendimentos no período | Atendimentos registrados na ficha. | Só conta o que foi registrado. |
+| Recebido no período / Pendente no período | Valores pagos e ainda não pagos dos lançamentos. | Só vale o que foi confirmado manualmente. |
+| Receita por mês | Últimos 12 meses (recebido e a receber). | Passe o mouse para ver os valores. |
+| Recebido por tipo | Pacotes, sessões avulsas e outros. | — |
+| Por serviço, turno, bairro, origem e dia da semana | Onde estão os pedidos. | Ajuda a escolher onde divulgar. |
+| Origem das visitas e dos pedidos | Instagram, Google, QR code, indicação etc. | Depende de links/QR com marcação. |
+| Pacientes para retomar contato | Pacientes sem atendimento há 30 dias ou mais. | Sugestão, não obrigação. |
+| Precisam de resposta (+24h) | Solicitações novas há mais de 24 horas. | Priorize. |
+
+O Dashboard também traz **Resumo operacional**, **Funil**, **Leitura rápida**, **Solicitações recentes**, **Receitas e pendências**, **Financeiro estimado**, **Avaliações**, **Mensagens** e **Próximos atendimentos**.
+
+> [!NOTE]
+> **Cuidados importantes**
+>
+> Visitas são contagens anônimas: o sistema não mostra quem visitou.
+>
+> Quando o painel não identifica a origem, aparece “direto/outros”.
+
+# 12. Privacidade e segurança no dia a dia
+
+## 12.1 O que a plataforma protege
+
+- O painel exige usuário, senha e, se ativado, código 2FA.
+- Sessão com saída automática após 30 minutos sem uso.
+- Verificação anti-robô nos formulários públicos.
+- Limite de tentativas de login, de envios e de requisições em rajada (excesso recebe “muitas requisições”; basta aguardar cerca de 1 minuto).
+- Arquivos internos do projeto (testes, notas, documentação, backups) não são acessíveis pela internet.
+- Senhas de pacientes são guardadas de forma protegida (não legível).
+- A Área do Paciente não aparece nos buscadores.
+
+## 12.2 Boas práticas
+
+- Não compartilhe senha do painel, código 2FA ou chave do autenticador, nem em print.
+- Use o painel em aparelhos de confiança e clique em **Sair** ao terminar.
+- Convites e comprovantes são dados pessoais: não repasse.
+- Apague o **CSV** exportado quando não precisar mais.
+- Só cadastre o necessário e evite dados clínicos detalhados.
+- Atenda pedidos de pacientes sobre seus dados (acesso, correção, exclusão) conforme a política de privacidade.
+
+## 12.3 Política de Privacidade e Termos de Uso
+
+A **Política de Privacidade** (endereço /privacidade, última atualização em 16/12/2026) explica quais dados o site coleta, para que, por quanto tempo e como o paciente exerce seus direitos. O formulário só é enviado com o aceite dela, e a data do aceite fica registrada.
+
+> [!WARNING]
+> **Termos de Uso: não existe no sistema**
+>
+> O site não possui página de **Termos de Uso**. Se desejar, ela pode ser criada. Também é recomendável que um profissional jurídico revise a Política de Privacidade, pois ela não substitui orientação jurídica.
+
+# 13. Problemas comuns e soluções
+
+| Problema | Possível motivo | O que verificar / tentar | Quando chamar o suporte |
+|---|---|---|---|
+| Não consigo entrar no painel | Usuário/senha incorretos; 2FA com código errado; bloqueio temporário por muitas tentativas. | Digitar novamente; conferir horário do celular (2FA); aguardar alguns minutos. | Se perdeu a senha ou o celular do 2FA. |
+| “Não foi possível verificar sua sessão” | Falha de internet ou de conexão com o servidor. | Clicar em **Tentar de novo**; testar outra rede. | Se persistir por horas. |
+| O painel pediu login de novo | Sessão expirou (8 h ou 30 min sem uso). | Entrar novamente. | Não precisa. |
+| Solicitação não aparece | Formulário não foi enviado; bloqueio anti-robô; duplicidade (10 min). | Pedir ao paciente tentar de novo ou chamar no WhatsApp; atualizar o painel. | Se vários pedidos sumirem. |
+| Comprovante abre em branco ou erro | Arquivo antigo (antes da v26) ou muito grande. | Pedir novo envio (máx. 900 KB; PDF, JPG, PNG ou WebP). | Se acontecer com arquivos novos. |
+| Paciente não consegue ativar o acesso | Link expirado ou já usado; senha curta. | Gerar novo convite; senha com 10+ caracteres. | Se o link novo também falhar. |
+| Paciente esqueceu a senha | Não há recuperação automática. | Ficha → **Redefinir e enviar novo convite**. | Não precisa. |
+| Não consigo apagar pacote ou lançamento | Há sessões registradas ou o lançamento é automático/ativo. | Arquivar o pacote; ler a mensagem do sistema. | Se a mensagem for “erro”. |
+| Pix não foi reconhecido | O sistema nunca reconhece Pix sozinho. | Conferir extrato e usar **Receber**/**Conferir**. | Não é falha. |
+| Ícone do site não aparece no Google ou no navegador | Cache do navegador/Google. | Testar em aba anônima; aguardar dias. | Se continuar após uma semana. |
+| Mensagem “muitas requisições” | Muitas ações em poucos segundos (ou robô). | Aguardar cerca de 1 minuto e repetir. | Se ocorrer com uso normal e calmo. |
+| Paciente não consegue enviar outro comprovante | Limite de 10 envios por hora ou de 5 comprovantes na mesma cobrança. | Aguardar ou conferir os comprovantes já enviados. | Se ocorrer no primeiro envio. |
+| Site fora do ar ou erro 500 | Problema no Cloudflare ou no banco de dados. | Atualizar; testar mais tarde. | Imediatamente se persistir. |
+| Avaliação não aparece no site | Não foi aprovada. | Avaliações → **Aprovar e publicar**. | Não precisa. |
+
+# 14. Rotina administrativa
+
+Rotina sugerida, usando apenas recursos que existem hoje.
+
+## 14.1 Diária
+
+- Entrar no painel e ler **Hoje · precisa da sua atenção**.
+- Responder **Solicitações** novas (WhatsApp) e atualizar status.
+- Conferir comprovantes em **Financeiro** (selo vermelho).
+- Registrar os atendimentos realizados no dia.
+- Clicar em **Sair** ao terminar.
+
+## 14.2 Semanal
+
+- Revisar solicitações paradas em **Novo** ou **Em contato** há mais de 24 h.
+- Aprovar ou ocultar **Avaliações** e ler **Mensagens**.
+- Conferir pagamentos **A receber**.
+- Olhar “Pacientes para retomar contato”.
+- Pedir avaliação aos concluídos.
+
+## 14.3 Mensal
+
+- Ver **Receita por mês** e “Recebido por tipo”.
+- Revisar pacotes ativos e saldos.
+- Apagar CSVs exportados antigos.
+- Conferir se o endereço do site e as informações de contato estão corretos.
+- Atualizar a documentação se algo mudou.
+
+## 14.4 Teste de validação no ambiente real (pendência)
+
+Como os testes foram feitos em simulação, faça uma vez, com dados de teste, e depois apague:
+
+1. Enviar uma solicitação pelo site e ver se chega em **Solicitações**.
+2. Cadastrar paciente, criar pacote, registrar atendimento.
+3. Convidar o paciente, ativar a senha e entrar em **/paciente**.
+4. Anexar um comprovante pela Área do Paciente e **Conferir** no painel.
+5. Marcar como pago e ver o Dashboard atualizar.
+6. Aprovar uma avaliação e conferir no site.
+7. Testar o login do painel com 2FA (se ligado) e o **Sair**.
+
+# 15. Glossário
+
+| Termo | Significado |
+|---|---|
+| Painel | Área administrativa em /admin, só para a Yasmim. |
+| Área do Paciente | Espaço reservado em /paciente para pacientes cadastrados. |
+| Solicitação | Pedido de atendimento feito pelo site ou pela Área do Paciente. |
+| Confirmado | Estado que indica data e horário combinados (aparece como “Agendado” nos números e no banco de dados). |
+| Meus horários | Tela em que a Yasmim abre os horários que o site pode oferecer. |
+| Pacote | Conjunto de sessões compradas juntas. |
+| Lançamento | Registro financeiro (cobrança) no sistema. |
+| Pix copia e cola | Código de texto que o paciente cola no app do banco para pagar. |
+| Comprovante | Arquivo enviado pelo paciente; não prova pagamento. |
+| Conferir | Verificar o comprovante contra o seu extrato. |
+| 2FA | Segundo código, de aplicativo autenticador, exigido no login. |
+| Cloudflare | Serviço onde o site fica hospedado. |
+| D1 | Banco de dados do Cloudflare onde ficam os dados do sistema. |
+| Turnstile | Verificação anti-robô dos formulários. |
+| CSV | Planilha simples exportada das solicitações; contém dados pessoais. |
+| QR code | Quadradinho que leva ao site com a marcação da origem. |
+| Origem | De onde veio o pedido (Instagram, Google, indicação etc.). |
+| LGPD | Lei Geral de Proteção de Dados. |
+| Domínio | Endereço próprio do site (ainda não contratado). |
+| Sitemap / SEO | Arquivos e ajustes que ajudam o Google a encontrar o site. |
+
+## Resumo das pendências de validação
+
+- Se existir outro pacote chamado “V26.6” em uso, enviá-lo para conferência.
+- Testar fluxos completos no ambiente real (Cloudflare/D1).
+- Validar regras profissionais sobre **Dry needling** e uso de “Práticas Integrativas” até o registro (CREFITO).
+- Revisão jurídica da Política de Privacidade; decidir sobre Termos de Uso.
+- Trocar endereços ao comprar o domínio (e atualizar esta documentação).
+- Confirmar o status do sitemap no Google Search Console.
+

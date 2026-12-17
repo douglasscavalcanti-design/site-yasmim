@@ -1,0 +1,95 @@
+YASMIM ARAÚJO — V25.8 | FINANCEIRO E AGENDAMENTO INTEGRADOS
+
+OBJETIVO
+Integração entre o portal do paciente e o painel administrativo para pacotes,
+agendamentos, lançamentos financeiros, pagamentos e comprovantes.
+
+O QUE FOI ADICIONADO
+1. CENTRAL DE AGENDAMENTO DO PACIENTE
+- Opção de selecionar pacote ativo ou atendimento avulso.
+- Pacotes exibem saldo, valor e serviço incluído.
+- Pacote com serviço definido só pode ser usado para aquele serviço.
+- Pacote novo com pagamento pendente não pode ser utilizado até a confirmação.
+- Atendimento avulso exibe o valor previsto e cria lançamento financeiro.
+- Preços avulsos seguem o catálogo já existente no projeto:
+  Massagem relaxante + Ventosaterapia: R$ 50,00
+  Liberação miofascial + Ventosaterapia: R$ 80,00
+  Ventosa + Liberação + Dry needling: R$ 100,00
+- O preço é validado no Worker, não confiado ao navegador.
+
+2. CONCLUSÃO DO ATENDIMENTO
+- Quando uma solicitação vinculada ao paciente é marcada como Concluída,
+  o Worker registra a sessão no histórico.
+- A sessão de pacote é descontada somente na conclusão.
+- O registro usa lead_id único para impedir desconto duplicado em reenvios.
+- O pagamento de sessão avulsa sincroniza o histórico e o financeiro.
+- Cancelamento cancela lançamentos ainda não pagos; pagamentos confirmados
+  não são estornados automaticamente.
+
+3. FINANCEIRO
+- Nova aba Financeiro no painel administrativo com todos os lançamentos.
+- Busca por paciente/descrição e filtro por status.
+- Indicadores de recebido e valores em aberto.
+- Lançamentos detalhados por pacote, quantidade de sessões, sessão avulsa
+  ou outro serviço.
+- Registro de valor, descrição, forma de pagamento e situação.
+- Financeiro individual dentro da ficha do paciente.
+- Gráfico financeiro do dashboard passa a usar os lançamentos reais.
+
+4. COMPROVANTES NOS DOIS SENTIDOS
+- Paciente pode anexar comprovante em um lançamento pendente.
+- O comprovante aparece na ficha do paciente no painel administrativo.
+- A administração pode abrir o arquivo e confirmar o pagamento.
+- A administração também pode anexar comprovante/recibo ao lançamento.
+- Ao anexar pela administração, o lançamento é marcado como pago e o arquivo
+  aparece no Financeiro do paciente.
+- Tipos aceitos: PDF, JPEG, PNG e WebP.
+- Limite por arquivo: 900 KB.
+- Os arquivos ficam em armazenamento privado no D1 e só são entregues após
+  autenticação e validação de propriedade/permissão.
+
+5. PIX
+- Se a chave Pix já estiver cadastrada no painel, ela aparece no Financeiro
+  do paciente para facilitar o pagamento.
+- O paciente copia a chave, realiza o pagamento no aplicativo bancário e
+  anexa o comprovante.
+
+IMPORTANTE SOBRE PAGAMENTOS
+Esta versão não processa nem confirma Pix automaticamente e não cobra cartão.
+O pagamento ocorre no aplicativo bancário ou por outro meio externo. O portal
+recebe o comprovante e a administração confirma o recebimento. Para gateway
+online com confirmação automática será necessária integração com um provedor.
+
+MIGRAÇÃO DOS DADOS EXISTENTES
+- Novas tabelas lancamentos e comprovantes são criadas automaticamente.
+- Colunas novas são adicionadas de forma idempotente no primeiro uso do Worker.
+- Sessões avulsas antigas são importadas para o financeiro preservando o
+  estado pago/pendente que já existia.
+- Pacotes antigos são importados com status "sem_status" porque o sistema
+  anterior não registrava com segurança se estavam pagos. Não se presume
+  pagamento nem dívida. Eles continuam utilizáveis, mas podem ser conferidos
+  e atualizados pela administração.
+- Pacotes novos começam como pendentes e só liberam uso após confirmação.
+
+PUBLICAÇÃO
+1. Faça backup do banco D1 antes de publicar.
+2. Publique todos os arquivos do ZIP, incluindo _worker.js, admin.html,
+   admin.js, paciente.html e paciente-inline.js.
+3. A migração do banco ocorre quando o Worker atualizado recebe a primeira
+   requisição. Não apague nem recrie o D1.
+4. Confira se a chave Pix está cadastrada no painel administrativo.
+5. Teste com um paciente de teste antes de utilizar com pacientes reais.
+
+SITE INSTITUCIONAL
+index.html, privacidade.html e os arquivos de js/ foram preservados sem
+alterações nesta versão.
+
+TESTES LOCAIS
+- Sintaxe JavaScript validada nos arquivos Worker, painel e portal.
+- Testes automatizados: 8 arquivos de teste passaram.
+- Cobertura nova: criação e uso de pacote, serviço vinculado, pagamento,
+  lançamento avulso, upload de comprovante pelo paciente e administração,
+  acesso restrito aos arquivos, sincronização de status e migração de pacotes
+  antigos.
+- Testes locais usam SQLite de teste; a publicação ainda precisa ser validada
+  no Cloudflare com o banco D1 real.

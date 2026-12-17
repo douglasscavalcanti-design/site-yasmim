@@ -1,0 +1,49 @@
+V25 — SESSÃO SEGURA, 2FA DO PAINEL, CORREÇÃO DO RECARREGAMENTO E ENDURECIMENTO
+
+ANTES DE PUBLICAR
+1. Faça backup externo do D1 e publique primeiro em Preview.
+2. Publique o conteúdo COMPLETO do ZIP.
+3. Todo mundo que está logado no painel precisará entrar de novo uma vez (a forma de guardar a sessão mudou).
+
+O QUE MUDOU
+
+A) Bug do recarregamento do painel (corrigido)
+Antes, a tela de login aparecia por padrão enquanto o painel verificava, em segundo plano, a sessão salva. Se você clicasse em Entrar nesse intervalo, parecia que o painel abria "sozinho".
+Agora a página abre com "Verificando sua sessão…" e só mostra a tela de login se NÃO houver sessão válida. Se a internet falhar, aparece uma mensagem com o botão "Tentar de novo" (não manda você para o login por engano).
+
+B) Sessão por cookie HttpOnly (antes: token no localStorage)
+- O login agora grava um cookie __Host-ya com HttpOnly, Secure e SameSite=Strict. O JavaScript da página não consegue ler esse cookie, então mesmo uma falha de XSS não rouba a sessão.
+- O token deixou de ser enviado no corpo da resposta e o cabeçalho Authorization (Bearer) deixou de ser aceito.
+- Duração: 8 horas (padrão) ou 3 dias com "Manter conectado" (antes: 12 h e 7 dias).
+- Sair continua revogando todas as sessões e agora também apaga o cookie. A inatividade de 30 min também encerra a sessão no servidor.
+- Toda rota /api/admin/* recusa requisições vindas de outro site (Sec-Fetch-Site e Origin), além da exigência de JSON da mesma origem que já existia.
+
+C) 2FA (código do app autenticador) no login do painel — opcional por variável
+- Ativa quando existir o Secret ADMIN_TOTP_SECRET. Sem ele, o login funciona como antes (só usuário, senha e Turnstile).
+- Padrão TOTP (RFC 6238, 6 dígitos, 30 s, tolerância de ±30 s). Um código só vale uma vez (anti-reutilização).
+- Erro genérico: o painel não revela se errou usuário, senha ou código.
+- Falha fechada: se o segredo estiver preenchido mas inválido, ninguém consegue entrar (corrija o valor).
+- Como ativar:
+  1. No seu computador, abra o arquivo gerar-2fa.html (ele NÃO faz parte do site; não publique). Clique em "Gerar novo segredo".
+  2. Escaneie o QR no app autenticador e confirme o código na própria página.
+  3. No Cloudflare > Workers & Pages > projeto > Settings > Variables and secrets (Production), crie o Secret ADMIN_TOTP_SECRET com a chave mostrada (sem espaços) e faça novo deploy.
+  4. Guarde a chave em um gerenciador de senhas. Se perder o celular e a chave, remova a variável no Cloudflare para voltar ao login sem 2FA.
+- O 2FA da conta Cloudflare protege o acesso à conta; o ADMIN_TOTP_SECRET protege o painel do site. São proteções diferentes.
+
+D) Outros endurecimentos
+- Limite de requisições atômico (antes, uma rajada simultânea podia passar um pouco do limite).
+- Códigos de indicação novos têm 5 caracteres aleatórios (antes 3). Códigos antigos continuam valendo e podem ser excluídos.
+- A chave Pix agora é validada também no servidor (celular +55, CPF, CNPJ, e-mail ou chave aleatória).
+- Índices no banco para solicitações por código de indicação e por WhatsApp (painel mais rápido com muitos registros).
+- Exclusão de códigos de indicação (v24.3) mantida.
+
+O QUE CONTINUA FORA DO CÓDIGO (Cloudflare)
+- Cloudflare Access em /admin.html e /api/admin/* (camada extra gratuita; você já tem 2FA na conta).
+- Regra de Rate Limiting no WAF para /api/*, Bot Fight Mode, "Always Use HTTPS", backup testado do D1.
+- D1 separado para Preview.
+
+TESTES EXECUTADOS (ambiente local, banco SQLite simulando o D1)
+- 35 testes do Worker: cookie (flags e duração), Bearer recusado, cross-site recusado, assinatura adulterada, logout revoga, limite atômico, Pix, índices, vetor oficial RFC 6238, 2FA (sem código, errado, senha errada, reutilização, janela de tempo, segredo inválido).
+- Painel simulado no navegador: recarregar com sessão (sem passar pela tela de login), sem sessão (login + campo 2FA) e sem internet (mensagem e botão de tentar de novo).
+- Gerador de 2FA: segredo, QR e conferência do código.
+NÃO testado: Turnstile real, D1 real da conta, cookie no domínio publicado, app autenticador real. Valide em Preview.

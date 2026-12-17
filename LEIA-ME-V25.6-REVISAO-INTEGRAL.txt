@@ -1,0 +1,61 @@
+YASMIM ARAÚJO — V25.6 | REVISÃO INTEGRAL DO PAINEL E PORTAL
+
+ESCOPO
+- O site institucional foi preservado: index.html e os arquivos js/ permanecem idênticos à versão V25.4 recebida.
+- As alterações estão restritas ao painel administrativo, portal do paciente e Worker/API necessários para integrar as áreas.
+
+PAINEL ADMINISTRATIVO
+- Ações de pacote agora são controles separados: Editar, Ativar/Desativar e Excluir/Arquivar.
+- Os eventos de clique são registrados explicitamente com addEventListener.
+- Erros HTTP da API são apresentados ao usuário em vez de serem descartados como falha genérica.
+- Pacotes sem sessões podem ser excluídos definitivamente.
+- Pacotes com sessões são arquivados para preservar o histórico.
+- Pacotes podem ser ativados/desativados.
+- Pacotes podem ser editados; a quantidade total não pode ser reduzida abaixo do número de sessões já utilizadas.
+- Não é permitido registrar novas sessões em pacote inativo ou sem saldo.
+- O dashboard mantém os indicadores e o gráfico financeiro interativo da versão anterior.
+
+PORTAL DO PACIENTE
+- Reformulação visual completa com a paleta verde floresta, dourado e creme do site.
+- Novo painel inicial personalizado com indicadores, próximas solicitações e avisos.
+- Navegação por Visão geral, Agendar, Meus pacotes, Atendimentos, Financeiro e Meu perfil.
+- Central de solicitação de atendimento com data, serviço, turno e observações; a solicitação permanece pendente até aprovação administrativa.
+- Consulta de pacotes ativos e arquivados, saldo de sessões e progresso de utilização.
+- Histórico de atendimentos.
+- Consulta dos lançamentos de atendimentos e seus status de pagamento.
+- Cancelamento de solicitação pelo próprio paciente quando estiver Novo ou Agendado.
+- Edição de nome, endereço e bairro.
+- Alteração de senha com validação da senha atual; sessões antigas são revogadas, mantendo a sessão atual.
+- O telefone continua sendo a chave de login e não pode ser alterado pelo portal.
+
+INTEGRAÇÃO E SEGURANÇA
+- Ambas as áreas consultam os mesmos registros do D1.
+- Solicitações criadas pelo paciente ficam disponíveis ao administrador.
+- Aprovações, cancelamentos, pacotes, sessões e pagamentos são lidos dos mesmos dados.
+- O paciente só pode consultar e alterar dados vinculados ao seu próprio ID autenticado.
+- Alterações de perfil, senha e cancelamento são registradas em portal_eventos.
+- Ajustada a consulta SQL de limitação de requisições para usar parâmetros posicionais compatíveis com D1 e o shim SQLite dos testes.
+
+VALIDAÇÕES EXECUTADAS LOCALMENTE
+- node --check admin.js: passou.
+- node --check paciente-inline.js: passou.
+- node --check _worker.js: passou.
+- testes/consentimento.mjs: passou.
+- testes/pacote-exclusao.mjs: passou.
+- testes/portal-funcionalidades.mjs: 6 verificações passaram.
+- testes/rota-paciente.mjs: 8 rotas passaram.
+- testes/test.mjs: 42 verificações passaram.
+- Total: 65 verificações positivas nos testes funcionais/rotas/consentimento/pacotes.
+
+LIMITES IMPORTANTES
+- Os testes foram executados localmente com o shim SQLite, não no banco D1 de produção.
+- O portal continua usando solicitação por data preferida e turno; não existe ainda uma tabela de disponibilidade por horário em tempo real. A solicitação não confirma nem reserva automaticamente um horário.
+- O módulo financeiro do paciente mostra os lançamentos de sessões já existentes. O banco atual não possui uma tabela independente de transações/parcelas para conciliação completa de pagamentos de pacotes.
+- Não foi possível validar as credenciais, variáveis e publicação no ambiente Cloudflare da conta.
+
+PUBLICAÇÃO
+1. Fazer backup do banco D1 e manter a versão anterior.
+2. Substituir os arquivos do projeto pelos arquivos desta versão.
+3. Publicar no Cloudflare Pages/Workers.
+4. Testar com contas reais de teste: exclusão de pacote sem uso, arquivamento de pacote com sessões, ativar/desativar, editar pacote, solicitação de paciente, aprovação no administrativo, cancelamento e alteração de senha.
+5. Não usar dados reais de pacientes em testes públicos.

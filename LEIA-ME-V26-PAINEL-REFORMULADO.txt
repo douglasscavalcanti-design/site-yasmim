@@ -1,0 +1,58 @@
+V26 — PAINEL REFORMULADO, COMPROVANTE CORRIGIDO, FINANCEIRO COM EXCLUSÃO
+(base: v25.8 financeiro integrado)
+
+COMO PUBLICAR
+1. (Recomendado) Cloudflare > D1 > seu banco > Time Travel: anote o ponto de restauração.
+2. Envie o ZIP INTEIRO no Pages (Direct Upload). Há 2 arquivos novos: admin-ui.js e admin-ui.css.
+3. Não altere nenhuma variável/segredo. O banco se atualiza sozinho na primeira requisição
+   (nova coluna comprovantes.arquivo_b64).
+4. No navegador, force atualização (Ctrl+F5) ao abrir o painel.
+
+O QUE MUDOU
+- Comprovante em branco: corrigido. Novos comprovantes são guardados de forma que o D1 devolve
+  corretamente; abrir e baixar funcionam (paciente e painel). Comprovantes ANTIGOS gravados no
+  formato anterior podem continuar ilegíveis: o sistema avisa e pede para anexar de novo.
+- Financeiro: lista enxuta (1 ação principal + menu "..."), filtros com contagem, busca,
+  "Mostrar mais". Agora é possível EXCLUIR lançamento (com confirmação; pagos pedem confirmação
+  extra; registros automáticos de pacote ativo ficam protegidos).
+- Pacientes: lista + ficha com abas (Resumo, Pacotes, Financeiro, Histórico, Contato e acesso).
+  Pacotes podem ser editados, desativados, arquivados ou excluídos.
+- Dashboard: card "Hoje · precisa da sua atenção", receita por mês (interativo), rosca por tipo,
+  gráficos de linha com dica ao passar o mouse/tocar e legenda clicável. Selos de pendências no menu.
+- Menu agrupado: Atendimento / Gestão / Relacionamento.
+- Área do Paciente: ao recarregar não pisca mais a tela de login; Financeiro simplificado
+  (Em aberto / Já pago, Pix recolhível, comprovante Abrir/Baixar, histórico recolhido).
+
+TESTADO: Worker com banco SQLite simulado (que devolve BLOB como o D1 real), interface em
+navegador simulado e capturas reais. NÃO foi testado no Cloudflare de produção.
+
+V26.1 — CORREÇÃO DA TELA "Não foi possível verificar sua sessão"
+- Quando não havia sessão válida (cookie expirado, outro navegador/aparelho), o painel mostrava
+  essa mensagem em vez da tela de login. Agora mostra o login normalmente.
+- Se o servidor realmente falhar, a mensagem passa a informar o código do erro
+  (ex.: "erro 500: falha_interna"), para facilitar o diagnóstico.
+
+V26.2 — SEO, ÍCONES E DESEMPENHO (não altera o visual do site)
+- index.html: meta description, canonical, robots, theme-color, ícones, dados estruturados
+  (JSON-LD de negócio local: Recife, WhatsApp, e-mail, Instagram, 3 serviços com preço).
+  Não há endereço de rua, avaliações inventadas nem menção a fisioterapia/CREFITO.
+- privacidade.html: description, canonical e ícones. Links internos agora usam /privacidade.
+- Novos arquivos: robots.txt, sitemap.xml, favicon.svg, favicon.ico, apple-touch-icon.png.
+- _headers: cache de 1 dia para ícones e og.png.
+- testes/seo.mjs: 52 verificações automáticas.
+
+QUANDO TROCAR O DOMÍNIO (pages.dev -> domínio próprio): me avise com o domínio. Os pontos a trocar são:
+  index.html (canonical, og:url, og:image, twitter:image, JSON-LD url/image/@id),
+  privacidade.html (canonical), robots.txt (Sitemap), sitemap.xml (<loc>).
+
+V26.3 — VERIFICAÇÃO DO GOOGLE SEARCH CONSOLE
+- Adicionada a tag google-site-verification no <head> do index.html. Não remover: o Google
+  confere essa tag periodicamente. Ao trocar de domínio, será uma nova propriedade.
+
+V26.4 — TIPOS DE ARQUIVO (_headers)
+- favicon.ico agora é entregue como image/x-icon (estava text/plain), sitemap.xml como
+  application/xml e robots.txt como text/plain. Não altera o visual.
+
+V26.5 — TIPOS DE ARQUIVO GARANTIDOS PELO WORKER
+- Se o Cloudflare entregar favicon.ico, sitemap.xml, robots.txt, ícones ou og.png com tipo
+  errado (text/plain), o Worker corrige para o tipo certo. Não altera o visual.

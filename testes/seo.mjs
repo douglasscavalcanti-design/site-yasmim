@@ -1,0 +1,79 @@
+import fs from 'node:fs';
+// Teste de SEO e rastreamento: confere metadados, dados estruturados (JSON-LD), robots, sitemap, ícones
+// e se o Worker entrega esses arquivos sem atrapalhar (sem noindex, sem redirecionamento em loop).
+const ROOT=new URL('../',import.meta.url).pathname,TMP=fs.mkdtempSync('/tmp/yasmim-seo-');fs.copyFileSync(ROOT+'_worker.js',TMP+'/worker.mjs');const worker=(await import(TMP+'/worker.mjs')).default;
+let fails=0;const ck=(n,c,x='')=>{console.log((c?'OK   ':'FALHA')+' '+n+(c?'':'  '+x));if(!c)fails++};
+const rd=f=>fs.readFileSync(ROOT+f,'utf8');
+const idx=rd('index.html'),priv=rd('privacidade.html'),pac=rd('paciente.html'),adm=rd('admin.html');
+const meta=(h,re)=>(h.match(re)||[])[1]||'';
+const title=meta(idx,/<title>([^<]*)<\/title>/),desc=meta(idx,/<meta name="description" content="([^"]*)"/);
+const DOM='https://yasmim-araujo.pages.dev';
+console.log('— Página inicial');
+ck('título entre 20 e 65 caracteres ('+title.length+')',title.length>=20&&title.length<=65);
+ck('meta description entre 70 e 170 caracteres ('+desc.length+')',desc.length>=70&&desc.length<=170);
+ck('descrição cita Recife e atendimento em domicílio',/Recife/.test(desc)&&/domic[ií]lio/i.test(desc));
+ck('canonical absoluto apontando para a raiz',meta(idx,/<link rel="canonical" href="([^"]*)"/)===DOM+'/');
+ck('robots: index,follow',/<meta name="robots" content="index,follow/.test(idx));
+ck('lang pt-BR',/<html lang="pt-BR"/.test(idx));
+ck('viewport presente',/name="viewport"/.test(idx));
+ck('um único h1',(idx.match(/<h1[ >]/g)||[]).length===1);
+ck('tag de verificação do Google Search Console presente',/<meta name="google-site-verification" content="[A-Za-z0-9_-]{20,}"/.test(idx));
+ck('theme-color definido',/name="theme-color"/.test(idx));
+ck('Open Graph completo (title, description, url, image)',['og:title','og:description','og:url','og:image'].every(k=>idx.includes('property="'+k+'"')));
+ck('og:url igual ao canonical',meta(idx,/property="og:url" content="([^"]*)"/)===DOM+'/');
+ck('imagens (se houver) têm alt',!/<img(?![^>]*\balt=)/.test(idx));
+ck('ícones declarados (svg, ico, apple-touch)',['/favicon.svg','/favicon.ico','/apple-touch-icon.png'].every(i=>idx.includes('href="'+i+'"')));
+ck('link da política sem ".html" (evita redirecionamento)',!/href="\/privacidade\.html"/.test(idx)&&idx.includes('href="/privacidade"'));
+console.log('— Dados estruturados (JSON-LD)');
+const raw=meta(idx,/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);let ld=null;try{ld=JSON.parse(raw)}catch(e){}
+ck('JSON-LD é JSON válido',!!ld);
+if(ld){
+ ck('tipo de negócio local e nome',/Business/.test(ld['@type'])&&/Yasmim Araújo/.test(ld.name));
+ ck('url e imagem absolutos',ld.url===DOM+'/'&&ld.image.startsWith('https://'));
+ const tel=String(ld.telephone).replace(/\D/g,'');ck('telefone coincide com o WhatsApp do site (5581985498280)',tel==='5581985498280'&&idx.includes('wa.me/5581985498280'));
+ ck('e-mail coincide com o do site',idx.includes(ld.email));
+ ck('área atendida é Recife; sem endereço de rua exposto',ld.areaServed&&ld.areaServed.name==='Recife'&&!ld.address.streetAddress);
+ const ofertas=(ld.hasOfferCatalog.itemListElement||[]);
+ ck('3 serviços com preços iguais aos do site',ofertas.length===3&&ofertas.every(o=>idx.includes('R$ '+o.price))&&ofertas.map(o=>o.price).join()==='50,80,100');
+ ck('nomes dos serviços existem no texto do site',ofertas.every(o=>idx.includes(o.itemOffered.name.split(' (')[0])));
+ ck('sem avaliação inventada (aggregateRating ausente)',!('aggregateRating' in ld)&&!('review' in ld));
+ ck('sem alegação profissional indevida (fisioterap/CREFITO)',!/fisioterap|crefito/i.test(raw));
+}
+ck('JSON-LD não é bloqueado pela CSP (bloco de dados, não script executável)',/script-src 'self'/.test(rd('_headers'))&&/type="application\/ld\+json"/.test(idx));
+console.log('— Outras páginas');
+ck('privacidade: description e canonical',meta(priv,/name="description" content="([^"]{60,})"/)!==''&&meta(priv,/<link rel="canonical" href="([^"]*)"/)===DOM+'/privacidade');
+ck('Área do Paciente e painel continuam noindex',/name="robots" content="noindex,nofollow"/.test(pac)&&/name="robots" content="noindex,nofollow"/.test(adm));
+ck('painel tem X-Robots-Tag noindex no _headers',/\/admin\.html\s+Cache-Control: no-store\s+X-Robots-Tag: noindex/.test(rd('_headers')));
+console.log('— robots.txt e sitemap.xml');
+const rb=rd('robots.txt');
+ck('robots libera o site e bloqueia admin, paciente e api',/Allow: \//.test(rb)&&['/admin','/paciente','/api/'].every(p=>rb.includes('Disallow: '+p)));
+ck('robots aponta para o sitemap',rb.includes('Sitemap: '+DOM+'/sitemap.xml'));
+const sm=rd('sitemap.xml'),locs=[...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+ck('sitemap é XML bem formado com urlset',/^<\?xml/.test(sm)&&sm.includes('<urlset')&&sm.trim().endsWith('</urlset>')&&(sm.match(/<url>/g)||[]).length===(sm.match(/<\/url>/g)||[]).length);
+ck('sitemap lista só páginas públicas existentes',locs.join()===DOM+'/,'+DOM+'/privacidade'&&fs.existsSync(ROOT+'privacidade.html'));
+ck('sitemap não contém admin/paciente/api',!/admin|paciente|\/api/.test(sm));
+console.log('— Ícones');
+ck('favicon.ico é ICO válido (cabeçalho 00 00 01 00)',fs.readFileSync(ROOT+'favicon.ico').subarray(0,4).equals(Buffer.from([0,0,1,0])));
+const png=fs.readFileSync(ROOT+'apple-touch-icon.png');ck('apple-touch-icon é PNG 180x180',png.subarray(1,4).toString()==='PNG'&&png.readUInt32BE(16)===180&&png.readUInt32BE(20)===180);
+ck('favicon.svg é SVG',/^<svg/.test(rd('favicon.svg')));
+const hd=rd('_headers');
+ck('_headers fixa o tipo do favicon.ico, sitemap.xml e robots.txt',/\/favicon\.ico\s+Content-Type: image\/x-icon/.test(hd)&&/\/sitemap\.xml\s+Content-Type: application\/xml/.test(hd)&&/\/robots\.txt\s+Content-Type: text\/plain/.test(hd));
+console.log('— Entrega pelo Worker (emulando Cloudflare Pages)');
+const files=new Set(['index.html','admin.html','paciente.html','privacidade.html']);
+const types={txt:'text/plain',xml:'application/xml',svg:'image/svg+xml',ico:'image/x-icon',png:'image/png'};
+const ASSETS={fetch:async req=>{const p=new URL(req.url).pathname;
+ if(p.endsWith('.html')&&files.has(p.slice(1)))return new Response(null,{status:308,headers:{location:p.slice(0,-5)}});
+ if(p==='/')return new Response(idx,{headers:{'content-type':'text/html'}});
+ if(files.has(p.slice(1)+'.html'))return new Response(rd(p.slice(1)+'.html'),{headers:{'content-type':'text/html'}});
+ const f=p.slice(1);if(f&&fs.existsSync(ROOT+f)&&fs.statSync(ROOT+f).isFile()){const e=f.split('.').pop();return new Response(fs.readFileSync(ROOT+f),{headers:{'content-type':'text/plain'}})}
+ return new Response('nf',{status:404})}};
+const get=async p=>worker.fetch(new Request(DOM+p),{ASSETS},{waitUntil(){}});
+for(const [p,tp] of [['/robots.txt','text/plain'],['/sitemap.xml','xml'],['/favicon.svg','svg'],['/favicon.ico','icon'],['/apple-touch-icon.png','png'],['/og.png','png']]){
+ const r=await get(p);ck(p+' → 200 '+tp,r.status===200&&(r.headers.get('content-type')||'').includes(tp),r.status+' '+r.headers.get('content-type'));
+ ck(p+' sem noindex e sem no-store',!/noindex/.test(r.headers.get('x-robots-tag')||'')&&!/no-store/.test(r.headers.get('cache-control')||''),r.headers.get('x-robots-tag')+' | '+r.headers.get('cache-control'))}
+const r1=await get('/'),r2=await get('/privacidade');
+ck('home e /privacidade respondem 200 sem redirecionamento',r1.status===200&&r2.status===200);
+const r3=await get('/privacidade.html');ck('/privacidade.html redireciona uma única vez para /privacidade',r3.status===308&&r3.headers.get('location')==='/privacidade');
+const ra=await get('/admin');ck('/admin segue com noindex',/noindex/.test(ra.headers.get('x-robots-tag')||''),ra.headers.get('x-robots-tag'));
+const rp=await get('/paciente');ck('/paciente segue protegido (sem cache público)',!/public/.test(rp.headers.get('cache-control')||''),rp.headers.get('cache-control'));
+console.log(fails?`\n${fails} falhas`:'\nSEO: todas as verificações passaram');process.exit(fails?1:0);

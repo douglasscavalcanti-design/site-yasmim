@@ -1,0 +1,8 @@
+V28 (etapa 1) — MEUS HORÁRIOS, AGENDAMENTO POR HORÁRIO E NOVOS ESTADOS
+- Painel: menu "Meus horários" (abrir/fechar, repetir semana, ajustes). Solicitações: horário escolhido, deslocamento, estado "Não compareceu".
+- Site: calendário no formulário (só horários abertos). Sem horário aberto, tudo funciona como antes (turno).
+- Banco D1: só acrescenta (tabelas horarios e agenda_historico; colunas novas em leads; índice único). Criado sozinho na 1ª requisição.
+- Sem variáveis novas. Backup antes: no painel do D1, "Time Travel" permite voltar no tempo; ou exporte o banco.
+- Testes: node testes/agenda.mjs (70) e node testes/e2e-local.mjs (navegador real, 37).
+- Pix só depois da confirmação: ao confirmar, gera cobrança do atendimento e do deslocamento no Financeiro do paciente; comprovante aparece no pedido com 'Conferir comprovante'.
+- Etapas do agendamento + avisos + notificações no celular (Web Push grátis; chave gerada sozinha no D1; sem variável nova).

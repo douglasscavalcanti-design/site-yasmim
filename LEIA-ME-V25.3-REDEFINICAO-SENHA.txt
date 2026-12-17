@@ -1,0 +1,67 @@
+V25.3 — REDEFINIÇÃO DE SENHA PELO PAINEL + POLÍTICA DE PRIVACIDADE REVISADA
+(candidato a homologação; não publicar na produção antes do roteiro de Preview)
+
+Base: V25.2.
+
+1. REDEFINIÇÃO DE SENHA (painel)
+   Quando o paciente já tem senha, o cartão "Acesso do paciente" mostra "Senha criada" e o botão
+   "Redefinir senha e enviar novo convite". Ao confirmar, o sistema, em uma única transação:
+   - apaga a senha atual (a senha antiga deixa de funcionar na hora);
+   - encerra todas as sessões abertas do paciente;
+   - cancela convites pendentes anteriores;
+   - gera um convite novo, de uso único, válido por 24 horas;
+   - registra a ação em portal_eventos (redefinicao_senha ou novo_convite).
+   Pacotes, sessões, solicitações e cadastro do paciente não são alterados.
+   Se o paciente ainda não tem senha, o botão de convite comum continua sendo o usado.
+
+2. ROTA NOVA
+   POST /api/admin/redefinir-senha  { paciente_id }  (exige sessão de admin e mesma origem)
+   Resposta: { ok, url, expira, redefinido }
+
+3. PAINEL
+   /api/admin/dados passa a devolver "contas" (lista de IDs de pacientes com senha).
+   Nenhum hash ou salt é exposto.
+
+4. PÁGINA DO PACIENTE
+   Nota abaixo do botão Entrar: "Esqueceu a senha? Peça à Yasmim, pelo WhatsApp, um novo acesso."
+   paciente.html carrega /paciente-inline.js?v=253 (evita cache antigo).
+
+5. POLÍTICA DE PRIVACIDADE (privacidade.html) reescrita
+   Cobre a Área do Paciente (senha em hash, sessões, histórico de atendimentos como dado de saúde),
+   redefinição de senha, cookies e armazenamento local, tabela de prazos de guarda, medidas de
+   segurança, direitos do titular, menores de idade e base legal por finalidade.
+
+6. LIMPEZA
+   portal_eventos é apagada após 12 meses, na mesma rotina de limpeza das sessões e convites.
+
+TESTES (pasta testes/)
+   Requer Node 22.13 ou superior (usa node:sqlite).
+   Comando: node testes/test.mjs
+   Os testes rodam o _worker.js real contra SQLite, com um shim de D1 que executa o batch em transação.
+   Cobrem: redefinição, invalidação da senha antiga e das sessões, convite cancelado, convite de uso
+   único, convite expirado, ativação simultânea, limite de 10 falhas por conta trocando de IP,
+   WhatsApp duplicado (com e sem 55), permissões (401, 403, 405), limpeza de auditoria antiga,
+   PBKDF2 em 100.000 iterações e ausência de notas internas na resposta do paciente.
+   Resultado nesta versão: 42 de 42.
+   Teste de mutação: removendo a invalidação da senha, 7 checagens falham.
+
+ROTEIRO DE PREVIEW (além do roteiro da V25.1, que continua válido)
+   a) Fazer backup do D1 antes de qualquer teste.
+   b) Usar um banco de Preview separado, com dados fictícios.
+   c) Ativar um paciente de teste, criar senha e entrar.
+   d) Clicar em "Redefinir senha e enviar novo convite" no painel.
+   e) Confirmar que a senha antiga não entra mais e que a sessão antiga não acessa /api/paciente/dados.
+   f) Abrir o link novo, criar senha nova e entrar.
+   g) Tentar abrir o link antigo: deve aparecer "Convite inválido, expirado ou já utilizado".
+   h) Conferir no console do navegador que não há erro de "Refused to execute inline script".
+   i) Limpar o cache do navegador e da CDN antes de publicar.
+
+PENDÊNCIAS
+   - PBKDF2 em 100.000 iterações: se alguma conta foi criada com 210.000 em testes anteriores,
+     ela não entra mais. Nesse caso, gere novo convite (redefinição) para a conta.
+   - Bloqueio por conta: quem tenta entrar com o WhatsApp de outra pessoa pode bloquear o acesso
+     dela por 1 hora. É uma troca consciente, para impedir adivinhação de senha.
+   - Convite de redefinição vale por 24 horas. Se o paciente não usar o link nesse prazo, a senha
+     antiga já foi invalidada e é preciso gerar outro convite.
+   - Revise a política com um profissional de direito, sobretudo a base legal dos dados de saúde
+     (art. 11 da LGPD), que depende do registro profissional da Yasmim.

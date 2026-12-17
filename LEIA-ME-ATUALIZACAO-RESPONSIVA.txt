@@ -1,0 +1,14 @@
+V24.2 — AJUSTES DE IDENTIDADE VISUAL, DASHBOARD E PIX
+
+- Restaurada a identidade visual original do painel: fundo creme, verde escuro, cartões claros, dourado original e navegação lateral preservada.
+- O botão de ação que utilizava dourado foi harmonizado com um verde discreto. A tela de login e seu botão não foram alterados.
+- Dashboard: gráfico diário combinado de visitantes e cliques no WhatsApp, com legenda, escala, linhas e preenchimento visual; cartões e tabelas com ajustes responsivos.
+- Navegação lateral preservada; em telas pequenas, as guias permanecem roláveis horizontalmente, sem substituir a estrutura.
+- Pix: foi incluído seletor do tipo de chave. Para celular, informe DDD + número; o sistema normaliza para o padrão internacional +55 e salva esse valor na configuração do sistema. CPF, CNPJ, e-mail e chave aleatória têm tratamentos separados.
+- A geração do Pix consulta a chave atualmente salva na configuração recebida do servidor. Alterar a chave e salvar atualiza as próximas cobranças; não há telefone fixo gravado no código.
+- A cobrança continua usando valor informado no cadastro do paciente e nome do recebedor salvo.
+
+IMPORTANTE:
+A geração local do payload foi conferida estruturalmente e o CRC16 foi calculado. Ainda é necessário testar o código em um aplicativo bancário real antes de usar com pacientes. O telefone informado como chave Pix precisa estar efetivamente cadastrado no banco como chave de celular; confirme o recebedor no aplicativo antes de concluir qualquer pagamento.
+
+Não foram alterados o banco D1, tabelas ou registros. Faça backup externo do D1 antes de publicar. Esta versão não foi implantada no Cloudflare.

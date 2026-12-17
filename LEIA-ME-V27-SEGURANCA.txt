@@ -1,0 +1,5 @@
+V27 — AUDITORIA TÉCNICA DE SEGURANÇA (base V26.6)
+Corrige S1–S8 (ver docs/RELATORIO-AUDITORIA-SEGURANCA-V27.md).
+Sem variáveis novas e sem mudança de banco. Publicar o ZIP inteiro no Cloudflare Pages.
+Depois: criar regra WAF de limite em /api/* e ativar Bot Fight Mode.
+Testes: node testes/seguranca.mjs (95 ok) e demais da pasta testes/.

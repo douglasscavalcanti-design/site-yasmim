@@ -1,0 +1,145 @@
+SITE YASMIM ARAUJO — VERSAO V21 (CORRECOES DE SEGURANCA)
+
+ANTES DE PUBLICAR
+1. Faça uma cópia do projeto atualmente publicado e confirme que você consegue restaurá-la.
+2. Não apague nem recrie o banco D1. Esta versão preserva as tabelas existentes e cria apenas a tabela rate_events e índices necessários; as migrações antigas continuam sendo executadas.
+3. No Cloudflare Pages, configure as variáveis/secrets de PRODUÇÃO:
+   - ADMIN_USER: usuário ou e-mail de acesso ao painel.
+   - ADMIN_KEY: nova senha forte, com pelo menos 16 caracteres.
+   - SESSION_SECRET: segredo aleatório independente, com pelo menos 32 caracteres.
+   - DB: mantenha o binding D1 já existente com esse nome.
+   - SHEETS_URL: mantenha somente se a integração de planilha for realmente usada.
+4. Marque ADMIN_KEY e SESSION_SECRET como Secret (não texto público). ADMIN_USER também pode ser Secret.
+5. Não use o banco D1 de produção nas pré-visualizações. Se habilitar Preview, configure um D1 separado e credenciais separadas.
+6. Publique primeiro em Preview com um banco de teste. Valide login, formulários, painel, pacientes, exportação CSV e logout. Só depois publique em Production.
+7. Após publicar, acesse /admin.html e faça login com ADMIN_USER e ADMIN_KEY.
+
+GERAR SEGREDOS NO WINDOWS POWERSHELL
+Execute separadamente para gerar cada valor e guarde-os em um gerenciador de senhas. Não envie os valores por mensagem nem os coloque no código:
+
+# Gere ADMIN_KEY (24 bytes):
+$bytes = New-Object byte[] 24
+[Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
+[Convert]::ToBase64String($bytes)
+
+# Gere SESSION_SECRET (48 bytes), em outro comando separado:
+$bytes = New-Object byte[] 48
+[Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
+[Convert]::ToBase64String($bytes)
+
+O sistema exige no mínimo 16 caracteres em ADMIN_KEY e 32 em SESSION_SECRET.
+
+O QUE FOI ALTERADO
+- Removido o modo legado x-admin-key; todas as rotas administrativas exigem Bearer token válido.
+- Login exige ADMIN_USER, ADMIN_KEY e SESSION_SECRET independente.
+- Tentativas de login limitadas por IP, com IP armazenado apenas como hash.
+- Tokens com validade máxima de 12 horas (padrão) ou 7 dias se a pessoa marcar “Manter conectado”.
+- Logout revoga as sessões emitidas anteriormente (isso encerra também outras sessões administrativas ativas).
+- Limites de envio por IP e por endpoint, sem bloqueio global para todos os visitantes.
+- /api/track limitado por IP e UID validado.
+- Validação de origem e Content-Type JSON nos POST públicos.
+- Cabeçalhos de segurança, CSP, proteção contra iframe e HSTS no Worker e no arquivo _headers.
+- Exportação CSV neutraliza fórmulas iniciadas por =, +, - ou @.
+- Exclusão de paciente com remoção de pacotes e sessões associadas.
+- Validação de IDs e referências entre pacientes, pacotes e sessões.
+- Tratamento global de erros e rejeição de JSON inválido/inesperado.
+- Correção do link mailto na área de mensagens.
+- Política de privacidade atualizada sobre fornecedores, fontes externas, retenção e dados de saúde.
+
+IMPORTANTE / LIMITES
+- Nenhum deploy foi feito e nenhuma conta Cloudflare foi acessada.
+- Os cabeçalhos e regras de código precisam ser confirmados depois do deploy, no domínio real.
+- A CSP ainda permite 'unsafe-inline' porque as páginas usam scripts e estilos inline. É uma proteção intermediária; a próxima evolução é mover scripts/estilos inline para arquivos e remover essa permissão.
+- As fontes ainda são carregadas do Google Fonts; a política informa essa chamada. Hospedar as fontes localmente reduz essa dependência externa.
+- A limitação por IP no Worker é uma defesa no aplicativo. Uma regra adicional de Rate Limiting no WAF da Cloudflare é recomendada se disponível no plano/conta.
+- A política de privacidade ainda precisa ser revisada pela responsável para confirmar o nome legal do controlador, fornecedores efetivamente usados (especialmente SHEETS_URL) e prazos de retenção compatíveis com a operação.
+- O sistema não faz exclusão automática de dados em planilhas externas. Se SHEETS_URL encaminhar registros para outra plataforma, a responsável deve tratar pedidos de exclusão também nesse serviço.
+
+TESTES EXECUTADOS NESTA PREPARACAO
+- Sintaxe do Worker verificada com Node.js.
+- Scripts inline de index.html e admin.html verificados com Node.js.
+- Conferência estática: ausência do caminho x-admin-key; autenticação Bearer obrigatória; tabela de rate limit; revogação de sessão; proteção CSV; exclusão em cascata manual.
+- Integridade do ZIP verificada.
+
+Não foi possível executar um teste integrado real contra Cloudflare D1, ASSETS, WAF ou variáveis da sua conta neste ambiente. Faça a validação em Preview com dados fictícios antes da publicação.
+
+
+=====================================================================
+V22 - AJUSTES ADICIONAIS APOS AUDITORIA DA V21
+=====================================================================
+- IP dos visitantes: o hash agora usa o SESSION_SECRET (nao e mais reversivel por tabela) e enderecos IPv6 sao agrupados por /64, para que girar de IPv6 nao burle os limites de login e de envio.
+- Sessao: se a leitura da lista de sessoes revogadas falhar, o acesso e NEGADO (antes, a revogacao era ignorada).
+- Metodos HTTP: rotas conhecidas respondem 405 (com cabecalho Allow) quando o metodo esta errado, inclusive nas rotas do painel.
+- Duplicidade: a mesma solicitacao (mesmo WhatsApp) ou mesma mensagem (mesmo contato e texto) em ate 10 minutos nao e gravada de novo.
+- LGPD: "Excluir paciente" agora tambem apaga as solicitacoes e indicacoes com o mesmo WhatsApp. A confirmacao no painel avisa isso. Mensagens do formulario de contato e copias em planilha externa (SHEETS_URL) continuam sendo tratadas manualmente.
+- Removido o campo "legado" da resposta do painel.
+
+REQUISITOS QUE FAZEM O LOGIN FALHAR SE NAO FOREM ATENDIDOS
+- ADMIN_KEY com pelo menos 16 caracteres.
+- SESSION_SECRET com pelo menos 32 caracteres.
+- ADMIN_USER definido.
+Se algum faltar, o painel mostra apenas "Usuario ou senha incorretos".
+
+AINDA RECOMENDADO NO CLOUDFLARE (fora do codigo)
+- Turnstile nos formularios e regra de Rate Limiting do WAF em /api/*.
+- Cloudflare Access na frente de /admin.html e /api/admin/*.
+- Preview com D1 separado; "Always Use HTTPS" ativo; backup do D1 testado.
+
+
+=====================================================================
+V23 - ENDURECIMENTO MAXIMO NO CODIGO
+=====================================================================
+IMPORTANTE AO PUBLICAR
+- Esta versao tem arquivos novos: a pasta js/ (4 arquivos) e admin.js. Publique o conteudo COMPLETO do ZIP, com as pastas. Se faltar a pasta js/, o site abre mas os botoes e formularios nao funcionam.
+- Faca primeiro em Preview (com D1 de teste) e so depois em Production.
+
+O QUE MUDOU
+1. CSP sem 'unsafe-inline' nos scripts: todo o JavaScript saiu das paginas e foi para arquivos (js/*.js e admin.js). Mesmo que algum dia exista uma falha de XSS, o navegador se recusa a executar script injetado, eval() e handlers inline. (Estilos inline ainda sao permitidos; nao executam codigo.)
+2. Verificacao anti-robo (Cloudflare Turnstile) nos formularios de solicitacao, contato, avaliacao e tambem no login do painel. So ativa quando TURNSTILE_SITEKEY e TURNSTILE_SECRET estao configuradas:
+   - TURNSTILE_SITEKEY (variavel de texto, publica)
+   - TURNSTILE_SECRET (tipo SECRET; nunca compartilhe)
+   Os tokens sao validados no Worker pelo endpoint Siteverify; o hostname retornado precisa corresponder ao dominio que recebeu a requisicao. Se a verificacao estiver indisponivel, os envios/login protegidos falham de forma segura.
+3. Painel de administracao: logout automatico apos 30 min sem uso; confirmacao antes de exportar o CSV (dados pessoais); referrer desativado; toda gravacao do painel exige JSON da mesma origem (defesa em profundidade).
+4. Verificacao extra de origem usando Sec-Fetch-Site (bloqueia envios vindos de outros sites).
+5. Corpo das requisicoes limitado a 12 KB mesmo quando enviado em pedacos (sem content-length).
+6. WhatsApp validado no padrao brasileiro (DDD valido; celular com 9). Caracteres de controle e de inversao de texto (usados em golpes visuais) sao removidos de todos os campos.
+7. Novos cabecalhos: Cross-Origin-Opener-Policy, Cross-Origin-Resource-Policy (API), X-Robots-Tag (painel e API), Permissions-Policy ampliada, frame-src/worker-src/manifest-src na CSP, Retry-After nos bloqueios 429.
+8. SHEETS_URL so e usada se comecar com https://.
+9. /api/track aceita apenas os tipos visit, wa e org. Estatisticas de visitas com mais de 12 meses sao apagadas automaticamente.
+10. Politica de privacidade: acrescentado o trecho "Seguranca do site" (IP codificado por ate 24 h, Turnstile, retencao das estatisticas).
+
+COMO ATIVAR O TURNSTILE (depois de publicar)
+1. Cloudflare > Turnstile > Add widget: nome do site, dominio do site, modo Managed. Copie a Site key e a Secret key.
+2. Workers & Pages > seu projeto > Settings > Variables and secrets (Production): crie TURNSTILE_SITEKEY (texto) e TURNSTILE_SECRET (Secret).
+3. Faca um novo deploy. A verificacao aparece nos formularios publicos e na tela de login do painel.
+
+TESTES EXECUTADOS NESTA VERSAO (ambiente local, sem tocar em producao)
+- Worker: 44 testes novos + regressao completa das versoes anteriores: todos passaram.
+- Os testes automatizados e de navegador descritos acima pertencem a validacao original da V23. As alteracoes desta revisao foram verificadas por sintaxe JavaScript (Node.js); ainda precisam de teste funcional em Preview e Production com o widget real.
+- Tentativas de XSS (script inline, onerror, javascript:, eval, new Function): todas bloqueadas pela CSP.
+- Layout do site com Turnstile desligado: identico ao da v22.
+
+O QUE AINDA DEPENDE DE VOCE (fora do codigo)
+- 2FA na conta Cloudflare; Secrets cadastrados; D1 separado para Preview.
+- Regra de Rate Limiting, Bot Fight Mode e Cloudflare Access (caminhos: admin, admin.html, api/admin/*).
+- Fontes do Google: ainda carregam de servidores do Google (a politica informa). Para hospedar localmente e tirar essa dependencia, baixe as fontes Cormorant Garamond e Jost, coloque-as no projeto e ajuste o CSS.
+- Revisao juridica da politica de privacidade (nome legal do controlador, prazos reais, uso de planilha).
+
+
+=====================================================================
+V24 - VALIDACAO COMPLETA DO TURNSTILE NO LOGIN
+=====================================================================
+- Corrigida uma falha de integração: o formulário de login já exigia o desafio no navegador, mas a rota /api/admin/login ainda não validava o token no Siteverify. Agora o Worker valida o token antes de conferir as credenciais.
+- A validação exige sucesso do Siteverify e correspondência exata do hostname da requisição. Respostas HTTP não bem-sucedidas, hostname ausente/divergente, token inválido ou timeout são recusados.
+- A proteção falha de forma fechada: se TURNSTILE_SITEKEY ou TURNSTILE_SECRET estiver ausente/vazia, os endpoints protegidos não aceitam o envio/login.
+- Adicionado limite de 12 tentativas de chamada ao endpoint de login por IP hash por minuto, além do limite existente de 8 falhas de credenciais em 15 minutos.
+- Não houve alteração no esquema do D1, nos dados dos pacientes, nos pacotes, nas sessões, nos pagamentos ou nos registros existentes.
+
+VALIDACOES DESTA VERSAO
+- Sintaxe JavaScript do Worker, admin.js e scripts públicos verificada com Node.js.
+- Verificações estáticas confirmam que /api/admin/login chama tsOk antes de validar credenciais; tsOk recusa configuração ausente, resposta Siteverify não-OK, token inválido e hostname divergente.
+- Integridade do ZIP verificada.
+- Não foi possível testar contra o Turnstile real, o D1 da conta, nem publicar na Cloudflare. Publique primeiro em Preview com banco de teste e valide o login e os formulários antes de Production.
+
+
+ATUALIZAÇÃO DESTA VERSÃO: validação orientativa nos formulários públicos, mensagens específicas por campo, validação de WhatsApp com DDD e suporte a preenchimento automático com +55. As validações são repetidas no Worker; as proteções Turnstile e rate limit foram mantidas.

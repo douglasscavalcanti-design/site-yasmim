@@ -1,0 +1,26 @@
+V24.1 — MELHORIAS NO PAINEL ADMINISTRATIVO
+
+Alterações incluídas:
+- Inclusão de exclusão individual de registros de sessão no histórico, com confirmação antes da exclusão.
+- A exclusão remove somente o registro de sessão selecionado. Não exclui o paciente nem outros atendimentos.
+- Correção da montagem do Pix copia e cola para QR estático (indicador 11), com valor preenchido no payload e CRC recalculado.
+- Normalização de chaves Pix comuns: CPF, CNPJ, e-mail, chave aleatória e telefone informado com +55.
+- Validação de formato no painel antes de salvar a chave e antes de gerar cobrança.
+- Confirmação visual ao salvar a chave Pix, sem recarregar a tela.
+- Pré-visualização do código Pix e botão para copiar o código.
+- Mensagens de lembrete e cobrança separadas e reorganizadas.
+- Textos de comunicação em primeira pessoa.
+- Atualização visual do painel, dos cartões, formulários, tabelas, navegação e dashboard, com tipografia e cores mais profissionais.
+
+Importante:
+- Nenhuma tabela ou coluna do D1 foi alterada.
+- Nenhum registro do banco de dados foi removido ou modificado durante a preparação deste ZIP.
+- A exclusão de sessão passa a ser permanente depois da confirmação no painel.
+- A chave Pix de celular deve ser informada no formato internacional +55 + DDD + número. Confira a chave e o nome do titular no aplicativo do banco antes de enviar cobranças.
+- O QR/copia e cola gerado deve ser testado com uma cobrança de pequeno valor antes do uso regular.
+- Faça backup externo do D1 antes de publicar qualquer nova versão.
+
+V24.3 — EXCLUSÃO DE CÓDIGOS DE INDICAÇÃO
+- Painel > Indicações e QR > "Códigos criados": novo botão "Excluir" em cada código, com confirmação.
+- Worker: POST /api/admin/indicacao aceita {codigo, apagar:1}. Valida o formato do código, exige token de administrador e mesma origem, e responde 404 se o código não existir.
+- Efeito: o código deixa de valer para novas solicitações. Solicitações já recebidas mantêm o código gravado no histórico. Nenhuma tabela ou coluna do D1 foi alterada.

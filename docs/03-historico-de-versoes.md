@@ -1,0 +1,199 @@
+---
+titulo: Histórico de Versões
+subtitulo: Yasmim Araújo – Práticas Integrativas
+versao: "28"
+data: 17/12/2026
+---
+
+# Como ler este histórico
+
+Este documento registra, versão a versão, o que foi **adicionado, alterado, removido e corrigido**, as mudanças de uso para a Yasmim e se é necessário treinamento. Só entra aqui o que pode ser comprovado pelas conversas e pelos arquivos recebidos. Datas exatas que não foram registradas aparecem como tal.
+
+> [!WARNING]
+> **Ponto de partida: V26.6**
+>
+> O histórico documentado começa na **V26.6**, que é a versão que inaugura a pasta docs/. As linhas das versões 25.8 a 26.5 são um registro de contexto, reconstruído a partir do que foi recebido e testado; se você usa em produção outro pacote também chamado “V26.6”, envie-o para conferência.
+>
+> Nenhuma versão anterior a 25.8 foi analisada e nenhuma alteração foi inventada.
+
+# Resumo das versões
+
+| Versão | Data | Resumo |
+|---|---|---|
+| 25.8 | Anterior a 16/12/2026 (data exata não registrada) | Pacote recebido do proprietário como ponto de partida desta análise. |
+| 26 | 16–17/12/2026 (dia exato não registrado) | Reformulação do painel administrativo. |
+| 26.1 | 16–17/12/2026 (dia exato não registrado) | Correção do login do painel. |
+| 26.2 | 17/12/2026 | SEO e identidade do site. |
+| 26.3 | 17/12/2026 | Verificação do Google Search Console. |
+| 26.4 | 17/12/2026 | Ajuste de tipos de arquivo. |
+| 26.5 | 17/12/2026 | Tipos de conteúdo garantidos pelo Worker. |
+| 26.6 | 17/12/2026 | Documentação permanente dentro do projeto. |
+| 27 | 17/12/2026 | Auditoria técnica de segurança e correções. |
+| 28 | 17/12/2026 | Meus horários, agendamento por horário e novos estados do pedido. **Versão documentada.** |
+
+Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
+
+# Detalhe por versão
+
+## Versão 25.8
+
+| Campo | Registro |
+|---|---|
+| Data | Anterior a 16/12/2026 (data exata não registrada) |
+| Objetivo | Pacote recebido do proprietário como ponto de partida desta análise. |
+| Adicionado | Base: site público, painel com Solicitações, Pacientes, Financeiro, Avaliações, Mensagens, Indicações e QR, e Área do Paciente. |
+| Alterado / corrigido | Problemas relatados: comprovante abria em branco; campos poluídos; a página do paciente piscava o login ao recarregar; o Financeiro não tinha exclusão. |
+| Removido | Nada foi removido (regra do projeto: não remover funcionalidade sem autorização). |
+| Mudanças de experiência | — |
+| Mudanças nas instruções de uso | Referência apenas; o conteúdo anterior a 25.8 não foi analisado. |
+| Necessita treinamento | Não. |
+
+## Versão 26
+
+| Campo | Registro |
+|---|---|
+| Data | 16–17/12/2026 (dia exato não registrado) |
+| Objetivo | Reformulação do painel administrativo. |
+| Adicionado | Novo visual do painel (admin-ui.js e admin-ui.css).<br>Pacientes em lista + ficha com abas Resumo, Pacotes, Financeiro, Histórico, Contato e acesso.<br>Financeiro reformulado com indicadores, filtros, ações por linha, exclusão de lançamentos (com regras) e comprovantes.<br>Dashboard interativo (gráficos de receita e desempenho, atalhos “Hoje”).<br>Tela de carregamento e visual financeiro na Área do Paciente. |
+| Alterado / corrigido | Comprovantes passam a ser guardados em formato legível (corrige o “em branco”); comprovantes anteriores podem pedir novo envio.<br>Campos de formulário despoluídos.<br>Recarregar a Área do Paciente não pisca mais o login. |
+| Removido | Nada foi removido (regra do projeto: não remover funcionalidade sem autorização). |
+| Mudanças de experiência | Navegação por abas na ficha; exclusão de lançamento com confirmações. |
+| Mudanças nas instruções de uso | Manual: capítulos 3, 4 e 7. Treinar o uso da ficha e do Conferir. |
+| Necessita treinamento | Sim: uso da ficha do paciente e do Conferir. |
+
+## Versão 26.1
+
+| Campo | Registro |
+|---|---|
+| Data | 16–17/12/2026 (dia exato não registrado) |
+| Objetivo | Correção do login do painel. |
+| Adicionado | — |
+| Alterado / corrigido | Quando a sessão expirava, o painel mostrava “Não foi possível verificar sua sessão” em vez da tela de login. Agora mostra o login; erro 500 mostra “erro N”. |
+| Removido | Nada foi removido (regra do projeto: não remover funcionalidade sem autorização). |
+| Mudanças de experiência | Mensagens de erro mais claras. |
+| Mudanças nas instruções de uso | Capítulo 13. |
+| Necessita treinamento | Não. |
+
+## Versão 26.2
+
+| Campo | Registro |
+|---|---|
+| Data | 17/12/2026 |
+| Objetivo | SEO e identidade do site. |
+| Adicionado | Meta description, canonical, robots, theme-color, dados estruturados (JSON-LD).<br>Ícones (favicon.svg, favicon.ico, apple-touch-icon), robots.txt, sitemap.xml e links para /privacidade.<br>Cabeçalhos de cache. |
+| Alterado / corrigido | — |
+| Removido | Nada foi removido (regra do projeto: não remover funcionalidade sem autorização). |
+| Mudanças de experiência | Ícone do site no navegador e no Google. |
+| Mudanças nas instruções de uso | Capítulos 9 e 13; Catálogo A9. |
+| Necessita treinamento | Não. |
+
+## Versão 26.3
+
+| Campo | Registro |
+|---|---|
+| Data | 17/12/2026 |
+| Objetivo | Verificação do Google Search Console. |
+| Adicionado | Meta tag google-site-verification no site (não pode ser removida). |
+| Alterado / corrigido | — |
+| Removido | Nada foi removido (regra do projeto: não remover funcionalidade sem autorização). |
+| Mudanças de experiência | — |
+| Mudanças nas instruções de uso | Catálogo A9. |
+| Necessita treinamento | Não. |
+
+## Versão 26.4
+
+| Campo | Registro |
+|---|---|
+| Data | 17/12/2026 |
+| Objetivo | Ajuste de tipos de arquivo. |
+| Adicionado | — |
+| Alterado / corrigido | Configuração de Content-Type para favicon, sitemap e robots (insuficiente no Cloudflare, corrigida na 26.5). |
+| Removido | Nada foi removido (regra do projeto: não remover funcionalidade sem autorização). |
+| Mudanças de experiência | — |
+| Mudanças nas instruções de uso | — |
+| Necessita treinamento | Não. |
+
+## Versão 26.5
+
+| Campo | Registro |
+|---|---|
+| Data | 17/12/2026 |
+| Objetivo | Tipos de conteúdo garantidos pelo Worker. |
+| Adicionado | — |
+| Alterado / corrigido | O Worker força o tipo correto para /favicon.ico, /favicon.svg, /sitemap.xml, /robots.txt, /apple-touch-icon.png e /og.png. O proprietário confirmou o ícone correto em aba anônima. |
+| Removido | Nada foi removido (regra do projeto: não remover funcionalidade sem autorização). |
+| Mudanças de experiência | Ícone exibido corretamente. |
+| Mudanças nas instruções de uso | — |
+| Necessita treinamento | Não. |
+
+## Versão 26.6
+
+| Campo | Registro |
+|---|---|
+| Data | 17/12/2026 |
+| Objetivo | Documentação permanente dentro do projeto. |
+| Adicionado | Pasta docs/ no projeto, incluída no ZIP: Manual Operacional, Catálogo de Funcionalidades, Histórico de Versões, checklist de atualização, capturas, PDF, Word e gerador.<br>Regra permanente: nenhuma alteração é concluída sem atualizar a documentação. |
+| Alterado / corrigido | Worker passa a responder 404 para /docs, para a documentação não ficar pública.<br>Nenhuma alteração nas telas nem nas funções do site. |
+| Removido | Nada foi removido (regra do projeto: não remover funcionalidade sem autorização). |
+| Mudanças de experiência | Nenhuma mudança visível para pacientes ou para a Yasmim. |
+| Mudanças nas instruções de uso | Novo: seção “Onde fica esta documentação” no Manual; itens I5 e I6 no Catálogo. |
+| Necessita treinamento | Não. |
+
+## Versão 27
+
+| Campo | Registro |
+|---|---|
+| Data | 17/12/2026 |
+| Objetivo | Auditoria técnica de segurança da V26.6 e correção dos achados. |
+| Adicionado | Proteção contra excesso de requisições: o servidor corta rajadas antes de gastar o banco de dados (limite de uso gratuito).<br>Limite de 10 envios de comprovante por hora e de 5 comprovantes por cobrança do paciente.<br>Limite de 6 tentativas por 15 min na troca de senha do paciente.<br>Pasta de testes (testes/), notas internas (LEIA-ME), documentação (docs/), backups e arquivos ocultos deixam de ser acessíveis pela internet.<br>Novo teste automático de segurança (testes/seguranca.mjs). |
+| Alterado / corrigido | Sessão do painel: a assinatura do cookie é conferida antes de consultar o banco.<br>Campo de data do agendamento aceita apenas data (AAAA-MM-DD) ou data e hora; texto livre é recusado.<br>Comprovante com nome de arquivo com acento ou símbolos (por exemplo, “–”) volta a abrir (antes dava erro).<br>Envio de comprovante exige tamanho informado e até 1 MB.<br>Link “WhatsApp” do painel abre em nova aba sem acesso à janela de origem. |
+| Removido | Nada foi removido (regra do projeto: não remover funcionalidade sem autorização). |
+| Mudanças de experiência | Nenhuma mudança de tela. Em uso muito intenso, o site pode responder “muitas requisições”; basta aguardar cerca de 1 minuto. |
+| Mudanças nas instruções de uso | Manual: novos itens em “Privacidade e segurança” e em “Problemas comuns”. Catálogo: itens I7 e I8; I6 ampliado. |
+| Necessita treinamento | Não. |
+
+## Versão 28
+
+| Campo | Registro |
+|---|---|
+| Data | 17/12/2026 |
+| Objetivo | Primeira etapa da V28: a Yasmim passa a abrir os horários e o paciente escolhe dia e horário no site. A nova identidade visual virá em etapas seguintes, uma por vez. **Versão documentada.** |
+| Adicionado | Tela “Meus horários” no painel (abrir e fechar, repetir semana passada, fechar a semana, ajustes).<br>Calendário no formulário do site, com só os horários abertos.<br>Reserva de horário sem duplicidade, com prazo sem resposta.<br>Campo Deslocamento (R$) e estado “Não compareceu”.<br>Histórico de quem mudou o quê e quando.<br>Reserva de horário também pela Área do Paciente (aba Agendar), com o mesmo bloqueio para os demais.<br>Etapas do agendamento para o paciente e no painel (solicitado → confirmado/aguardando pagamento → pagamento em conferência/confirmado → concluído).<br>Avisos na Área do Paciente e notificações no celular (grátis, sem serviço terceiro pago).<br>Ícone de “Avaliação inclusa” trocado (antes era um calendário).<br>Site avisa quando não há horários abertos e oferece o turno; textos de “Como funciona” e da pergunta frequente atualizados para horários.<br>Ao confirmar, a cobrança do atendimento e a do deslocamento aparecem no Financeiro do paciente; ele paga por Pix, anexa o comprovante e o pedido no painel mostra “Conferir comprovante”.<br>Pedido do site com o WhatsApp de um paciente cadastrado passa a aparecer no perfil dele quando confirmado.<br>O paciente vê horário, prazo da reserva, confirmação, deslocamento e cada mudança; o botão WhatsApp do painel leva horário e deslocamento na mensagem.<br>Testes automáticos novos: testes/agenda.mjs, testes/e2e-local.mjs (navegador real) e testes/migracao-v28.mjs (abre um banco da V27 sem perder dados). |
+| Alterado / corrigido | O comprovante só pode ser enviado depois da confirmação do horário (decisão: o pedido não é confirmação).<br>O paciente também pode cancelar quando o pedido está “Em contato” (antes só Novo ou Agendado), e isso fica registrado.<br>Os estados passam a aparecer como Aguardando confirmação e Confirmado; os dados antigos foram mantidos sem alteração.<br>Área do Paciente mostra o horário reservado e o deslocamento. |
+| Removido | Nada foi removido (regra do projeto: não remover funcionalidade sem autorização). Pedidos só com turno continuam funcionando. |
+| Mudanças de experiência | O paciente vê o calendário no formulário; a Yasmim tem o menu novo “Meus horários”. Sem horários abertos, o site funciona como antes (só turno). |
+| Mudanças nas instruções de uso | Manual: seção “Meus horários” e tabela de estados. Catálogo: itens C9, C10 e C11. |
+| Necessita treinamento | Sim: abrir os horários da semana e confirmar o pedido com deslocamento (cerca de 5 minutos). |
+
+# Modelo para registrar novas versões
+
+A cada nova versão (V26.6 em diante), copie esta ficha e preencha. A versão só é “concluída” com Manual, Catálogo e Histórico atualizados.
+
+| Campo | Preencher |
+|---|---|
+| Versão | ex.: 26.6 |
+| Data | dd/mm/aaaa |
+| Adicionado |  |
+| Alterado |  |
+| Removido (com autorização) |  |
+| Correções |  |
+| Mudanças de experiência |  |
+| Mudanças nas instruções |  |
+| Treinamento necessário | Sim/Não e quem |
+| Manual atualizado? | Capítulos alterados |
+| Catálogo atualizado? | Itens alterados |
+| Testes realizados |  |
+| Pendências de validação |  |
+
+# Pendências de validação
+
+- Testar “Meus horários” e a reserva no Cloudflare real (D1) antes de divulgar o calendário.
+- Se existir outro pacote chamado “V26.6” em uso, enviá-lo para conferência.
+- Após publicar a V27, conferir no site real que /testes/test.mjs, /LEIA-ME-SEGURANCA.txt e /docs/README.md respondem “Não encontrado”.
+- Criar, no Cloudflare, uma regra de limite de requisições (WAF) para /api/* e ativar Bot Fight Mode (detalhes no relatório de auditoria V27).
+- Testar todos os fluxos no Cloudflare real (D1).
+- Confirmar leitura do sitemap no Google Search Console.
+- Validar “Dry needling” e “Práticas Integrativas” com a orientação profissional adequada.
+- Revisão jurídica da Política de Privacidade; decidir sobre Termos de Uso.
+- Atualizar tudo ao comprar o domínio próprio.
+

@@ -1,0 +1,824 @@
+---
+titulo: Catálogo de Funcionalidades e Regras de Negócio
+subtitulo: Yasmim Araújo – Práticas Integrativas
+versao: "28"
+data: 17/12/2026
+---
+
+# Como ler o catálogo
+
+Este catálogo lista todas as funcionalidades encontradas na análise da plataforma (versão **28**), com objetivo, funcionamento, usuários, dependências, regras, resultado esperado, limitações e **status**. Nada foi inventado: o que não existe aparece como **Não implementada**.
+
+| Status | Quando é usado |
+|---|---|
+| Implementada e funcional | Funciona sem configuração externa além da hospedagem. |
+| Implementada, depende de configuração | Funciona somente se uma configuração (variável, conta ou serviço) estiver feita. |
+| Parcialmente implementada | Existe, mas com limites importantes. |
+| Apenas visual | Aparece na tela sem efeito real. (Nenhum caso foi encontrado.) |
+| Não implementada | Não existe no sistema. |
+
+> [!WARNING]
+> **Validação pendente**
+>
+> Este catálogo descreve a versão 26.6 (código da 26.5 + pasta docs/ + bloqueio de /docs). Todos os testes foram em simulação: a validação final no ambiente real do Cloudflare continua pendente.
+
+# A. Site público
+
+### A1 Páginas e seções do site
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Apresentar a profissional, os atendimentos e o atendimento domiciliar. |
+| Como funciona | Página única com seções Atendimentos, Domiciliar, Solicitar, Avaliações e Contato; botões de WhatsApp; seção “Indique e ganhe” só aparece se ativada no painel. |
+| Quem utiliza | Visitantes |
+| Dependências | Hospedagem Cloudflare Pages. |
+| Regras de negócio | Valores e serviços fixos no código (R$ 50, 80 e 100; 60 min). |
+| Resultado esperado | Visitante entende os serviços e consegue pedir atendimento. |
+| Limitações | Preços/serviços não editáveis no painel. |
+| Status | **Implementada e funcional** |
+
+### A2 Formulário “Solicite seu atendimento”
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Receber pedidos de atendimento. |
+| Como funciona | Campos: Nome completo, WhatsApp, Endereço de atendimento, Bairro, Serviço, Turno, Como conheceu (opcional), Código de indicação (opcional), Observações (opcional), aceite da política e Turnstile. Botão Enviar solicitação. |
+| Quem utiliza | Visitantes |
+| Dependências | Banco D1; Turnstile (TURNSTILE_SITEKEY e SECRET). |
+| Regras de negócio | Aceite da política obrigatório; anti-robô obrigatório (falha = recusa); limite de envios; bloqueio de duplicado do mesmo número por 10 min; campo oculto anti-spam. |
+| Resultado esperado | Solicitação gravada com status Novo, aparece em Solicitações. |
+| Limitações | Sem notificação automática para a Yasmim (por decisão do cliente). |
+| Status | **Implementada, depende de configuração** |
+
+### A3 Formulário de avaliação
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Coletar depoimentos. |
+| Como funciona | Avalie nosso atendimento: nome (opcional), atendimento realizado, comentário e nota; botão Enviar avaliação. |
+| Quem utiliza | Visitantes/pacientes |
+| Dependências | D1; moderação no painel. |
+| Regras de negócio | Fica “Aguardando” até aprovação; o site exibe no máximo 20 aprovadas. |
+| Resultado esperado | Avaliação chega em Avaliações. |
+| Limitações | Não verifica se quem avaliou foi paciente. |
+| Status | **Implementada e funcional** |
+
+### A4 Formulário de contato
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Receber dúvidas. |
+| Como funciona | Enviar mensagem: nome, WhatsApp ou e-mail e mensagem. |
+| Quem utiliza | Visitantes |
+| Dependências | D1; limites de envio. |
+| Regras de negócio | Limite de envios por pessoa. |
+| Resultado esperado | Mensagem em Mensagens. |
+| Limitações | Sem resposta automática. |
+| Status | **Implementada e funcional** |
+
+### A5 Guia “Não sabe qual escolher?” e pop-up “como conheceu”
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Ajudar a escolher o serviço e medir a origem. |
+| Como funciona | Assistente simples no site e pop-up com opção “Agora não”. |
+| Quem utiliza | Visitantes |
+| Dependências | — |
+| Regras de negócio | Resposta do pop-up é opcional. |
+| Resultado esperado | Origem registrada quando respondida. |
+| Limitações | Origem pode ficar “não informada”. |
+| Status | **Implementada e funcional** |
+
+### A6 Estatísticas anônimas de visita
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Medir visitas, cliques no WhatsApp e origem. |
+| Como funciona | Contagens sem identificar a pessoa. |
+| Quem utiliza | Sistema / Yasmim (Dashboard) |
+| Dependências | D1. |
+| Regras de negócio | Dados anônimos; origem pelo parâmetro ?o= dos QR codes. |
+| Resultado esperado | Números no Dashboard. |
+| Limitações | Não são pacientes nem pessoas únicas reais. |
+| Status | **Implementada e funcional** |
+
+### A7 Política de Privacidade
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Informar o tratamento de dados (LGPD). |
+| Como funciona | Página /privacidade, atualizada em 16/12/2026; ligada ao formulário. |
+| Quem utiliza | Visitantes |
+| Dependências | — |
+| Regras de negócio | Aceite registrado com data/hora. |
+| Resultado esperado | Transparência. |
+| Limitações | Texto não é parecer jurídico; sem revisão profissional. |
+| Status | **Parcialmente implementada** |
+
+### A8 Termos de Uso
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Definir regras de uso. |
+| Como funciona | — |
+| Quem utiliza | — |
+| Dependências | — |
+| Regras de negócio | — |
+| Resultado esperado | — |
+| Limitações | Página não existe. |
+| Status | **Não implementada** |
+
+### A9 SEO e identidade (favicon, sitemap, robots, dados estruturados)
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Ajudar o Google e compartilhamentos. |
+| Como funciona | Meta description, canonical, JSON-LD, favicon, apple-touch-icon, robots.txt, sitemap.xml, imagem social, verificação do Google Search Console. O Worker força o tipo de conteúdo correto desses arquivos. |
+| Quem utiliza | Google / visitantes |
+| Dependências | Domínio atual pages.dev; Search Console. |
+| Regras de negócio | A marca de verificação do Google não pode ser removida. |
+| Resultado esperado | Site indexável e com ícone. |
+| Limitações | Sitemap pode demorar a ser lido pelo Google; mudar de domínio exige atualizar tudo. |
+| Status | **Implementada, depende de configuração** |
+
+# B. Acesso e segurança do painel
+
+### B1 Login do painel
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Restringir o painel à Yasmim. |
+| Como funciona | Tela “Bem-vinda de volta”: E-mail ou usuário, Senha, opção Manter conectado, link Esqueci a senha, botão Entrar. |
+| Quem utiliza | Yasmim |
+| Dependências | Variáveis ADMIN_USER, ADMIN_KEY, SESSION_SECRET. |
+| Regras de negócio | Limite de tentativas (por visitante e por rajada); a assinatura da sessão é verificada antes de qualquer consulta ao banco; sessão de 8 h (3 dias com Manter conectado); saída após 30 min sem uso; cookie seguro __Host-ya. |
+| Resultado esperado | Acesso ao Dashboard. |
+| Limitações | Troca de senha só via Cloudflare/suporte. |
+| Status | **Implementada, depende de configuração** |
+
+### B2 2FA (autenticador)
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Segundo fator de segurança. |
+| Como funciona | Campo “Código do app autenticador (2FA)” aparece quando ADMIN_TOTP_SECRET está definido. |
+| Quem utiliza | Yasmim |
+| Dependências | ADMIN_TOTP_SECRET no Cloudflare; app autenticador. |
+| Regras de negócio | Código de 6 dígitos válido por poucos segundos. |
+| Resultado esperado | Login só com senha + código. |
+| Limitações | Perda do celular exige suporte técnico. |
+| Status | **Implementada, depende de configuração** |
+
+### B3 Tela de carregamento e “Tentar de novo”
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Dar clareza em falha de conexão. |
+| Como funciona | Mostra carregamento; em erro de rede mostra mensagem e Tentar de novo; 401 vai ao login; 500 mostra “erro N”. |
+| Quem utiliza | Yasmim |
+| Dependências | — |
+| Regras de negócio | — |
+| Resultado esperado | Usuário entende o que houve. |
+| Limitações | — |
+| Status | **Implementada e funcional** |
+
+### B4 Tema escuro, Ver site, Sair
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Conforto e atalhos. |
+| Como funciona | Botões no rodapé do menu. |
+| Quem utiliza | Yasmim |
+| Dependências | — |
+| Regras de negócio | — |
+| Resultado esperado | — |
+| Limitações | — |
+| Status | **Implementada e funcional** |
+
+# C. Solicitações e agendamentos
+
+### C1 Lista de Solicitações com filtros
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Gerir pedidos. |
+| Como funciona | Busca por nome/WhatsApp, filtros de serviço, bairro e status; mostra dados completos e aceite da política. |
+| Quem utiliza | Yasmim |
+| Dependências | D1. |
+| Regras de negócio | Ordem do mais recente ao mais antigo. |
+| Resultado esperado | Visão de todos os pedidos. |
+| Limitações | Sem paginação avançada. |
+| Status | **Implementada e funcional** |
+
+### C2 Status e anotações
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Acompanhar cada pedido. |
+| Como funciona | Status: Novo, Em contato, Agendado, Concluído, Cancelado; campo de data/hora e Anotações; botão Salvar. |
+| Quem utiliza | Yasmim |
+| Dependências | — |
+| Regras de negócio | Só grava ao clicar em Salvar. |
+| Resultado esperado | Status atualizado (e refletido na Área do Paciente). |
+| Limitações | — |
+| Status | **Implementada e funcional** |
+
+### C3 Agendamento (status Agendado + data/hora)
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Registrar horário combinado. |
+| Como funciona | Preencher data/hora e marcar Agendado; aparece em Hoje e Próximos atendimentos. |
+| Quem utiliza | Yasmim |
+| Dependências | — |
+| Regras de negócio | Agendado significa confirmado por ela; Novo não. |
+| Resultado esperado | Horário anotado. |
+| Limitações | **Sem agenda automática e sem detecção de conflito de horários.** |
+| Status | **Parcialmente implementada** |
+
+### C4 WhatsApp com mensagem pronta
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Agilizar contato. |
+| Como funciona | Abre conversa com texto preenchido. |
+| Quem utiliza | Yasmim |
+| Dependências | WhatsApp. |
+| Regras de negócio | Quem envia é a Yasmim. |
+| Resultado esperado | Conversa aberta. |
+| Limitações | Não envia sozinho. |
+| Status | **Implementada e funcional** |
+
+### C5 Pedir avaliação
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Estimular avaliações. |
+| Como funciona | Aparece só em Concluído; abre WhatsApp com convite. |
+| Quem utiliza | Yasmim |
+| Dependências | WhatsApp. |
+| Regras de negócio | Link leva à seção Avaliações do site. |
+| Resultado esperado | Paciente recebe o convite. |
+| Limitações | Sem integração com avaliações do Google. |
+| Status | **Implementada e funcional** |
+
+### C6 Cadastrar paciente a partir da solicitação
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Criar ficha rapidamente. |
+| Como funciona | Botão aparece se a pessoa ainda não é paciente. |
+| Quem utiliza | Yasmim |
+| Dependências | — |
+| Regras de negócio | Vínculo por WhatsApp. |
+| Resultado esperado | Ficha criada. |
+| Limitações | — |
+| Status | **Implementada e funcional** |
+
+### C7 Exportar CSV e Apagar
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Backup/planilha e limpeza. |
+| Como funciona | Exportar CSV (com confirmação de dados pessoais) e Apagar. |
+| Quem utiliza | Yasmim |
+| Dependências | — |
+| Regras de negócio | Apagar não tem desfazer. |
+| Resultado esperado | Arquivo ou remoção. |
+| Limitações | Não há lixeira. |
+| Status | **Implementada e funcional** |
+
+### C9 Meus horários (abrir e fechar a agenda)
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Permitir que a Yasmim defina os horários que o site oferece. |
+| Como funciona | Menu “Meus horários”: grade semanal de horários de 30 em 30 min (07:00 a 20:00); toque abre ou fecha; “Repetir semana passada”; “Fechar a semana”; Ajustes da agenda. |
+| Quem utiliza | Yasmim |
+| Dependências | Banco D1 (tabela horarios); rota /api/admin/horarios. |
+| Regras de negócio | Tudo começa fechado. Cada atendimento dura 60 min. Fechar horário reservado não cancela o atendimento (o painel avisa). Fuso America/Recife. |
+| Resultado esperado | O site mostra só o que foi aberto. |
+| Limitações | Não há rascunho/publicação: o que se abre vale na hora. Não há bloqueio separado: fechar o horário já o retira do site. Testado em simulação. |
+| Status | **Implementada e funcional** |
+
+### C10 Agendamento por horário no site
+
+| Item | Descrição |
+|---|---|
+| Objetivo | O paciente escolher dia e horário disponíveis. |
+| Como funciona | No formulário “Solicite seu atendimento”: calendário do mês, em que só os dias com horário aberto são tocáveis, e horários por manhã, tarde e noite. O turno continua como alternativa. |
+| Quem utiliza | Paciente |
+| Dependências | Rota pública /api/agenda; Turnstile; /js/agenda.js; Área do Paciente (aba Agendar). |
+| Regras de negócio | O servidor decide o que está livre (horário aberto, duração, intervalo, antecedência mínima, pedidos em espera e confirmados). Dois pedidos não ficam no mesmo horário (índice único e gravação condicional no D1). A reserva vale até o prazo definido e depois volta a ficar livre. |
+| Resultado esperado | Pedido com horário reservado, sem ser confirmação. O horário fica ocupado para todos os demais, pelo site e pela Área do Paciente. |
+| Limitações | No site ainda é o formulário único (o agendamento em 4 etapas virá com a nova identidade visual). Na Área do Paciente o horário é escolhido numa lista, não num calendário. |
+| Status | **Implementada e funcional** |
+
+### C11 Estados da solicitação e deslocamento
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Deixar claro o andamento do pedido. |
+| Como funciona | Estados exibidos: Aguardando confirmação, Em contato, Confirmado, Concluído, Cancelado e Não compareceu. Campo Deslocamento (R$) na solicitação. |
+| Quem utiliza | Yasmim; o paciente vê, na Área do Paciente, o horário, o prazo da reserva, a confirmação, o deslocamento e o registro de cada mudança (nunca os de outro paciente). A mensagem do botão WhatsApp já leva horário e deslocamento. |
+| Dependências | Colunas novas em leads (hdia, hhora, deslocamento, reserva_expira) e tabela agenda_historico. |
+| Regras de negócio | Ao confirmar, gera a cobrança do atendimento (se ainda não existir) e a do deslocamento (referência própria); o paciente só envia comprovante depois da confirmação; cancelar cancela as duas cobranças; nada vira pago sem a Yasmim. Os dados antigos não foram alterados: “Novo” é exibido como Aguardando confirmação e “Agendado” como Confirmado. Não compareceu libera o horário. Toda mudança de estado e de horário grava quem, o quê e quando. |
+| Resultado esperado | Histórico preservado e relatórios iguais. |
+| Limitações | A cobrança (atendimento + deslocamento) só é gerada quando o pedido está ligado a um paciente cadastrado com o mesmo WhatsApp. |
+| Status | **Implementada e funcional** |
+
+### C8 Notificação de nova solicitação
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Avisar a Yasmim. |
+| Como funciona | — |
+| Quem utiliza | — |
+| Dependências | — |
+| Regras de negócio | Removida por decisão do proprietário (Telegram/ntfy/e-mail). |
+| Resultado esperado | — |
+| Limitações | Precisa abrir o painel; selo vermelho no menu indica novas. |
+| Status | **Não implementada** |
+
+# D. Pacientes e pacotes
+
+### D1 Lista e ficha do paciente
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Centralizar dados do paciente. |
+| Como funciona | Lista com busca e botão + Novo; ficha com indicadores e abas Resumo, Pacotes, Financeiro, Histórico e Contato e acesso. |
+| Quem utiliza | Yasmim |
+| Dependências | D1. |
+| Regras de negócio | Selo Conferir quando há comprovante pendente. |
+| Resultado esperado | Visão completa do paciente. |
+| Limitações | Não é prontuário clínico. |
+| Status | **Implementada e funcional** |
+
+### D2 Novo paciente / Editar dados
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Cadastro e correção. |
+| Como funciona | Nome, WhatsApp, Endereço, Bairro, Observações administrativas. |
+| Quem utiliza | Yasmim |
+| Dependências | — |
+| Regras de negócio | WhatsApp é o login do paciente. |
+| Resultado esperado | Ficha criada/atualizada. |
+| Limitações | — |
+| Status | **Implementada e funcional** |
+
+### D3 Pacotes de sessões
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Controlar sessões compradas. |
+| Como funciona | Nome, serviço incluído, nº de sessões, valor total; barra de progresso; Editar; Desativar/Reativar; Arquivar ou Excluir. |
+| Quem utiliza | Yasmim |
+| Dependências | Financeiro. |
+| Regras de negócio | Pacote com sessões é arquivado (histórico preservado); sem sessões é excluído; cria lançamento A receber. |
+| Resultado esperado | Saldo correto. |
+| Limitações | — |
+| Status | **Implementada e funcional** |
+
+### D4 Registrar atendimento
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Registrar sessões realizadas. |
+| Como funciona | Serviço, data, pacote ou avulso, valor/pago. |
+| Quem utiliza | Yasmim |
+| Dependências | — |
+| Regras de negócio | Sessão de pacote baixa saldo; avulsa cria lançamento. |
+| Resultado esperado | Histórico e saldo atualizados. |
+| Limitações | — |
+| Status | **Implementada e funcional** |
+
+### D5 Histórico de atendimentos
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Consultar sessões. |
+| Como funciona | Lista com ⋯ (marcar pago, excluir). |
+| Quem utiliza | Yasmim |
+| Dependências | — |
+| Regras de negócio | — |
+| Resultado esperado | — |
+| Limitações | — |
+| Status | **Implementada e funcional** |
+
+### D6 Convite e redefinição de acesso
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Dar acesso à Área do Paciente. |
+| Como funciona | Convidar (link 48 h, uso único); Redefinir e enviar novo convite (24 h). |
+| Quem utiliza | Yasmim |
+| Dependências | — |
+| Regras de negócio | Redefinir invalida a senha antiga. |
+| Resultado esperado | Paciente cria senha. |
+| Limitações | Sem recuperação automática por e-mail. |
+| Status | **Implementada e funcional** |
+
+### D7 Lembrete de atendimento
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Lembrar o paciente. |
+| Como funciona | Escolhe data/hora e abre WhatsApp com texto. |
+| Quem utiliza | Yasmim |
+| Dependências | WhatsApp. |
+| Regras de negócio | Envio manual. |
+| Resultado esperado | — |
+| Limitações | Não envia sozinho nem agenda lembrete automático. |
+| Status | **Parcialmente implementada** |
+
+# E. Financeiro e Pix
+
+### E1 Lista financeira e indicadores
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Controlar cobranças e recebimentos. |
+| Como funciona | Indicadores A receber, Para conferir, Recebido no mês, Total recebido; filtros Todos, A receber, Conferir, Pagos, Cancelados, Pacotes e antigos; busca. |
+| Quem utiliza | Yasmim |
+| Dependências | D1. |
+| Regras de negócio | Situações: pendente, comprovante enviado, pago, incluído no pacote, sem status, cancelado. |
+| Resultado esperado | Visão financeira. |
+| Limitações | Não é contabilidade fiscal. |
+| Status | **Implementada e funcional** |
+
+### E2 Chave Pix
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Cadastrar a chave para cobranças. |
+| Como funciona | Tipo (Celular, CPF, CNPJ, E-mail, Chave aleatória), Chave, Nome do recebedor; valida formato. |
+| Quem utiliza | Yasmim |
+| Dependências | — |
+| Regras de negócio | Chave exibida ao paciente na Área do Paciente. |
+| Resultado esperado | Chave disponível. |
+| Limitações | — |
+| Status | **Implementada e funcional** |
+
+### E3 Cobrança Pix copia e cola
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Gerar código de pagamento. |
+| Como funciona | Gera código (padrão BR Code com verificação) para um valor; copiar ou enviar por WhatsApp. |
+| Quem utiliza | Yasmim |
+| Dependências | Chave Pix cadastrada. |
+| Regras de negócio | Gerar não cria lançamento nem confirma pagamento. |
+| Resultado esperado | Código pronto. |
+| Limitações | Pagamento é feito fora do sistema. |
+| Status | **Implementada e funcional** |
+
+### E4 Confirmação de pagamento (Conferir / Receber)
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Dar baixa no recebimento. |
+| Como funciona | Modal “Confirmar recebimento” pede forma de pagamento. |
+| Quem utiliza | Yasmim |
+| Dependências | — |
+| Regras de negócio | **Sempre manual.** Comprovante não é prova de pagamento. |
+| Resultado esperado | Lançamento Pago. |
+| Limitações | Sem confirmação automática por Pix ou banco. |
+| Status | **Implementada e funcional** |
+
+### E5 Comprovantes
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Anexar e conferir arquivos. |
+| Como funciona | Paciente ou Yasmim anexam PDF/JPG/PNG/WebP até 900 KB; Abrir e Baixar. |
+| Quem utiliza | Paciente / Yasmim |
+| Dependências | D1. |
+| Regras de negócio | Comprovantes anteriores à v26 podem exigir novo envio. |
+| Resultado esperado | Arquivo disponível para conferência. |
+| Limitações | Limite de tamanho. |
+| Status | **Implementada e funcional** |
+
+### E6 Novo lançamento e exclusão
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Lançar e corrigir. |
+| Como funciona | Novo lançamento; ⋯ com detalhes, anexar, abrir ficha, marcar pendente, cancelar, apagar. |
+| Quem utiliza | Yasmim |
+| Dependências | — |
+| Regras de negócio | Não apaga lançamento automático “no pacote” nem de pacote ativo; confirmação extra para pago. |
+| Resultado esperado | — |
+| Limitações | — |
+| Status | **Implementada e funcional** |
+
+### E7 Gateway / cobrança automática / cartão
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Receber online automaticamente. |
+| Como funciona | — |
+| Quem utiliza | — |
+| Dependências | — |
+| Regras de negócio | — |
+| Resultado esperado | — |
+| Limitações | Não existe. |
+| Status | **Não implementada** |
+
+# F. Relacionamento
+
+### F1 Avaliações (moderação)
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Publicar depoimentos aprovados. |
+| Como funciona | Aprovar e publicar, Ocultar, Apagar. |
+| Quem utiliza | Yasmim |
+| Dependências | — |
+| Regras de negócio | Só aprovadas aparecem no site. |
+| Resultado esperado | Prova social controlada. |
+| Limitações | — |
+| Status | **Implementada e funcional** |
+
+### F2 Mensagens
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Tratar contatos do site. |
+| Como funciona | WhatsApp/e-mail, Marcar como lida, Apagar. |
+| Quem utiliza | Yasmim |
+| Dependências | — |
+| Regras de negócio | — |
+| Resultado esperado | — |
+| Limitações | — |
+| Status | **Implementada e funcional** |
+
+### F3 Indique e ganhe
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Divulgar benefício. |
+| Como funciona | Texto + Mostrar no site + Salvar. |
+| Quem utiliza | Yasmim |
+| Dependências | — |
+| Regras de negócio | Seção só aparece se ativada. |
+| Resultado esperado | Seção no site. |
+| Limitações | Benefício concedido manualmente. |
+| Status | **Implementada e funcional** |
+
+### F4 Códigos de indicação
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Rastrear indicações. |
+| Como funciona | Gera código de 5 caracteres; lista indicados e concluídos; WhatsApp; Excluir. |
+| Quem utiliza | Yasmim |
+| Dependências | — |
+| Regras de negócio | Código vale no formulário do site. |
+| Resultado esperado | Indicação registrada na solicitação. |
+| Limitações | Sem desconto automático. |
+| Status | **Implementada e funcional** |
+
+### F5 QR codes por origem
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Medir de onde vêm os pedidos. |
+| Como funciona | Instagram (bio), Panfleto, Cartão de visita, Adesivo, WhatsApp, Google, Outro; Baixar PNG. |
+| Quem utiliza | Yasmim |
+| Dependências | — |
+| Regras de negócio | Link /?o=origem. |
+| Resultado esperado | QR para imprimir. |
+| Limitações | Muda se o domínio mudar. |
+| Status | **Implementada e funcional** |
+
+# G. Dashboard e estatísticas
+
+### G1 Dashboard interativo
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Visão geral. |
+| Como funciona | Período 7/30/90 dias; Hoje · precisa da sua atenção; Receita por mês; Recebido por tipo; indicadores; gráficos com passar de mouse; solicitações recentes; funil; por serviço/turno/bairro/origem/dia; pacientes para retomar contato; próximos atendimentos. |
+| Quem utiliza | Yasmim |
+| Dependências | D1. |
+| Regras de negócio | Visitas são anônimas. |
+| Resultado esperado | Decisões com base em dados. |
+| Limitações | Poucos dados geram números instáveis. |
+| Status | **Implementada e funcional** |
+
+# H. Área do Paciente
+
+### H1 Login e ativação
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Acesso seguro do paciente. |
+| Como funciona | WhatsApp cadastrado + senha; ativação por link (senha mín. 10 caracteres); cookie __Host-yp; senha protegida (PBKDF2). |
+| Quem utiliza | Paciente |
+| Dependências | Convite da Yasmim. |
+| Regras de negócio | Limites de tentativas; sem link no site público; não indexada. |
+| Resultado esperado | Paciente entra. |
+| Limitações | Sem “esqueci a senha” automático. |
+| Status | **Implementada e funcional** |
+
+### H2 Visão geral, Meus pacotes, Atendimentos
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Informar o paciente. |
+| Como funciona | Indicadores, próximos atendimentos, pacotes e histórico. |
+| Quem utiliza | Paciente |
+| Dependências | — |
+| Regras de negócio | Mostra só os dados dele. |
+| Resultado esperado | — |
+| Limitações | — |
+| Status | **Implementada e funcional** |
+
+### H3 Agendar (Central de agendamento)
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Pedir atendimento. |
+| Como funciona | Escolhe pacote/avulso, serviço, data preferida, turno e observação; vê valor previsto; envia; pode Solicitar cancelamento (Novo/Agendado). |
+| Quem utiliza | Paciente |
+| Dependências | Yasmim confirma. |
+| Regras de negócio | Data não pode ser no passado; pacote precisa estar ativo, pago e com saldo; limite 5/hora. |
+| Resultado esperado | Solicitação Novo com origem “Área do Paciente”. |
+| Limitações | **Não é agendamento automático.** |
+| Status | **Parcialmente implementada** |
+
+### H4 Financeiro do paciente
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Pagar e comprovar. |
+| Como funciona | Em aberto/Já pago; Como pagar com Pix (copiar chave); Anexar comprovante; Abrir/Baixar; histórico. |
+| Quem utiliza | Paciente |
+| Dependências | Chave Pix cadastrada. |
+| Regras de negócio | Comprovante gera “Em conferência”; não quita. |
+| Resultado esperado | — |
+| Limitações | — |
+| Status | **Implementada e funcional** |
+
+### H7 Etapas do agendamento, avisos e notificações no celular
+
+| Item | Descrição |
+|---|---|
+| Objetivo | O paciente acompanhar tudo sem precisar perguntar e sem ficar abrindo o site. |
+| Como funciona | Cada pedido mostra a etapa (solicitado, confirmado, pagamento, concluído). O sistema grava avisos nas mudanças feitas pela Yasmim e envia notificação ao celular de quem ativou (Web Push, sem conteúdo; o aparelho busca o texto com a sessão do paciente). |
+| Quem utiliza | Paciente (vê e ativa); Yasmim (vê a etapa em Solicitações; os avisos saem sozinhos). |
+| Dependências | Service worker /sw-paciente.js; manifesto /paciente.webmanifest; tabelas push_inscricoes e portal_avisos; chave VAPID gerada automaticamente e guardada no D1. |
+| Regras de negócio | Avisos: confirmação (com valor a pagar), remarcação, cancelamento, não comparecimento, conclusão, pagamento confirmado e reserva expirada. Só serviços oficiais de notificação (Google, Mozilla, Apple, Microsoft) são aceitos. Até 5 aparelhos por paciente. Aparelho vencido é removido. |
+| Resultado esperado | Notificação no celular e aviso na Visão geral. |
+| Limitações | O paciente precisa ter cadastro e permitir notificações; no iPhone só funciona com o site adicionado à Tela de Início. A entrega real pelo Google/Apple só pode ser confirmada no Cloudflare real, num celular. |
+| Status | **Implementada e funcional** |
+
+### H5 Meu perfil
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Atualizar dados. |
+| Como funciona | Editar nome, endereço, bairro; Alterar senha. |
+| Quem utiliza | Paciente |
+| Dependências | — |
+| Regras de negócio | Telefone só a Yasmim altera. |
+| Resultado esperado | — |
+| Limitações | — |
+| Status | **Implementada e funcional** |
+
+### H6 Link da Área do Paciente no site
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Facilitar acesso. |
+| Como funciona | — |
+| Quem utiliza | — |
+| Dependências | — |
+| Regras de negócio | — |
+| Resultado esperado | — |
+| Limitações | O site público não tem link; acesso só por convite ou endereço /paciente. |
+| Status | **Não implementada** |
+
+# I. Integrações e infraestrutura
+
+### I1 Hospedagem Cloudflare Pages + Worker + D1
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Rodar site, API e banco. |
+| Como funciona | Upload direto de ZIP; _worker.js atende /api/*; D1 guarda dados. |
+| Quem utiliza | Técnico / Yasmim |
+| Dependências | Conta Cloudflare. |
+| Regras de negócio | Ambiente Preview não deve usar o banco de produção. |
+| Resultado esperado | Site no ar. |
+| Limitações | Todos os testes foram simulados; validar em produção. |
+| Status | **Implementada, depende de configuração** |
+
+### I2 Integração opcional com planilha (SHEETS_URL)
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Copiar solicitações para uma planilha. |
+| Como funciona | Ativa só se a variável existir. |
+| Quem utiliza | Técnico |
+| Dependências | SHEETS_URL. |
+| Regras de negócio | — |
+| Resultado esperado | — |
+| Limitações | Não configurada por padrão. |
+| Status | **Implementada, depende de configuração** |
+
+### I5 Documentação permanente (pasta docs/)
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Manter manual, catálogo e histórico junto ao projeto. |
+| Como funciona | Pasta docs/ no ZIP com Markdown (fonte), PDF, Word, capturas e gerador; atualizada a cada versão. |
+| Quem utiliza | Yasmim (consulta) / responsável técnico (atualização) |
+| Dependências | Regra: nenhuma funcionalidade é concluída sem atualizar Manual, Catálogo e Histórico. |
+| Regras de negócio | Markdown é a fonte; PDF e Word são gerados dele. |
+| Resultado esperado | Documentação coerente com o sistema. |
+| Limitações | Capturas usam dados de exemplo. |
+| Status | **Implementada e funcional** |
+
+### I6 Bloqueio de /docs no site público
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Evitar que a documentação fique pública. |
+| Como funciona | O Worker responde 404 para qualquer endereço iniciado em /docs (e, desde a V27, também para os demais arquivos internos; ver I8). |
+| Quem utiliza | Sistema |
+| Dependências | Worker (_worker.js). |
+| Regras de negócio | Vale para todas as versões. |
+| Resultado esperado | Documentação visível só no ZIP/pasta do projeto. |
+| Limitações | Testado em simulação; validar no Cloudflare real. |
+| Status | **Implementada e funcional** |
+
+### I7 Proteção contra excesso de requisições
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Impedir que um robô esgote o limite gratuito do banco de dados ou derrube o site. |
+| Como funciona | O servidor conta as requisições de cada visitante por minuto e responde “muitas requisições” (429) quando passam do limite, antes de acessar o banco. Limites mais rígidos para contagem de visitas e para login. |
+| Quem utiliza | Sistema |
+| Dependências | Worker (_worker.js). |
+| Regras de negócio | Limite geral de 240 requisições por minuto por visitante; contagem de visitas 90; login 30. Comprovantes: 10 envios por hora e 5 por cobrança. Troca de senha do paciente: 6 tentativas por 15 min. |
+| Resultado esperado | Uso normal sem qualquer bloqueio. |
+| Limitações | A contagem é por instância do servidor; não substitui a regra de limite do Cloudflare (WAF), que deve ser criada manualmente. Testado em simulação. |
+| Status | **Implementada e funcional** |
+
+### I8 Arquivos internos não públicos
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Evitar que testes, notas internas, backups e documentação fiquem acessíveis pela internet. |
+| Como funciona | O Worker responde 404 para as pastas docs, testes, _gerar, arquivos ocultos (iniciados por ponto), LEIA-ME/README e extensões como .mjs, .md, .zip, .sql, .env, .map, .pdf, .docx e .txt (exceto robots.txt). |
+| Quem utiliza | Sistema |
+| Dependências | Worker (_worker.js). |
+| Regras de negócio | Arquivos do site (páginas, scripts, estilos, imagens, sitemap.xml e robots.txt) continuam públicos. |
+| Resultado esperado | Somente o necessário ao site fica acessível. |
+| Limitações | Se no futuro for preciso publicar um PDF ou JSON, a regra deve ser ajustada. Testado em simulação. |
+| Status | **Implementada e funcional** |
+
+### I3 Domínio próprio
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Endereço profissional. |
+| Como funciona | — |
+| Quem utiliza | — |
+| Dependências | Compra do domínio. |
+| Regras de negócio | — |
+| Resultado esperado | — |
+| Limitações | Ainda não contratado; exige atualização de links, SEO, Turnstile, QR e Google. |
+| Status | **Não implementada** |
+
+### I4 Cloudflare Access
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Camada extra de proteção. |
+| Como funciona | — |
+| Quem utiliza | — |
+| Dependências | Plano pago. |
+| Regras de negócio | — |
+| Resultado esperado | — |
+| Limitações | Planejado; não ativo. |
+| Status | **Não implementada** |
+
+# Resumo por status
+
+| Status | Quantidade |
+|---|---|
+| Implementada e funcional | 43 |
+| Implementada, depende de configuração | 6 |
+| Parcialmente implementada | 4 |
+| Apenas visual | 0 |
+| Não implementada | 6 |
+| **Total** | 59 |
+
+**Itens que dependem de configuração ou validação:** login e 2FA (variáveis do Cloudflare), formulários públicos (Turnstile), SEO/Search Console, hospedagem e banco D1, integração opcional com planilha.
+
+**Não implementados:** Termos de Uso, notificação automática de nova solicitação, gateway/confirmação automática de pagamento, link da Área do Paciente no site, domínio próprio e Cloudflare Access (planejados).
+

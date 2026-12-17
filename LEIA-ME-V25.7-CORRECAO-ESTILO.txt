@@ -1,0 +1,19 @@
+VERSÃO 25.7 — CORREÇÃO CRÍTICA DE ESTILO DA ÁREA DO PACIENTE
+
+Correção aplicada:
+- Fechada a declaração CSS :root em paciente.html. A chave ausente fazia o navegador interpretar o restante do CSS como parte da declaração inválida.
+- Com isso, as regras de layout, cores, responsividade e a classe .hidden não eram aplicadas. Isso explica a página sem formatação e a exibição simultânea do login e do portal na captura enviada.
+- O site institucional (index.html) foi mantido sem alterações em relação à versão recebida.
+
+Validações locais:
+- CSS de paciente.html e admin.html analisado sem erros de parsing.
+- JavaScript de paciente-inline.js, admin.js e _worker.js passou em node --check.
+
+Limitações:
+- Não foi possível executar teste visual com navegador nesta sessão, pois o Chromium não está instalado no ambiente.
+- Esta correção resolve o defeito de CSS identificado na captura. Não representa confirmação de publicação nem de funcionamento do banco D1 remoto.
+
+Publicação:
+- Faça backup da versão atual e do banco D1 antes de publicar.
+- Substitua os arquivos do projeto pelos desta versão e publique no Cloudflare Pages/Workers conforme a configuração existente.
+- Após publicar, atualize a página com Ctrl+F5 e teste login e navegação.

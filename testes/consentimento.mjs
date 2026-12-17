@@ -1,0 +1,16 @@
+import fs from 'node:fs';import {makeD1} from './d1shim.mjs';
+const ROOT=new URL('../',import.meta.url).pathname,TMP=fs.mkdtempSync('/tmp/yasmim-cons-');fs.copyFileSync(ROOT+'_worker.js',TMP+'/worker.mjs');
+const worker=(await import(TMP+'/worker.mjs')).default;
+const env={DB:makeD1(TMP+'/t.db'),ADMIN_USER:'a',ADMIN_KEY:'k'.repeat(20),SESSION_SECRET:'s'.repeat(40),ASSETS:{fetch:async()=>new Response('x')}};
+const post=(p,b,ip)=>worker.fetch(new Request('https://y.test'+p,{method:'POST',headers:{'content-type':'application/json','cf-connecting-ip':ip},body:JSON.stringify(b)}),env,{waitUntil(){}});
+let falhas=0;const t=(n,c)=>{console.log((c?'  OK  ':' FALHA ')+n);if(!c)falhas++};
+const msg={nome:'Ana',contato:'81999998888',mensagem:'Olá, tenho uma dúvida'},av={nota:5,nome:'Ana',comentario:'ótimo'};
+let r=await post('/api/contato',msg,'1.1.1.1');t('mensagem sem consentimento → 400',r.status===400&&(await r.json()).erro==='consentimento');
+r=await post('/api/contato',{...msg,consent:true},'1.1.1.2');t('mensagem com consentimento passa desta etapa (segue para a verificação)',r.status===403);
+r=await post('/api/reviews',av,'1.1.1.3');t('avaliação sem autorização → 400',r.status===400&&(await r.json()).erro==='consentimento');
+r=await post('/api/reviews',{...av,consent:true},'1.1.1.4');t('avaliação com autorização passa desta etapa',r.status===403);
+const h=fs.readFileSync(ROOT+'index.html','utf8'),m=fs.readFileSync(ROOT+'js/main.js','utf8');
+t('formulário de mensagem tem a caixa obrigatória',/id="cco" required/.test(h)&&/consent:\$\("cco"\)\.checked/.test(m));
+t('formulário de avaliação tem a caixa obrigatória',/id="aco" required/.test(h)&&/consent:\$\("aco"\)\.checked/.test(m));
+t('rodapé com "Todos os direitos reservados" no site e na política',/Todos os direitos reservados/.test(h)&&/Todos os direitos reservados/.test(fs.readFileSync(ROOT+'privacidade.html','utf8')));
+console.log(falhas?'\n'+falhas+' falha(s)':'\nTudo certo');process.exitCode=falhas?1:0;

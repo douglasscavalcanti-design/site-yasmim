@@ -1,0 +1,586 @@
+/* Yasmim Araújo — painel administrativo V26 (interface reformulada).
+   Carrega depois de admin.js: substitui as telas Pacientes e Financeiro e acrescenta
+   avisos, gráficos interativos e indicadores no Dashboard. */
+(function () {
+"use strict";
+var UI = { pt: "resumo", chip: "todos", q: "", lim: 40, pq: "" };
+window.UI = UI;
+
+/* ---------- utilitários ---------- */
+function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = String(x); return e; }
+function pnome(id) { var p = (D.pacientes || []).filter(function (x) { return Number(x.id) === Number(id); })[0]; return p ? p.nome : "Paciente"; }
+function dstr(s) { s = String(s == null ? "" : s); if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(8, 10) + "/" + s.slice(5, 7) + "/" + s.slice(0, 4); var d = new Date(/^\d+$/.test(s) ? +s : s); return isNaN(d) ? "" : d.toLocaleDateString("pt-BR"); }
+function sum(a) { return a.reduce(function (n, x) { return n + (Number(x.valor) || 0); }, 0); }
+function toast(m, k) { var t = el("div", "toast " + (k || ""), m); t.setAttribute("role", "status"); document.body.appendChild(t); setTimeout(function () { t.classList.add("out"); setTimeout(function () { t.remove(); }, 300); }, 3400); }
+var ERR = {
+  pacote_pendente_pagamento: "Este pacote ainda está com o pagamento pendente. Confirme o pagamento antes de usá-lo.",
+  pacote_nao_cobre_servico: "O serviço escolhido não está incluído nesse pacote.",
+  pacote_inativo_ou_invalido: "Este pacote está desativado.",
+  lancamento_de_pacote_ativo: "Esse lançamento pertence a um pacote ativo. Arquive ou exclua o pacote para removê-lo.",
+  registro_automatico_do_pacote: "É um registro automático do pacote e não pode ser excluído aqui.",
+  confirme_exclusao_de_pagamento: "Confirme a exclusão do pagamento.",
+  quantidade_menor_que_sessoes_utilizadas: "A quantidade não pode ser menor que as sessões já usadas.",
+  arquivo_ilegivel_peca_para_anexar_novamente: "O arquivo não pôde ser lido. Peça um novo comprovante ao paciente.",
+  arquivo_invalido_limite_900kb_pdf_ou_imagem: "Use PDF, JPG, PNG ou WebP de até 900 KB."
+};
+function msgErr(er) { var m = er && er.message; return ERR[m] || ("Não foi possível concluir" + (m && !/^Falha|Failed|NetworkError/.test(m) ? " (" + m + ")" : ". Verifique a conexão e tente de novo") + "."); }
+/* executa uma ação, avisa e recarrega os dados */
+function run(btn, p, ok) {
+  if (btn) btn.disabled = true;
+  return p.then(function (r) { if (ok) toast(ok, "ok"); return load().then(function () { return r; }); })
+    .catch(function (er) { toast(msgErr(er), "err"); throw er; })
+    .then(function (r) { if (btn) btn.disabled = false; return r; }, function () { if (btn) btn.disabled = false; });
+}
+function btn(txt, cls, fn) { var b = el("button", cls || "", txt); b.type = "button"; if (fn) b.onclick = fn; return b; }
+function inp(type, val, ph, ex) { var i = el("input"); i.type = type; if (val != null) i.value = val; if (ph) i.placeholder = ph; for (var k in ex || {}) i.setAttribute(k, ex[k]); return i; }
+function sel(opts, val) { var s = el("select"); opts.forEach(function (o) { var op = el("option", "", o[1]); op.value = o[0]; s.appendChild(op); }); if (val != null) s.value = val; return s; }
+function fld(label, input, hint) { var w = el("label", "fld"); w.appendChild(el("span", "fl", label)); w.appendChild(input); if (hint) w.appendChild(el("small", "fh", hint)); return w; }
+
+/* ---------- janela (modal) ---------- */
+function modal(title, build, wide) {
+  var ov = el("div", "mdl"), box = el("div", "mdl-box" + (wide ? " wide" : "")), hd = el("div", "mdl-hd"), bd = el("div", "mdl-bd"), x = el("button", "mdl-x", "×");
+  x.type = "button"; x.setAttribute("aria-label", "Fechar");
+  hd.append(el("h3", "", title), x); box.append(hd, bd); ov.appendChild(box);
+  ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true");
+  function close() { ov.remove(); document.removeEventListener("keydown", key); if (!document.querySelector(".mdl")) document.body.classList.remove("nomdl"); }
+  function key(e) { if (e.key === "Escape") { var all = document.querySelectorAll(".mdl"); if (all[all.length - 1] === ov) close(); } }
+  x.onclick = close; ov.addEventListener("mousedown", function (e) { if (e.target === ov) close(); });
+  document.addEventListener("keydown", key); document.body.appendChild(ov); document.body.classList.add("nomdl");
+  build(bd, close);
+  var f = bd.querySelector("input:not([type=file]):not([type=checkbox]),select,textarea"); if (f) setTimeout(function () { f.focus(); }, 30);
+  return close;
+}
+function ask(title, text, okTxt, danger, fn) {
+  modal(title, function (bd, close) {
+    bd.appendChild(el("p", "ask", text));
+    var ac = el("div", "mdl-ac"); ac.append(btn("Cancelar", "t", close), btn(okTxt, danger ? "r" : "s", function () { close(); fn(); })); bd.appendChild(ac);
+  });
+}
+function actions(bd) { var ac = el("div", "mdl-ac"); bd.appendChild(ac); return ac; }
+
+/* ---------- menu "⋯" ---------- */
+function menu(anchor, items) {
+  [].forEach.call(document.querySelectorAll(".mnu"), function (m) { m.remove(); });
+  var m = el("div", "mnu"); m.setAttribute("role", "menu");
+  items.filter(Boolean).forEach(function (it) { var b = el("button", it.danger ? "danger" : "", it.t); b.type = "button"; b.setAttribute("role", "menuitem"); b.onclick = function () { m.remove(); it.f(); }; m.appendChild(b); });
+  document.body.appendChild(m);
+  var r = anchor.getBoundingClientRect(), w = m.offsetWidth, vw = document.documentElement.clientWidth;
+  m.style.top = (window.scrollY + r.bottom + 4) + "px"; m.style.left = Math.max(8, Math.min(window.scrollX + r.right - w, window.scrollX + vw - w - 8)) + "px";
+  setTimeout(function () { function off(e) { if (!m.contains(e.target)) { m.remove(); document.removeEventListener("mousedown", off, true); } } document.addEventListener("mousedown", off, true); }, 0);
+}
+function moreBtn(items) { var b = el("button", "more", "⋯"); b.type = "button"; b.setAttribute("aria-label", "Mais ações"); b.onclick = function (e) { e.stopPropagation(); menu(b, items); }; return b; }
+
+/* ---------- financeiro: modelos ---------- */
+var FS = { pendente: ["A receber", "wait"], comprovante_enviado: ["Conferir", "attn"], pago: ["Pago", "ok"], incluido_no_pacote: ["No pacote", "muted"], sem_status: ["Sem registro", "muted"], cancelado: ["Cancelado", "cancel"] };
+function fStat(x) { return FS[x.status] || FS.pendente; }
+function tipoLabel(x) { return x.tipo === "pacote" ? "Pacote" : x.tipo === "avulso" ? "Sessão avulsa" : x.tipo === "pacote_sessao" ? "Uso de pacote" : "Outro"; }
+function lancs() { return D.lancamentos || []; }
+function lancById(id) { return lancs().filter(function (l) { return Number(l.id) === Number(id); })[0]; }
+function proofsOf(id) { return (D.comprovantes || []).filter(function (z) { return Number(z.lancamento_id) === Number(id); }); }
+var FORMAS = [["", "Não informada"], ["Pix", "Pix"], ["Dinheiro", "Dinheiro"], ["Cartão de crédito", "Cartão de crédito"], ["Cartão de débito", "Cartão de débito"], ["Outro", "Outro"]];
+
+function pickFile(onFile) {
+  var i = inp("file", null, null, { accept: ".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" }); i.hidden = true;
+  i.onchange = function () { var f = i.files && i.files[0]; if (!f) return; if (f.size > 900000) { toast("O arquivo deve ter no máximo 900 KB (PDF, JPG, PNG ou WebP).", "err"); i.value = ""; return; } onFile(f); i.value = ""; };
+  document.body.appendChild(i); i.click(); setTimeout(function () { i.remove(); }, 60000);
+}
+function anexar(lid) {
+  pickFile(function (f) {
+    var fd = new FormData(); fd.append("lancamento_id", String(lid)); fd.append("arquivo", f);
+    toast("Enviando comprovante…");
+    uploadApi("/api/admin/comprovante", fd).then(function () { toast("Comprovante anexado e pagamento confirmado.", "ok"); return load(); }).catch(function (er) { toast(msgErr(er), "err"); });
+  });
+}
+
+/* ---------- linha de lançamento (compacta) ---------- */
+function lancRow(x, o) {
+  o = o || {};
+  var st = fStat(x), r = el("div", "lrow st-" + st[1]), main = el("div", "lmain");
+  main.appendChild(el("b", "", o.pac ? pnome(x.paciente_id) : x.descricao));
+  main.appendChild(el("small", "", (o.pac ? x.descricao + " · " : "") + dstr(x.criado) + " · " + tipoLabel(x) + (x.forma_pagamento ? " · " + x.forma_pagamento : "")));
+  var pr = proofsOf(x.id); if (pr.length) main.appendChild(el("small", "lproof", "📎 " + pr.length + (pr.length > 1 ? " comprovantes" : " comprovante")));
+  var act = el("div", "lact"), primary;
+  if (x.status === "comprovante_enviado") primary = btn("Conferir", "s sm", function () { lancModal(x.id); });
+  else if (x.status === "pendente" || x.status === "sem_status") primary = btn("Receber", "s sm", function () { receberModal(x.id); });
+  else primary = btn("Detalhes", "t sm", function () { lancModal(x.id); });
+  act.append(primary, moreBtn(lancMenu(x, o)));
+  r.append(main, el("div", "lval", brl(x.valor)), el("span", "chip " + st[1], st[0]), act);
+  return r;
+}
+function lancMenu(x, o) {
+  var s = x.status, items = [{ t: "Detalhes e comprovantes", f: function () { lancModal(x.id); } }];
+  if (Number(x.valor) > 0 && s !== "cancelado") items.push({ t: "Anexar comprovante / recibo", f: function () { anexar(x.id); } });
+  if (o && o.pac) items.push({ t: "Abrir ficha do paciente", f: function () { UI.pt = "financeiro"; PS = Number(x.paciente_id); abrirAba("c"); } });
+  if (s === "pago" || s === "comprovante_enviado") items.push({ t: "Marcar como pendente", f: function () { run(null, api("/api/admin/lancamento", { id: x.id, status: "pendente" }), "Lançamento marcado como pendente."); } });
+  if (s === "pendente" || s === "comprovante_enviado" || s === "sem_status") items.push({ t: "Cancelar lançamento", f: function () { ask("Cancelar lançamento", "O lançamento “" + x.descricao + "” ficará como cancelado e sairá dos valores a receber.", "Cancelar lançamento", true, function () { run(null, api("/api/admin/lancamento", { id: x.id, status: "cancelado" }), "Lançamento cancelado."); }); } });
+  if (s !== "incluido_no_pacote") items.push({ t: "Excluir registro", danger: true, f: function () { excluirLanc(x); } });
+  return items;
+}
+function excluirLanc(x) {
+  var pago = x.status === "pago", n = proofsOf(x.id).length;
+  ask(pago ? "Excluir pagamento recebido" : "Excluir lançamento",
+    "Excluir “" + x.descricao + "” (" + brl(x.valor) + ")" + (n ? " e " + n + " comprovante(s) anexado(s)" : "") + "? " + (pago ? "Este pagamento está CONFIRMADO: o total recebido vai diminuir. " : "") + "Esta ação não pode ser desfeita.",
+    "Excluir definitivamente", true,
+    function () { run(null, api("/api/admin/lancamento", { id: x.id, apagar: 1, confirmar_pago: pago }), "Lançamento excluído."); });
+}
+
+/* ---------- comprovante (prévia + abrir/baixar) ---------- */
+function proofItem(z) {
+  var w = el("div", "proof"), m = el("div", "pm");
+  m.append(el("b", "", z.nome || "Comprovante"), el("small", "", (z.enviado_por === "paciente" ? "Enviado pelo paciente" : "Anexado pela administração") + " · " + dstr(z.criado) + " · " + Math.max(1, Math.round((z.tamanho || 0) / 1024)) + " KB"));
+  var ln = el("div", "pl"), a = el("a", "lnk", "Abrir"); a.href = "/api/admin/comprovante/" + z.id; a.target = "_blank"; a.rel = "noopener";
+  var d = el("a", "lnk", "Baixar"); d.href = "/api/admin/comprovante/" + z.id + "?baixar=1"; ln.append(a, d);
+  if (/^image\//.test(z.mime || "")) {
+    var im = el("img", "pv"); im.alt = "Prévia do comprovante"; w.appendChild(im);
+    fetch(a.href, { credentials: "same-origin" }).then(function (r) { return r.ok ? r.blob() : Promise.reject(); }).then(function (b) { im.src = URL.createObjectURL(b); }).catch(function () { im.remove(); });
+  } else w.appendChild(el("div", "pdfbadge", (z.mime === "application/pdf" ? "PDF" : "ARQ")));
+  w.append(m, ln); return w;
+}
+function lancModal(id) {
+  var x = lancById(id); if (!x) return;
+  modal("Lançamento", function (bd, close) {
+    var st = fStat(x), top = el("div", "lm-top"); top.append(el("div", "lm-val", brl(x.valor)), el("span", "chip " + st[1], st[0])); bd.appendChild(top);
+    var dl = el("dl", "facts");
+    [["Paciente", pnome(x.paciente_id)], ["Descrição", x.descricao], ["Tipo", tipoLabel(x)], ["Criado em", dstr(x.criado)], ["Forma de pagamento", x.forma_pagamento || "Não informada"]].concat(Number(x.sessoes) > 0 ? [["Sessões", x.sessoes]] : []).forEach(function (f) { dl.append(el("dt", "", f[0]), el("dd", "", f[1])); });
+    bd.appendChild(dl);
+    var pr = proofsOf(x.id), cb = el("div", "proofbox"); cb.appendChild(el("h4", "", "Comprovantes"));
+    if (!pr.length) cb.appendChild(el("p", "muted", "Nenhum comprovante anexado.")); pr.forEach(function (z) { cb.appendChild(proofItem(z)); }); bd.appendChild(cb);
+    var ac = actions(bd), s = x.status;
+    if (s !== "pago" && s !== "cancelado" && s !== "incluido_no_pacote") ac.appendChild(btn("Confirmar pagamento", "s", function () { close(); receberModal(x.id); }));
+    if (Number(x.valor) > 0 && s !== "cancelado") ac.appendChild(btn("Anexar comprovante", "t", function () { close(); anexar(x.id); }));
+    if (s === "pago" || s === "comprovante_enviado") ac.appendChild(btn("Marcar pendente", "t", function () { close(); run(null, api("/api/admin/lancamento", { id: x.id, status: "pendente" }), "Lançamento marcado como pendente."); }));
+    if (s !== "incluido_no_pacote") ac.appendChild(btn("Excluir", "r", function () { close(); excluirLanc(x); }));
+  }, true);
+}
+function receberModal(id) {
+  var x = lancById(id); if (!x) return;
+  modal("Confirmar recebimento", function (bd, close) {
+    bd.appendChild(el("p", "ask", brl(x.valor) + " · " + pnome(x.paciente_id) + " — " + x.descricao));
+    var pr = proofsOf(x.id); if (pr.length) { var cb = el("div", "proofbox"); cb.appendChild(el("h4", "", "Comprovante enviado")); pr.forEach(function (z) { cb.appendChild(proofItem(z)); }); bd.appendChild(cb); }
+    var fm = sel(FORMAS, x.forma_pagamento || (pr.length ? "Pix" : "")); bd.appendChild(fld("Forma de pagamento", fm));
+    var ac = actions(bd); ac.append(btn("Cancelar", "t", close), btn("Confirmar pagamento", "s", function () { var b = this; run(b, api("/api/admin/lancamento", { id: x.id, status: "pago", forma_pagamento: fm.value }), "Pagamento confirmado.").then(close); }));
+  }, true);
+}
+function novoLancModal(preId) {
+  modal("Novo lançamento", function (bd, close) {
+    var ps = (D.pacientes || []).slice().sort(function (a, b) { return String(a.nome).localeCompare(String(b.nome), "pt-BR"); });
+    var sp = sel([["", "Escolha o paciente"]].concat(ps.map(function (p) { return [p.id, p.nome]; })), preId || ""), desc = inp("text", "", "Ex.: Sessão avulsa — massagem", { maxlength: 120 }), val = inp("number", "", "0,00", { min: 0, step: "0.01", inputmode: "decimal" }), tp = sel([["avulso", "Sessão avulsa"], ["pacote", "Pacote"], ["outro", "Outro"]], "avulso");
+    var pg = el("input"); pg.type = "checkbox"; var pgl = el("label", "chk"); pgl.append(pg, document.createTextNode(" Já foi pago")); var fm = sel(FORMAS, "Pix"); var fmw = fld("Forma de pagamento", fm); fmw.hidden = true; pg.onchange = function () { fmw.hidden = !pg.checked; };
+    var qt = inp("number", "", "1", { min: 0, max: 100 }); var det = el("details", "mais"); det.appendChild(el("summary", "", "Mais opções")); det.appendChild(fld("Nº de sessões incluídas", qt, "Deixe em branco se não se aplica."));
+    bd.append(fld("Paciente", sp), fld("Descrição", desc), fld("Valor (R$)", val), fld("Tipo", tp), pgl, fmw, det);
+    var ac = actions(bd); ac.append(btn("Cancelar", "t", close), btn("Salvar lançamento", "s", function () {
+      var v = Number(String(val.value).replace(",", ".")); if (!sp.value) return toast("Escolha o paciente.", "err"); if (!desc.value.trim()) return toast("Informe a descrição.", "err"); if (!isFinite(v) || v < 0) return toast("Informe um valor válido.", "err");
+      var b = this; run(b, api("/api/admin/lancamento", { criar: 1, paciente_id: Number(sp.value), descricao: desc.value.trim(), tipo: tp.value, valor: v, sessoes: Number(qt.value) || 0, pago: pg.checked, forma_pagamento: pg.checked ? fm.value : "" }), "Lançamento criado.").then(close);
+    }));
+  });
+}
+
+/* ---------- Pix (chave do recebedor) ---------- */
+function pixModal() {
+  var cur = D.pix || { chave: "", nome: "" };
+  modal("Chave Pix para cobranças", function (bd, close) {
+    var guess = /^\+55\d{10,11}$/.test(cur.chave) ? "celular" : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cur.chave) ? "email" : /^\d{14}$/.test(cur.chave) ? "cnpj" : /^\d{11}$/.test(cur.chave) ? "cpf" : cur.chave ? "aleatoria" : "celular";
+    var tp = sel([["celular", "Celular"], ["cpf", "CPF"], ["cnpj", "CNPJ"], ["email", "E-mail"], ["aleatoria", "Chave aleatória"]], guess), ch = inp("text", cur.chave || "", "Sua chave Pix"), nm = inp("text", cur.nome || "Yasmim Araújo", "Nome do recebedor", { maxlength: 60 });
+    bd.append(el("p", "muted", "Usada para gerar o código Pix copia e cola e mostrada ao paciente na Área do Paciente."), fld("Tipo da chave", tp), fld("Chave", ch), fld("Nome do recebedor", nm));
+    var ac = actions(bd); ac.append(btn("Cancelar", "t", close), btn("Salvar chave", "s", function () {
+      if (!validarChavePix(ch.value, tp.value)) return toast("A chave não parece válida para o tipo escolhido.", "err"); if (!nm.value.trim()) return toast("Informe o nome do recebedor.", "err");
+      var b = this; run(b, api("/api/admin/pix", { chave: normalizarChavePix(ch.value, tp.value), nome: nm.value.trim() }), "Chave Pix salva.").then(close);
+    }));
+  });
+}
+
+/* ---------- aba Financeiro ---------- */
+function abrirAba(t) { var b = document.querySelector('.tabs button[data-t="' + t + '"]'); if (b) b.click(); }
+function kpi(label, value, sub, tone, fn) { var k = el(fn ? "button" : "div", "kpi " + (tone || "")); if (fn) { k.type = "button"; k.onclick = fn; } k.append(el("small", "", label), el("strong", "", value)); if (sub) k.appendChild(el("span", "", sub)); return k; }
+var CHIPS = [["todos", "Todos"], ["pendente", "A receber"], ["comprovante_enviado", "Conferir"], ["pago", "Pagos"], ["cancelado", "Cancelados"], ["outros", "Pacotes e antigos"]];
+function chipMatch(x, c) { return c === "todos" || (c === "outros" ? (x.status === "incluido_no_pacote" || x.status === "sem_status") : x.status === c); }
+function finAll() {
+  var root = $("f"); root.textContent = ""; var L = lancs().slice().sort(function (a, b) { return Number(b.criado) - Number(a.criado); });
+  var open = L.filter(function (x) { return x.status === "pendente"; }), conf = L.filter(function (x) { return x.status === "comprovante_enviado"; }), paid = L.filter(function (x) { return x.status === "pago"; });
+  var now = new Date(), ym = now.getFullYear() * 12 + now.getMonth(), pm = paid.filter(function (x) { var d = new Date(Number(x.atualizado) || Number(x.criado)); return d.getFullYear() * 12 + d.getMonth() === ym; });
+  var hd = el("div", "hd"), t = el("div"); t.append(el("h1", "", "Financeiro"), el("span", "", "Cobranças, pagamentos e comprovantes.")); var tb = el("div", "tbar");
+  tb.append(btn(D.pix && D.pix.chave ? "Chave Pix ✓" : "Cadastrar chave Pix", "t", pixModal), btn("+ Novo lançamento", "s", function () { novoLancModal(); })); hd.append(t, tb); root.appendChild(hd);
+  var kp = el("div", "kpis");
+  kp.append(kpi("A receber", brl(sum(open)), open.length + " lançamento(s)", "wait", function () { UI.chip = "pendente"; finAll(); }),
+    kpi("Para conferir", String(conf.length), conf.length ? brl(sum(conf)) + " com comprovante" : "nada pendente", conf.length ? "attn" : "", function () { UI.chip = "comprovante_enviado"; finAll(); }),
+    kpi("Recebido no mês", brl(sum(pm)), pm.length + " pagamento(s)", "ok"), kpi("Total recebido", brl(sum(paid)), paid.length + " pagamento(s)"));
+  root.appendChild(kp);
+  var bar = el("div", "chips"); CHIPS.forEach(function (c) { var n = L.filter(function (x) { return chipMatch(x, c[0]); }).length, b = el("button", "chipb" + (UI.chip === c[0] ? " on" : ""), c[1] + " "); b.type = "button"; b.appendChild(el("i", "", n)); b.onclick = function () { UI.chip = c[0]; UI.lim = 40; finAll(); }; bar.appendChild(b); });
+  var q = inp("search", UI.q, "Buscar paciente ou descrição…"); q.className = "srch"; q.oninput = function () { UI.q = q.value; UI.lim = 40; drawList(); };
+  var tools = el("div", "ftools"); tools.append(bar, q); root.appendChild(tools);
+  var box = el("div", "k lbox"); root.appendChild(box);
+  function drawList() {
+    box.textContent = ""; var qq = UI.q.toLowerCase().trim();
+    var rows = L.filter(function (x) { return chipMatch(x, UI.chip) && (!qq || pnome(x.paciente_id).toLowerCase().indexOf(qq) > -1 || String(x.descricao || "").toLowerCase().indexOf(qq) > -1); });
+    if (!rows.length) { var em = el("div", "empty"); em.append(el("b", "", "Nenhum lançamento encontrado"), el("span", "", UI.chip !== "todos" || qq ? "Tente outro filtro ou limpe a busca." : "Crie o primeiro em “Novo lançamento”.")); box.appendChild(em); return; }
+    rows.slice(0, UI.lim).forEach(function (x) { box.appendChild(lancRow(x, { pac: true })); });
+    if (rows.length > UI.lim) box.appendChild(btn("Mostrar mais (" + (rows.length - UI.lim) + ")", "t more-rows", function () { UI.lim += 40; drawList(); }));
+  }
+  drawList();
+}
+window.finAll = finAll;
+window.__ui = { el: el, modal: modal, ask: ask, actions: actions, btn: btn, inp: inp, sel: sel, fld: fld, run: run, toast: toast, menu: menu, moreBtn: moreBtn, lancRow: lancRow, novoLancModal: novoLancModal, receberModal: receberModal, lancModal: lancModal, pixModal: pixModal, pnome: pnome, dstr: dstr, sum: sum, proofsOf: proofsOf, lancs: lancs, abrirAba: abrirAba, kpi: kpi, msgErr: msgErr, fStat: fStat, FORMAS: FORMAS };
+})();
+/* Aba Pacientes: lista + ficha com abas (Resumo, Pacotes, Financeiro, Histórico, Contato e acesso). */
+(function () {
+"use strict";
+var U = window.__ui, el = U.el, btn = U.btn, inp = U.inp, sel = U.sel, fld = U.fld, run = U.run, toast = U.toast, modal = U.modal, ask = U.ask, actions = U.actions, moreBtn = U.moreBtn, UI = window.UI;
+var cmp = function (a, b) { return String(a.nome).localeCompare(String(b.nome), "pt-BR"); };
+
+/* ---------- consultas ---------- */
+function byId(id) { return (D.pacientes || []).filter(function (x) { return Number(x.id) === Number(id); })[0]; }
+function mine(arr, id) { return (arr || []).filter(function (x) { return Number(x.paciente_id) === Number(id); }); }
+function used(k) { return (D.sessoes || []).filter(function (s) { return Number(s.pacote_id) === Number(k.id); }).length; }
+function pkPay(k) { var l = U.lancs().filter(function (x) { return Number(x.pacote_id) === Number(k.id) && x.tipo === "pacote"; }).sort(function (a, b) { return b.id - a.id; })[0]; return l ? l.status : "sem_status"; }
+function pkUsable(k) { return Number(k.ativo) !== 0 && used(k) < Number(k.total) && (pkPay(k) === "pago" || pkPay(k) === "sem_status"); }
+function openAmt(id) { return U.sum(mine(U.lancs(), id).filter(function (x) { return x.status === "pendente" || x.status === "comprovante_enviado"; })); }
+function toConf(id) { return mine(U.lancs(), id).filter(function (x) { return x.status === "comprovante_enviado"; }); }
+function nextAppt(P) {
+  var now = Date.now() - 3 * 36e5;
+  return (D.leads || []).filter(function (l) { return (Number(l.paciente_id) === Number(P.id) || String(l.whatsapp || "").slice(-9) === String(P.whatsapp || "").slice(-9)) && l.status === "Agendado" && l.agendado && new Date(l.agendado).getTime() >= now; })
+    .sort(function (a, b) { return new Date(a.agendado) - new Date(b.agendado); })[0];
+}
+function lastSess(id) { return mine(D.sessoes, id).sort(function (a, b) { return String(b.data).localeCompare(String(a.data)); })[0]; }
+function fmWa(P) { return typeof fm === "function" ? fm(String(P.whatsapp || "")) : P.whatsapp; }
+function inic(n) { var p = String(n || "?").trim().split(/\s+/); return ((p[0] || "?")[0] + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase(); }
+var PASSOS = { ok: "ok", wait: "wait" };
+
+/* ---------- aba ---------- */
+function pac() {
+  var e = $("c"); e.textContent = "";
+  var wrap = el("div", "pt-wrap" + (PS && byId(PS) ? " sel" : ""));
+  wrap.append(lista(), ficha()); e.appendChild(wrap);
+}
+window.pac = pac;
+
+function lista() {
+  var side = el("aside", "pt-list k"), hd = el("div", "pt-lh"), Ps = (D.pacientes || []).slice().sort(cmp);
+  var t = el("div"); t.append(el("h2", "", "Pacientes"), el("small", "", Ps.length + (Ps.length === 1 ? " cadastrado" : " cadastrados"))); hd.append(t, btn("+ Novo", "s sm", novoPacModal)); side.appendChild(hd);
+  var q = inp("search", UI.pq, "Buscar por nome ou WhatsApp…"); q.className = "srch"; side.appendChild(q);
+  var box = el("div", "pt-items"); side.appendChild(box);
+  function draw() {
+    box.textContent = ""; var qq = UI.pq.toLowerCase().trim(), qd = qq.replace(/\D/g, "");
+    var rows = Ps.filter(function (p) { return !qq || String(p.nome).toLowerCase().indexOf(qq) > -1 || (qd && String(p.whatsapp).indexOf(qd) > -1); });
+    if (!rows.length) { box.appendChild(el("p", "muted pad", Ps.length ? "Nenhum paciente encontrado." : "Nenhum paciente ainda. Use “+ Novo”.")); return; }
+    rows.forEach(function (p) {
+      var it = el("button", "pt-item" + (Number(PS) === Number(p.id) ? " on" : "")); it.type = "button";
+      var tx = el("span", "pt-tx"); tx.appendChild(el("b", "", p.nome));
+      var ss = mine(D.sessoes, p.id).length, oa = openAmt(p.id), sub = ss + (ss === 1 ? " atendimento" : " atendimentos") + (oa > 0 ? " · " + brl(oa) + " em aberto" : "");
+      tx.appendChild(el("small", "", sub)); it.append(el("span", "av", inic(p.nome)), tx);
+      if (toConf(p.id).length) it.appendChild(el("span", "chip attn", "Conferir"));
+      it.onclick = function () { PS = Number(p.id); UI.pt = "resumo"; pac(); window.scrollTo(0, 0); }; box.appendChild(it);
+    });
+  }
+  q.oninput = function () { UI.pq = q.value; draw(); }; draw(); return side;
+}
+
+function ficha() {
+  var P = PS ? byId(PS) : null, sec = el("section", "pt-ficha");
+  if (!P) { var em = el("div", "k empty big"); em.append(el("b", "", "Selecione um paciente"), el("span", "", "Escolha alguém na lista para ver pacotes, financeiro, histórico e contato. Ou cadastre um novo paciente.")); em.appendChild(btn("+ Novo paciente", "s", novoPacModal)); sec.appendChild(em); return sec; }
+  var back = btn("← Pacientes", "t sm back", function () { PS = 0; pac(); }); sec.appendChild(back);
+  var hd = el("div", "k pt-hd"), id = el("div", "pt-id"); id.append(el("span", "av big", inic(P.nome)));
+  var nm = el("div"); nm.append(el("h2", "", P.nome), el("small", "", fmWa(P) + (P.bairro ? " · " + P.bairro : ""))); id.appendChild(nm); hd.appendChild(id);
+  var ac = el("div", "pt-acts"), wa = el("a", "b", "WhatsApp"); wa.href = "https://wa.me/" + (String(P.whatsapp).indexOf("55") === 0 && String(P.whatsapp).length >= 12 ? P.whatsapp : "55" + P.whatsapp); wa.target = "_blank"; wa.rel = "noopener";
+  ac.append(wa, moreBtn([{ t: "Editar dados", f: function () { editPacModal(P); } }, { t: "Excluir paciente e histórico", danger: true, f: function () { excluirPac(P); } }])); hd.appendChild(ac); sec.appendChild(hd);
+  /* indicadores */
+  var ps = mine(D.pacotes, P.id), saldo = ps.filter(pkUsable).reduce(function (n, k) { return n + Math.max(0, k.total - used(k)); }, 0), ls = lastSess(P.id), oa = openAmt(P.id);
+  var tiles = el("div", "kpis small");
+  tiles.append(U.kpi("Atendimentos", String(mine(D.sessoes, P.id).length), ls ? "último em " + U.dstr(ls.data) : "nenhum ainda"), U.kpi("Saldo de pacotes", String(saldo), saldo === 1 ? "sessão restante" : "sessões restantes"), U.kpi("Em aberto", brl(oa), oa ? "a receber" : "tudo pago", oa ? "wait" : "ok"), U.kpi("Próximo atendimento", (function () { var n = nextAppt(P); return n ? new Date(n.agendado).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) : "—"; })(), (function () { var n = nextAppt(P); return n ? new Date(n.agendado).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : "nada agendado"; })()));
+  sec.appendChild(tiles);
+  /* abas */
+  var TABS = [["resumo", "Resumo"], ["pacotes", "Pacotes" + (ps.length ? " (" + ps.length + ")" : "")], ["financeiro", "Financeiro"], ["historico", "Histórico"], ["contato", "Contato e acesso"]], tabs = el("div", "tabs2"), body = el("div", "pt-body");
+  TABS.forEach(function (t) { var b = el("button", UI.pt === t[0] ? "on" : "", t[1]); b.type = "button"; b.onclick = function () { UI.pt = t[0]; pac(); }; tabs.appendChild(b); });
+  sec.append(tabs, body);
+  ({ resumo: tabResumo, pacotes: tabPacotes, financeiro: tabFin, historico: tabHist, contato: tabContato }[UI.pt] || tabResumo)(P, body);
+  return sec;
+}
+
+/* ---------- Resumo ---------- */
+function tabResumo(P, body) {
+  var ps = mine(D.pacotes, P.id), itens = [], cf = toConf(P.id), oa = U.sum(mine(U.lancs(), P.id).filter(function (x) { return x.status === "pendente"; }));
+  if (cf.length) itens.push(["attn", cf.length + (cf.length === 1 ? " comprovante aguardando conferência" : " comprovantes aguardando conferência"), "Conferir", function () { U.lancModal(cf[0].id); }]);
+  if (oa > 0) itens.push(["wait", brl(oa) + " a receber", "Ver cobranças", function () { UI.pt = "financeiro"; pac(); }]);
+  ps.filter(function (k) { return Number(k.ativo) !== 0 && pkPay(k) === "pendente"; }).forEach(function (k) { itens.push(["wait", "Pacote “" + k.nome + "” aguardando pagamento", "Receber", function () { var l = U.lancs().filter(function (x) { return Number(x.pacote_id) === Number(k.id) && x.tipo === "pacote"; })[0]; if (l) U.receberModal(l.id); }]); });
+  ps.filter(function (k) { var r = k.total - used(k); return pkUsable(k) && r === 1; }).forEach(function (k) { itens.push(["info", "Pacote “" + k.nome + "” tem só 1 sessão restante", "Oferecer novo", function () { pacModal(P); }]); });
+  if ((D.contas || []).indexOf(P.id) < 0) itens.push(["info", "Ainda não tem acesso à Área do Paciente", "Convidar", function () { UI.pt = "contato"; pac(); }]);
+  var c = el("div", "k"); c.appendChild(el("h3", "", "Precisa de atenção"));
+  if (!itens.length) c.appendChild(el("p", "okline", "✓ Tudo em dia com este paciente."));
+  itens.forEach(function (i) { var r = el("div", "att " + i[0]); r.append(el("span", "", i[1]), btn(i[2], "t sm", i[3])); c.appendChild(r); });
+  var q = el("div", "k"); q.appendChild(el("h3", "", "Ações rápidas")); var row = el("div", "qa");
+  row.append(btn("Registrar atendimento", "s", function () { sessaoModal(P); }), btn("Novo pacote", "t", function () { pacModal(P); }), btn("Novo lançamento", "t", function () { U.novoLancModal(P.id); })); q.appendChild(row);
+  var info = el("div", "k"); info.appendChild(el("h3", "", "Dados"));
+  var dl = el("dl", "facts"); [["WhatsApp", fmWa(P)], ["Endereço", P.endereco || "Não informado"], ["Bairro", P.bairro || "Não informado"]].concat(P.obs ? [["Observações", P.obs]] : []).forEach(function (f) { dl.append(el("dt", "", f[0]), el("dd", "", f[1])); }); info.appendChild(dl); info.appendChild(btn("Editar dados", "t sm", function () { editPacModal(P); }));
+  body.append(c, q, info);
+}
+
+/* ---------- Pacotes ---------- */
+function tabPacotes(P, body) {
+  var head = el("div", "tabhead"); head.append(el("h3", "", "Pacotes"), btn("+ Novo pacote", "s sm", function () { pacModal(P); })); body.appendChild(head);
+  var ps = mine(D.pacotes, P.id); if (!ps.length) { var em = el("div", "k empty"); em.append(el("b", "", "Nenhum pacote"), el("span", "", "Crie um pacote de sessões para este paciente.")); body.appendChild(em); return; }
+  ps.sort(function (a, b) { return Number(b.ativo !== 0) - Number(a.ativo !== 0) || b.id - a.id; }).forEach(function (k) {
+    var u = used(k), ativo = Number(k.ativo) !== 0, pay = pkPay(k), pst = U.fStat({ status: pay }), c = el("div", "k pk" + (ativo ? "" : " off"));
+    var top = el("div", "pk-top"), nm = el("div"); nm.append(el("b", "", k.nome), el("small", "", (k.servico ? k.servico + " · " : "") + brl(k.valor))); var chips = el("div", "chips1");
+    chips.appendChild(el("span", "chip " + (ativo ? (u >= k.total ? "ok" : "ok") : "muted"), ativo ? (u >= k.total ? "Concluído" : "Ativo") : "Arquivado"));
+    if (pay !== "pago" && pay !== "sem_status") chips.appendChild(el("span", "chip " + pst[1], pst[0])); else if (pay === "pago") chips.appendChild(el("span", "chip ok", "Pago"));
+    top.append(nm, chips); c.appendChild(top);
+    var pg = el("div", "prog"); pg.appendChild(el("i")); pg.firstChild.style.width = Math.min(100, Math.round(u / Math.max(1, k.total) * 100)) + "%"; c.appendChild(pg);
+    c.appendChild(el("small", "pk-n", u + " de " + k.total + " sessões usadas · " + Math.max(0, k.total - u) + " restantes"));
+    var ac = el("div", "pk-ac"); if (pkUsable(k)) ac.appendChild(btn("Registrar atendimento", "s sm", function () { sessaoModal(P, k.id); }));
+    else if (pay === "pendente") ac.appendChild(btn("Confirmar pagamento", "s sm", function () { var l = U.lancs().filter(function (x) { return Number(x.pacote_id) === Number(k.id) && x.tipo === "pacote"; })[0]; if (l) U.receberModal(l.id); }));
+    ac.append(btn("Editar", "t sm", function () { pacModal(P, k); }), moreBtn([
+      { t: ativo ? "Desativar pacote" : "Reativar pacote", f: function () { ask(ativo ? "Desativar pacote" : "Reativar pacote", "Deseja " + (ativo ? "desativar" : "reativar") + " o pacote “" + k.nome + "”?", ativo ? "Desativar" : "Reativar", false, function () { run(null, api("/api/admin/pacote", { id: k.id, ativo: ativo ? 0 : 1 }), ativo ? "Pacote desativado." : "Pacote reativado."); }); } },
+      { t: u > 0 ? "Arquivar pacote" : "Excluir pacote", danger: true, f: function () { ask(u > 0 ? "Arquivar pacote" : "Excluir pacote", u > 0 ? "Este pacote tem " + u + " sessão(ões) registrada(s). Ele será arquivado e o histórico continua preservado." : "Este pacote não tem sessões e será excluído definitivamente, junto com o lançamento financeiro ainda não pago.", u > 0 ? "Arquivar" : "Excluir", true, function () { run(null, api("/api/admin/pacote", { id: k.id, apagar: 1 }).then(function (r) { toast(r.acao === "arquivado" ? "Pacote arquivado. O histórico foi preservado." : "Pacote excluído.", "ok"); return r; }), null); }); } }
+    ])); c.appendChild(ac); body.appendChild(c);
+  });
+}
+function pacModal(P, k) {
+  modal(k ? "Editar pacote" : "Novo pacote", function (bd, close) {
+    var nm = inp("text", k ? k.nome : "", "Ex.: Pacote 5 sessões", { maxlength: 80 }), tt = inp("number", k ? k.total : "", "10", { min: 1, max: 100 }), vl = inp("number", k ? k.valor : "", "0,00", { min: 0, step: "0.01", inputmode: "decimal" });
+    var sv = sel([["", "Qualquer serviço (pacote livre)"]].concat(SVC.map(function (x) { return [x[0], x[0]]; })), k ? (k.servico || "") : "");
+    bd.append(fld("Nome do pacote", nm), fld("Quantidade de sessões", tt), fld("Valor total (R$)", vl), fld("Serviço incluído", sv, "Se escolher um serviço, o pacote só poderá ser usado nele."));
+    var ac = actions(bd); ac.append(btn("Cancelar", "t", close), btn(k ? "Salvar alterações" : "Criar pacote", "s", function () {
+      var n = parseInt(tt.value, 10), v = Number(String(vl.value).replace(",", ".")) || 0; if (!nm.value.trim()) return toast("Informe o nome do pacote.", "err"); if (!(n >= 1 && n <= 100)) return toast("A quantidade deve ficar entre 1 e 100.", "err"); if (v < 0) return toast("Valor inválido.", "err");
+      var b = this, body_ = k ? { id: k.id, editar: 1, nome: nm.value.trim(), total: n, valor: v, servico: sv.value } : { paciente_id: P.id, nome: nm.value.trim(), total: n, valor: v, servico: sv.value };
+      run(b, api("/api/admin/pacote", body_), k ? "Pacote atualizado." : "Pacote criado. O pagamento fica pendente até você confirmar.").then(close);
+    }));
+  });
+}
+
+/* ---------- Financeiro do paciente ---------- */
+function tabFin(P, body) {
+  var L = mine(U.lancs(), P.id).sort(function (a, b) { return Number(b.criado) - Number(a.criado); }), head = el("div", "tabhead"); head.append(el("h3", "", "Financeiro"), btn("+ Novo lançamento", "s sm", function () { U.novoLancModal(P.id); })); body.appendChild(head);
+  var c = el("div", "k lbox"); if (!L.length) { var em = el("div", "empty"); em.append(el("b", "", "Nenhum lançamento"), el("span", "", "Cobranças de pacotes e sessões aparecem aqui.")); c.appendChild(em); }
+  L.forEach(function (x) { c.appendChild(U.lancRow(x, {})); }); body.appendChild(c);
+}
+
+/* ---------- Histórico ---------- */
+function tabHist(P, body) {
+  var head = el("div", "tabhead"); head.append(el("h3", "", "Histórico de atendimentos"), btn("+ Registrar atendimento", "s sm", function () { sessaoModal(P); })); body.appendChild(head);
+  var S = mine(D.sessoes, P.id).sort(function (a, b) { return String(b.data).localeCompare(String(a.data)) || b.id - a.id; }), c = el("div", "k lbox");
+  if (!S.length) { var em = el("div", "empty"); em.append(el("b", "", "Nenhum atendimento registrado"), el("span", "", "Registre o primeiro para começar o histórico.")); c.appendChild(em); }
+  S.forEach(function (s) {
+    var pk = s.pacote_id ? (D.pacotes || []).filter(function (k) { return Number(k.id) === Number(s.pacote_id); })[0] : null, r = el("div", "lrow"), m = el("div", "lmain");
+    m.append(el("b", "", s.servico), el("small", "", U.dstr(s.data) + (pk ? " · Pacote: " + pk.nome : " · Avulso")));
+    var chip = pk ? el("span", "chip muted", "No pacote") : el("span", "chip " + (s.pago ? "ok" : "wait"), s.pago ? "Pago" : "A receber"), ac = el("div", "lact");
+    ac.appendChild(moreBtn([(!pk && !s.pago) ? { t: "Marcar como pago", f: function () { run(null, api("/api/admin/sessao", { id: s.id, pago: 1 }), "Pagamento registrado."); } } : null, { t: "Excluir registro", danger: true, f: function () { ask("Excluir atendimento", "Excluir o atendimento de " + U.dstr(s.data) + " (" + s.servico + ")? Se for de pacote, a sessão volta ao saldo. Esta ação não pode ser desfeita.", "Excluir", true, function () { run(null, api("/api/admin/sessao", { id: s.id, apagar: 1 }), "Atendimento excluído."); }); } }]));
+    r.append(m, el("div", "lval", pk ? "—" : brl(s.valor)), chip, ac); c.appendChild(r);
+  });
+  body.appendChild(c);
+}
+function sessaoModal(P, pkId) {
+  modal("Registrar atendimento", function (bd, close) {
+    var d = inp("date", D.hoje || new Date().toISOString().slice(0, 10)), sv = sel(SVC.map(function (x) { return [x[0], x[0]]; }), SVC[1][0]);
+    var ps = mine(D.pacotes, P.id).filter(pkUsable), sk = sel([["", "Atendimento avulso (sem pacote)"]].concat(ps.map(function (k) { return [k.id, k.nome + " — " + (k.total - used(k)) + " restantes"]; })), pkId || "");
+    var vl = inp("number", "", "0,00", { min: 0, step: "0.01", inputmode: "decimal" }), pg = el("input"); pg.type = "checkbox"; var pgl = el("label", "chk"); pgl.append(pg, document.createTextNode(" Pagamento já recebido"));
+    function recalc() { var k = ps.filter(function (x) { return String(x.id) === sk.value; })[0]; if (k && k.servico) { sv.value = k.servico; sv.disabled = true; } else sv.disabled = false; var x = SVC.filter(function (y) { return y[0] === sv.value; })[0]; vl.value = k ? 0 : (x ? x[1] : 0); vl.disabled = !!k; pgl.hidden = !!k; }
+    sk.onchange = recalc; sv.onchange = recalc; recalc();
+    bd.append(fld("Data do atendimento", d), fld("Serviço", sv), fld("Pacote", sk), fld("Valor (R$)", vl, "Atendimentos de pacote não geram nova cobrança."), pgl);
+    var ac = actions(bd); ac.append(btn("Cancelar", "t", close), btn("Registrar", "s", function () {
+      if (!d.value) return toast("Informe a data do atendimento.", "err");
+      var b = this; run(b, api("/api/admin/sessao", { paciente_id: P.id, pacote_id: sk.value ? +sk.value : null, data: d.value, servico: sv.value, valor: +vl.value || 0, pago: pg.checked && !sk.value ? 1 : 0 }), "Atendimento registrado.").then(close);
+    }));
+  });
+}
+
+/* ---------- Contato e acesso ---------- */
+function tabContato(P, body) {
+  var nome = String(P.nome).split(" ")[0];
+  /* acesso */
+  var tem = (D.contas || []).indexOf(P.id) >= 0, st = el("small", "msg-acesso"), c1 = el("div", "k"); c1.appendChild(el("h3", "", "Área do Paciente"));
+  c1.appendChild(el("p", "muted", tem ? "Senha criada. Se o paciente esquecer, redefina: a senha atual deixa de funcionar e um novo convite é gerado." : "Gere um convite individual (válido por 48 horas) para o paciente criar a senha e acessar a área."));
+  var r1 = el("div", "qa"); r1.append(el("span", "chip " + (tem ? "ok" : "muted"), tem ? "Senha criada" : "Sem senha"), btn(tem ? "Redefinir e enviar novo convite" : "Convidar pelo WhatsApp", "s", function () { acesso(P, tem, this, st, function () { tem = true; }); })); c1.append(r1, st);
+  /* lembrete */
+  var c2 = el("div", "k"); c2.appendChild(el("h3", "", "Lembrete de atendimento")); var ld = inp("datetime-local", ""), r2 = el("div", "qa");
+  r2.append(ld, btn("Enviar pelo WhatsApp", "s", function () { if (!ld.value) return toast("Escolha a data e a hora.", "err"); var d = new Date(ld.value); window.open(wl(P, "Olá, " + nome + "! Tudo bem? Passando para lembrar do nosso atendimento em " + d.toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "2-digit" }) + " às " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) + ". Se precisar ajustar, é só me avisar. Até lá!"), "_blank"); })); c2.appendChild(r2);
+  /* cobrança Pix */
+  var c3 = el("div", "k"); c3.appendChild(el("h3", "", "Cobrança via Pix")); var px = D.pix || {};
+  if (!px.chave) { c3.append(el("p", "muted", "Cadastre sua chave Pix para gerar o código copia e cola."), btn("Cadastrar chave Pix", "s", U.pixModal)); }
+  else {
+    var oa = openAmt(P.id), vv = inp("number", oa || "", "Valor (R$)", { min: 0, step: "0.01", inputmode: "decimal" }), code = el("textarea", "pix-code"); code.readOnly = true; code.rows = 3; code.placeholder = "O código copia e cola aparece aqui."; var cur = "";
+    function gen() { var v = +vv.value; cur = v > 0 ? pix(px.chave, px.nome, v) : ""; code.value = cur; } vv.oninput = gen; gen();
+    var r3 = el("div", "qa"); r3.append(btn("Copiar código", "t", function () { if (!cur) return toast("Informe um valor maior que zero.", "err"); if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(cur).then(function () { toast("Código Pix copiado.", "ok"); }); else { code.select(); toast("Selecione e copie o código.", ""); } }),
+      btn("Enviar pelo WhatsApp", "s", function () { if (!cur) return toast("Informe um valor maior que zero.", "err"); window.open(wl(P, "Olá, " + nome + "! Segue o código Pix copia e cola para o pagamento de " + brl(+vv.value) + ":\n\n" + cur + "\n\nDepois de pagar, você pode anexar o comprovante na sua Área do Paciente. Obrigada!"), "_blank"); }));
+    c3.append(fld("Valor da cobrança (R$)", vv, oa ? "Sugerido: valor em aberto deste paciente." : null), code, r3, el("small", "muted", "Confira o valor e o recebedor no aplicativo do banco antes de pagar."));
+  }
+  body.append(c1, c2, c3);
+}
+function acesso(P, redefinir, bt, st, done) {
+  function go() {
+    var win = window.open("about:blank", "_blank"); try { if (win) win.opener = null; } catch (e) {} bt.disabled = true; st.textContent = "";
+    api(redefinir ? "/api/admin/redefinir-senha" : "/api/admin/convite", { paciente_id: P.id }).then(function (r) {
+      var nome = String(P.nome).split(" ")[0], msg = redefinir ? "Olá, " + nome + "! Aqui é a Yasmim. Preparei um novo acesso à sua Área do Paciente, e a senha anterior não funciona mais.\n\n" + r.url + "\n\nO link é individual, vale por 24 horas e pode ser usado uma única vez." : "Olá, " + nome + "! Aqui é a Yasmim. Preparei seu acesso à Área do Paciente:\n\n" + r.url + "\n\nO convite é individual, válido por 48 horas e pode ser utilizado uma única vez.";
+      if (win) win.location.href = wl(P, msg); else prompt("Copie o link do convite e envie pelo WhatsApp:", r.url);
+      st.textContent = redefinir ? "Acesso redefinido. Senha anterior invalidada; novo convite válido por 24 horas." : "Convite gerado, válido por 48 horas."; if (done) done();
+    }).catch(function (er) { if (win) win.close(); toast(er && er.status === 409 ? "Este paciente já tem senha. Use “Redefinir”." : "Não foi possível gerar o convite.", "err"); }).then(function () { bt.disabled = false; });
+  }
+  if (redefinir) ask("Redefinir acesso", "A senha atual de " + String(P.nome).split(" ")[0] + " deixa de funcionar, os acessos abertos são encerrados e os convites anteriores são cancelados. O novo convite vale por 24 horas.", "Redefinir e gerar convite", false, go); else go();
+}
+
+/* ---------- cadastro ---------- */
+function pacForm(P, bd, close) {
+  var nm = inp("text", P ? P.nome : "", "Nome completo", { maxlength: 80 }), wa = inp("tel", P ? P.whatsapp : "", "DDD + número", { inputmode: "tel" }), en = inp("text", P ? P.endereco || "" : "", "Rua, número", { maxlength: 200 }), bi = inp("text", P ? P.bairro || "" : "", "Bairro", { maxlength: 60 }), ob = el("textarea"); ob.rows = 2; ob.value = P ? P.obs || "" : ""; ob.maxLength = 500; ob.placeholder = "Apenas informações administrativas. Evite dados de saúde.";
+  bd.append(fld("Nome", nm), fld("WhatsApp", wa), fld("Endereço", en), fld("Bairro", bi), fld("Observações administrativas", ob));
+  var ac = actions(bd); ac.append(btn("Cancelar", "t", close), btn(P ? "Salvar alterações" : "Cadastrar paciente", "s", function () {
+    if (!nm.value.trim()) return toast("Informe o nome.", "err"); if (String(wa.value).replace(/\D/g, "").length < 10) return toast("Informe o WhatsApp com DDD.", "err");
+    var b = this, d = { nome: nm.value.trim(), whatsapp: wa.value, endereco: en.value.trim(), bairro: bi.value.trim(), obs: ob.value.trim() }; if (P) d.id = P.id;
+    run(b, api("/api/admin/paciente", d).then(function (r) { if (!P && r && r.id) PS = Number(r.id); return r; }), P ? "Dados atualizados." : "Paciente cadastrado.").then(close);
+  }));
+}
+function novoPacModal() { modal("Novo paciente", function (bd, close) { pacForm(null, bd, close); }); }
+function editPacModal(P) { modal("Editar dados", function (bd, close) { pacForm(P, bd, close); }); }
+function excluirPac(P) { ask("Excluir paciente", "Excluir definitivamente " + P.nome + ", com pacotes, histórico, lançamentos, comprovantes, acesso à área e as solicitações e indicações do mesmo WhatsApp? Esta ação não pode ser desfeita.", "Excluir tudo", true, function () { run(null, api("/api/admin/paciente", { id: P.id, apagar: 1 }).then(function (r) { PS = 0; return r; }), "Paciente excluído."); }); }
+window.__ui.pacModal = pacModal; window.__ui.sessaoModal = sessaoModal;
+})();
+/* Dashboard: avisos do dia, gráficos interativos (passe o mouse ou toque) e selos de pendências no menu. */
+(function () {
+"use strict";
+var U = window.__ui, el = U.el, UI = window.UI, NS = "http://www.w3.org/2000/svg";
+function S(tag, a, p) { var e = document.createElementNS(NS, tag); for (var k in a || {}) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+var MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+function short(v) { v = Number(v) || 0; return v >= 1000 ? (v / 1000).toFixed(v >= 10000 ? 0 : 1).replace(".", ",") + " mil" : String(Math.round(v)); }
+function niceMax(m) { if (m <= 0) return 4; var p = Math.pow(10, Math.floor(Math.log10(m))), f = m / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 4 ? 4 : f <= 5 ? 5 : 10) * p; }
+
+/* ---------- dica flutuante ---------- */
+function tipBox(wrap) { var t = el("div", "tip"); t.hidden = true; wrap.appendChild(t); return t; }
+function showTip(wrap, tip, x, y, head, rows) {
+  tip.textContent = ""; tip.appendChild(el("b", "", head));
+  rows.forEach(function (r) { var d = el("div", "tr"); var i = el("i"); i.style.background = r[0]; d.append(i, document.createTextNode(r[1] + ": "), el("strong", "", r[2])); tip.appendChild(d); });
+  tip.hidden = false; var w = tip.offsetWidth, W = wrap.clientWidth; tip.style.left = Math.max(4, Math.min(x - w / 2, W - w - 4)) + "px"; tip.style.top = Math.max(0, y - tip.offsetHeight - 12) + "px";
+}
+
+/* ---------- gráfico de linhas/área ---------- */
+function iline(o) {
+  var wrap = el("div", "ch"), leg = el("div", "chart-legend2"), host = el("div", "chs"), tip = tipBox(wrap), off = {}, n = o.labels.length;
+  wrap.append(leg, host);
+  function draw() {
+    host.textContent = ""; var W = 640, H = o.h || 220, pl = 46, pr = 12, pt = 12, pb = 26, w = W - pl - pr, h = H - pt - pb;
+    var vis = o.series.filter(function (s) { return !off[s.name]; }), mx = niceMax(Math.max.apply(null, [0].concat(vis.map(function (s) { return Math.max.apply(null, s.data.concat([0])); }))));
+    var svg = S("svg", { viewBox: "0 0 " + W + " " + H, class: "chsvg", role: "img", "aria-label": o.title || "Gráfico" }, host);
+    var X = function (i) { return pl + (n > 1 ? i / (n - 1) : .5) * w; }, Y = function (v) { return pt + h - v / mx * h; };
+    for (var g = 0; g <= 4; g++) { var yy = pt + h - g * h / 4; S("line", { x1: pl, x2: W - pr, y1: yy, y2: yy, class: "gl" }, svg); var tx = S("text", { x: pl - 8, y: yy + 4, "text-anchor": "end", class: "ax" }, svg); tx.textContent = (o.money ? "R$ " : "") + short(mx * g / 4); }
+    var step = Math.max(1, Math.ceil(n / 7)); o.labels.forEach(function (l, i) { if (i % step === 0 || i === n - 1) { var t = S("text", { x: X(i), y: H - 6, "text-anchor": i === 0 ? "start" : i === n - 1 ? "end" : "middle", class: "ax" }, svg); t.textContent = l; } });
+    var gid = "gr" + Math.random().toString(36).slice(2, 7), df = S("defs", {}, svg);
+    vis.forEach(function (s, si) {
+      var pts = s.data.map(function (v, i) { return X(i).toFixed(1) + "," + Y(v).toFixed(1); });
+      if (si === 0 && n > 1) { var lg = S("linearGradient", { id: gid, x1: 0, x2: 0, y1: 0, y2: 1 }, df); S("stop", { offset: "0%", "stop-color": s.color, "stop-opacity": ".28" }, lg); S("stop", { offset: "100%", "stop-color": s.color, "stop-opacity": "0" }, lg); S("polygon", { points: X(0) + "," + (pt + h) + " " + pts.join(" ") + " " + X(n - 1) + "," + (pt + h), fill: "url(#" + gid + ")" }, svg); }
+      S("polyline", { points: pts.join(" "), fill: "none", stroke: s.color, "stroke-width": 2.6, "stroke-linecap": "round", "stroke-linejoin": "round" }, svg);
+    });
+    var guide = S("line", { y1: pt, y2: pt + h, class: "guide" }, svg); guide.style.display = "none"; var dots = vis.map(function (s) { var c = S("circle", { r: 4.5, fill: s.color, stroke: "#fff", "stroke-width": 2 }, svg); c.style.display = "none"; return c; });
+    var ov = S("rect", { x: pl, y: pt, width: w, height: h, fill: "transparent", class: "ov" }, svg);
+    function move(ev) {
+      var r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) / r.width * W, i = n > 1 ? Math.round((px - pl) / w * (n - 1)) : 0; i = Math.max(0, Math.min(n - 1, i));
+      guide.setAttribute("x1", X(i)); guide.setAttribute("x2", X(i)); guide.style.display = ""; vis.forEach(function (s, k) { dots[k].setAttribute("cx", X(i)); dots[k].setAttribute("cy", Y(s.data[i])); dots[k].style.display = ""; });
+      var wr = wrap.getBoundingClientRect(); showTip(wrap, tip, r.left - wr.left + X(i) / W * r.width, r.top - wr.top + Y(Math.max.apply(null, vis.map(function (s) { return s.data[i]; }).concat([0]))) / H * r.height, o.full ? o.full[i] : o.labels[i], vis.map(function (s) { return [s.color, s.name, s.fmt ? s.fmt(s.data[i]) : String(s.data[i])]; }));
+    }
+    function out() { guide.style.display = "none"; dots.forEach(function (d) { d.style.display = "none"; }); tip.hidden = true; }
+    ov.addEventListener("pointermove", move); ov.addEventListener("pointerdown", move); ov.addEventListener("pointerleave", out);
+  }
+  leg.textContent = ""; o.series.forEach(function (s) {
+    var tot = s.total != null ? s.total : s.data.reduce(function (a, b) { return a + b; }, 0), b = el("button", "lgd"); b.type = "button"; b.setAttribute("aria-pressed", "true"); var i = el("i"); i.style.background = s.color; b.append(i, document.createTextNode(s.name + " "), el("strong", "", s.fmt ? s.fmt(tot) : String(tot)));
+    b.onclick = function () { off[s.name] = !off[s.name]; b.classList.toggle("off", !!off[s.name]); b.setAttribute("aria-pressed", String(!off[s.name])); draw(); }; leg.appendChild(b);
+  });
+  draw(); return wrap;
+}
+
+/* ---------- barras empilhadas (meses) ---------- */
+function ibar(o) {
+  var wrap = el("div", "ch"), leg = el("div", "chart-legend2"), host = el("div", "chs"), tip = tipBox(wrap), n = o.labels.length; wrap.append(leg, host);
+  o.series.forEach(function (s) { var b = el("span", "lgd static"), i = el("i"); i.style.background = s.color; b.append(i, document.createTextNode(s.name)); leg.appendChild(b); });
+  var W = 640, H = o.h || 230, pl = 52, pr = 8, pt = 12, pb = 26, w = W - pl - pr, h = H - pt - pb, tot = o.labels.map(function (_, i) { return o.series.reduce(function (a, s) { return a + s.data[i]; }, 0); }), mx = niceMax(Math.max.apply(null, tot.concat([0])));
+  var svg = S("svg", { viewBox: "0 0 " + W + " " + H, class: "chsvg", role: "img", "aria-label": o.title || "Gráfico" }, host), bw = w / n;
+  for (var g = 0; g <= 4; g++) { var yy = pt + h - g * h / 4; S("line", { x1: pl, x2: W - pr, y1: yy, y2: yy, class: "gl" }, svg); var tx = S("text", { x: pl - 8, y: yy + 4, "text-anchor": "end", class: "ax" }, svg); tx.textContent = "R$ " + short(mx * g / 4); }
+  o.labels.forEach(function (l, i) {
+    var x = pl + i * bw + bw * .2, bwid = bw * .6, y0 = pt + h, grp = S("g", { class: "bar" }, svg);
+    S("rect", { x: pl + i * bw, y: pt, width: bw, height: h, fill: "transparent" }, grp);
+    o.series.forEach(function (s) { var hh = s.data[i] / mx * h; if (hh > 0) { S("rect", { x: x, y: y0 - hh, width: bwid, height: hh, rx: 3, fill: s.color }, grp); y0 -= hh; } });
+    var t = S("text", { x: pl + i * bw + bw / 2, y: H - 6, "text-anchor": "middle", class: "ax" }, svg); t.textContent = l;
+    function show() { var r = svg.getBoundingClientRect(), wr = wrap.getBoundingClientRect(); [].forEach.call(svg.querySelectorAll(".bar"), function (b) { b.classList.remove("hot"); }); grp.classList.add("hot"); showTip(wrap, tip, r.left - wr.left + (pl + i * bw + bw / 2) / W * r.width, r.top - wr.top + (pt + h - tot[i] / mx * h) / H * r.height, o.full ? o.full[i] : l, o.series.map(function (s) { return [s.color, s.name, brl(s.data[i])]; }).concat([["#8a8f80", "Total", brl(tot[i])]])); }
+    grp.addEventListener("pointermove", show); grp.addEventListener("pointerdown", show); grp.addEventListener("pointerleave", function () { grp.classList.remove("hot"); tip.hidden = true; });
+  });
+  return wrap;
+}
+
+/* ---------- rosca ---------- */
+function idonut(o) {
+  var wrap = el("div", "ch donut"), host = el("div", "dsv"), lg = el("div", "dleg"), tip = tipBox(wrap), total = o.items.reduce(function (a, b) { return a + b.value; }, 0);
+  wrap.append(host, lg);
+  if (!total) { wrap.appendChild(el("p", "muted pad", o.empty || "Sem dados no período.")); host.remove(); lg.remove(); return wrap; }
+  var R = 70, r0 = 44, cx = 90, cy = 90, svg = S("svg", { viewBox: "0 0 180 180", class: "dsvg", role: "img", "aria-label": o.title || "Gráfico" }, host), ang = -Math.PI / 2, ctr = S("text", { x: cx, y: cy - 2, "text-anchor": "middle", class: "dnum" }, svg), cl = S("text", { x: cx, y: cy + 16, "text-anchor": "middle", class: "dlab" }, svg);
+  function rest() { ctr.textContent = o.center(total); cl.textContent = o.centerLabel || "total"; } rest();
+  o.items.forEach(function (it) {
+    var a1 = ang, a2 = ang + it.value / total * Math.PI * 2; ang = a2; if (!it.value) return;
+    var big = a2 - a1 > Math.PI ? 1 : 0, P = function (r, a) { return (cx + r * Math.cos(a)).toFixed(2) + " " + (cy + r * Math.sin(a)).toFixed(2); };
+    var d = it.value === total ? "M" + P(R, 0) + " A" + R + " " + R + " 0 1 1 " + P(R, Math.PI) + " A" + R + " " + R + " 0 1 1 " + P(R, 0) + " L" + P(r0, 0) + " A" + r0 + " " + r0 + " 0 1 0 " + P(r0, Math.PI) + " A" + r0 + " " + r0 + " 0 1 0 " + P(r0, 0) + "Z" : "M" + P(R, a1) + " A" + R + " " + R + " 0 " + big + " 1 " + P(R, a2) + " L" + P(r0, a2) + " A" + r0 + " " + r0 + " 0 " + big + " 0 " + P(r0, a1) + "Z";
+    var seg = S("path", { d: d, fill: it.color, class: "seg" }, svg);
+    function on() { [].forEach.call(svg.querySelectorAll(".seg"), function (s) { s.classList.remove("hot"); }); seg.classList.add("hot"); ctr.textContent = Math.round(it.value / total * 100) + "%"; cl.textContent = it.label; }
+    function offf() { seg.classList.remove("hot"); rest(); }
+    seg.addEventListener("pointerenter", on); seg.addEventListener("pointerdown", on); seg.addEventListener("pointerleave", offf);
+  });
+  o.items.forEach(function (it) { var r = el("div", "dl"), i = el("i"); i.style.background = it.color; r.append(i, el("span", "", it.label), el("strong", "", o.fmt ? o.fmt(it.value) : String(it.value)), el("small", "", total ? Math.round(it.value / total * 100) + "%" : "")); lg.appendChild(r); });
+  return wrap;
+}
+
+/* ---------- dados ---------- */
+function dayKey(ts) { var d = new Date(Number(ts) || 0); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+function paidTs(x) { return Number(x.atualizado) || Number(x.criado) || 0; }
+function days(n) { var base = new Date(); base.setHours(0, 0, 0, 0); var a = []; for (var i = n - 1; i >= 0; i--) { var d = new Date(base.getTime() - i * 864e5); a.push({ k: dayKey(d.getTime()), l: ("0" + d.getDate()).slice(-2) + "/" + ("0" + (d.getMonth() + 1)).slice(-2), f: d.toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "short" }) }); } return a; }
+function visitsChart() {
+  var ds = days(PD), M = {}; (D.vis || []).forEach(function (x) { M[x.dia] = x; }); var L = {}; (D.leads || []).forEach(function (l) { var k = dayKey(l.criado); L[k] = (L[k] || 0) + 1; });
+  return iline({ title: "Visitas, cliques e solicitações", labels: ds.map(function (d) { return d.l; }), full: ds.map(function (d) { return d.f; }), series: [
+    { name: "Visitantes", color: "#526B45", data: ds.map(function (d) { return M[d.k] ? +M[d.k].unicos || 0 : 0; }) },
+    { name: "Cliques no WhatsApp", color: "#B8A06A", data: ds.map(function (d) { return M[d.k] ? +M[d.k].wa || 0 : 0; }) },
+    { name: "Solicitações", color: "#A3392A", data: ds.map(function (d) { return L[d.k] || 0; }) }] });
+}
+function revenueChart() {
+  var ds = days(PD), idx = {}; ds.forEach(function (d, i) { idx[d.k] = i; }); var rec = ds.map(function () { return 0; }), aber = ds.map(function () { return 0; });
+  U.lancs().forEach(function (x) { var v = Number(x.valor) || 0; if (x.status === "pago") { var i = idx[dayKey(paidTs(x))]; if (i != null) rec[i] += v; } else if (x.status === "pendente" || x.status === "comprovante_enviado") { var j = idx[dayKey(x.criado)]; if (j != null) aber[j] += v; } });
+  return iline({ title: "Receita por dia", money: true, labels: ds.map(function (d) { return d.l; }), full: ds.map(function (d) { return d.f; }), series: [{ name: "Recebido", color: "#526B45", data: rec, fmt: brl }, { name: "A receber (lançado)", color: "#B8A06A", data: aber, fmt: brl }] });
+}
+function monthsChart() {
+  var now = new Date(), ms = []; for (var i = 11; i >= 0; i--) { var d = new Date(now.getFullYear(), now.getMonth() - i, 1); ms.push({ k: d.getFullYear() * 12 + d.getMonth(), l: MESES[d.getMonth()], f: d.toLocaleDateString("pt-BR", { month: "long", year: "numeric" }) }); }
+  var idx = {}; ms.forEach(function (m, i) { idx[m.k] = i; }); var rec = ms.map(function () { return 0; }), aber = ms.map(function () { return 0; });
+  U.lancs().forEach(function (x) { var v = Number(x.valor) || 0, t = new Date(x.status === "pago" ? paidTs(x) : Number(x.criado)), i = idx[t.getFullYear() * 12 + t.getMonth()]; if (i == null) return; if (x.status === "pago") rec[i] += v; else if (x.status === "pendente" || x.status === "comprovante_enviado") aber[i] += v; });
+  return ibar({ title: "Receita por mês", labels: ms.map(function (m) { return m.l; }), full: ms.map(function (m) { return m.f; }), series: [{ name: "Recebido", color: "#526B45", data: rec }, { name: "A receber", color: "#B8A06A", data: aber }] });
+}
+function tipoDonut() {
+  var g = { pacote: 0, avulso: 0, outro: 0 }; U.lancs().forEach(function (x) { if (x.status !== "pago") return; var v = Number(x.valor) || 0; if (x.tipo === "pacote") g.pacote += v; else if (x.tipo === "avulso") g.avulso += v; else g.outro += v; });
+  return idonut({ title: "Recebido por tipo", empty: "Nenhum pagamento confirmado ainda.", center: function (t) { return "R$ " + short(t); }, centerLabel: "recebido", fmt: brl, items: [{ label: "Pacotes", value: g.pacote, color: "#526B45" }, { label: "Sessões avulsas", value: g.avulso, color: "#B8A06A" }, { label: "Outros", value: g.outro, color: "#8a8f80" }] });
+}
+
+/* ---------- avisos do dia ---------- */
+function goFin(chip) { UI.chip = chip; U.abrirAba("f"); finAll(); }
+function atencao() {
+  var itens = [], novos = (D.leads || []).filter(function (l) { return l.status === "Novo"; }).length, conf = U.lancs().filter(function (x) { return x.status === "comprovante_enviado"; }), pend = U.lancs().filter(function (x) { return x.status === "pendente"; });
+  if (novos) itens.push(["info", novos + (novos === 1 ? " solicitação nova" : " solicitações novas") + " para responder", "Abrir", function () { U.abrirAba("s"); }]);
+  if (conf.length) itens.push(["attn", conf.length + (conf.length === 1 ? " comprovante para conferir" : " comprovantes para conferir") + " (" + brl(U.sum(conf)) + ")", "Conferir", function () { goFin("comprovante_enviado"); }]);
+  var hoje = dayKey(Date.now()), amanha = dayKey(Date.now() + 864e5);
+  (D.leads || []).filter(function (l) { return l.status === "Agendado" && l.agendado && [hoje, amanha].indexOf(String(l.agendado).slice(0, 10)) > -1; }).sort(function (a, b) { return String(a.agendado).localeCompare(String(b.agendado)); }).slice(0, 4).forEach(function (l) {
+    var d = new Date(l.agendado); itens.push(["ok", (String(l.agendado).slice(0, 10) === hoje ? "Hoje" : "Amanhã") + " às " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) + " — " + l.nome + (l.servico && !/informa/i.test(l.servico) ? " · " + l.servico : ""), "WhatsApp", function () { window.open(wl(l, "Olá, " + String(l.nome).split(" ")[0] + "! Passando para lembrar do nosso atendimento " + (String(l.agendado).slice(0, 10) === hoje ? "hoje" : "amanhã") + " às " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) + ". Até já!"), "_blank"); }]);
+  });
+  if (pend.length) itens.push(["wait", brl(U.sum(pend)) + " a receber em " + pend.length + (pend.length === 1 ? " lançamento" : " lançamentos"), "Ver", function () { goFin("pendente"); }]);
+  var c = el("div", "k atencao"); c.appendChild(el("h3", "", "Hoje · precisa da sua atenção"));
+  if (!itens.length) c.appendChild(el("p", "okline", "✓ Tudo em dia. Nenhuma pendência no momento."));
+  itens.forEach(function (i) { var r = el("div", "att " + i[0]); r.append(el("span", "", i[1]), U.btn(i[2], "t sm", i[3])); c.appendChild(r); });
+  return c;
+}
+function card(title, sub, node, cls) { var c = el("div", "k " + (cls || "")); c.appendChild(el("h3", "", title)); if (sub) c.appendChild(el("small", "", sub)); c.appendChild(node); return c; }
+
+var painel0 = window.painel;
+window.painel = function () {
+  painel0();
+  try {
+    var p = $("p"), hd = p.querySelector(".hd"), anchor = hd ? hd.nextSibling : p.firstChild, row = el("div", "g2");
+    p.insertBefore(atencao(), anchor);
+    row.append(card("Receita por mês", "Últimos 12 meses · passe o mouse ou toque nas barras", monthsChart()), card("Recebido por tipo", "Pagamentos confirmados", tipoDonut()));
+    p.insertBefore(row, anchor);
+    var cs = p.querySelectorAll(".dashboard-chart"), repl = [visitsChart, revenueChart];
+    [].forEach.call(cs, function (node, i) { if (!repl[i]) return; var prev = node.previousElementSibling; if (prev && prev.classList.contains("chart-legend")) prev.remove(); node.replaceWith(repl[i]()); });
+  } catch (e) { if (window.console) console.error(e); }
+};
+
+/* ---------- selos no menu ---------- */
+window.badges = function () {
+  var map = { s: (D.leads || []).filter(function (l) { return l.status === "Novo"; }).length, f: U.lancs().filter(function (x) { return x.status === "comprovante_enviado"; }).length };
+  [].forEach.call(document.querySelectorAll(".tabs button"), function (b) { var o = b.querySelector(".bdg"); if (o) o.remove(); var n = map[b.dataset.t]; if (n) b.appendChild(el("span", "bdg", n)); });
+};
+})();

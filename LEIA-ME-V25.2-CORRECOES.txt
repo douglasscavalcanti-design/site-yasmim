@@ -1,0 +1,19 @@
+V25.2 — CORREÇÕES DA ÁREA DO PACIENTE (candidato a homologação)
+
+Base: V25.1. Correções aplicadas após auditoria e teste funcional do Worker com SQLite simulando o D1:
+
+1. CSP: paciente.html usava <script> embutido, bloqueado por script-src 'self'. Agora carrega /paciente-inline.js.
+2. PBKDF2: reduzido de 210.000 para 100.000 iterações (limite do Cloudflare Workers). Salt individual mantido.
+3. Privacidade: /api/paciente/dados não retorna mais as notas internas nem a observação do lead.
+4. Login: limite de 10 falhas por hora POR CONTA (além do limite por IP). Contador zerado após login correto.
+5. WhatsApp duplicado (com/sem 55): cada senha entra na própria conta; ambiguidade nunca autentica.
+6. Ativação do convite atômica: o convite é "reivindicado" por UPDATE condicional; ativação simultânea tem só um vencedor.
+7. Limpeza automática de sessões/convites expirados e tentativas antigas do portal.
+8. Índices adicionados: leads(paciente_id) e tabelas portal_*.
+
+AINDA PENDENTE (decisão sua)
+- Recuperação de senha: gere novo convite não é possível se a conta já existe (retorna 409). Se o paciente esquecer a senha, é preciso criar um fluxo de redefinição administrado.
+- Teste em Cloudflare/D1 reais (Preview com banco separado) continua obrigatório antes de produção.
+
+ROTEIRO: o mesmo da V25.1 (backup do D1, Preview com banco separado, dados fictícios).
+Ao publicar, limpe o cache do navegador/CDN para carregar paciente-inline.js.

@@ -1,0 +1,15 @@
+V26.6 - DOCUMENTACAO PERMANENTE (pasta docs/)
+
+O que mudou
+- Nova pasta docs/ com Manual Operacional, Catalogo de Funcionalidades e Historico de Versoes
+  (Markdown editavel + PDF + Word + capturas reais). Comece por docs/README.md.
+- O Worker responde 404 para /docs, entao a documentacao viaja no ZIP mas NAO fica publica.
+- Nenhuma mudanca nas telas nem nas funcoes do site.
+
+O que voce precisa fazer
+- Envie o ZIP normalmente ao Cloudflare Pages. Depois confira que https://yasmim-araujo.pages.dev/docs/README.md mostra "Nao encontrado".
+- Guarde o ZIP: em novas conversas, envie-o para a documentacao continuar de onde parou.
+
+REGRA PERMANENTE
+Nenhuma alteracao esta concluida sem: codigo implementado, funcionalidade testada, Manual, Catalogo e Historico atualizados
+(veja docs/CHECKLIST-DE-ATUALIZACAO.md). O ZIP de toda versao inclui docs/.

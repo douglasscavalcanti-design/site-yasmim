@@ -1,0 +1,33 @@
+V25.4 — CORREÇÃO DO LINK DA ÁREA DO PACIENTE, POLÍTICA DE PRIVACIDADE E DIREITOS RESERVADOS
+
+Base: V25.3 (redefinição de senha). Nenhuma tabela ou coluna do D1 foi alterada.
+
+1) ERRO "MUITOS REDIRECIONAMENTOS" EM /paciente (CORRIGIDO)
+- Causa: o Worker reescrevia /paciente para /paciente.html. O Cloudflare Pages, por sua vez, redireciona /paciente.html de volta para /paciente. Os dois ficavam se mandando um para o outro, e o navegador desistia.
+- Correção: o Worker não reescreve mais a rota; o Pages serve /paciente sozinho (mesmo caminho que já funcionava para /admin).
+- A suíte de testes anterior simulava arquivos estáticos sempre com "404", por isso não pegou o problema. Foi criado testes/rota-paciente.mjs, que imita o redirecionamento do Pages.
+- Convites e redefinições: a mensagem de WhatsApp agora coloca o link em uma linha própria, sem ponto final colado, para que o aplicativo não inclua o ponto no endereço. Convites já gerados continuam válidos (o link em si não mudou).
+
+2) POLÍTICA DE PRIVACIDADE (ATUALIZADA EM 16/12/2026)
+Acrescentado: avaliações publicadas com nome; programa de indicação (nome e WhatsApp de quem indica e o código); a origem informada fica guardada junto ao pedido; consentimento específico como alternativa para dados de saúde; links de WhatsApp e Instagram; compartilhamento por obrigação legal; prazos de avaliações e indicação; comunicação de incidentes; seção de direitos autorais; aviso sobre o conteúdo do site.
+
+3) CONSENTIMENTO EM TODOS OS FORMULÁRIOS
+- Mensagem: nova caixa obrigatória "Concordo que a Yasmim use meus dados para responder esta mensagem".
+- Avaliação: nova caixa obrigatória de autorização de publicação, mais dicas ("pode ser só o primeiro nome" e "não inclua informações de saúde").
+- O Worker passa a recusar mensagens e avaliações enviadas sem o consentimento (a solicitação de atendimento já exigia).
+
+4) TODOS OS DIREITOS RESERVADOS
+Rodapé do site e da política: "© (ano atual) Yasmim Araújo – Práticas Integrativas. Todos os direitos reservados." O ano atualiza sozinho (js/ano.js).
+
+PONTOS QUE DEPENDEM DE DECISÃO DA YASMIM (a política afirma, então precisam ser verdade na prática)
+- Quando a integração com planilha estiver ativa, a política já informa isso; se estiver desligada, o texto pode ser simplificado.
+- Base legal de saúde: o texto cita "tutela da saúde por profissional" e, quando não se aplicar, consentimento específico. Confirmar com um profissional jurídico qual vale enquanto a formação não está concluída.
+- Prazos de guarda de solicitações, mensagens e cadastros dependem de revisão manual no painel. Sugestão: revisar uma vez por ano.
+- Não registrar informações clínicas nos campos de observações do painel.
+Esta política é um texto-base e não substitui revisão por advogado.
+
+TESTES
+- testes/test.mjs: 42 checagens, todas passaram.
+- testes/rota-paciente.mjs: 8 rotas, sem loop.
+- testes/consentimento.mjs: 7 checagens, todas passaram.
+NÃO testado: Cloudflare/D1 reais e WhatsApp real. Valide em Preview.

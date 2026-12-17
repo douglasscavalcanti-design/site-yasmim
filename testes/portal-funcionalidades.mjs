@@ -1,0 +1,28 @@
+import { makeD1 } from './d1shim.mjs';
+import fs from 'node:fs';
+const ROOT=new URL('../',import.meta.url).pathname,TMP=fs.mkdtempSync('/tmp/yasmim-portal-');
+fs.copyFileSync(ROOT+'_worker.js',TMP+'/worker.mjs');const worker=(await import(TMP+'/worker.mjs')).default;
+const ORIGIN='https://yasmim.test',SECRET='s'.repeat(40),db=makeD1(TMP+'/db.sqlite'),env={DB:db,ADMIN_USER:'admin',ADMIN_KEY:'k'.repeat(20),SESSION_SECRET:SECRET,ASSETS:{fetch:async()=>new Response('nf',{status:404})}};
+const enc=new TextEncoder();async function hmac(key,msg){const k=await crypto.subtle.importKey('raw',enc.encode(key),{name:'HMAC',hash:'SHA-256'},false,['sign']);return [...new Uint8Array(await crypto.subtle.sign('HMAC',k,enc.encode(msg)))].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const i=Date.now(),e=i+3600000,ADM='__Host-ya='+i+'.'+e+'.'+await hmac(SECRET,'adm|'+i+'|'+e);let seq=0;
+async function call(method,path,{body,cookie,admin=false}={}){const headers={'cf-connecting-ip':'10.1.0.'+(++seq)};if(body!==undefined){headers['content-type']='application/json';headers.origin=ORIGIN;headers['sec-fetch-site']='same-origin'}if(cookie)headers.cookie=cookie;if(admin)headers.cookie=ADM;const r=await worker.fetch(new Request(ORIGIN+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body)}),env,{waitUntil(){}});let json={};try{json=await r.json()}catch{}const sc=r.headers.get('set-cookie')||'',m=sc.match(/__Host-yp=([a-f0-9]{64})/);return {status:r.status,json,cookie:m?'__Host-yp='+m[1]:cookie}}
+let pass=0,fail=0;function ck(n,v){console.log((v?'OK ':'FALHA ')+n);if(v)pass++;else fail++}
+const p=await call('POST','/api/admin/paciente',{admin:true,body:{nome:'Paciente QA',whatsapp:'5581999990001',endereco:'Rua A',bairro:'Centro'}}),pid=p.json.id;
+const inv=await call('POST','/api/admin/convite',{admin:true,body:{paciente_id:pid}}),raw=inv.json.url.split('ativar=')[1];
+const act=await call('POST','/api/paciente/ativar',{body:{token:raw,senha:'SenhaSegura#2026'}}),cookie=act.cookie;
+ck('cadastro, convite e ativação',p.status===200&&inv.status===200&&act.status===200&&!!cookie);
+const profile=await call('POST','/api/paciente/perfil',{cookie,body:{nome:'Paciente Atualizado',endereco:'Rua Nova, 20',bairro:'Graças'}});
+const data=await call('GET','/api/paciente/dados',{cookie});ck('perfil atualizado e refletido no portal',profile.status===200&&data.json.paciente.nome==='Paciente Atualizado'&&data.json.paciente.endereco==='Rua Nova, 20');
+const date=new Date(Date.now()+3*86400000).toISOString().slice(0,10),booking=await call('POST','/api/paciente/agendar',{cookie,body:{servico:'Massagem relaxante + Ventosaterapia',data:date,turno:'Tarde',obs:'Preferência de horário'}});
+const lead=db.raw.prepare("SELECT id,status FROM leads WHERE paciente_id=? ORDER BY id DESC LIMIT 1").get(pid);
+const cancel=await call('POST','/api/paciente/solicitacao',{cookie,body:{id:lead.id}});ck('solicitação criada e cancelamento restrito ao próprio paciente',booking.status===200&&cancel.status===200&&db.raw.prepare('SELECT status FROM leads WHERE id=?').get(lead.id).status==='Cancelado');
+const passChange=await call('POST','/api/paciente/senha',{cookie,body:{atual:'SenhaSegura#2026',nova:'NovaSenhaSegura#2026'}});
+const oldLogin=await call('POST','/api/paciente/login',{body:{whatsapp:'81999990001',senha:'SenhaSegura#2026'}}),newLogin=await call('POST','/api/paciente/login',{body:{whatsapp:'81999990001',senha:'NovaSenhaSegura#2026'}});
+ck('alteração de senha invalida a antiga e aceita a nova',passChange.status===200&&oldLogin.status===401&&newLogin.status===200);
+const pk=await call('POST','/api/admin/pacote',{admin:true,body:{paciente_id:pid,nome:'Pacote QA',total:5,valor:300}}),pack=db.raw.prepare('SELECT id FROM pacotes WHERE paciente_id=? ORDER BY id DESC LIMIT 1').get(pid),packLedger=db.raw.prepare('SELECT id FROM lancamentos WHERE pacote_id=? AND tipo=\'pacote\'').get(pack.id);await call('POST','/api/admin/lancamento',{admin:true,body:{id:packLedger.id,status:'pago',forma_pagamento:'Pix'}});
+const addSession=await call('POST','/api/admin/sessao',{admin:true,body:{paciente_id:pid,pacote_id:pack.id,data:date,servico:'Massagem',valor:0,pago:0}});await call('POST','/api/admin/sessao',{admin:true,body:{paciente_id:pid,pacote_id:pack.id,data:date,servico:'Massagem',valor:0,pago:0}});
+const off=await call('POST','/api/admin/pacote',{admin:true,body:{id:pack.id,ativo:0}}),on=await call('POST','/api/admin/pacote',{admin:true,body:{id:pack.id,ativo:1}}),edit=await call('POST','/api/admin/pacote',{admin:true,body:{id:pack.id,editar:1,nome:'Pacote editado',total:6,valor:360}}),badEdit=await call('POST','/api/admin/pacote',{admin:true,body:{id:pack.id,editar:1,nome:'Pacote inválido',total:1,valor:1}});
+ck('pacote pode ser desativado, reativado e editado sem reduzir sessões utilizadas',pk.status===200&&addSession.status===200&&off.status===200&&off.json.ativo===0&&on.status===200&&on.json.ativo===1&&edit.status===200&&badEdit.status===409&&db.raw.prepare('SELECT nome,total,valor FROM pacotes WHERE id=?').get(pack.id).nome==='Pacote editado');
+const patient2=await call('POST','/api/admin/paciente',{admin:true,body:{nome:'Outro Paciente',whatsapp:'5581999990002'}}),inv2=await call('POST','/api/admin/convite',{admin:true,body:{paciente_id:patient2.json.id}}),act2=await call('POST','/api/paciente/ativar',{body:{token:inv2.json.url.split('ativar=')[1],senha:'OutraSenhaSegura#2026'}});
+const ownCheck=await call('POST','/api/paciente/solicitacao',{cookie:act2.cookie,body:{id:lead.id}});ck('paciente não consegue cancelar solicitação de outra conta',ownCheck.status===404);
+console.log(`\n${pass} passaram; ${fail} falharam.`);if(fail)process.exit(1);
