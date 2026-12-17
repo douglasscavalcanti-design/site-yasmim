@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "28.5"
+versao: "28.5.1"
 data: 17/12/2026
 ---
 
@@ -34,7 +34,8 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 28.2 | 17/12/2026 | Botão “Confirmar e enviar acesso” na solicitação. |
 | 28.3 | 17/12/2026 | Comprovante: foto e print grandes do celular passam a ser aceitos (reduzidos antes do envio). |
 | 28.4 | 17/12/2026 | Painel mais simples: Solicitações por etapa, Início organizado, menu compacto no celular e ações perigosas com confirmação. |
-| 28.5 | 17/12/2026 | Lembretes automáticos (paciente e Yasmim), Novo lançamento com os serviços e pacotes do site, e telas interligadas. **Versão documentada.** |
+| 28.5 | 17/12/2026 | Lembretes automáticos (paciente e Yasmim), Novo lançamento com os serviços e pacotes do site, e telas interligadas. |
+| 28.5.1 | 17/12/2026 | Deslocamento sempre “a combinar”: campo vazio e editável, sem valor sugerido. **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -247,7 +248,7 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Campo | Registro |
 |---|---|
 | Data | 17/12/2026 |
-| Objetivo | Atender o teste real da proprietária: lembrete automático do atendimento (para o paciente e para a Yasmim), Novo lançamento com os serviços e pacotes do site já com o valor, e informações mais interligadas. **Versão documentada.** |
+| Objetivo | Atender o teste real da proprietária: lembrete automático do atendimento (para o paciente e para a Yasmim), Novo lançamento com os serviços e pacotes do site já com o valor, e informações mais interligadas. |
 | Adicionado | Lembrete automático ao paciente cerca de 1 dia antes de cada atendimento confirmado (aviso na Área do Paciente + notificação no celular), com tarefa agendada no GitHub a cada 2 horas.<br>Botão “Salvar na agenda do celular” e link do Google Agenda no atendimento confirmado da Área do Paciente.<br>Agenda no celular da Yasmim: link secreto que coloca os atendimentos confirmados na agenda do iPhone ou do Google, com avisos 1 dia e 2 horas antes.<br>Início → Próximos atendimentos com situação do lembrete e os botões Lembrar pelo WhatsApp, Ver pedido e Ficha.<br>Solicitação: botão Ficha do paciente; no ⋯, Lembrar pelo WhatsApp, Pôr na minha agenda (Google) e Nova cobrança para este paciente.<br>Ficha → Resumo: bloco “Pedidos e atendimentos pelo site” e pedido aguardando confirmação em “Precisa de atenção”.<br>Detalhes do lançamento: Abrir ficha do paciente e Ver pedido de origem. |
 | Alterado | Novo lançamento: escolha entre os 3 serviços do site (valor preenchido), Pacote de sessões (quantidade × preço, cria o pacote na ficha), Deslocamento e Outro valor; descrição e valor editáveis.<br>Depois de Confirmar e enviar acesso, o painel muda para a aba Confirmados e destaca o pedido.<br>No Financeiro, o nome do paciente abre a ficha.<br>Ficha → Ações rápidas: “Novo lançamento (cobrar)”. |
 | Removido (com autorização) | Nada. |
@@ -259,6 +260,24 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Catálogo atualizado? | Sim. |
 | Testes realizados | Todos os testes da pasta testes/ e o novo teste no navegador e2e-v285 (33 verificações: lembrete no prazo e sem repetir, agenda com link secreto, Novo lançamento com serviços, pacote e deslocamento, navegação entre Início, Solicitações, ficha e Financeiro, botão de agenda na Área do Paciente). |
 | Pendências de validação | No ar: ligar a Agenda no celular no aparelho da Yasmim; conferir no dia seguinte a um atendimento de teste que o lembrete chegou ao paciente; ver a tarefa “Lembretes de atendimento” rodando em GitHub → Actions. |
+
+## Versão 28.5.1
+
+| Campo | Registro |
+|---|---|
+| Data | 17/12/2026 |
+| Objetivo | Deixar claro que o deslocamento é a combinar, como pediu a proprietária: o campo precisa ser editável e não vir preenchido. **Versão documentada.** |
+| Adicionado | Explicação no campo Deslocamento da janela Confirmar pedido e do Editar pedido. |
+| Alterado | Campos de deslocamento (Confirmar pedido, Editar pedido e Novo lançamento → Deslocamento) mostram “A combinar” no lugar de “0,00”, que parecia um valor já preenchido. A opção Deslocamento do Novo lançamento diz “valor a combinar”. |
+| Removido (com autorização) | Nada. |
+| Correções | Nenhuma de funcionamento: o campo já vinha vazio e editável; o “0,00” em cinza confundia. |
+| Mudanças de experiência | Ao confirmar, a Yasmim digita o valor combinado do deslocamento (ou deixa em branco). |
+| Mudanças nas instruções | Manual: 5 (Agendar) e 7.3 (Novo lançamento). Catálogo: E6. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Sim. |
+| Catálogo atualizado? | Sim. |
+| Testes realizados | Todos os testes; e2e-v285 com 34 verificações (nova: deslocamento vem vazio, editável e marcado “A combinar”). |
+| Pendências de validação | As mesmas da 28.5. |
 
 # Modelo para registrar novas versões
 

@@ -104,7 +104,7 @@ ck('pacote criado na ficha com cobrança de R$ 320 pendente',pk&&pk.total===4&&p
 // lançamento avulso de deslocamento
 await adm.click('[data-t=f]');await adm.getByRole('button',{name:'+ Novo lançamento'}).click();mdl=adm.locator('.mdl-box');await mdl.waitFor();
 await mdl.locator('select').first().selectOption(String(P.id));await mdl.getByRole('button',{name:/Deslocamento/}).click();
-ck('Deslocamento pede o valor (sem preço fixo)',(await mdl.locator('input[type=number]').last().inputValue())==='');
+ck('Deslocamento pede o valor (a combinar, sem preço fixo)',(await mdl.locator('input[type=number]').last().inputValue())===''&&(await mdl.locator('input[type=number]').last().getAttribute('placeholder'))==='A combinar');
 await mdl.locator('input[type=number]').last().fill('12,5'.replace(',','.'));await mdl.getByRole('button',{name:'Salvar lançamento'}).click();await adm.waitForSelector('.mdl-box',{state:'detached'});
 const dl=db.raw.prepare("SELECT * FROM lancamentos WHERE paciente_id=? AND descricao='Deslocamento' AND origem='administracao'").get(P.id);
 ck('deslocamento lançado como cobrança pendente de R$ 12,50',dl&&dl.valor===12.5&&dl.status==='pendente'&&dl.servico==='Deslocamento');
@@ -119,6 +119,7 @@ db.raw.prepare('INSERT OR IGNORE INTO horarios(dia,hora,criado) VALUES(?,?,?)').
 await api('/api/lead',{nome:'Pessoa Nova Teste',whatsapp:'81999995552',endereco:'Rua B, 1',bairro:'Boa Vista',servico:'Massagem relaxante + Ventosaterapia',turno:'Tarde',consent:true,cf:'tok',horario:D5+'T15:00'});
 await adm.reload();await adm.waitForSelector('#app:not([hidden])');await adm.click('[data-t=s]');await adm.waitForSelector('.l.sol');
 const cn=adm.locator('.l.sol',{hasText:'Pessoa Nova Teste'});await cn.getByRole('button',{name:'Confirmar e enviar acesso'}).click();mdl=adm.locator('.mdl-box');await mdl.waitFor();
+const dli=mdl.locator('input[type=number]');ck('deslocamento vem vazio, editável e marcado "A combinar"',(await dli.inputValue())===''&&(await dli.getAttribute('placeholder'))==='A combinar'&&await dli.isEditable());
 const [pop]=await Promise.all([c2.waitForEvent('page'),mdl.getByRole('button',{name:'Confirmar e abrir o WhatsApp'}).click()]);await pop.close();
 await adm.waitForTimeout(800);
 ck('depois de confirmar, o painel mostra a aba Confirmados',/true/.test(await adm.getByRole('tab',{name:/Confirmados/}).getAttribute('aria-selected'))&&(await adm.locator('.l.sol',{hasText:'Pessoa Nova Teste'}).count())===1);

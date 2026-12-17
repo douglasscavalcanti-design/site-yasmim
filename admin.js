@@ -77,10 +77,10 @@ function confirmarModal(l){
  var jaConf=l.status==="Agendado",pid0=pacDoLead(l),acesso0=temAcesso(pid0),ag0=quandoIso(l);
  U.modal(jaConf?"Enviar acesso à Área do Paciente":"Confirmar pedido",function(bd,close){
   bd.appendChild(h("p",{class:"ask"},[h("b",0,l.nome),h("br"),l.servico+(jaConf&&quandoTx(l)?" · "+quandoTx(l):"")]));
-  var ag=h("input",{type:"datetime-local",value:ag0}),dl=h("input",{type:"number",min:"0",max:"500",step:"0.01",inputmode:"decimal",placeholder:"0,00",value:Number(l.deslocamento)>0?l.deslocamento:""}),nt=h("input",{value:l.notas||"",placeholder:"Só você vê",maxlength:"500"});
+  var ag=h("input",{type:"datetime-local",value:ag0}),dl=h("input",{type:"number",min:"0",max:"500",step:"0.01",inputmode:"decimal",placeholder:"A combinar",value:Number(l.deslocamento)>0?l.deslocamento:""}),nt=h("input",{value:l.notas||"",placeholder:"Só você vê",maxlength:"500"});
   if(!jaConf){
    bd.appendChild(U.fld("Data e hora do atendimento",ag,l.hdia?"É o horário que o paciente escolheu. Mude só se vocês combinaram outro.":"O pedido veio sem horário: preencha a data e a hora combinadas."));
-   bd.appendChild(U.fld("Deslocamento (R$)",dl,"Deixe em branco se não houver."));
+   bd.appendChild(U.fld("Deslocamento (R$)",dl,"Valor a combinar com o paciente: digite o que foi combinado. Pode mudar depois em Editar pedido. Em branco = sem deslocamento."));
    bd.appendChild(U.fld("Anotações (só você vê)",nt));
   }
   var passos=[];
@@ -223,7 +223,7 @@ function maisBtn(itens){return window.__ui&&__ui.moreBtn?__ui.moreBtn(itens):h("
 function campo(t,i,dica){return h("label",{class:"fld"},[h("span",{class:"fl"},t),i].concat(dica?[h("small",{class:"fh"},dica)]:[]))}
 function editarLead(l){
  var d=h("details",{class:"sol-ed"}),st=h("select",0,ST.map(function(x){return h("option",{value:x},lb(x))}));st.value=l.status;
- var ag0=quandoIso(l),ag=h("input",{type:"datetime-local",value:ag0}),dl=h("input",{type:"number",min:"0",max:"500",step:"0.01",inputmode:"decimal",placeholder:"0,00",value:Number(l.deslocamento)>0?l.deslocamento:"","aria-label":"Deslocamento em reais"}),nt=h("input",{placeholder:"Só você vê",value:l.notas||"",maxlength:"500"});
+ var ag0=quandoIso(l),ag=h("input",{type:"datetime-local",value:ag0}),dl=h("input",{type:"number",min:"0",max:"500",step:"0.01",inputmode:"decimal",placeholder:"A combinar",value:Number(l.deslocamento)>0?l.deslocamento:"","aria-label":"Deslocamento em reais"}),nt=h("input",{placeholder:"Só você vê",value:l.notas||"",maxlength:"500"});
  var sv=h("button",{class:"s",type:"button"},"Salvar alterações");
  sv.onclick=function(){var novo=st.value,dados={status:novo,agendado:ag.value,notas:nt.value,deslocamento:dl.value};
   /* pedido com horário da agenda: mudar a data remarca o horário reservado (só se estiver aberto em Meus horários e livre) */
@@ -231,7 +231,7 @@ function editarLead(l){
   var go=function(){salvaLead(l,dados,sv,"Solicitação atualizada.")};
   if(novo!==l.status&&AVISO[novo])pergunta(AVISO[novo][0],AVISO[novo][1](l),AVISO[novo][2],AVISO[novo][3],go);else go()};
  d.appendChild(h("summary",0,"Editar pedido (situação, data, deslocamento, anotações)"));
- d.appendChild(h("div",{class:"sol-form"},[campo("Situação",st),campo("Data e hora do atendimento",ag,l.hdia?"Mudar a data remarca o horário na agenda.":""),campo("Deslocamento (R$)",dl),campo("Anotações (só você vê)",nt)]));
+ d.appendChild(h("div",{class:"sol-form"},[campo("Situação",st),campo("Data e hora do atendimento",ag,l.hdia?"Mudar a data remarca o horário na agenda.":""),campo("Deslocamento (R$)",dl,"Valor combinado. Se mudar, a cobrança pendente do deslocamento muda junto."),campo("Anotações (só você vê)",nt)]));
  d.appendChild(h("div",{class:"a"},[sv,h("small",0,"Nada muda até você clicar em Salvar alterações.")]));
  if(l.aceite)d.appendChild(h("small",{class:"sol-ac"},"Aceitou a política de privacidade em "+dt(l.aceite)+"."));
  return d}

@@ -1,7 +1,7 @@
 ---
 titulo: Catálogo de Funcionalidades e Regras de Negócio
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "28.5"
+versao: "28.5.1"
 data: 17/12/2026
 ---
 
@@ -531,7 +531,7 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Item | Descrição |
 |---|---|
 | Objetivo | Lançar e corrigir. |
-| Como funciona | Novo lançamento com “O que você está cobrando?”: os 3 serviços do site (descrição e valor preenchidos: R$ 50, R$ 80, R$ 100), Pacote de sessões (quantidade × preço do serviço, cria o pacote na ficha), Deslocamento e Outro valor; descrição e valor editáveis. Abre também pela ficha (Novo lançamento (cobrar)) e pelo ⋯ da solicitação (Nova cobrança para este paciente, já com o serviço do pedido). ⋯ do lançamento com detalhes, anexar, abrir ficha, marcar pendente, cancelar, apagar; nome do paciente no Financeiro abre a ficha; detalhes do lançamento com Abrir ficha e Ver pedido de origem. |
+| Como funciona | Novo lançamento com “O que você está cobrando?”: os 3 serviços do site (descrição e valor preenchidos: R$ 50, R$ 80, R$ 100), Pacote de sessões (quantidade × preço do serviço, cria o pacote na ficha), Deslocamento (a combinar: valor vazio, digitado pela Yasmim) e Outro valor; descrição e valor editáveis. Abre também pela ficha (Novo lançamento (cobrar)) e pelo ⋯ da solicitação (Nova cobrança para este paciente, já com o serviço do pedido). ⋯ do lançamento com detalhes, anexar, abrir ficha, marcar pendente, cancelar, apagar; nome do paciente no Financeiro abre a ficha; detalhes do lançamento com Abrir ficha e Ver pedido de origem. |
 | Quem utiliza | Yasmim |
 | Dependências | — |
 | Regras de negócio | Não apaga lançamento automático “no pacote” nem de pacote ativo; confirmação extra para pago. |

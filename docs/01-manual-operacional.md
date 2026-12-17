@@ -1,7 +1,7 @@
 ---
 titulo: Manual de Uso e Administração da Plataforma
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "28.5"
+versao: "28.5.1"
 data: 17/12/2026
 ---
 
@@ -431,7 +431,7 @@ Paciente é quem tem ficha cadastrada. Quem apenas enviou uma solicitação aind
 **Como utilizar?**
 
 1. Na solicitação, clique em **WhatsApp** para combinar (a mensagem já vem preenchida).
-2. Clique em **Confirmar e enviar acesso**. Abre uma janela com a **data e hora** (já preenchida quando o paciente escolheu um horário), o **Deslocamento (R$)** e as **Anotações** (ex.: “portão azul”).
+2. Clique em **Confirmar e enviar acesso**. Abre uma janela com a **data e hora** (já preenchida quando o paciente escolheu um horário), o **Deslocamento (R$)** e as **Anotações** (ex.: “portão azul”). O deslocamento é **a combinar**: o campo vem vazio (marcado “A combinar”) e você digita o valor que combinou com o paciente. Em branco = sem deslocamento. Pode mudar depois em **Editar pedido**; a cobrança pendente do deslocamento muda junto.
 3. Confira o quadro **O que vai acontecer** e clique em **Confirmar e abrir o WhatsApp**.
 
 **O que acontece depois?** O painel muda sozinho para a aba **Confirmados** e destaca o pedido. O atendimento aparece no **Início**, em **O que fazer hoje** quando for hoje ou amanhã, e em **Próximos atendimentos**. Para o paciente cadastrado, aparece na Área do Paciente.
@@ -629,7 +629,7 @@ Na **Área do Paciente**, o paciente pode pedir novos horários (capítulo 8). E
 
 1. Clique em **Confirmar e enviar acesso**. Abre a janela **Confirmar pedido**.
 2. Confira a **data e hora**: vem preenchida quando o paciente escolheu um horário; se o pedido veio só com turno, preencha.
-3. Se houver, preencha o **Deslocamento (R$)** e as **Anotações**.
+3. Digite o **Deslocamento (R$)** combinado com o paciente (o campo vem vazio, marcado “A combinar”; em branco = sem deslocamento) e as **Anotações**.
 4. Leia o quadro **O que vai acontecer** e clique em **Confirmar e abrir o WhatsApp**.
 5. O WhatsApp abre com a mensagem pronta. Confira e envie.
 
@@ -727,7 +727,7 @@ Na **Área do Paciente**, o paciente pode pedir novos horários (capítulo 8). E
 2. Em **O que você está cobrando?**, toque numa opção:
    - **Relaxamento Terapêutico (R$ 50)**, **Alívio e Recuperação (R$ 80)** ou **Recuperação Integrada (R$ 100)**: uma sessão; descrição e valor do site já preenchidos.
    - **Pacote de sessões**: informe a **Quantidade de sessões** e o **Serviço do pacote**. O valor é calculado (ex.: 4 × R$ 80 = R$ 320). Se der desconto, é só mudar o valor.
-   - **Deslocamento**: informe o valor combinado.
+   - **Deslocamento**: é a combinar, então o valor vem vazio; digite o que combinou com o paciente.
    - **Outro valor**: cobrança avulsa; escreva a descrição e o valor.
 3. Confira a **Descrição** (é o que o paciente vê) e o **Valor**. Pode mudar os dois.
 4. Se já recebeu, marque **Já foi pago** e a forma de pagamento.
