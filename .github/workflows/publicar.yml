@@ -1,0 +1,83 @@
+# Publica o site no Cloudflare Pages (projeto "yasmim-araujo").
+#
+# Como funciona:
+#   1. Toda alteração salva na branch "main" dispara este robô.
+#   2. Ele roda os testes da pasta testes/. Se algum falhar, NADA é publicado.
+#   3. Se os testes passarem, envia os arquivos para o Cloudflare (produção).
+#
+# Também dá para rodar à mão: aba "Actions" > "Publicar no Cloudflare" > "Run workflow".
+# As variáveis secretas e o banco D1 continuam configurados no painel do Cloudflare;
+# este robô não mexe neles.
+
+name: Publicar no Cloudflare
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Nunca duas publicações ao mesmo tempo.
+concurrency:
+  group: publicar-producao
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_ACCOUNT_ID: 3853a420d4e363862664d5cc81c985dd
+      PROJETO: yasmim-araujo
+    steps:
+      - name: Baixar os arquivos do repositório
+        uses: actions/checkout@v4
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Rodar os testes (se falhar, não publica)
+        run: |
+          set -e
+          for f in testes/*.mjs; do
+            case "$f" in
+              *e2e-local.mjs|*d1shim.mjs) continue ;;  # e2e precisa de navegador; d1shim é auxiliar
+            esac
+            echo "::group::$f"
+            node "$f"
+            echo "::endgroup::"
+          done
+
+      - name: Montar a pasta que vai para o Cloudflare
+        run: |
+          mkdir -p dist
+          rsync -a --exclude='.git' --exclude='.github' --exclude='.gitignore' --exclude='dist' ./ dist/
+          ls dist
+
+      - name: Conferir se a chave do Cloudflare foi cadastrada
+        id: chave
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::warning::Chave CLOUDFLARE_API_TOKEN ainda não cadastrada no GitHub. Testes OK, mas nada foi publicado."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publicar no Cloudflare Pages
+        if: steps.chave.outputs.ok == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ env.CLOUDFLARE_ACCOUNT_ID }}
+          command: >-
+            pages deploy dist
+            --project-name=${{ env.PROJETO }}
+            --branch=main
+            --commit-hash=${{ github.sha }}
+            --commit-dirty=true
