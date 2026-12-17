@@ -49,15 +49,16 @@ ck('o servidor já não oferece o horário reservado ao segundo paciente (ou viz
 await p2.close();
 // ---- painel
 const pa=await c.newPage();pa.on('pageerror',e=>errs.push('admin: '+e));await pa.goto(B+'/admin');await pa.waitForSelector('#app:not([hidden])',{timeout:8000});
-await pa.click('[data-t=s]');await pa.waitForSelector('.l .hzl');ck('painel: solicitação mostra a etapa "solicitado · aguardando sua confirmação"',/Etapa: solicitado · aguardando sua confirmação/.test(await pa.locator('.l').first().innerText()));ck('Solicitações mostra "Horário escolhido" e o estado "Aguardando confirmação"',(await pa.locator('.l .hzl',{hasText:'Horário escolhido'}).first().textContent()).includes('14:00')&&(await pa.locator('.l select').first().inputValue())==='Novo'&&(await pa.locator('.l select option:checked').first().textContent())==='Aguardando confirmação');
+await pa.click('[data-t=s]');await pa.waitForSelector('.l .hzl');ck('painel: solicitação mostra a situação "falta confirmar o pedido"',/Situação: falta confirmar o pedido/.test(await pa.locator('.l').first().innerText()));ck('Solicitações (aba Precisam de resposta) mostra o horário escolhido e a etiqueta "Aguardando confirmação"',(await pa.locator('.l .sol-q').first().textContent()).includes('14:00')&&(await pa.locator('.l .sol-t .chip').first().textContent())==='Aguardando confirmação'&&(await pa.locator('.l select').first().inputValue())==='Novo');
 await pa.screenshot({path:OUT+'/03-painel-solicitacoes-desktop.png'});await pa.setViewportSize({width:1280,height:640});await pa.screenshot({path:OUT+'/doc-painel-solicitacao.png'});await pa.setViewportSize({width:1280,height:900});
-await pa.locator('.l input[type=number]').first().fill('12.5');await pa.locator('.l select').first().selectOption('Agendado');
-await pa.waitForTimeout(800);
+await pa.locator('.l .sol-ed summary').first().click();await pa.locator('.l input[type=number]').first().fill('12.5');await pa.locator('.l select').first().selectOption('Agendado');
+await pa.waitForTimeout(700);ck('mudar a situação na lista não salva sozinho',db.raw.prepare("SELECT status FROM leads ORDER BY id DESC LIMIT 1").get().status==='Novo');
+await pa.getByRole('button',{name:'Salvar alterações'}).first().click();await pa.waitForTimeout(900);
 const L=db.raw.prepare("SELECT status,agendado,deslocamento FROM leads ORDER BY id DESC LIMIT 1").get();ck('confirmar com deslocamento grava o horário, o valor e o estado',L.status==='Agendado'&&/T14:00$/.test(L.agendado)&&L.deslocamento===12.5,JSON.stringify(L));
 await pa.click('[data-t=h]');await pa.waitForSelector('.hz-g');if(!(await pa.locator('.hz-h.res').count())){await pa.click('.hz-nav button:last-child');await pa.waitForSelector('.hz-g')}ck('Meus horários mostra o horário confirmado em vinho',(await pa.locator('.hz-h.res').count())>=1);
 await pa.screenshot({path:OUT+'/04-painel-meus-horarios-desktop.png',fullPage:true});await pa.setViewportSize({width:1280,height:760});await pa.screenshot({path:OUT+'/doc-painel-horarios.png'});await pa.setViewportSize({width:1280,height:900});
 // abrir um horário novo e ver no site
-const alvo=pa.locator('.hz-h[aria-pressed=false]').first();const antes=await pa.locator('.hz-h.on').count();await alvo.click();await pa.waitForTimeout(600);
+const alvo=pa.locator('.hz-h[aria-pressed=false]:not([disabled])').first();const antes=await pa.locator('.hz-h.on').count();await alvo.click();await pa.waitForTimeout(600);
 ck('tocar num horário fechado abre o horário',(await pa.locator('.hz-h.on').count())===antes+1);
 await c.close();
 // ---- Área do Paciente (sessão injetada pelo servidor de teste)
@@ -99,7 +100,7 @@ const fi=pp.locator('#page-finance input[type=file]').first();await fi.setInputF
 await pp.waitForFunction(()=>/Em conferência/.test(document.getElementById('page-finance').innerText),null,{timeout:8000}).catch(()=>{});
 ck('portal: comprovante anexado fica "Em conferência"',/Em conferência/.test(await pp.locator('#page-finance').innerText()));
 await pp.screenshot({path:OUT+'/10-paciente-financeiro-comprovante.png',fullPage:true});
-const pa2=await c.newPage();await pa2.goto(B+'/admin');await pa2.waitForSelector('#app:not([hidden])');await pa2.click('[data-t=s]');await pa2.waitForSelector('.l');
+const pa2=await c.newPage();await pa2.goto(B+'/admin');await pa2.waitForSelector('#app:not([hidden])');await pa2.click('[data-t=s]');await pa2.getByRole('tab',{name:/Confirmados/}).click();await pa2.waitForSelector('.l.sol');
 const cv=pa2.getByRole('button',{name:'Conferir comprovante'});ck('painel: a solicitação mostra o pagamento e o botão "Conferir comprovante"',(await cv.count())>=1);
 await pa2.screenshot({path:OUT+'/11-painel-solicitacao-pagamento.png'});
 await cv.first().click();await pa2.waitForTimeout(500);await pa2.screenshot({path:OUT+'/12-painel-conferir-comprovante.png'});

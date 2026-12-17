@@ -1,7 +1,7 @@
 ---
 titulo: Catálogo de Funcionalidades e Regras de Negócio
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "28.3"
+versao: "28.4"
 data: 17/12/2026
 ---
 
@@ -202,10 +202,10 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Item | Descrição |
 |---|---|
 | Objetivo | Gerir pedidos. |
-| Como funciona | Busca por nome/WhatsApp, filtros de serviço, bairro e status; mostra dados completos e aceite da política. |
+| Como funciona | Abas por etapa: Precisam de resposta (Aguardando confirmação e Em contato), Confirmados, Encerrados (Concluído, Cancelado, Não compareceu) e Todos, com contagem. Busca por nome/WhatsApp e filtros de serviço e bairro. Cartão com etiqueta colorida da situação, horário, linha “Situação” com o próximo passo, um botão principal por etapa e o menu ⋯ para as ações menos usadas. |
 | Quem utiliza | Yasmim |
 | Dependências | D1. |
-| Regras de negócio | Ordem do mais recente ao mais antigo. |
+| Regras de negócio | Precisam de resposta: do mais antigo ao mais novo. Confirmados: pela data do atendimento. Encerrados e Todos: do mais recente ao mais antigo. A aba aberta continua a mesma depois de salvar. |
 | Resultado esperado | Visão de todos os pedidos. |
 | Limitações | Sem paginação avançada. |
 | Status | **Implementada e funcional** |
@@ -215,10 +215,10 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Item | Descrição |
 |---|---|
 | Objetivo | Acompanhar cada pedido. |
-| Como funciona | Status: Novo, Em contato, Agendado, Concluído, Cancelado; campo de data/hora e Anotações; botão Salvar. |
+| Como funciona | “Editar pedido”, no fim do cartão: Situação, Data e hora do atendimento, Deslocamento (R$) e Anotações, com o botão Salvar alterações. Atalhos no cartão e no menu ⋯: Concluir atendimento, Marcar como “Em contato”, Registrar que não compareceu, Cancelar. |
 | Quem utiliza | Yasmim |
 | Dependências | — |
-| Regras de negócio | Só grava ao clicar em Salvar. |
+| Regras de negócio | Só grava ao clicar em Salvar alterações (mudar a lista de situação não grava nada). Cancelar, Não compareceu e Concluir pedem confirmação, explicando o efeito em cobranças, agenda e avisos. Em pedido com horário da agenda, mudar a data remarca o horário (só para horário aberto e livre). |
 | Resultado esperado | Status atualizado (e refletido na Área do Paciente). |
 | Limitações | — |
 | Status | **Implementada e funcional** |
@@ -228,12 +228,12 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Item | Descrição |
 |---|---|
 | Objetivo | Registrar horário combinado. |
-| Como funciona | Preencher data/hora e marcar Agendado; aparece em Hoje e Próximos atendimentos. |
+| Como funciona | Pelo botão Confirmar e enviar acesso (janela com data/hora, deslocamento e anotações) ou por Editar pedido; aparece em O que fazer hoje e Próximos atendimentos. |
 | Quem utiliza | Yasmim |
 | Dependências | — |
 | Regras de negócio | Agendado significa confirmado por ela; Novo não. |
 | Resultado esperado | Horário anotado. |
-| Limitações | **Sem agenda automática e sem detecção de conflito de horários.** |
+| Limitações | Pedidos que vieram só com turno não têm conferência de conflito; os que vieram com horário da agenda têm (ver C9 e C10). |
 | Status | **Parcialmente implementada** |
 
 ### C4 WhatsApp com mensagem pronta
@@ -267,10 +267,10 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Item | Descrição |
 |---|---|
 | Objetivo | Criar ficha rapidamente. |
-| Como funciona | Botão aparece se a pessoa ainda não é paciente. |
+| Como funciona | No menu ⋯ da solicitação (“Só cadastrar o paciente (sem confirmar)” nos pedidos em aberto; “Cadastrar paciente” nos encerrados), só quando o número ainda não tem ficha. Confirmar e enviar acesso também cria a ficha. |
 | Quem utiliza | Yasmim |
 | Dependências | — |
-| Regras de negócio | Vínculo por WhatsApp, com ou sem o 55. O botão só aparece se o número ainda não tem ficha. Nunca cria ficha duplicada: se o número já existe, devolve a ficha existente. Ao cadastrar, liga os pedidos desse número e gera as cobranças dos já confirmados. |
+| Regras de negócio | Vínculo por WhatsApp, com ou sem o 55. A opção só aparece se o número ainda não tem ficha. Nunca cria ficha duplicada: se o número já existe, devolve a ficha existente. Ao cadastrar, liga os pedidos desse número e gera as cobranças dos já confirmados. |
 | Resultado esperado | Ficha criada (ou a existente aberta). |
 | Limitações | — |
 | Status | **Implementada e funcional** |
@@ -280,7 +280,7 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Item | Descrição |
 |---|---|
 | Objetivo | Backup/planilha e limpeza. |
-| Como funciona | Exportar CSV (com confirmação de dados pessoais) e Apagar. |
+| Como funciona | “Exportar planilha (CSV)” no alto da tela (com confirmação de dados pessoais) e “Apagar pedido” no menu ⋯ (com confirmação). |
 | Quem utiliza | Yasmim |
 | Dependências | — |
 | Regras de negócio | Apagar não tem desfazer. |
@@ -296,7 +296,7 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Como funciona | Menu “Meus horários”: grade semanal de horários de 30 em 30 min (07:00 a 20:00); toque abre ou fecha; “Repetir semana passada”; “Fechar a semana”; Ajustes da agenda. |
 | Quem utiliza | Yasmim |
 | Dependências | Banco D1 (tabela horarios); rota /api/admin/horarios. |
-| Regras de negócio | Tudo começa fechado. Cada atendimento dura 60 min. Fechar horário reservado não cancela o atendimento (o painel avisa). Fuso America/Recife. |
+| Regras de negócio | Tudo começa fechado. Cada atendimento dura 60 min. Fechar horário reservado não cancela o atendimento (o painel avisa). Horários que já passaram ficam apagados e travados. No celular, um dia por vez, escolhido nos botões dos dias. “Últimas mudanças” usa os nomes do painel (Aguardando confirmação, Confirmado) e valores com vírgula. Fuso America/Recife. |
 | Resultado esperado | O site mostra só o que foi aberto. |
 | Limitações | Não há rascunho/publicação: o que se abre vale na hora. Não há bloqueio separado: fechar o horário já o retira do site. Testado em simulação. |
 | Status | **Implementada e funcional** |
@@ -335,7 +335,7 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Como funciona | Botão na solicitação: cria a ficha se faltar, confirma o pedido (gera as cobranças), gera o convite da Área do Paciente se ainda não há senha e abre o WhatsApp com a mensagem pronta (confirmação, data/hora, deslocamento, total e link). |
 | Quem utiliza | Yasmim |
 | Dependências | Itens C6, C11 e D6; WhatsApp. |
-| Regras de negócio | Pede confirmação antes. Exige data/hora quando o pedido veio só com turno. Não duplica ficha (WhatsApp com ou sem 55). Convite de 48 h e uso único; se o paciente já tem senha, manda o endereço da área. Aparece em Aguardando confirmação e Em contato; em Confirmado, só enquanto o paciente não tem senha. |
+| Regras de negócio | Abre a janela “Confirmar pedido”, que mostra o que vai acontecer e pede data/hora (já preenchida com o horário escolhido), deslocamento e anotações. Exige data/hora quando o pedido veio só com turno. Erros aparecem na própria janela. Não duplica ficha (WhatsApp com ou sem 55). Convite de 48 h e uso único; se o paciente já tem senha, manda o endereço da área. Aparece em Aguardando confirmação e Em contato; em Confirmado, só enquanto o paciente não tem senha. |
 | Resultado esperado | Pedido confirmado, cobranças na área do paciente e mensagem pronta no WhatsApp. |
 | Limitações | Não envia sozinho; quem envia é a Yasmim. O pedido do site continua sem entrar na Área do Paciente antes dessa confirmação. |
 | Status | **Implementada e funcional** |
@@ -546,7 +546,7 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Item | Descrição |
 |---|---|
 | Objetivo | Publicar depoimentos aprovados. |
-| Como funciona | Aprovar e publicar, Ocultar, Apagar. |
+| Como funciona | Aprovar e publicar, Ocultar do site; Apagar avaliação no menu ⋯, com confirmação. |
 | Quem utiliza | Yasmim |
 | Dependências | — |
 | Regras de negócio | Só aprovadas aparecem no site. |
@@ -559,7 +559,7 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Item | Descrição |
 |---|---|
 | Objetivo | Tratar contatos do site. |
-| Como funciona | WhatsApp/e-mail, Marcar como lida, Apagar. |
+| Como funciona | WhatsApp/e-mail, Marcar como lida; Apagar mensagem no menu ⋯, com confirmação. Telefone exibido no formato (81) 99999-9999. Mensagens novas aparecem no selo do menu e em O que fazer hoje. |
 | Quem utiliza | Yasmim |
 | Dependências | — |
 | Regras de negócio | — |
@@ -606,17 +606,17 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Limitações | Muda se o domínio mudar. |
 | Status | **Implementada e funcional** |
 
-# G. Dashboard e estatísticas
+# G. Início e estatísticas
 
-### G1 Dashboard interativo
+### G1 Início (antes Dashboard)
 
 | Item | Descrição |
 |---|---|
 | Objetivo | Visão geral. |
-| Como funciona | Período 7/30/90 dias; Hoje · precisa da sua atenção; Receita por mês; Recebido por tipo; indicadores; gráficos com passar de mouse; solicitações recentes; funil; por serviço/turno/bairro/origem/dia; pacientes para retomar contato; próximos atendimentos. |
+| Como funciona | Em três partes. Hoje: O que fazer hoje (solicitações novas e as sem resposta há mais de 24 h, comprovantes, mensagens novas, atendimentos de hoje e amanhã, a receber), Próximos atendimentos, Sem resposta há mais de 24 horas, Pacientes para retomar contato. Atendimentos e financeiro: indicadores, Receita por mês, Recebido por tipo, Receitas e pendências com a média Recebido por atendimento, Solicitações recentes. Seu site e divulgação: indicadores do site, Desempenho diário, funil, avaliações, mensagens, por serviço/turno/bairro/origem/dia, leitura rápida e origem. Período 7/30/90 dias. |
 | Quem utiliza | Yasmim |
 | Dependências | D1. |
-| Regras de negócio | Visitas são anônimas. |
+| Regras de negócio | Visitas são anônimas. Valores sempre dos lançamentos reais (o “Financeiro estimado” por preços fixos saiu na 28.4). Recebido conta pela data em que o pagamento foi confirmado. Média = recebido no período ÷ atendimentos no período. |
 | Resultado esperado | Decisões com base em dados. |
 | Limitações | Poucos dados geram números instáveis. |
 | Status | **Implementada e funcional** |

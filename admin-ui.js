@@ -22,7 +22,14 @@ var ERR = {
   confirme_exclusao_de_pagamento: "Confirme a exclusão do pagamento.",
   quantidade_menor_que_sessoes_utilizadas: "A quantidade não pode ser menor que as sessões já usadas.",
   arquivo_ilegivel_peca_para_anexar_novamente: "O arquivo não pôde ser lido. Peça um novo comprovante ao paciente.",
-  arquivo_invalido_limite_900kb_pdf_ou_imagem: "Use PDF, JPG, PNG ou WebP de até 900 KB."
+  arquivo_invalido_limite_900kb_pdf_ou_imagem: "Use PDF, JPG, PNG ou WebP de até 900 KB.",
+  horario_indisponivel: "Esse horário não está aberto em Meus horários ou já está ocupado por outro pedido. Abra o horário em Meus horários ou escolha outro.",
+  horario: "Horário inválido. Use, por exemplo, 15:00 ou 15:30.",
+  data_invalida: "Data inválida. Confira o dia e a hora.",
+  deslocamento_invalido: "O deslocamento deve ficar entre R$ 0 e R$ 500.",
+  solicitacao_nao_encontrada: "Esta solicitação não existe mais. A lista foi atualizada.",
+  pacote_indisponivel_para_conclusao: "O pacote deste pedido está desativado. Reative o pacote antes de concluir.",
+  pacote_sem_sessoes_para_conclusao: "O pacote deste pedido não tem mais sessões disponíveis."
 };
 function msgErr(er) { var m = er && er.message; return ERR[m] || ("Não foi possível concluir" + (m && !/^Falha|Failed|NetworkError/.test(m) ? " (" + m + ")" : ". Verifique a conexão e tente de novo") + "."); }
 /* executa uma ação, avisa e recarrega os dados */
@@ -563,15 +570,16 @@ function tipoDonut() {
 /* ---------- avisos do dia ---------- */
 function goFin(chip) { UI.chip = chip; U.abrirAba("f"); finAll(); }
 function atencao() {
-  var itens = [], novos = (D.leads || []).filter(function (l) { return l.status === "Novo"; }).length, conf = U.lancs().filter(function (x) { return x.status === "comprovante_enviado"; }), pend = U.lancs().filter(function (x) { return x.status === "pendente"; });
-  if (novos) itens.push(["info", novos + (novos === 1 ? " solicitação nova" : " solicitações novas") + " para responder", "Abrir", function () { U.abrirAba("s"); }]);
+  var itens = [], nv = (D.leads || []).filter(function (l) { return l.status === "Novo"; }), novos = nv.length, velhos = nv.filter(function (l) { return Date.now() - l.criado > 864e5; }).length, conf = U.lancs().filter(function (x) { return x.status === "comprovante_enviado"; }), pend = U.lancs().filter(function (x) { return x.status === "pendente"; }), msgs = (D.mensagens || []).filter(function (m) { return !m.lida; }).length;
+  if (novos) itens.push([velhos ? "attn" : "info", novos + (novos === 1 ? " solicitação nova" : " solicitações novas") + " para responder" + (velhos ? " (" + velhos + " há mais de 24 horas)" : ""), "Abrir", function () { if (window.F) F.tab = "resp"; U.abrirAba("s"); if (window.lista) lista(); }]);
   if (conf.length) itens.push(["attn", conf.length + (conf.length === 1 ? " comprovante para conferir" : " comprovantes para conferir") + " (" + brl(U.sum(conf)) + ")", "Conferir", function () { goFin("comprovante_enviado"); }]);
   var hoje = dayKey(Date.now()), amanha = dayKey(Date.now() + 864e5);
   (D.leads || []).filter(function (l) { return l.status === "Agendado" && l.agendado && [hoje, amanha].indexOf(String(l.agendado).slice(0, 10)) > -1; }).sort(function (a, b) { return String(a.agendado).localeCompare(String(b.agendado)); }).slice(0, 4).forEach(function (l) {
     var d = new Date(l.agendado); itens.push(["ok", (String(l.agendado).slice(0, 10) === hoje ? "Hoje" : "Amanhã") + " às " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) + " — " + l.nome + (l.servico && !/informa/i.test(l.servico) ? " · " + l.servico : ""), "WhatsApp", function () { window.open(wl(l, "Olá, " + String(l.nome).split(" ")[0] + "! Passando para lembrar do nosso atendimento " + (String(l.agendado).slice(0, 10) === hoje ? "hoje" : "amanhã") + " às " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) + ". Até já!"), "_blank"); }]);
   });
+  if (msgs) itens.push(["info", msgs + (msgs === 1 ? " mensagem nova" : " mensagens novas") + " pelo site", "Abrir", function () { U.abrirAba("m"); }]);
   if (pend.length) itens.push(["wait", brl(U.sum(pend)) + " a receber em " + pend.length + (pend.length === 1 ? " lançamento" : " lançamentos"), "Ver", function () { goFin("pendente"); }]);
-  var c = el("div", "k atencao"); c.appendChild(el("h3", "", "Hoje · precisa da sua atenção"));
+  var c = el("div", "k atencao"); c.appendChild(el("h3", "", "O que fazer hoje"));
   if (!itens.length) c.appendChild(el("p", "okline", "✓ Tudo em dia. Nenhuma pendência no momento."));
   itens.forEach(function (i) { var r = el("div", "att " + i[0]); r.append(el("span", "", i[1]), U.btn(i[2], "t sm", i[3])); c.appendChild(r); });
   return c;
@@ -582,18 +590,17 @@ var painel0 = window.painel;
 window.painel = function () {
   painel0();
   try {
-    var p = $("p"), hd = p.querySelector(".hd"), anchor = hd ? hd.nextSibling : p.firstChild, row = el("div", "g2");
-    p.insertBefore(atencao(), anchor);
-    row.append(card("Receita por mês", "Últimos 12 meses · passe o mouse ou toque nas barras", monthsChart()), card("Recebido por tipo", "Pagamentos confirmados", tipoDonut()));
-    p.insertBefore(row, anchor);
-    var cs = p.querySelectorAll(".dashboard-chart"), repl = [visitsChart, revenueChart];
-    [].forEach.call(cs, function (node, i) { if (!repl[i]) return; var prev = node.previousElementSibling; if (prev && prev.classList.contains("chart-legend")) prev.remove(); node.replaceWith(repl[i]()); });
+    /* painel() marca os lugares: avisos do dia, receita por mês e os dois gráficos diários */
+    var p = $("p"), sa = p.querySelector("[data-slot=atencao]"), sm = p.querySelector("[data-slot=meses]");
+    if (sa) sa.replaceWith(atencao());
+    if (sm) { var row = el("div", "g2"); row.append(card("Receita por mês", "Últimos 12 meses · passe o mouse ou toque nas barras", monthsChart()), card("Recebido por tipo", "Pagamentos confirmados", tipoDonut())); sm.replaceWith(row); }
+    [["vis", visitsChart], ["rev", revenueChart]].forEach(function (x) { var n = p.querySelector("[data-chart=" + x[0] + "]"); if (n) n.replaceWith(x[1]()); });
   } catch (e) { if (window.console) console.error(e); }
 };
 
 /* ---------- selos no menu ---------- */
 window.badges = function () {
-  var map = { s: (D.leads || []).filter(function (l) { return l.status === "Novo"; }).length, f: U.lancs().filter(function (x) { return x.status === "comprovante_enviado"; }).length };
+  var map = { s: (D.leads || []).filter(function (l) { return l.status === "Novo"; }).length, f: U.lancs().filter(function (x) { return x.status === "comprovante_enviado"; }).length, m: (D.mensagens || []).filter(function (x) { return !x.lida; }).length };
   [].forEach.call(document.querySelectorAll(".tabs button"), function (b) { var o = b.querySelector(".bdg"); if (o) o.remove(); var n = map[b.dataset.t]; if (n) b.appendChild(el("span", "bdg", n)); });
 };
 })();

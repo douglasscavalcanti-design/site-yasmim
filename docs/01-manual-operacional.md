@@ -1,7 +1,7 @@
 ---
 titulo: Manual de Uso e Administração da Plataforma
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "28.3"
+versao: "28.4"
 data: 17/12/2026
 ---
 
@@ -63,9 +63,9 @@ O endereço completo hoje é **https://yasmim-araujo.pages.dev**. Quando houver 
 
 1. A pessoa acessa o site e envia o formulário **Solicite seu atendimento** (ou chama pelo WhatsApp).
 2. A solicitação aparece em **Solicitações** com o status **Novo** (e um número vermelho no menu).
-3. A Yasmim responde pelo botão **WhatsApp**, combina data e horário e muda o status para **Agendado**, preenchendo a data e a hora.
-4. Se a pessoa ainda não é paciente, usa **Cadastrar paciente**. A ficha do paciente guarda pacotes, atendimentos e pagamentos.
-5. Após o atendimento, registra-se o atendimento (**Registrar atendimento**) e o status passa para **Concluído**.
+3. A Yasmim responde pelo botão **WhatsApp** e, com tudo combinado, clica em **Confirmar e enviar acesso**: o pedido fica **Confirmado**, a ficha do paciente é criada se faltar e o WhatsApp abre com a mensagem pronta.
+4. A ficha do paciente guarda pacotes, atendimentos e pagamentos.
+5. Após o atendimento, a Yasmim clica em **Concluir atendimento** na solicitação: ela passa para **Concluído** e o atendimento entra no histórico do paciente.
 6. O pagamento é feito fora do sistema (Pix, dinheiro etc.). A Yasmim confere e marca como pago em **Financeiro**.
 7. Com o status Concluído, o botão **Pedir avaliação** envia ao paciente uma mensagem convidando a avaliar.
 
@@ -89,7 +89,7 @@ O endereço completo hoje é **https://yasmim-araujo.pages.dev**. Quando houver 
 4. Marque **Manter conectado por até 3 dias** apenas em aparelho seu e de uso pessoal.
 5. Clique em **Entrar**.
 
-**O que acontece depois?** O painel abre no **Dashboard**. Uma tela “Carregando” aparece rapidamente e, se houver falha de conexão, surge o botão **Tentar de novo**.
+**O que acontece depois?** O painel abre no **Início**. Uma tela “Carregando” aparece rapidamente e, se houver falha de conexão, surge o botão **Tentar de novo**.
 
 **Cuidados importantes**
 
@@ -143,11 +143,11 @@ O endereço completo hoje é **https://yasmim-araujo.pages.dev**. Quando houver 
 
 # 3. Conhecendo o painel
 
-O menu lateral é dividido em grupos. Os números vermelhos indicam pendências: em **Solicitações** (pedidos novos) e em **Financeiro** (comprovantes a conferir).
+O menu lateral é dividido em grupos. Os números vermelhos indicam pendências: em **Solicitações** (pedidos novos), em **Financeiro** (comprovantes a conferir) e em **Mensagens** (mensagens novas). No celular, o menu vira uma faixa no topo que rola para o lado.
 
 | Menu | Grupo | Para que serve | Capítulo |
 |---|---|---|---|
-| Dashboard | — | Visão geral do dia e das estatísticas. | 3 e 11 |
+| Início | — | O que fazer hoje, atendimentos, financeiro e estatísticas do site. | 3 e 11 |
 | Solicitações | Atendimento | Pedidos feitos pelo site ou pela Área do Paciente. | 5 e 6 |
 | Pacientes | Atendimento | Fichas, pacotes, histórico e acesso à Área do Paciente. | 4 |
 | Financeiro | Gestão | Cobranças, Pix, comprovantes e recebimentos. | 7 |
@@ -156,37 +156,35 @@ O menu lateral é dividido em grupos. Os números vermelhos indicam pendências:
 | Indicações e QR | Relacionamento | Benefício “Indique e ganhe”, códigos de indicação e QR codes. | 3.6 |
 | Ver site / Tema escuro / Sair | Rodapé do menu | Atalhos de uso do painel. | 2 |
 
-## 3.1 Dashboard
+## 3.1 Início
 
-### Dashboard
+### Início
 
-**O que é?** A tela inicial. Mostra o que precisa de atenção hoje e os números do período escolhido.
+**O que é?** A tela inicial (antes chamada Dashboard). Mostra primeiro o que precisa ser feito hoje, depois os atendimentos e o dinheiro, e por último os números do site.
 
-**Onde encontrar?** Menu **Dashboard**.
+**Onde encontrar?** Menu **Início**.
 
 **Como utilizar?**
 
-1. Escolha o período em **7 dias**, **30 dias** ou **90 dias** (canto superior direito).
-2. Leia primeiro o cartão **Hoje · precisa da sua atenção**: solicitação nova, comprovante para conferir, atendimento de hoje ou amanhã e valores a receber. Cada linha tem um botão (Abrir, Conferir, WhatsApp, Ver) que leva direto à tela certa.
-3. Passe o mouse (ou toque) nos gráficos **Receita por mês** e **Desempenho diário** para ver os valores.
+1. Leia primeiro o cartão **O que fazer hoje**: solicitações novas (e quantas estão há mais de 24 horas sem resposta), comprovantes para conferir, mensagens novas, atendimentos de hoje e de amanhã e valores a receber. Cada linha tem um botão (Abrir, Conferir, WhatsApp, Ver) que leva direto à tela certa.
+2. Logo abaixo ficam **Próximos atendimentos**, **Sem resposta há mais de 24 horas** e **Pacientes para retomar contato**.
+3. Escolha o período em **7 dias**, **30 dias** ou **90 dias** (canto superior direito) para os números de baixo.
+4. A parte **Atendimentos e financeiro** usa só os lançamentos reais do Financeiro: recebido, pendente, receita por mês, recebido por tipo e a média **Recebido por atendimento**.
+5. A parte **Seu site e divulgação** traz visitas, funil, avaliações, mensagens e a origem dos pedidos. Passe o mouse (ou toque) nos gráficos para ver os valores.
 
-**O que acontece depois?** Os números mudam conforme o período. O cartão “Hoje” sempre mostra a situação atual.
+**O que acontece depois?** Os números mudam conforme o período. O cartão **O que fazer hoje** sempre mostra a situação atual.
 
 **Cuidados importantes**
 
 - Visitantes são visitas anônimas ao site, **não são pacientes** nem pessoas identificadas.
-- O valor “Pendente no período” é o que foi lançado e ainda não marcado como pago.
+- **Pendente no período** é o que foi lançado no período e ainda não marcado como pago.
+- **Recebido por atendimento (média)** é o recebido no período dividido pelos atendimentos registrados no período. Pacotes pagos de uma vez podem deixar a média alta no começo.
 
 **Se apresentar problema:** se os gráficos ficarem vazios, confira o período e veja o capítulo 13.
 
-![Dashboard](img/a02_dashboard.png "maxW=620 maxH=700")
+![Início](img/a02_dashboard.png "maxW=620 maxH=700")
 
-*Figura – Dashboard. Dados de exemplo (pessoas fictícias); a tela é real.*
-
-| Nº | O que é |
-|---|---|
-| 1 | Período de análise: 7, 30 ou 90 dias |
-| 2 | Período selecionado |
+*Figura – Início. Dados de exemplo (pessoas fictícias); a tela é real.*
 
 ## 3.2 Solicitações
 
@@ -208,8 +206,8 @@ Detalhados nos capítulos 4 e 7.
 
 1. Leia a nota (estrelas), o nome, o atendimento e o comentário.
 2. Para publicar no site, clique em **Aprovar e publicar**.
-3. Para retirar do site sem apagar, clique em **Ocultar**.
-4. Para excluir de vez, clique em **Apagar**.
+3. Para retirar do site sem apagar, clique em **Ocultar do site**.
+4. Para excluir de vez, abra o menu **⋯** e escolha **Apagar avaliação**. O painel pede confirmação.
 
 **O que acontece depois?** Aprovadas aparecem na seção **Avaliações** do site (até as 20 mais recentes). O status passa para **Publicada**.
 
@@ -221,11 +219,6 @@ Detalhados nos capítulos 4 e 7.
 ![Avaliações](img/a10_avaliacoes.png "maxW=620 maxH=330")
 
 *Figura – Avaliações. Dados de exemplo (pessoas fictícias); a tela é real.*
-
-| Nº | O que é |
-|---|---|
-| 1 | Aprovar e publicar no site |
-| 2 | Apagar |
 
 ## 3.5 Mensagens
 
@@ -240,7 +233,7 @@ Detalhados nos capítulos 4 e 7.
 1. Leia a mensagem. As novas têm a etiqueta **Nova**.
 2. Responda pelo botão **WhatsApp** (se a pessoa deixou telefone) ou por e-mail (se deixou e-mail).
 3. Clique em **Marcar como lida** quando terminar.
-4. **Apagar** remove a mensagem.
+4. Para remover a mensagem, abra o menu **⋯** e escolha **Apagar mensagem** (o painel pede confirmação).
 
 **Cuidados importantes**
 
@@ -249,11 +242,6 @@ Detalhados nos capítulos 4 e 7.
 ![Mensagens](img/a11_mensagens.png "maxW=620 maxH=280")
 
 *Figura – Mensagens. Dados de exemplo (pessoas fictícias); a tela é real.*
-
-| Nº | O que é |
-|---|---|
-| 1 | Responder pelo WhatsApp |
-| 2 | Marcar como lida |
 
 ## 3.6 Indicações e QR
 
@@ -288,7 +276,7 @@ Detalhados nos capítulos 4 e 7.
 
 # 4. Gerenciamento de pacientes
 
-Paciente é quem tem ficha cadastrada. Quem apenas enviou uma solicitação ainda não é paciente até você usar **Cadastrar paciente**.
+Paciente é quem tem ficha cadastrada. Quem apenas enviou uma solicitação ainda não é paciente até você usar **Confirmar e enviar acesso** (ou, no menu **⋯** da solicitação, **Só cadastrar o paciente**).
 
 ### Lista de pacientes e ficha
 
@@ -325,7 +313,7 @@ Paciente é quem tem ficha cadastrada. Quem apenas enviou uma solicitação aind
 
 **O que é?** Cadastro manual de um paciente.
 
-**Onde encontrar?** Menu **Pacientes**, botão **+ Novo**; ou na solicitação, botão **Cadastrar paciente**.
+**Onde encontrar?** Menu **Pacientes**, botão **+ Novo**; ou na solicitação, menu **⋯** → **Só cadastrar o paciente (sem confirmar)**. **Confirmar e enviar acesso** também cria a ficha quando ela falta.
 
 **Como utilizar?**
 
@@ -432,41 +420,39 @@ Paciente é quem tem ficha cadastrada. Quem apenas enviou uma solicitação aind
 
 ### Agendar um atendimento
 
-**O que é?** Anotar data e hora combinadas para uma solicitação.
+**O que é?** Confirmar data e hora combinadas para uma solicitação.
 
-**Onde encontrar?** Menu **Solicitações**.
+**Onde encontrar?** Menu **Solicitações**, aba **Precisam de resposta**.
 
 **Como utilizar?**
 
-1. Abra a solicitação e clique em **WhatsApp** para combinar (a mensagem já vem preenchida).
-2. No campo de data e hora, escolha o dia e o horário.
-3. Mude o status para **Agendado**.
-4. Use o campo **Anotações** para lembretes (ex.: “portão azul”).
-5. Clique em **Salvar**.
+1. Na solicitação, clique em **WhatsApp** para combinar (a mensagem já vem preenchida).
+2. Clique em **Confirmar e enviar acesso**. Abre uma janela com a **data e hora** (já preenchida quando o paciente escolheu um horário), o **Deslocamento (R$)** e as **Anotações** (ex.: “portão azul”).
+3. Confira o quadro **O que vai acontecer** e clique em **Confirmar e abrir o WhatsApp**.
 
-**O que acontece depois?** O atendimento passa a aparecer no Dashboard, em **Hoje · precisa da sua atenção**, quando for hoje ou amanhã, e em “Próximos atendimentos”. Para o paciente cadastrado, aparece em “Próximos atendimentos” na Área do Paciente.
+**O que acontece depois?** O pedido passa para a aba **Confirmados**. O atendimento aparece no **Início**, em **O que fazer hoje** quando for hoje ou amanhã, e em **Próximos atendimentos**. Para o paciente cadastrado, aparece na Área do Paciente.
 
 **Cuidados importantes**
 
-- Confira sua própria agenda antes de salvar: o sistema não avisa conflito.
-- Se esquecer de apertar **Salvar**, nada é gravado.
+- Pedido que veio com horário da agenda: mudar a data **remarca** o horário, e o sistema só aceita um horário **aberto** em Meus horários e livre.
+- Pedido que veio só com turno: o sistema não confere conflito; olhe sua agenda antes.
+- Para mudar só a situação, a data ou as anotações, use **Editar pedido** no fim do cartão e clique em **Salvar alterações**. Nada muda antes disso.
 
 ### Concluir e pedir avaliação
 
-**O que é?** Depois do atendimento, marque Concluído; só então aparece o botão **Pedir avaliação**.
+**O que é?** Depois do atendimento, clique em **Concluir atendimento**; só então aparece o botão **Pedir avaliação**.
 
-**Onde encontrar?** Menu **Solicitações**.
+**Onde encontrar?** Menu **Solicitações**, aba **Confirmados**.
 
 **Como utilizar?**
 
-1. Mude o status para **Concluído** e **Salvar**.
+1. Clique em **Concluir atendimento** e confirme na janela. A solicitação passa para a aba **Encerrados** e, se a pessoa tem ficha, o atendimento entra no histórico dela.
 2. Clique em **Pedir avaliação**: abre o WhatsApp com mensagem convidando o paciente a avaliar.
-3. Registre também o atendimento na ficha (capítulo 4).
 
 **Cuidados importantes**
 
 - A mensagem leva ao formulário de avaliação do próprio site. O sistema **não possui** integração com o link de avaliações do Google (veja o Catálogo).
-- Registrar o atendimento na ficha é um passo separado de marcar a solicitação como Concluído.
+- Se a pessoa faltou, use o menu **⋯** → **Registrar que não compareceu**.
 
 Na **Área do Paciente**, o paciente pode pedir novos horários (capítulo 8). Esses pedidos chegam em **Solicitações** como **Novo**, com origem “Área do Paciente”, e dependem da sua confirmação.
 
@@ -474,47 +460,42 @@ Na **Área do Paciente**, o paciente pode pedir novos horários (capítulo 8). E
 
 ### Tela Solicitações
 
-**O que é?** Lista todos os pedidos que chegam pelo formulário do site e pela Área do Paciente, do mais recente para o mais antigo.
+**O que é?** Lista os pedidos que chegam pelo formulário do site e pela Área do Paciente, separados por etapa.
 
 **Onde encontrar?** Menu **Solicitações** (o número vermelho mostra quantas são novas).
 
 **Como utilizar?**
 
-1. Use os filtros: **Buscar por nome ou WhatsApp**, **Todos os serviços**, **Todos os bairros** e **Todos os status**.
-2. Leia os dados: nome, WhatsApp, serviço, turno, origem, endereço e bairro, observação, data em que a pessoa **aceitou a política de privacidade** e, se houver, a indicação.
-3. Altere o status, a data/hora e as **Anotações**, e clique em **Salvar**.
-4. **WhatsApp** abre a conversa com mensagem pronta.
-5. **Cadastrar paciente** (aparece só quando o WhatsApp do pedido, com ou sem o 55, ainda não tem ficha) cria a ficha.
-6. **Confirmar e enviar acesso** faz tudo de uma vez (veja abaixo).
-7. **Apagar** remove a solicitação.
-8. **Exportar CSV** baixa uma planilha com os dados.
+1. Escolha a aba:
+   - **Precisam de resposta**: pedidos aguardando confirmação ou em contato, do mais antigo para o mais novo. É a aba que abre primeiro.
+   - **Confirmados**: atendimentos confirmados, do mais próximo para o mais distante.
+   - **Encerrados**: concluídos, cancelados e faltas.
+   - **Todos**: tudo, do mais recente para o mais antigo.
+2. Se precisar, use a busca (nome ou WhatsApp) e os filtros de serviço e bairro.
+3. Cada cartão mostra nome e situação (etiqueta colorida), WhatsApp, serviço, turno, endereço, origem, observação, o **Horário** e a linha **Situação**, que diz o próximo passo.
+4. Use o botão principal do cartão:
+   - pedido novo ou em contato: **Confirmar e enviar acesso**;
+   - confirmado: **Enviar acesso** (se o paciente ainda não tem senha) e **Concluir atendimento**;
+   - concluído: **Pedir avaliação**.
+5. **WhatsApp** abre a conversa com mensagem pronta.
+6. O menu **⋯** guarda as ações menos usadas: **Marcar como “Em contato”**, **Só cadastrar o paciente**, **Registrar que não compareceu**, **Cancelar** e **Apagar pedido**.
+7. **Editar pedido** (no fim do cartão) abre situação, data e hora, deslocamento e anotações. Nada é gravado até você clicar em **Salvar alterações**.
+8. **Exportar planilha (CSV)**, no alto da tela, baixa os dados de todos os pedidos.
 
-**O que acontece depois?** A mudança de status vale para o painel e, se o paciente estiver cadastrado, aparece na Área do Paciente.
+**O que acontece depois?** A mudança vale para o painel e, se o paciente estiver cadastrado, aparece na Área do Paciente.
 
 **Cuidados importantes**
 
-- **Exportar CSV** gera um arquivo com dados pessoais: o sistema pede confirmação. Guarde em local seguro e apague quando não precisar mais.
-- **Apagar** não tem desfazer. Prefira **Cancelado** para manter histórico.
+- **Cancelar**, **Registrar que não compareceu** e **Concluir** sempre pedem confirmação, explicando o que acontece com cobranças, agenda e avisos ao paciente.
+- **Apagar** não tem desfazer. Prefira **Cancelar** para manter o histórico.
+- A planilha exportada tem dados pessoais: o sistema pede confirmação. Guarde em local seguro e apague quando não precisar mais.
 - Pedidos repetidos do mesmo número em menos de 10 minutos são bloqueados pelo site, para evitar duplicidade.
 
-**Se apresentar problema:** se uma solicitação não aparece, veja o capítulo 13.
+**Se apresentar problema:** se uma solicitação não aparece, confira se está em outra aba e veja o capítulo 13.
 
 ![Solicitações](img/a03_solicitacoes.png "maxW=620 maxH=560")
 
-*Figura – Solicitações. Dados de exemplo (pessoas fictícias); a tela é real.*
-
-| Nº | O que é |
-|---|---|
-| 1 | Busca por nome ou WhatsApp |
-| 2 | Filtro por status |
-| 3 | Exportar CSV (arquivo com dados pessoais) |
-| 4 | Status da solicitação |
-| 5 | Data e horário do atendimento |
-| 6 | Anotações internas |
-| 7 | Salvar |
-| 8 | Abrir conversa no WhatsApp |
-| 9 | Cadastrar paciente |
-| 10 | Apagar solicitação |
+*Figura – Solicitações, aba Precisam de resposta. Dados de exemplo (pessoas fictícias); a tela é real.*
 
 **Campos do formulário público “Solicite seu atendimento”:** Nome completo, WhatsApp, Endereço de atendimento, Bairro, Serviço que procura (Massagem relaxante + Ventosaterapia; Liberação miofascial + Ventosaterapia; Ventosa + Liberação + Dry needling; Quero mais informações), Turno preferido (Manhã, Tarde, Noite), Como conheceu a Yasmim? (opcional), Código de indicação (opcional), Observações (opcional), aceite da política de privacidade e verificação anti-robô. O botão é **Enviar solicitação**.
 
@@ -544,8 +525,10 @@ Na **Área do Paciente**, o paciente pode pedir novos horários (capítulo 8). E
 3. **Repetir semana passada** copia os horários da semana anterior para a semana que está na tela.
 4. **Fechar a semana** fecha todos os horários abertos dela.
 5. Em **Ajustes da agenda**, defina o **intervalo entre atendimentos** (padrão 30 min), a **antecedência mínima** para reservar (padrão 12 h) e o **prazo da reserva sem resposta** (padrão 12 h). Cada atendimento dura 60 minutos.
-6. Horários em **vinho** têm pedido ou atendimento. **Fechar um horário já reservado não cancela o atendimento**: o painel avisa, e você remarca ou cancela em **Solicitações**.
-7. Em **Últimas mudanças** aparece quem mudou o quê e quando (paciente, Yasmim ou sistema).
+6. Horários em **vinho** têm pedido ou atendimento. **Fechar um horário já reservado não cancela o atendimento**: o painel avisa, e você remarca (em **Editar pedido**) ou cancela em **Solicitações**.
+7. Horários que **já passaram** ficam apagados e não podem ser tocados.
+8. No **celular**, escolha o dia nos botões (seg, ter, qua…) e veja um dia por vez. O número ao lado de cada dia é a quantidade de horários abertos.
+9. Em **Últimas mudanças** aparece quem mudou o quê e quando (paciente, Yasmim ou sistema), com os mesmos nomes do painel (Aguardando confirmação, Confirmado).
 
 ![Meus horários](img/doc-painel-horarios.png "maxW=620 maxH=420")
 
@@ -564,28 +547,29 @@ Na **Área do Paciente**, o paciente pode pedir novos horários (capítulo 8). E
 
 *Figura – Calendário do site. A tela é real.*
 
-**Confirmar um pedido com horário:** em **Solicitações**, o pedido mostra “Horário escolhido”. Preencha o **Deslocamento (R$)** (valor a combinar), mude o estado para **Confirmado** e clique em **Salvar**. A data e a hora do atendimento são gravadas sozinhas. O pagamento por Pix só vem depois, e é sempre conferido por você.
+**Confirmar um pedido com horário:** em **Solicitações**, o cartão mostra o **Horário** escolhido. Clique em **Confirmar e enviar acesso**: a janela já vem com a data e a hora; preencha o **Deslocamento (R$)** (valor a combinar) e confirme. O pagamento por Pix só vem depois, e é sempre conferido por você.
 
 ![Solicitação com horário](img/doc-painel-solicitacao.png "maxW=620 maxH=330")
 
-*Figura – Solicitação com horário escolhido e campo de deslocamento.*
+*Figura – Solicitação com horário escolhido, aguardando confirmação. Dados de exemplo (pessoa fictícia); a tela é real.*
 
 ### Confirmar e enviar acesso
 
 **O que é?** Um botão na solicitação que transforma o pedido em atendimento confirmado e dá ao paciente o acesso à Área do Paciente, num clique só.
 
-**Onde encontrar?** Em cada solicitação **Aguardando confirmação** ou **Em contato**. Quando o pedido já está **Confirmado** e o paciente ainda não criou a senha, o botão aparece como **Enviar acesso**. Ele some quando o pedido está confirmado e o paciente já tem senha.
+**Onde encontrar?** Em cada solicitação **Aguardando confirmação** ou **Em contato** (aba **Precisam de resposta**). Quando o pedido já está **Confirmado** e o paciente ainda não criou a senha, o botão aparece como **Enviar acesso** (aba **Confirmados**). Ele some quando o pedido está confirmado e o paciente já tem senha.
 
-![Confirmar e enviar acesso](img/doc-painel-acesso.png "maxW=620 maxH=200")
+![Confirmar e enviar acesso](img/doc-painel-acesso.png "maxW=420 maxH=560")
 
-*Figura – Botão Confirmar e enviar acesso na solicitação.*
+*Figura – Janela Confirmar pedido, aberta pelo botão Confirmar e enviar acesso. Dados de exemplo (pessoa fictícia); a tela é real.*
 
 **Como utilizar?**
 
-1. Se o pedido veio só com turno, preencha a **data e hora**. Se veio com horário escolhido, não precisa.
-2. Se houver, preencha o **Deslocamento (R$)**.
-3. Clique em **Confirmar e enviar acesso**. Uma janela diz o que vai acontecer; clique em **OK**.
-4. O WhatsApp abre com a mensagem pronta. Confira e envie.
+1. Clique em **Confirmar e enviar acesso**. Abre a janela **Confirmar pedido**.
+2. Confira a **data e hora**: vem preenchida quando o paciente escolheu um horário; se o pedido veio só com turno, preencha.
+3. Se houver, preencha o **Deslocamento (R$)** e as **Anotações**.
+4. Leia o quadro **O que vai acontecer** e clique em **Confirmar e abrir o WhatsApp**.
+5. O WhatsApp abre com a mensagem pronta. Confira e envie.
 
 **O que acontece?**
 
@@ -597,7 +581,8 @@ Na **Área do Paciente**, o paciente pode pedir novos horários (capítulo 8). E
 **Cuidados importantes**
 
 - O botão só **abre** o WhatsApp: quem envia a mensagem é você.
-- Se o horário já tiver sido ocupado por outro pedido, aparece o aviso e nada é enviado.
+- Se o horário já tiver sido ocupado por outro pedido (ou não estiver aberto em Meus horários), o aviso aparece na própria janela e nada é enviado.
+- Sem data e hora, a janela avisa e nada muda.
 - Se o navegador bloquear a janela do WhatsApp, aparece a mensagem para você copiar e enviar.
 
 **O que o paciente recebe.** Quando o paciente tem cadastro (Área do Paciente), tudo sobre o agendamento dele aparece em **Minhas solicitações**: o horário reservado e até quando ele fica guardado, a confirmação com data, hora e deslocamento, e um registro de cada mudança (reserva, confirmação, remarcação, expiração, cancelamento). Um paciente nunca vê o agendamento de outro. Quem pede pelo site sem cadastro recebe a resposta pelo WhatsApp: ao clicar em **WhatsApp** na solicitação, a mensagem já vai pronta com o horário e, depois de confirmado, com o deslocamento.
@@ -613,7 +598,7 @@ Na **Área do Paciente**, o paciente pode pedir novos horários (capítulo 8). E
 > [!WARNING]
 > **Pedido feito pelo site, sem cadastro**
 >
-> A cobrança só aparece para o paciente se ele tiver cadastro com o **mesmo WhatsApp** do pedido (com ou sem o 55). Se não tiver, o pedido mostra um aviso: clique em **Cadastrar paciente**. A cobrança é gerada na hora; depois, envie o convite da Área do Paciente.
+> A cobrança só aparece para o paciente se ele tiver cadastro com o **mesmo WhatsApp** do pedido (com ou sem o 55). Se não tiver, o pedido mostra um aviso: clique em **Enviar acesso**. A ficha e a cobrança são criadas na hora, e o convite da Área do Paciente vai na mensagem.
 >
 > Por segurança, um pedido feito pelo site **não entra sozinho** na Área do Paciente, mesmo que o número já seja de um paciente: qualquer pessoa pode digitar um número no site. Ele passa para a ficha quando você **confirma** ou **conclui** o pedido (ou quando cadastra o paciente).
 
@@ -715,7 +700,7 @@ Na **Área do Paciente**, o paciente pode pedir novos horários (capítulo 8). E
 3. Se estiver certo, informe a **Forma de pagamento** e clique em **Confirmar pagamento**.
 4. Se não receber, não confirme: entre em contato com o paciente.
 
-**O que acontece depois?** O lançamento fica **Pago**, o Dashboard atualiza “Recebido” e, se for pacote, o pacote passa a poder ser usado pelo paciente.
+**O que acontece depois?** O lançamento fica **Pago**, o Início atualiza “Recebido” e, se for pacote, o pacote passa a poder ser usado pelo paciente.
 
 **Cuidados importantes**
 
@@ -896,7 +881,7 @@ O WhatsApp é o principal canal de atendimento. O sistema **não envia** mensage
 
 # 11. Estatísticas
 
-As estatísticas ficam no **Dashboard**. Escolha 7, 30 ou 90 dias. Elas ajudam a entender de onde vêm os pedidos e como está o financeiro.
+As estatísticas ficam no **Início**, nas partes **Atendimentos e financeiro** e **Seu site e divulgação**. Escolha 7, 30 ou 90 dias. Elas ajudam a entender de onde vêm os pedidos e como está o financeiro.
 
 | Indicador | O que significa | Cuidado na leitura |
 |---|---|---|
@@ -907,15 +892,16 @@ As estatísticas ficam no **Dashboard**. Escolha 7, 30 ou 90 dias. Elas ajudam a
 | Avaliação média | Média das avaliações aprovadas. | Poucas avaliações distorcem a média. |
 | Pacientes cadastrados / Pacotes ativos | Totais atuais. | Não dependem do período. |
 | Atendimentos no período | Atendimentos registrados na ficha. | Só conta o que foi registrado. |
-| Recebido no período / Pendente no período | Valores pagos e ainda não pagos dos lançamentos. | Só vale o que foi confirmado manualmente. |
+| Recebido no período / Pendente no período | Valores pagos (pela data em que o pagamento foi confirmado) e ainda não pagos (pela data do lançamento). | Só vale o que foi confirmado manualmente. |
+| Recebido por atendimento (média) | Recebido no período ÷ atendimentos no período. | Pacotes pagos de uma vez deixam a média alta no começo. |
 | Receita por mês | Últimos 12 meses (recebido e a receber). | Passe o mouse para ver os valores. |
 | Recebido por tipo | Pacotes, sessões avulsas e outros. | — |
 | Por serviço, turno, bairro, origem e dia da semana | Onde estão os pedidos. | Ajuda a escolher onde divulgar. |
 | Origem das visitas e dos pedidos | Instagram, Google, QR code, indicação etc. | Depende de links/QR com marcação. |
 | Pacientes para retomar contato | Pacientes sem atendimento há 30 dias ou mais. | Sugestão, não obrigação. |
-| Precisam de resposta (+24h) | Solicitações novas há mais de 24 horas. | Priorize. |
+| Sem resposta há mais de 24 horas | Solicitações novas há mais de 24 horas. | Priorize. |
 
-O Dashboard também traz **Resumo operacional**, **Funil**, **Leitura rápida**, **Solicitações recentes**, **Receitas e pendências**, **Financeiro estimado**, **Avaliações**, **Mensagens** e **Próximos atendimentos**.
+O Início também traz **Funil**, **Leitura rápida**, **Solicitações recentes**, **Receitas e pendências**, **Avaliações**, **Mensagens** e **Próximos atendimentos**. O antigo **Financeiro estimado** (preços fixos do site) saiu: os valores agora vêm sempre dos lançamentos reais.
 
 > [!NOTE]
 > **Cuidados importantes**
@@ -980,8 +966,8 @@ Rotina sugerida, usando apenas recursos que existem hoje.
 
 ## 14.1 Diária
 
-- Entrar no painel e ler **Hoje · precisa da sua atenção**.
-- Responder **Solicitações** novas (WhatsApp) e atualizar status.
+- Entrar no painel e ler **O que fazer hoje**.
+- Responder **Solicitações** da aba **Precisam de resposta** (WhatsApp) e confirmar.
 - Conferir comprovantes em **Financeiro** (selo vermelho).
 - Registrar os atendimentos realizados no dia.
 - Clicar em **Sair** ao terminar.
@@ -1010,7 +996,7 @@ Como os testes foram feitos em simulação, faça uma vez, com dados de teste, e
 2. Cadastrar paciente, criar pacote, registrar atendimento.
 3. Convidar o paciente, ativar a senha e entrar em **/paciente**.
 4. Anexar um comprovante pela Área do Paciente e **Conferir** no painel.
-5. Marcar como pago e ver o Dashboard atualizar.
+5. Marcar como pago e ver o Início atualizar.
 6. Aprovar uma avaliação e conferir no site.
 7. Testar o login do painel com 2FA (se ligado) e o **Sair**.
 

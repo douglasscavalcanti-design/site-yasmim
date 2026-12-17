@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "28.3"
+versao: "28.4"
 data: 17/12/2026
 ---
 
@@ -32,7 +32,8 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 28 | 17/12/2026 | Meus horários, agendamento por horário e novos estados do pedido. |
 | 28.1 | 17/12/2026 | Publicação automática pelo GitHub e correções na ligação entre solicitação e paciente. |
 | 28.2 | 17/12/2026 | Botão “Confirmar e enviar acesso” na solicitação. |
-| 28.3 | 17/12/2026 | Comprovante: foto e print grandes do celular passam a ser aceitos (reduzidos antes do envio). **Versão documentada.** |
+| 28.3 | 17/12/2026 | Comprovante: foto e print grandes do celular passam a ser aceitos (reduzidos antes do envio). |
+| 28.4 | 17/12/2026 | Painel mais simples: Solicitações por etapa, Início organizado, menu compacto no celular e ações perigosas com confirmação. **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -209,7 +210,7 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Campo | Registro |
 |---|---|
 | Data | 17/12/2026 |
-| Objetivo | Garantir que o paciente consiga enviar o comprovante pelo celular. **Versão documentada.** |
+| Objetivo | Garantir que o paciente consiga enviar o comprovante pelo celular. |
 | Adicionado | Redução automática de foto e print do comprovante antes do envio (Área do Paciente e painel).<br>Teste no navegador: testes/e2e-comprovante.mjs. |
 | Alterado | Mensagens de erro do envio de comprovante em linguagem simples. |
 | Removido (com autorização) | Nada. |
@@ -221,6 +222,24 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Catálogo atualizado? | Sim (E5). |
 | Testes realizados | Todos os testes da pasta testes/, inclusive os três no navegador. |
 | Pendências de validação | Enviar um comprovante real pelo celular no site no ar (o banco real ainda não recebeu nenhum). |
+
+## Versão 28.4
+
+| Campo | Registro |
+|---|---|
+| Data | 17/12/2026 |
+| Objetivo | Deixar o painel intuitivo para a Yasmim, a partir da revisão de usabilidade aprovada pela proprietária (17 itens, grupos A a E). **Versão documentada.** |
+| Adicionado | Solicitações em abas (Precisam de resposta, Confirmados, Encerrados, Todos), com contagem.<br>Janela “Confirmar pedido” no botão Confirmar e enviar acesso, com data/hora, deslocamento, anotações e o quadro “O que vai acontecer”.<br>Botão Concluir atendimento no pedido confirmado.<br>Menu ⋯ nas solicitações, avaliações, mensagens e códigos de indicação.<br>Início: “O que fazer hoje” com mensagens novas e pedidos sem resposta há mais de 24 h; selo de mensagens novas no menu.<br>Meus horários no celular: um dia por vez.<br>Remarcar pela data em Editar pedido (pedido com horário da agenda). |
+| Alterado | Dashboard passa a se chamar Início, em três partes: hoje, atendimentos e financeiro, site e divulgação.<br>Cartão da solicitação: etiqueta colorida, linha “Situação” com o próximo passo, um botão principal por etapa; status, data, deslocamento e anotações ficam em “Editar pedido”.<br>Exportar CSV vira “Exportar planilha (CSV)”, discreto, no alto da tela.<br>Menu no celular: uma faixa que rola para o lado (antes ocupava meia tela).<br>“Recebido no período” conta pela data em que o pagamento foi confirmado.<br>“Últimas mudanças” com os nomes do painel e valores com vírgula; WhatsApp das mensagens formatado. |
+| Removido (com autorização) | “Financeiro estimado” do Início (usava preços fixos do site), trocado pelos valores reais do Financeiro, como aprovado.<br>Cartão “Resumo operacional” do Início, que repetia os mesmos três números dos indicadores (sessões, pacotes ativos, pacientes).<br>Filtro “Todos os status”, substituído pelas abas.<br>O “(1)” no texto do menu Solicitações (o número fica só no selo vermelho). |
+| Correções | O status da solicitação era gravado sozinho ao mudar a lista, sem clicar em Salvar; escolher “Cancelado” por engano cancelava as cobranças na hora. Agora nada grava sem Salvar alterações, e Cancelar, Não compareceu e Concluir pedem confirmação.<br>“Valor médio por atendimento” somava o recebido e o pendente (mostrava R$ 975,00 com um atendimento); agora é recebido ÷ atendimentos.<br>Barras do funil saíam do quadro; textos “Cancelamentos: 1. % sobre a etapa anterior.” e “momento.Lista” corrigidos.<br>Etapa “aguardando sua confirmação” aparecia também em “Em contato”.<br>Horários que já passaram podiam ser abertos em Meus horários.<br>Mudar a data de um pedido com horário da agenda não mudava o horário reservado. |
+| Mudanças de experiência | Para confirmar: Confirmar e enviar acesso → conferir a janela → Confirmar e abrir o WhatsApp. Para concluir: aba Confirmados → Concluir atendimento. Apagar e outras ações raras ficam no menu ⋯. |
+| Mudanças nas instruções | Manual: 1.3, 2, 3 (menu, Início, Avaliações, Mensagens), 4, 5, 6 (Tela Solicitações, Meus horários, Confirmar e enviar acesso), 11 e 14. Catálogo: C1, C2, C3, C6, C7, C9, C12, F1, F2 e G1. |
+| Treinamento necessário | Sim, rápido: mostrar à Yasmim as abas de Solicitações, a janela Confirmar pedido, o menu ⋯ e o Início. |
+| Manual atualizado? | Sim (capturas refeitas: Início, Solicitações, Confirmar pedido, Meus horários, Avaliações, Mensagens). |
+| Catálogo atualizado? | Sim. |
+| Testes realizados | Todos os testes da pasta testes/; os testes no navegador foram atualizados para o novo fluxo e ganharam verificações novas: mudar a situação não grava sozinho, cancelar pede confirmação e cancela as cobranças, Início sem “Financeiro estimado”, menu ⋯ do pedido confirmado. |
+| Pendências de validação | Usar o painel no ar com um pedido real: confirmar, concluir e cancelar. |
 
 # Modelo para registrar novas versões
 

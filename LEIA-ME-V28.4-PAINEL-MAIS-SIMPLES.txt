@@ -1,0 +1,14 @@
+V28.4 — Painel mais simples (revisão de usabilidade aprovada)
+
+O que mudou para a Yasmim
+- Solicitações em abas: Precisam de resposta, Confirmados, Encerrados e Todos.
+- Cada pedido tem um botão principal: Confirmar e enviar acesso (novo), Concluir atendimento (confirmado) ou Pedir avaliação (concluído).
+- Confirmar e enviar acesso abre uma janela com data, deslocamento e anotações e mostra o que vai acontecer.
+- A situação só muda ao clicar em "Salvar alterações" (em Editar pedido). Antes, mudar a lista já gravava; escolher Cancelado por engano cancelava as cobranças.
+- Cancelar, Não compareceu e Concluir pedem confirmação. Apagar fica no menu ⋯ (também em Avaliações, Mensagens e Indicações).
+- Dashboard virou "Início": primeiro "O que fazer hoje", depois atendimentos e financeiro, depois o site.
+- "Valor médio por atendimento" corrigido; "Financeiro estimado" (preços fixos) saiu: os valores vêm do Financeiro.
+- No celular: menu numa faixa no topo; Meus horários mostra um dia por vez; horários que já passaram ficam travados.
+
+Arquivos alterados: admin.html, admin.js, admin-ui.js, admin-ui.css, admin-horarios.js, testes (e2e-*), docs/.
+O servidor (_worker.js) não mudou.
