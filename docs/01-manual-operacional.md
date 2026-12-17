@@ -1,7 +1,7 @@
 ---
 titulo: Manual de Uso e Administração da Plataforma
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "28.2"
+versao: "28.3"
 data: 17/12/2026
 ---
 
@@ -748,7 +748,7 @@ Na **Área do Paciente**, o paciente pode pedir novos horários (capítulo 8). E
 
 **Como utilizar?**
 
-1. Para anexar: ⋯ → anexar comprovante e escolha PDF, JPG, PNG ou WebP (até 900 KB).
+1. Para anexar: ⋯ → anexar comprovante e escolha foto, print (JPG, PNG ou WebP) ou PDF. Fotos e prints grandes do celular são reduzidos sozinhos antes do envio; só PDF acima de 900 KB é recusado (nesse caso, use um print).
 2. Para apagar: ⋯ → apagar e confirme.
 
 **Cuidados importantes**
@@ -962,7 +962,8 @@ A **Política de Privacidade** (endereço /privacidade, última atualização em
 | “Não foi possível verificar sua sessão” | Falha de internet ou de conexão com o servidor. | Clicar em **Tentar de novo**; testar outra rede. | Se persistir por horas. |
 | O painel pediu login de novo | Sessão expirou (8 h ou 30 min sem uso). | Entrar novamente. | Não precisa. |
 | Solicitação não aparece | Formulário não foi enviado; bloqueio anti-robô; duplicidade (10 min). | Pedir ao paciente tentar de novo ou chamar no WhatsApp; atualizar o painel. | Se vários pedidos sumirem. |
-| Comprovante abre em branco ou erro | Arquivo antigo (antes da v26) ou muito grande. | Pedir novo envio (máx. 900 KB; PDF, JPG, PNG ou WebP). | Se acontecer com arquivos novos. |
+| Comprovante abre em branco ou erro | Arquivo antigo (antes da v26) ou muito grande. | Pedir novo envio: foto ou print servem (são reduzidos sozinhos); PDF até 900 KB. | Se acontecer com arquivos novos. |
+| Paciente diz que o comprovante não vai | PDF grande demais ou internet instável. | Pedir um print (captura de tela) do comprovante e tentar de novo. | Se acontecer com print. |
 | Paciente não consegue ativar o acesso | Link expirado ou já usado; senha curta. | Gerar novo convite; senha com 10+ caracteres. | Se o link novo também falhar. |
 | Paciente esqueceu a senha | Não há recuperação automática. | Ficha → **Redefinir e enviar novo convite**. | Não precisa. |
 | Não consigo apagar pacote ou lançamento | Há sessões registradas ou o lançamento é automático/ativo. | Arquivar o pacote; ler a mensagem do sistema. | Se a mensagem for “erro”. |

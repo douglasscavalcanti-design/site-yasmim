@@ -1,7 +1,7 @@
 ---
 titulo: Catálogo de Funcionalidades e Regras de Negócio
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "28.2"
+versao: "28.3"
 data: 17/12/2026
 ---
 
@@ -505,7 +505,7 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Item | Descrição |
 |---|---|
 | Objetivo | Anexar e conferir arquivos. |
-| Como funciona | Paciente ou Yasmim anexam PDF/JPG/PNG/WebP até 900 KB; Abrir e Baixar. |
+| Como funciona | Paciente ou Yasmim anexam foto, print (JPG/PNG/WebP) ou PDF; Abrir e Baixar. Fotos e prints grandes do celular são reduzidos no próprio aparelho (JPG, lado maior até 1800 px) antes do envio; o limite no servidor continua 900 KB. PDF acima de 900 KB é recusado com o pedido de um print. |
 | Quem utiliza | Paciente / Yasmim |
 | Dependências | D1. |
 | Regras de negócio | Comprovantes anteriores à v26 podem exigir novo envio. |

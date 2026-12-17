@@ -80,9 +80,21 @@ function lancById(id) { return lancs().filter(function (l) { return Number(l.id)
 function proofsOf(id) { return (D.comprovantes || []).filter(function (z) { return Number(z.lancamento_id) === Number(id); }); }
 var FORMAS = [["", "Não informada"], ["Pix", "Pix"], ["Dinheiro", "Dinheiro"], ["Cartão de crédito", "Cartão de crédito"], ["Cartão de débito", "Cartão de débito"], ["Outro", "Outro"]];
 
+/* Reduz foto/print para caber no limite (JPEG, lado maior até 1800 px). PDF e arquivos pequenos seguem como estão. */
+function reduzirImg(f) { var tipo = String(f.type || "").toLowerCase(), nome = String(f.name || "comprovante");
+  if (tipo === "application/pdf" || /\.pdf$/i.test(nome)) return Promise.resolve(f);
+  if (!/^image\/(jpeg|png|webp|heic|heif)$/.test(tipo) && !/\.(jpe?g|png|webp|heic|heif)$/i.test(nome)) return Promise.reject(new Error("formato"));
+  if (f.size <= 850000 && /^image\/(jpeg|png|webp)$/.test(tipo)) return Promise.resolve(f);
+  return new Promise(function (ok, no) { var u = URL.createObjectURL(f), im = new Image(); im.onload = function () { URL.revokeObjectURL(u); var tent = [[1800, .82], [1600, .72], [1280, .65], [1024, .6]], k = 0;
+    (function passo() { var s = Math.min(1, tent[k][0] / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas"); c.width = Math.max(1, Math.round(im.naturalWidth * s)); c.height = Math.max(1, Math.round(im.naturalHeight * s)); var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+      c.toBlob(function (b) { if (!b) return no(new Error("grande")); if (b.size <= 850000 || k === tent.length - 1) { var nm = nome.replace(/\.[^.]+$/, "") + ".jpg"; try { ok(new File([b], nm, { type: "image/jpeg" })); } catch (e) { b.name = nm; ok(b); } } else { k++; passo(); } }, "image/jpeg", tent[k][1]); })(); };
+    im.onerror = function () { URL.revokeObjectURL(u); no(new Error("formato")); }; im.src = u; }); }
 function pickFile(onFile) {
   var i = inp("file", null, null, { accept: ".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" }); i.hidden = true;
-  i.onchange = function () { var f = i.files && i.files[0]; if (!f) return; if (f.size > 900000) { toast("O arquivo deve ter no máximo 900 KB (PDF, JPG, PNG ou WebP).", "err"); i.value = ""; return; } onFile(f); i.value = ""; };
+  i.onchange = function () { var f0 = i.files && i.files[0]; if (!f0) return; i.value = "";
+    /* foto ou print grande do celular: reduz aqui antes de enviar */
+    reduzirImg(f0).then(function (f) { if (f.size > 900000) throw new Error(/pdf/i.test(f.type || f.name) ? "pdf_grande" : "grande"); onFile(f); })
+      .catch(function (er) { toast(er && er.message === "pdf_grande" ? "Esse PDF passa de 900 KB. Use um print (captura de tela) do comprovante." : er && er.message === "formato" ? "Use foto, print (JPG, PNG ou WebP) ou PDF." : "Não foi possível preparar o arquivo. Tente um print do comprovante.", "err"); }); };
   document.body.appendChild(i); i.click(); setTimeout(function () { i.remove(); }, 60000);
 }
 function anexar(lid) {

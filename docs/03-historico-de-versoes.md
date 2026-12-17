@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "28.2"
+versao: "28.3"
 data: 17/12/2026
 ---
 
@@ -31,7 +31,8 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 27 | 17/12/2026 | Auditoria técnica de segurança e correções. |
 | 28 | 17/12/2026 | Meus horários, agendamento por horário e novos estados do pedido. |
 | 28.1 | 17/12/2026 | Publicação automática pelo GitHub e correções na ligação entre solicitação e paciente. |
-| 28.2 | 17/12/2026 | Botão “Confirmar e enviar acesso” na solicitação. **Versão documentada.** |
+| 28.2 | 17/12/2026 | Botão “Confirmar e enviar acesso” na solicitação. |
+| 28.3 | 17/12/2026 | Comprovante: foto e print grandes do celular passam a ser aceitos (reduzidos antes do envio). **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -190,7 +191,7 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Campo | Registro |
 |---|---|
 | Data | 17/12/2026 |
-| Objetivo | Fluxo único da solicitação até o paciente com acesso à Área do Paciente. **Versão documentada.** |
+| Objetivo | Fluxo único da solicitação até o paciente com acesso à Área do Paciente. |
 | Adicionado | Botão “Confirmar e enviar acesso” (ou “Enviar acesso”, quando já confirmado) na solicitação: cria a ficha se faltar, confirma, gera as cobranças, gera o convite se não há senha e abre o WhatsApp com a mensagem pronta.<br>Teste no navegador: testes/e2e-acesso.mjs. |
 | Alterado | Nada do que existia mudou; os botões Salvar, WhatsApp e Cadastrar paciente continuam iguais. |
 | Removido (com autorização) | Nada. |
@@ -202,6 +203,24 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Catálogo atualizado? | Sim (C12 e resumo por status). |
 | Testes realizados | Todos os testes da pasta testes/, inclusive os dois no navegador (e2e-local e e2e-acesso). |
 | Pendências de validação | Usar o botão com um pedido real no site no ar. |
+
+## Versão 28.3
+
+| Campo | Registro |
+|---|---|
+| Data | 17/12/2026 |
+| Objetivo | Garantir que o paciente consiga enviar o comprovante pelo celular. **Versão documentada.** |
+| Adicionado | Redução automática de foto e print do comprovante antes do envio (Área do Paciente e painel).<br>Teste no navegador: testes/e2e-comprovante.mjs. |
+| Alterado | Mensagens de erro do envio de comprovante em linguagem simples. |
+| Removido (com autorização) | Nada. |
+| Correções | Antes, foto ou print do celular acima de 900 KB era recusado (“O arquivo deve ter no máximo 900 KB”), o que é comum em celulares; agora é reduzido e enviado. Testado com print de 1,3 MB e foto de 11,7 MB. |
+| Mudanças de experiência | O paciente só escolhe a foto ou o print; o botão mostra “Preparando…” e depois “Enviando…”. |
+| Mudanças nas instruções | Manual: anexar comprovante e problemas comuns. Catálogo: E5. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Sim. |
+| Catálogo atualizado? | Sim (E5). |
+| Testes realizados | Todos os testes da pasta testes/, inclusive os três no navegador. |
+| Pendências de validação | Enviar um comprovante real pelo celular no site no ar (o banco real ainda não recebeu nenhum). |
 
 # Modelo para registrar novas versões
 

@@ -1,0 +1,5 @@
+V28.3 — COMPROVANTE PELO CELULAR
+- Foto e print grandes do celular são reduzidos no próprio aparelho (JPG, até 1800 px) antes do envio; antes eram recusados acima de 900 KB.
+- Vale na Área do Paciente e no painel. PDF acima de 900 KB continua recusado, com pedido de print.
+- Sem mudança no servidor nem no banco.
+- Teste: node testes/e2e-comprovante.mjs (navegador) e todos os da pasta testes/.
