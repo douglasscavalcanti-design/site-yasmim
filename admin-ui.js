@@ -13,6 +13,7 @@ function dstr(s) { s = String(s == null ? "" : s); if (/^\d{4}-\d{2}-\d{2}/.test
 function sum(a) { return a.reduce(function (n, x) { return n + (Number(x.valor) || 0); }, 0); }
 function toast(m, k) { var t = el("div", "toast " + (k || ""), m); t.setAttribute("role", "status"); document.body.appendChild(t); setTimeout(function () { t.classList.add("out"); setTimeout(function () { t.remove(); }, 300); }, 3400); }
 var ERR = {
+  whatsapp_em_uso: "Esse WhatsApp já pertence a outro paciente. Abra a ficha dele em vez de criar ou alterar esta.",
   pacote_pendente_pagamento: "Este pacote ainda está com o pagamento pendente. Confirme o pagamento antes de usá-lo.",
   pacote_nao_cobre_servico: "O serviço escolhido não está incluído nesse pacote.",
   pacote_inativo_ou_invalido: "Este pacote está desativado.",

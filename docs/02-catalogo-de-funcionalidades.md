@@ -1,7 +1,7 @@
 ---
 titulo: Catálogo de Funcionalidades e Regras de Negócio
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "28"
+versao: "28.1"
 data: 17/12/2026
 ---
 
@@ -270,8 +270,8 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Como funciona | Botão aparece se a pessoa ainda não é paciente. |
 | Quem utiliza | Yasmim |
 | Dependências | — |
-| Regras de negócio | Vínculo por WhatsApp. |
-| Resultado esperado | Ficha criada. |
+| Regras de negócio | Vínculo por WhatsApp, com ou sem o 55. O botão só aparece se o número ainda não tem ficha. Nunca cria ficha duplicada: se o número já existe, devolve a ficha existente. Ao cadastrar, liga os pedidos desse número e gera as cobranças dos já confirmados. |
+| Resultado esperado | Ficha criada (ou a existente aberta). |
 | Limitações | — |
 | Status | **Implementada e funcional** |
 
@@ -324,7 +324,7 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Dependências | Colunas novas em leads (hdia, hhora, deslocamento, reserva_expira) e tabela agenda_historico. |
 | Regras de negócio | Ao confirmar, gera a cobrança do atendimento (se ainda não existir) e a do deslocamento (referência própria); o paciente só envia comprovante depois da confirmação; cancelar cancela as duas cobranças; nada vira pago sem a Yasmim. Os dados antigos não foram alterados: “Novo” é exibido como Aguardando confirmação e “Agendado” como Confirmado. Não compareceu libera o horário. Toda mudança de estado e de horário grava quem, o quê e quando. |
 | Resultado esperado | Histórico preservado e relatórios iguais. |
-| Limitações | A cobrança (atendimento + deslocamento) só é gerada quando o pedido está ligado a um paciente cadastrado com o mesmo WhatsApp. |
+| Limitações | A cobrança (atendimento + deslocamento) só é gerada quando o pedido está ligado a um paciente cadastrado com o mesmo WhatsApp. O pedido do site é ligado à ficha só por ação da Yasmim (confirmar, concluir ou cadastrar o paciente), nunca sozinho. Concluir direto (sem passar por Confirmado) também liga e registra o atendimento. |
 | Status | **Implementada e funcional** |
 
 ### C8 Notificação de nova solicitação
@@ -363,7 +363,7 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Como funciona | Nome, WhatsApp, Endereço, Bairro, Observações administrativas. |
 | Quem utiliza | Yasmim |
 | Dependências | — |
-| Regras de negócio | WhatsApp é o login do paciente. |
+| Regras de negócio | WhatsApp é o login do paciente. Não pode repetir o de outra ficha (com ou sem 55): o painel recusa e avisa. Trocar o WhatsApp liga os pedidos soltos do novo número. |
 | Resultado esperado | Ficha criada/atualizada. |
 | Limitações | — |
 | Status | **Implementada e funcional** |
@@ -708,10 +708,10 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Item | Descrição |
 |---|---|
 | Objetivo | Rodar site, API e banco. |
-| Como funciona | Upload direto de ZIP; _worker.js atende /api/*; D1 guarda dados. |
+| Como funciona | Código guardado no GitHub (repositório privado). A cada alteração salva, o GitHub roda os testes e, se passarem, publica no Cloudflare Pages (projeto yasmim-araujo). _worker.js atende /api/*; D1 guarda dados. |
 | Quem utiliza | Técnico / Yasmim |
 | Dependências | Conta Cloudflare. |
-| Regras de negócio | Ambiente Preview não deve usar o banco de produção. |
+| Regras de negócio | Ambiente Preview não deve usar o banco de produção. Não publicar mais arrastando ZIP no painel do Cloudflare: a versão no ar deixaria de ser a do GitHub. A chave CLOUDFLARE_API_TOKEN (só “Cloudflare Pages: Editar”) vence em 17/12/2027. |
 | Resultado esperado | Site no ar. |
 | Limitações | Todos os testes foram simulados; validar em produção. |
 | Status | **Implementada, depende de configuração** |

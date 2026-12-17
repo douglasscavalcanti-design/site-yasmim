@@ -401,6 +401,8 @@ async fetch(req,env,ctx){
     if(b.apagar){await db.prepare("UPDATE lancamentos SET status='cancelado',atualizado=? WHERE referencia IN (?,?) AND status IN ('pendente','comprovante_enviado')").bind(Date.now(),"lead:"+id,"desl:"+id).run();await db.prepare("DELETE FROM leads WHERE id=?").bind(id).run();return J({ok:1})}
     if(!ST.includes(b.status))return J({erro:"status"},400);
     const ag=String(b.agendado==null?"":b.agendado).trim();if(ag&&(!/^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2})?)?$/.test(ag)||Number.isNaN(Date.parse(ag.slice(0,10)+"T00:00:00Z"))))return J({erro:"data_invalida"},400);
+    /* Pedido do site só entra na ficha do paciente por ação da Yasmim: ao confirmar (cobrar) ou ao concluir direto, que também registra o atendimento. */
+    if(b.status==="Concluído")await vincular(id);
     const lead=await db.prepare("SELECT id,paciente_id,pacote_id,valor,servico,status,hdia,hhora FROM leads WHERE id=?").bind(id).first();if(!lead)return J({erro:"solicitacao_nao_encontrada"},404);
     let desl=null;if(b.deslocamento!==undefined&&b.deslocamento!==null&&b.deslocamento!==""){desl=Number(String(b.deslocamento).replace(",","."));if(!Number.isFinite(desl)||desl<0||desl>500)return J({erro:"deslocamento_invalido"},400);desl=Math.round(desl*100)/100}
     let novoH=null;if(b.horario!=null&&b.horario!==""){const mm=/^(\d{4}-\d{2}-\d{2})T([0-2]\d:[0-5]\d)$/.exec(String(b.horario));if(!mm||!validDia(mm[1])||!validHora(mm[2]))return J({erro:"horario"},400);novoH={dia:mm[1],hora:mm[2]}}
@@ -494,8 +496,10 @@ async fetch(req,env,ctx){
       await db.batch(ops);return J({ok:1})}
     const nome=String(cut(b.nome,80)),wa=String(b.whatsapp||"").replace(/\D/g,"").slice(0,15);
     if(!nome||!wa)return J({erro:"dados"},400);
-    if(b.id){const id=Number(b.id);if(!Number.isSafeInteger(id)||id<=0)return J({erro:"id"},400);await db.prepare("UPDATE pacientes SET nome=?,whatsapp=?,endereco=?,bairro=?,obs=? WHERE id=?").bind(nome,wa,cut(b.endereco,200),cut(b.bairro,60),cut(b.obs,500),id).run();return J({id})}
-    const ex=await db.prepare("SELECT id FROM pacientes WHERE whatsapp=?").bind(wa).first();if(ex)return J({id:ex.id});
+    /* WhatsApp é o login: o mesmo número (com ou sem 55) nunca fica em duas fichas. */
+    const waAlt=wa.startsWith("55")&&wa.length>=12?wa.slice(2):"55"+wa;
+    if(b.id){const id=Number(b.id);if(!Number.isSafeInteger(id)||id<=0)return J({erro:"id"},400);const dono=await db.prepare("SELECT id FROM pacientes WHERE whatsapp IN (?,?) AND id<>? LIMIT 1").bind(wa,waAlt,id).first();if(dono)return J({erro:"whatsapp_em_uso",id:dono.id},409);await db.prepare("UPDATE pacientes SET nome=?,whatsapp=?,endereco=?,bairro=?,obs=? WHERE id=?").bind(nome,wa,cut(b.endereco,200),cut(b.bairro,60),cut(b.obs,500),id).run();const ls0=(await db.prepare("SELECT id FROM leads WHERE paciente_id IS NULL AND whatsapp IN (?,?)").bind(wa,waAlt).all()).results;for(const x of ls0)await cobrar(x.id).catch(()=>{});return J({id})}
+    const ex=await db.prepare("SELECT id FROM pacientes WHERE whatsapp IN (?,?) ORDER BY id LIMIT 1").bind(wa,waAlt).first();if(ex)return J({id:ex.id});
     const r=await db.prepare("INSERT INTO pacientes(criado,nome,whatsapp,endereco,bairro,obs) VALUES(?,?,?,?,?,?)").bind(Date.now(),nome,wa,cut(b.endereco,200),cut(b.bairro,60),cut(b.obs,500)).run();
     {const w2=wa.startsWith("55")&&wa.length>=12?wa.slice(2):"55"+wa;const ls=(await db.prepare("SELECT id FROM leads WHERE paciente_id IS NULL AND whatsapp IN (?,?)").bind(wa,w2).all()).results;for(const x of ls)await cobrar(x.id).catch(()=>{});if(ls.length)await db.prepare("UPDATE leads SET paciente_id=? WHERE paciente_id IS NULL AND whatsapp IN (?,?)").bind(r.meta.last_row_id,wa,w2).run()}
     return J({id:r.meta.last_row_id});

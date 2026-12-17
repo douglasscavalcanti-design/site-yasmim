@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "28"
+versao: "28.1"
 data: 17/12/2026
 ---
 
@@ -29,7 +29,8 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 26.5 | 17/12/2026 | Tipos de conteúdo garantidos pelo Worker. |
 | 26.6 | 17/12/2026 | Documentação permanente dentro do projeto. |
 | 27 | 17/12/2026 | Auditoria técnica de segurança e correções. |
-| 28 | 17/12/2026 | Meus horários, agendamento por horário e novos estados do pedido. **Versão documentada.** |
+| 28 | 17/12/2026 | Meus horários, agendamento por horário e novos estados do pedido. |
+| 28.1 | 17/12/2026 | Publicação automática pelo GitHub e correções na ligação entre solicitação e paciente. **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -157,13 +158,31 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Campo | Registro |
 |---|---|
 | Data | 17/12/2026 |
-| Objetivo | Primeira etapa da V28: a Yasmim passa a abrir os horários e o paciente escolhe dia e horário no site. A nova identidade visual virá em etapas seguintes, uma por vez. **Versão documentada.** |
+| Objetivo | Primeira etapa da V28: a Yasmim passa a abrir os horários e o paciente escolhe dia e horário no site. A nova identidade visual virá em etapas seguintes, uma por vez. |
 | Adicionado | Tela “Meus horários” no painel (abrir e fechar, repetir semana passada, fechar a semana, ajustes).<br>Calendário no formulário do site, com só os horários abertos.<br>Reserva de horário sem duplicidade, com prazo sem resposta.<br>Campo Deslocamento (R$) e estado “Não compareceu”.<br>Histórico de quem mudou o quê e quando.<br>Reserva de horário também pela Área do Paciente (aba Agendar), com o mesmo bloqueio para os demais.<br>Etapas do agendamento para o paciente e no painel (solicitado → confirmado/aguardando pagamento → pagamento em conferência/confirmado → concluído).<br>Avisos na Área do Paciente e notificações no celular (grátis, sem serviço terceiro pago).<br>Ícone de “Avaliação inclusa” trocado (antes era um calendário).<br>Site avisa quando não há horários abertos e oferece o turno; textos de “Como funciona” e da pergunta frequente atualizados para horários.<br>Ao confirmar, a cobrança do atendimento e a do deslocamento aparecem no Financeiro do paciente; ele paga por Pix, anexa o comprovante e o pedido no painel mostra “Conferir comprovante”.<br>Pedido do site com o WhatsApp de um paciente cadastrado passa a aparecer no perfil dele quando confirmado.<br>O paciente vê horário, prazo da reserva, confirmação, deslocamento e cada mudança; o botão WhatsApp do painel leva horário e deslocamento na mensagem.<br>Testes automáticos novos: testes/agenda.mjs, testes/e2e-local.mjs (navegador real) e testes/migracao-v28.mjs (abre um banco da V27 sem perder dados). |
 | Alterado / corrigido | O comprovante só pode ser enviado depois da confirmação do horário (decisão: o pedido não é confirmação).<br>O paciente também pode cancelar quando o pedido está “Em contato” (antes só Novo ou Agendado), e isso fica registrado.<br>Os estados passam a aparecer como Aguardando confirmação e Confirmado; os dados antigos foram mantidos sem alteração.<br>Área do Paciente mostra o horário reservado e o deslocamento. |
 | Removido | Nada foi removido (regra do projeto: não remover funcionalidade sem autorização). Pedidos só com turno continuam funcionando. |
 | Mudanças de experiência | O paciente vê o calendário no formulário; a Yasmim tem o menu novo “Meus horários”. Sem horários abertos, o site funciona como antes (só turno). |
 | Mudanças nas instruções de uso | Manual: seção “Meus horários” e tabela de estados. Catálogo: itens C9, C10 e C11. |
 | Necessita treinamento | Sim: abrir os horários da semana e confirmar o pedido com deslocamento (cerca de 5 minutos). |
+
+## Versão 28.1
+
+| Campo | Registro |
+|---|---|
+| Data | 17/12/2026 |
+| Objetivo | Guardar o site no GitHub com publicação automática e corrigir a ligação entre solicitação e paciente. **Versão documentada.** |
+| Adicionado | Repositório privado no GitHub com o histórico de cada alteração.<br>Publicação automática: cada alteração salva roda os testes e, só se passarem, publica no Cloudflare Pages (mesmo endereço).<br>Teste automático novo: testes/fluxo-solicitacao-paciente.mjs. |
+| Alterado | Pedidos e fichas reconhecem o mesmo WhatsApp com ou sem o 55. |
+| Removido (com autorização) | Nada. |
+| Correções | “Cadastrar paciente” não cria mais ficha duplicada quando o número vem com ou sem 55, e o botão some quando a pessoa já tem ficha.<br>Editar o WhatsApp de uma ficha para o número de outro paciente agora é recusado (antes misturava os dados).<br>Concluir um pedido direto, sem passar por Confirmado, agora liga à ficha e registra o atendimento no histórico (antes ficava sem registro).<br>Trocar o WhatsApp de uma ficha liga os pedidos soltos do novo número.<br>Aviso de pagamento no pedido: não é mais preciso “salvar de novo” depois de cadastrar o paciente. |
+| Mudanças de experiência | Nenhuma tela nova. Menos fichas duplicadas e menos passos depois de cadastrar o paciente. |
+| Mudanças nas instruções | Manual: Novo paciente, Solicitações e aviso de pagamento. Catálogo: C6, C11, D2 e I1. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Sim (Novo paciente; Solicitações; Pagamento depois da confirmação). |
+| Catálogo atualizado? | Sim (C6, C11, D2, I1). |
+| Testes realizados | Todos os testes da pasta testes/, inclusive o do navegador (e2e-local). No site real, conferido que /docs, /testes e LEIA-ME respondem “não encontrado” e que as rotas do painel e da Área do Paciente pedem login. |
+| Pendências de validação | Testar um pedido real ponta a ponta no site no ar (o banco real ainda não tem solicitações nem horários abertos). |
 
 # Modelo para registrar novas versões
 
@@ -189,7 +208,6 @@ A cada nova versão (V26.6 em diante), copie esta ficha e preencha. A versão s�
 
 - Testar “Meus horários” e a reserva no Cloudflare real (D1) antes de divulgar o calendário.
 - Se existir outro pacote chamado “V26.6” em uso, enviá-lo para conferência.
-- Após publicar a V27, conferir no site real que /testes/test.mjs, /LEIA-ME-SEGURANCA.txt e /docs/README.md respondem “Não encontrado”.
 - Criar, no Cloudflare, uma regra de limite de requisições (WAF) para /api/* e ativar Bot Fight Mode (detalhes no relatório de auditoria V27).
 - Testar todos os fluxos no Cloudflare real (D1).
 - Confirmar leitura do sitemap no Google Search Console.

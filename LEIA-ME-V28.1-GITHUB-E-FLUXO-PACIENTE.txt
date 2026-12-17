@@ -1,0 +1,6 @@
+V28.1 — PUBLICAÇÃO PELO GITHUB E LIGAÇÃO SOLICITAÇÃO → PACIENTE
+- Código no GitHub (repositório privado). Cada alteração salva roda os testes e, se passarem, publica sozinha no Cloudflare Pages (mesmo endereço). Não publicar mais arrastando ZIP no painel do Cloudflare.
+- Correções: "Cadastrar paciente" não duplica ficha (WhatsApp com ou sem 55); editar WhatsApp para o de outro paciente é recusado; concluir direto liga à ficha e registra o atendimento; não é mais preciso "salvar de novo" depois de cadastrar o paciente.
+- Mantido de propósito: pedido do site só entra na Área do Paciente quando a Yasmim confirma, conclui ou cadastra o paciente.
+- Sem variáveis novas e sem mudança no banco.
+- Testes: node testes/fluxo-solicitacao-paciente.mjs (novo) e todos os da pasta testes/.

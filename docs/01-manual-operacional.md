@@ -1,7 +1,7 @@
 ---
 titulo: Manual de Uso e Administração da Plataforma
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "28"
+versao: "28.1"
 data: 17/12/2026
 ---
 
@@ -335,7 +335,8 @@ Paciente é quem tem ficha cadastrada. Quem apenas enviou uma solicitação aind
 **Cuidados importantes**
 
 - Observações administrativas são só suas; evite registrar dados clínicos detalhados. O sistema não é um prontuário.
-- Evite cadastrar a mesma pessoa duas vezes; o sistema usa o WhatsApp para reconhecer o paciente.
+- O WhatsApp identifica o paciente. O sistema não cria uma segunda ficha para o mesmo número (com ou sem o 55): se ele já existir, abre a ficha que já existe. Também não deixa trocar o WhatsApp de uma ficha para o número de outro paciente (aparece o aviso “Esse WhatsApp já pertence a outro paciente”).
+- Ao cadastrar, os pedidos já feitos com esse WhatsApp passam para a ficha; os que já estavam **Confirmados** geram a cobrança na hora.
 
 ### Pacotes de sessões
 
@@ -483,7 +484,7 @@ Na **Área do Paciente**, o paciente pode pedir novos horários (capítulo 8). E
 2. Leia os dados: nome, WhatsApp, serviço, turno, origem, endereço e bairro, observação, data em que a pessoa **aceitou a política de privacidade** e, se houver, a indicação.
 3. Altere o status, a data/hora e as **Anotações**, e clique em **Salvar**.
 4. **WhatsApp** abre a conversa com mensagem pronta.
-5. **Cadastrar paciente** (aparece quando a pessoa ainda não é paciente) cria a ficha.
+5. **Cadastrar paciente** (aparece só quando o WhatsApp do pedido, com ou sem o 55, ainda não tem ficha) cria a ficha.
 6. **Apagar** remove a solicitação.
 7. **Exportar CSV** baixa uma planilha com os dados.
 
@@ -581,7 +582,9 @@ Na **Área do Paciente**, o paciente pode pedir novos horários (capítulo 8). E
 > [!WARNING]
 > **Pedido feito pelo site, sem cadastro**
 >
-> A cobrança só aparece para o paciente se ele tiver cadastro com o **mesmo WhatsApp** do pedido. Se não tiver, o pedido mostra um aviso: clique em **Cadastrar paciente**, envie o convite da Área do Paciente e salve o pedido de novo.
+> A cobrança só aparece para o paciente se ele tiver cadastro com o **mesmo WhatsApp** do pedido (com ou sem o 55). Se não tiver, o pedido mostra um aviso: clique em **Cadastrar paciente**. A cobrança é gerada na hora; depois, envie o convite da Área do Paciente.
+>
+> Por segurança, um pedido feito pelo site **não entra sozinho** na Área do Paciente, mesmo que o número já seja de um paciente: qualquer pessoa pode digitar um número no site. Ele passa para a ficha quando você **confirma** ou **conclui** o pedido (ou quando cadastra o paciente).
 
 | Regra | O que acontece |
 |---|---|

@@ -178,7 +178,10 @@ check("10 falhas por hora bloqueiam a conta mesmo trocando de IP", certaBloquead
 
 // ---------- 10. WhatsApp duplicado: cada senha entra na própria conta; ambiguidade nunca autentica
 const p3 = await call("POST", "/api/admin/paciente", { admin: true, body: { nome: "Dup Com 55", whatsapp: "5581988880003" } });
-const p4 = await call("POST", "/api/admin/paciente", { admin: true, body: { nome: "Dup Sem 55", whatsapp: "81988880003" } });
+// O painel não cria mais ficha duplicada (com/sem 55); simula uma duplicata antiga gravada direto no banco.
+const p4dup = await call("POST", "/api/admin/paciente", { admin: true, body: { nome: "Dup Sem 55", whatsapp: "81988880003" } });
+check("painel não cria segunda ficha para o mesmo número com/sem 55", p4dup.json.id === p3.json.id);
+const p4 = { json: { id: Number(db.raw.prepare("INSERT INTO pacientes(criado,nome,whatsapp) VALUES(?,?,?)").run(Date.now(), "Dup Sem 55", "81988880003").lastInsertRowid) } };
 const ia = await call("POST", "/api/admin/convite", { admin: true, body: { paciente_id: p3.json.id } });
 const ib = await call("POST", "/api/admin/convite", { admin: true, body: { paciente_id: p4.json.id } });
 await call("POST", "/api/paciente/ativar", { body: { token: tokenOf(ia.json.url), senha: "MesmaSenha#99" } });
