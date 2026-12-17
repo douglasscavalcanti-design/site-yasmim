@@ -1,0 +1,47 @@
+VERSÃO 28.5 — LEMBRETES AUTOMÁTICOS, NOVO LANÇAMENTO E TELAS INTERLIGADAS
+Data: 17/12/2026
+
+O QUE MUDOU
+1. Lembrete automático ao paciente
+   - Cerca de 1 dia antes de cada atendimento confirmado, o paciente recebe
+     "Lembrete: seu atendimento ... é amanhã às ..." na Área do Paciente e,
+     se ativou as notificações, no celular.
+   - Uma tarefa agendada no GitHub ("Lembretes de atendimento") confere a cada
+     2 horas. O painel e a Área do Paciente também conferem quando são abertos.
+   - Na Área do Paciente, o atendimento confirmado tem "Salvar na agenda do
+     celular" (avisos 1 dia e 2 horas antes) e o link do Google Agenda.
+   - O envio automático pelo WhatsApp não existe (exigiria a API paga do
+     WhatsApp Business). Use "Lembrar pelo WhatsApp": a mensagem vem pronta.
+
+2. Lembretes da Yasmim
+   - Início → Próximos atendimentos: situação do lembrete de cada paciente e
+     os botões Lembrar pelo WhatsApp, Ver pedido e Ficha.
+   - "Pôr na agenda do celular": link secreto que coloca os atendimentos
+     confirmados na agenda do iPhone ou do Google, com avisos 1 dia e
+     2 horas antes. Não compartilhe o link; se precisar, use "Trocar o link".
+
+3. Novo lançamento
+   - "O que você está cobrando?": Relaxamento Terapêutico (R$ 50), Alívio e
+     Recuperação (R$ 80), Recuperação Integrada (R$ 100), Pacote de sessões
+     (quantidade x preço, cria o pacote na ficha), Deslocamento, Outro valor.
+   - Descrição e valor vêm preenchidos e podem ser mudados.
+
+4. Telas interligadas
+   - Depois de "Confirmar e enviar acesso", o painel vai para a aba Confirmados.
+   - Solicitação: botão "Ficha do paciente"; no menu ⋯, Lembrar pelo WhatsApp,
+     Pôr na minha agenda (Google) e Nova cobrança para este paciente.
+   - Ficha → Resumo: "Pedidos e atendimentos pelo site", com Ver pedido.
+   - Financeiro: o nome do paciente abre a ficha; os detalhes do lançamento
+     têm "Abrir ficha do paciente" e "Ver pedido de origem".
+
+NADA FOI REMOVIDO.
+
+TESTES
+- Todos os testes da pasta testes/ passaram, mais o novo e2e-v285 (33 verificações).
+
+PENDENTE (no ar)
+- Ligar a Agenda no celular no aparelho da Yasmim.
+- Conferir que o lembrete chega ao paciente no dia anterior a um atendimento de teste.
+- Ver a tarefa "Lembretes de atendimento" em GitHub → Actions.
+
+Documentação atualizada: docs/ (Manual, Catálogo e Histórico, versão 28.5).

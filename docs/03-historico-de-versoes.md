@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "28.4"
+versao: "28.5"
 data: 17/12/2026
 ---
 
@@ -33,7 +33,8 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 28.1 | 17/12/2026 | Publicação automática pelo GitHub e correções na ligação entre solicitação e paciente. |
 | 28.2 | 17/12/2026 | Botão “Confirmar e enviar acesso” na solicitação. |
 | 28.3 | 17/12/2026 | Comprovante: foto e print grandes do celular passam a ser aceitos (reduzidos antes do envio). |
-| 28.4 | 17/12/2026 | Painel mais simples: Solicitações por etapa, Início organizado, menu compacto no celular e ações perigosas com confirmação. **Versão documentada.** |
+| 28.4 | 17/12/2026 | Painel mais simples: Solicitações por etapa, Início organizado, menu compacto no celular e ações perigosas com confirmação. |
+| 28.5 | 17/12/2026 | Lembretes automáticos (paciente e Yasmim), Novo lançamento com os serviços e pacotes do site, e telas interligadas. **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -228,7 +229,7 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Campo | Registro |
 |---|---|
 | Data | 17/12/2026 |
-| Objetivo | Deixar o painel intuitivo para a Yasmim, a partir da revisão de usabilidade aprovada pela proprietária (17 itens, grupos A a E). **Versão documentada.** |
+| Objetivo | Deixar o painel intuitivo para a Yasmim, a partir da revisão de usabilidade aprovada pela proprietária (17 itens, grupos A a E). |
 | Adicionado | Solicitações em abas (Precisam de resposta, Confirmados, Encerrados, Todos), com contagem.<br>Janela “Confirmar pedido” no botão Confirmar e enviar acesso, com data/hora, deslocamento, anotações e o quadro “O que vai acontecer”.<br>Botão Concluir atendimento no pedido confirmado.<br>Menu ⋯ nas solicitações, avaliações, mensagens e códigos de indicação.<br>Início: “O que fazer hoje” com mensagens novas e pedidos sem resposta há mais de 24 h; selo de mensagens novas no menu.<br>Meus horários no celular: um dia por vez.<br>Remarcar pela data em Editar pedido (pedido com horário da agenda). |
 | Alterado | Dashboard passa a se chamar Início, em três partes: hoje, atendimentos e financeiro, site e divulgação.<br>Cartão da solicitação: etiqueta colorida, linha “Situação” com o próximo passo, um botão principal por etapa; status, data, deslocamento e anotações ficam em “Editar pedido”.<br>Exportar CSV vira “Exportar planilha (CSV)”, discreto, no alto da tela.<br>Menu no celular: uma faixa que rola para o lado (antes ocupava meia tela).<br>“Recebido no período” conta pela data em que o pagamento foi confirmado.<br>“Últimas mudanças” com os nomes do painel e valores com vírgula; WhatsApp das mensagens formatado. |
 | Removido (com autorização) | “Financeiro estimado” do Início (usava preços fixos do site), trocado pelos valores reais do Financeiro, como aprovado.<br>Cartão “Resumo operacional” do Início, que repetia os mesmos três números dos indicadores (sessões, pacotes ativos, pacientes).<br>Filtro “Todos os status”, substituído pelas abas.<br>O “(1)” no texto do menu Solicitações (o número fica só no selo vermelho). |
@@ -240,6 +241,24 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Catálogo atualizado? | Sim. |
 | Testes realizados | Todos os testes da pasta testes/; os testes no navegador foram atualizados para o novo fluxo e ganharam verificações novas: mudar a situação não grava sozinho, cancelar pede confirmação e cancela as cobranças, Início sem “Financeiro estimado”, menu ⋯ do pedido confirmado. |
 | Pendências de validação | Usar o painel no ar com um pedido real: confirmar, concluir e cancelar. |
+
+## Versão 28.5
+
+| Campo | Registro |
+|---|---|
+| Data | 17/12/2026 |
+| Objetivo | Atender o teste real da proprietária: lembrete automático do atendimento (para o paciente e para a Yasmim), Novo lançamento com os serviços e pacotes do site já com o valor, e informações mais interligadas. **Versão documentada.** |
+| Adicionado | Lembrete automático ao paciente cerca de 1 dia antes de cada atendimento confirmado (aviso na Área do Paciente + notificação no celular), com tarefa agendada no GitHub a cada 2 horas.<br>Botão “Salvar na agenda do celular” e link do Google Agenda no atendimento confirmado da Área do Paciente.<br>Agenda no celular da Yasmim: link secreto que coloca os atendimentos confirmados na agenda do iPhone ou do Google, com avisos 1 dia e 2 horas antes.<br>Início → Próximos atendimentos com situação do lembrete e os botões Lembrar pelo WhatsApp, Ver pedido e Ficha.<br>Solicitação: botão Ficha do paciente; no ⋯, Lembrar pelo WhatsApp, Pôr na minha agenda (Google) e Nova cobrança para este paciente.<br>Ficha → Resumo: bloco “Pedidos e atendimentos pelo site” e pedido aguardando confirmação em “Precisa de atenção”.<br>Detalhes do lançamento: Abrir ficha do paciente e Ver pedido de origem. |
+| Alterado | Novo lançamento: escolha entre os 3 serviços do site (valor preenchido), Pacote de sessões (quantidade × preço, cria o pacote na ficha), Deslocamento e Outro valor; descrição e valor editáveis.<br>Depois de Confirmar e enviar acesso, o painel muda para a aba Confirmados e destaca o pedido.<br>No Financeiro, o nome do paciente abre a ficha.<br>Ficha → Ações rápidas: “Novo lançamento (cobrar)”. |
+| Removido (com autorização) | Nada. |
+| Correções | No teste real, não ficava claro onde o pedido confirmado ia parar (aba Confirmados): agora o painel leva até lá. |
+| Mudanças de experiência | O paciente passa a receber lembrete sem a Yasmim fazer nada. Para cobrar algo extra, basta tocar no serviço ou no pacote, conferir o valor e salvar. |
+| Mudanças nas instruções | Manual: 3.1 (Início), 4 (ficha), 5 (novas seções Lembretes do atendimento e Agenda no celular; Agendar), 6 (Tela Solicitações), 7.3 (Novo lançamento), 8.1, 10, 13 e 14.1. Catálogo: D7 (agora Implementada e funcional), E6, G1, novos C13 e I9. |
+| Treinamento necessário | Sim, rápido: ligar a Agenda no celular no aparelho da Yasmim e mostrar o Novo lançamento. |
+| Manual atualizado? | Sim (capturas novas: Próximos atendimentos, Agenda no celular, Novo lançamento, agenda na Área do Paciente). |
+| Catálogo atualizado? | Sim. |
+| Testes realizados | Todos os testes da pasta testes/ e o novo teste no navegador e2e-v285 (33 verificações: lembrete no prazo e sem repetir, agenda com link secreto, Novo lançamento com serviços, pacote e deslocamento, navegação entre Início, Solicitações, ficha e Financeiro, botão de agenda na Área do Paciente). |
+| Pendências de validação | No ar: ligar a Agenda no celular no aparelho da Yasmim; conferir no dia seguinte a um atendimento de teste que o lembrete chegou ao paciente; ver a tarefa “Lembretes de atendimento” rodando em GitHub → Actions. |
 
 # Modelo para registrar novas versões
 

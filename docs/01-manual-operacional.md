@@ -1,7 +1,7 @@
 ---
 titulo: Manual de Uso e Administração da Plataforma
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "28.4"
+versao: "28.5"
 data: 17/12/2026
 ---
 
@@ -167,7 +167,7 @@ O menu lateral é dividido em grupos. Os números vermelhos indicam pendências:
 **Como utilizar?**
 
 1. Leia primeiro o cartão **O que fazer hoje**: solicitações novas (e quantas estão há mais de 24 horas sem resposta), comprovantes para conferir, mensagens novas, atendimentos de hoje e de amanhã e valores a receber. Cada linha tem um botão (Abrir, Conferir, WhatsApp, Ver) que leva direto à tela certa.
-2. Logo abaixo ficam **Próximos atendimentos**, **Sem resposta há mais de 24 horas** e **Pacientes para retomar contato**.
+2. Logo abaixo ficam **Próximos atendimentos**, **Sem resposta há mais de 24 horas** e **Pacientes para retomar contato**. Em **Próximos atendimentos**, cada atendimento confirmado mostra quando é (“hoje”, “amanhã” ou a data), a situação do **lembrete automático** e três botões: **Lembrar pelo WhatsApp** (mensagem de lembrete pronta), **Ver pedido** (abre a solicitação na aba Confirmados) e **Ficha** (abre a ficha do paciente). O botão **Pôr na agenda do celular** liga a sua agenda (veja “Agenda no celular” no capítulo 5).
 3. Escolha o período em **7 dias**, **30 dias** ou **90 dias** (canto superior direito) para os números de baixo.
 4. A parte **Atendimentos e financeiro** usa só os lançamentos reais do Financeiro: recebido, pendente, receita por mês, recebido por tipo e a média **Recebido por atendimento**.
 5. A parte **Seu site e divulgação** traz visitas, funil, avaliações, mensagens e a origem dos pedidos. Passe o mouse (ou toque) nos gráficos para ver os valores.
@@ -185,6 +185,10 @@ O menu lateral é dividido em grupos. Os números vermelhos indicam pendências:
 ![Início](img/a02_dashboard.png "maxW=620 maxH=700")
 
 *Figura – Início. Dados de exemplo (pessoas fictícias); a tela é real.*
+
+![Próximos atendimentos com lembretes](img/doc-inicio-proximos.png "maxW=420 maxH=560")
+
+*Figura – Próximos atendimentos, com a situação do lembrete e os atalhos. Dados de exemplo (pessoa fictícia); a tela é real.*
 
 ## 3.2 Solicitações
 
@@ -289,7 +293,7 @@ Paciente é quem tem ficha cadastrada. Quem apenas enviou uma solicitação aind
 1. Use **Buscar por nome ou WhatsApp**.
 2. Clique no paciente. Um selo vermelho **Conferir** indica comprovante aguardando conferência.
 3. Use as abas **Resumo**, **Pacotes**, **Financeiro**, **Histórico** e **Contato e acesso**.
-4. Na aba **Resumo**, “Precisa de atenção” lista pendências (por exemplo, paciente sem acesso à Área do Paciente, com botão **Convidar**) e “Ações rápidas” oferece **Registrar atendimento**, **Novo pacote** e **Novo lançamento**.
+4. Na aba **Resumo**, “Precisa de atenção” lista pendências (por exemplo, paciente sem acesso à Área do Paciente, com botão **Convidar**) e “Ações rápidas” oferece **Registrar atendimento**, **Novo pacote** e **Novo lançamento (cobrar)**. O bloco **Pedidos e atendimentos pelo site** mostra os pedidos em andamento desse paciente (aguardando ou confirmados, com a situação do lembrete) e o botão **Ver pedido** leva direto à solicitação. Pedido aguardando confirmação também aparece em “Precisa de atenção”.
 
 **Cuidados importantes**
 
@@ -430,7 +434,7 @@ Paciente é quem tem ficha cadastrada. Quem apenas enviou uma solicitação aind
 2. Clique em **Confirmar e enviar acesso**. Abre uma janela com a **data e hora** (já preenchida quando o paciente escolheu um horário), o **Deslocamento (R$)** e as **Anotações** (ex.: “portão azul”).
 3. Confira o quadro **O que vai acontecer** e clique em **Confirmar e abrir o WhatsApp**.
 
-**O que acontece depois?** O pedido passa para a aba **Confirmados**. O atendimento aparece no **Início**, em **O que fazer hoje** quando for hoje ou amanhã, e em **Próximos atendimentos**. Para o paciente cadastrado, aparece na Área do Paciente.
+**O que acontece depois?** O painel muda sozinho para a aba **Confirmados** e destaca o pedido. O atendimento aparece no **Início**, em **O que fazer hoje** quando for hoje ou amanhã, e em **Próximos atendimentos**. Para o paciente cadastrado, aparece na Área do Paciente.
 
 **Cuidados importantes**
 
@@ -453,6 +457,63 @@ Paciente é quem tem ficha cadastrada. Quem apenas enviou uma solicitação aind
 
 - A mensagem leva ao formulário de avaliação do próprio site. O sistema **não possui** integração com o link de avaliações do Google (veja o Catálogo).
 - Se a pessoa faltou, use o menu **⋯** → **Registrar que não compareceu**.
+
+### Lembretes do atendimento
+
+**O que é?** O paciente recebe um lembrete automático cerca de **1 dia antes** de cada atendimento confirmado. Você também tem lembretes: na agenda do celular e no Início.
+
+**Onde encontrar?** Início → **Próximos atendimentos**; na solicitação confirmada (linha do lembrete e menu **⋯**); na Área do Paciente.
+
+**Como funciona?**
+
+1. **Para o paciente (automático):** entre 24 e 26 horas antes do horário, o sistema escreve na Área do Paciente: “Lembrete: seu atendimento de … é amanhã (dd/mm) às hh:mm…”. Se o paciente ativou as notificações, o lembrete também chega no celular dele. Cada atendimento recebe **um** lembrete. Se você confirmar um atendimento para menos de 26 horas depois, a própria mensagem de confirmação já vale como lembrete.
+2. **Remarcou?** O lembrete é refeito para o novo horário.
+3. **Na agenda do paciente:** na Área do Paciente, o atendimento confirmado tem o botão **Salvar na agenda do celular** (e o link **Google Agenda**). A agenda do celular dele avisa 1 dia antes e 2 horas antes.
+4. **Pelo WhatsApp (você envia):** o lembrete automático não sai pelo WhatsApp. Para mandar por lá, use **Lembrar pelo WhatsApp** no Início ou no menu **⋯** da solicitação: a mensagem já vem pronta, é só enviar.
+5. **Para você:** veja “Agenda no celular”, abaixo, e o Início, que mostra os atendimentos de hoje e de amanhã em **O que fazer hoje**.
+
+**Situação mostrada no painel**
+
+| Texto | Significado |
+|---|---|
+| Lembrete automático enviado ✓ | O aviso já foi escrito na Área do Paciente. |
+| Lembrete automático: 1 dia antes. | Ainda vai sair, perto de 1 dia antes. |
+| Lembrete automático sai em instantes. | Já está no prazo; sai na próxima rodada (até 2 horas). |
+| Sem Área do Paciente: lembre pelo WhatsApp. | A pessoa não tem ficha ligada ao pedido; não há como avisar automaticamente. |
+
+**Cuidados importantes**
+
+- O envio automático pelo **WhatsApp** exigiria a API paga do WhatsApp Business (Meta), que o sistema **não possui**. Por isso o lembrete automático vai pela Área do Paciente e pela notificação do celular.
+- O sistema confere os lembretes **a cada 2 horas** (agendador do GitHub) e também sempre que você abre o painel ou o paciente abre a Área do Paciente.
+- Só recebe lembrete automático quem tem ficha ligada ao pedido. Para os demais, use **Lembrar pelo WhatsApp**.
+
+![Botão de agenda na Área do Paciente](img/doc-paciente-agenda.png "maxW=420 maxH=260")
+
+*Figura – Área do Paciente: salvar o atendimento na agenda do celular. Tela real.*
+
+### Agenda no celular (Yasmim)
+
+**O que é?** Um link secreto que faz seus atendimentos confirmados aparecerem sozinhos na agenda do seu celular, com aviso **1 dia antes** e **2 horas antes**. Cada evento traz nome, serviço, endereço, WhatsApp do paciente, deslocamento e anotações.
+
+**Onde encontrar?** Início → **Próximos atendimentos** → **Pôr na agenda do celular** (depois de ligado, o botão vira **Agenda no celular ✓**).
+
+**Como utilizar?**
+
+1. Clique em **Pôr na agenda do celular** → **Criar meu link**.
+2. **iPhone:** abra o painel pelo iPhone, toque em **Adicionar no iPhone** e confirme **Assinar**.
+3. **Android / Google Agenda:** toque em **Adicionar no Google Agenda**, entre na sua conta Google e confirme **Adicionar**.
+4. Pronto. Quando você confirma, remarca ou cancela no painel, a agenda acompanha.
+5. Para um atendimento só, sem assinar a agenda: no menu **⋯** da solicitação confirmada, use **Pôr na minha agenda (Google)**.
+
+**Cuidados importantes**
+
+- O link é **secreto**: quem tiver o link vê os atendimentos. Não compartilhe. Se ele vazar, use **Trocar o link** (o antigo para de funcionar) e adicione o novo no celular. **Desligar** tira a agenda do ar.
+- O Google Agenda atualiza agendas assinadas a cada algumas horas; o iPhone costuma ser mais rápido. O registro principal continua sendo o painel.
+- Alguns celulares ignoram os avisos de agendas assinadas. Nesse caso, ative as notificações padrão da agenda “Atendimentos (Yasmim)” nas configurações do aplicativo de agenda.
+
+![Agenda no celular](img/doc-agenda-celular.png "maxW=420 maxH=600")
+
+*Figura – Janela Atendimentos na agenda do celular. Tela real (link de exemplo).*
 
 Na **Área do Paciente**, o paciente pode pedir novos horários (capítulo 8). Esses pedidos chegam em **Solicitações** como **Novo**, com origem “Área do Paciente”, e dependem da sua confirmação.
 
@@ -477,10 +538,11 @@ Na **Área do Paciente**, o paciente pode pedir novos horários (capítulo 8). E
    - pedido novo ou em contato: **Confirmar e enviar acesso**;
    - confirmado: **Enviar acesso** (se o paciente ainda não tem senha) e **Concluir atendimento**;
    - concluído: **Pedir avaliação**.
-5. **WhatsApp** abre a conversa com mensagem pronta.
-6. O menu **⋯** guarda as ações menos usadas: **Marcar como “Em contato”**, **Só cadastrar o paciente**, **Registrar que não compareceu**, **Cancelar** e **Apagar pedido**.
-7. **Editar pedido** (no fim do cartão) abre situação, data e hora, deslocamento e anotações. Nada é gravado até você clicar em **Salvar alterações**.
-8. **Exportar planilha (CSV)**, no alto da tela, baixa os dados de todos os pedidos.
+5. **WhatsApp** abre a conversa com mensagem pronta. **Ficha do paciente** (quando a pessoa tem ficha) abre pacotes, cobranças, comprovantes e histórico dela.
+6. O menu **⋯** guarda as ações menos usadas: **Marcar como “Em contato”**, **Só cadastrar o paciente**, **Lembrar pelo WhatsApp** e **Pôr na minha agenda (Google)** (confirmados), **Nova cobrança para este paciente** (já vem com o serviço do pedido), **Registrar que não compareceu**, **Cancelar** e **Apagar pedido**.
+7. Nos confirmados, a linha do **lembrete** mostra se o lembrete automático já foi enviado (veja “Lembretes do atendimento”, capítulo 5).
+8. **Editar pedido** (no fim do cartão) abre situação, data e hora, deslocamento e anotações. Nada é gravado até você clicar em **Salvar alterações**.
+9. **Exportar planilha (CSV)**, no alto da tela, baixa os dados de todos os pedidos.
 
 **O que acontece depois?** A mudança vale para o painel e, se o paciente estiver cadastrado, aparece na Área do Paciente.
 
@@ -655,18 +717,32 @@ Na **Área do Paciente**, o paciente pode pedir novos horários (capítulo 8). E
 
 ### Novo lançamento
 
-**O que é?** Cria manualmente uma cobrança ou registro financeiro.
+**O que é?** Cria uma cobrança para o paciente. Você escolhe **o que está cobrando** e a descrição e o valor já vêm preenchidos com os preços do site; dá para mudar.
 
-**Onde encontrar?** Financeiro → **+ Novo lançamento** (ou na ficha do paciente → **Novo lançamento**).
+**Onde encontrar?** Financeiro → **+ Novo lançamento**; ficha do paciente → **Novo lançamento (cobrar)**; ou, na solicitação, menu **⋯** → **Nova cobrança para este paciente** (já vem com o serviço do pedido).
 
 **Como utilizar?**
 
-1. Escolha o **Paciente**, o **Tipo**, a **Descrição** e o **Valor (R$)**.
-2. Salve. O lançamento nasce como “A receber”.
+1. Escolha o **Paciente**.
+2. Em **O que você está cobrando?**, toque numa opção:
+   - **Relaxamento Terapêutico (R$ 50)**, **Alívio e Recuperação (R$ 80)** ou **Recuperação Integrada (R$ 100)**: uma sessão; descrição e valor do site já preenchidos.
+   - **Pacote de sessões**: informe a **Quantidade de sessões** e o **Serviço do pacote**. O valor é calculado (ex.: 4 × R$ 80 = R$ 320). Se der desconto, é só mudar o valor.
+   - **Deslocamento**: informe o valor combinado.
+   - **Outro valor**: cobrança avulsa; escreva a descrição e o valor.
+3. Confira a **Descrição** (é o que o paciente vê) e o **Valor**. Pode mudar os dois.
+4. Se já recebeu, marque **Já foi pago** e a forma de pagamento.
+5. Clique em **Salvar lançamento**.
+
+**O que acontece depois?** A cobrança aparece no Financeiro como “A receber” e na Área do Paciente, com o Pix para pagar e o envio do comprovante. Em **Pacote de sessões**, o pacote também é criado na ficha (aba Pacotes) e as sessões ficam disponíveis depois que você confirmar o pagamento.
 
 **Cuidados importantes**
 
-- Lançamentos de pacote e de sessões de pacote são criados automaticamente; evite duplicar.
+- Ao confirmar um pedido do site, a cobrança do atendimento (e do deslocamento) é criada **sozinha**. Não lance de novo: use o Novo lançamento para cobranças extras.
+- Trocar de opção atualiza a descrição e o valor sugeridos.
+
+![Novo lançamento](img/doc-novo-lancamento.png "maxW=420 maxH=700")
+
+*Figura – Novo lançamento com a opção Pacote de sessões. Dados de exemplo (pessoa fictícia); a tela é real.*
 
 ### Gerar cobrança Pix (copia e cola)
 
@@ -818,7 +894,7 @@ A Área do Paciente é um espaço reservado para quem a Yasmim cadastrou. Ela **
 
 **O que é?** Cada pedido mostra ao paciente em que etapa está: **Agendamento solicitado · aguardando confirmação** → **Agendamento confirmado · aguardando pagamento** → **Pagamento enviado · em conferência** → **Pagamento confirmado · aguardando o atendimento** → **Atendimento concluído**. No seu painel, cada solicitação mostra a mesma etapa (“Etapa: …”).
 
-**Avisos.** O sistema escreve um aviso para o paciente quando você confirma (com o valor a pagar), remarca, cancela, marca “Não compareceu”, conclui, confirma um pagamento, ou quando a reserva expira. Os avisos aparecem em **Visão geral → Últimos avisos**.
+**Avisos.** O sistema escreve um aviso para o paciente cerca de 1 dia antes de cada atendimento confirmado (lembrete), quando você confirma (com o valor a pagar), remarca, cancela, marca “Não compareceu”, conclui, confirma um pagamento, ou quando a reserva expira. Os avisos aparecem em **Visão geral → Últimos avisos**.
 
 **Notificações no celular.** Em **Visão geral**, o paciente pode tocar em **Ativar notificações**. A partir daí, cada aviso também chega no celular dele, mesmo com o site fechado, e tocar abre a Área do Paciente. No iPhone, ele precisa antes adicionar o site à Tela de Início (Compartilhar → Adicionar à Tela de Início) e abrir por lá. Você não precisa fazer nada: as notificações saem sozinhas quando você salva a mudança.
 
@@ -857,7 +933,7 @@ Os serviços e preços são exibidos no site e usados no formulário e na Área 
 
 # 10. WhatsApp
 
-O WhatsApp é o principal canal de atendimento. O sistema **não envia** mensagens sozinho: ele abre o WhatsApp (Web ou aplicativo) com o texto pronto e **você decide se envia**.
+O WhatsApp é o principal canal de atendimento. O sistema **não envia** mensagens de WhatsApp sozinho (o lembrete automático vai pela Área do Paciente e pela notificação do celular, capítulo 5): ele abre o WhatsApp (Web ou aplicativo) com o texto pronto e **você decide se envia**.
 
 | Onde | O que faz |
 |---|---|
@@ -865,6 +941,7 @@ O WhatsApp é o principal canal de atendimento. O sistema **não envia** mensage
 | Solicitações → **WhatsApp** | Abre conversa com o paciente, com mensagem inicial pronta. |
 | Solicitações → **Pedir avaliação** | Mensagem convidando a avaliar (só quando Concluído). |
 | Ficha → Contato e acesso → **Enviar pelo WhatsApp** | Lembrete de atendimento. |
+| Início → Próximos atendimentos → **Lembrar pelo WhatsApp** (ou ⋯ da solicitação confirmada) | Lembrete do atendimento com dia, hora e serviço. |
 | Ficha → **Convidar** / **Redefinir** | Envia o link de acesso à Área do Paciente. |
 | Financeiro/Pix → **WhatsApp** | Envia o código Pix copia e cola. |
 | Indicações → **WhatsApp** | Envia o código de indicação ao paciente. |
@@ -959,6 +1036,8 @@ A **Política de Privacidade** (endereço /privacidade, última atualização em
 | Paciente não consegue enviar outro comprovante | Limite de 10 envios por hora ou de 5 comprovantes na mesma cobrança. | Aguardar ou conferir os comprovantes já enviados. | Se ocorrer no primeiro envio. |
 | Site fora do ar ou erro 500 | Problema no Cloudflare ou no banco de dados. | Atualizar; testar mais tarde. | Imediatamente se persistir. |
 | Avaliação não aparece no site | Não foi aprovada. | Avaliações → **Aprovar e publicar**. | Não precisa. |
+| Paciente não recebeu o lembrete | Pedido sem ficha ligada; notificações desligadas no celular dele; atendimento confirmado a menos de 26 horas (a confirmação já vale como lembrete). | Ver a linha do lembrete no Início; usar **Lembrar pelo WhatsApp**; pedir que ele ative as notificações na Área do Paciente. | Se “Lembrete automático: 1 dia antes.” continuar a menos de 20 horas do atendimento. |
+| Atendimentos não aparecem na agenda do celular | Agenda ainda não atualizou; link trocado ou desligado. | Aguardar algumas horas (Google); conferir **Agenda no celular ✓** no Início; se trocou o link, adicionar o novo. | Se não aparecer em 1 dia. |
 
 # 14. Rotina administrativa
 
@@ -966,7 +1045,7 @@ Rotina sugerida, usando apenas recursos que existem hoje.
 
 ## 14.1 Diária
 
-- Entrar no painel e ler **O que fazer hoje**.
+- Entrar no painel e ler **O que fazer hoje** e **Próximos atendimentos** (confira os lembretes de amanhã).
 - Responder **Solicitações** da aba **Precisam de resposta** (WhatsApp) e confirmar.
 - Conferir comprovantes em **Financeiro** (selo vermelho).
 - Registrar os atendimentos realizados no dia.

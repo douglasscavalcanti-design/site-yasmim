@@ -1,7 +1,7 @@
 ---
 titulo: Catálogo de Funcionalidades e Regras de Negócio
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "28.4"
+versao: "28.5"
 data: 17/12/2026
 ---
 
@@ -340,6 +340,19 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Limitações | Não envia sozinho; quem envia é a Yasmim. O pedido do site continua sem entrar na Área do Paciente antes dessa confirmação. |
 | Status | **Implementada e funcional** |
 
+### C13 Agenda no celular (Yasmim)
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Os atendimentos confirmados aparecerem sozinhos na agenda do celular da Yasmim, com avisos. |
+| Como funciona | Início → Próximos atendimentos → Pôr na agenda do celular → Criar meu link. Gera um link secreto de agenda (assinatura) para iPhone ou Google Agenda. Cada evento: nome, serviço, endereço, WhatsApp, deslocamento, anotações e avisos 1 dia e 2 horas antes. Trocar o link desativa o antigo; Desligar tira do ar. Para um só atendimento: ⋯ → Pôr na minha agenda (Google). |
+| Quem utiliza | Yasmim |
+| Dependências | Aplicativo de agenda do celular. |
+| Regras de negócio | Só atendimentos confirmados, a partir de 30 dias atrás. Link errado ou trocado devolve “Link inválido ou desativado”. |
+| Resultado esperado | Lembrete dos atendimentos sem precisar abrir o painel. |
+| Limitações | O Google Agenda atualiza agendas assinadas a cada algumas horas. Alguns celulares ignoram os avisos de agendas assinadas. |
+| Status | **Implementada e funcional** |
+
 ### C8 Notificação de nova solicitação
 
 | Item | Descrição |
@@ -437,14 +450,14 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 
 | Item | Descrição |
 |---|---|
-| Objetivo | Lembrar o paciente. |
-| Como funciona | Escolhe data/hora e abre WhatsApp com texto. |
-| Quem utiliza | Yasmim |
-| Dependências | WhatsApp. |
-| Regras de negócio | Envio manual. |
-| Resultado esperado | — |
-| Limitações | Não envia sozinho nem agenda lembrete automático. |
-| Status | **Parcialmente implementada** |
+| Objetivo | Lembrar o paciente do atendimento. |
+| Como funciona | Automático (desde a 28.5): entre 24 e 26 horas antes de cada atendimento confirmado, o sistema escreve “Lembrete: seu atendimento de … é amanhã (dd/mm) às hh:mm” na Área do Paciente e manda a notificação no celular (se ativada). Manual: Lembrar pelo WhatsApp no Início e no ⋯ da solicitação confirmada, e Enviar pelo WhatsApp na ficha, com texto pronto. Na Área do Paciente, Salvar na agenda do celular (arquivo de agenda com avisos 1 dia e 2 horas antes) e link do Google Agenda. |
+| Quem utiliza | Yasmim e paciente |
+| Dependências | Ficha ligada ao pedido; I9 (agendador) ou uso do painel/portal; notificações ativadas pelo paciente (H7). |
+| Regras de negócio | Um lembrete por atendimento. Confirmado para menos de 26 horas depois: a mensagem de confirmação vale como lembrete. Remarcar refaz o lembrete. O painel mostra a situação (enviado, 1 dia antes, sem Área do Paciente). |
+| Resultado esperado | Menos faltas e esquecimentos. |
+| Limitações | O envio automático pelo WhatsApp exigiria a API paga do WhatsApp Business: não existe. Pedido sem ficha não recebe lembrete automático. |
+| Status | **Implementada e funcional** |
 
 # E. Financeiro e Pix
 
@@ -518,7 +531,7 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Item | Descrição |
 |---|---|
 | Objetivo | Lançar e corrigir. |
-| Como funciona | Novo lançamento; ⋯ com detalhes, anexar, abrir ficha, marcar pendente, cancelar, apagar. |
+| Como funciona | Novo lançamento com “O que você está cobrando?”: os 3 serviços do site (descrição e valor preenchidos: R$ 50, R$ 80, R$ 100), Pacote de sessões (quantidade × preço do serviço, cria o pacote na ficha), Deslocamento e Outro valor; descrição e valor editáveis. Abre também pela ficha (Novo lançamento (cobrar)) e pelo ⋯ da solicitação (Nova cobrança para este paciente, já com o serviço do pedido). ⋯ do lançamento com detalhes, anexar, abrir ficha, marcar pendente, cancelar, apagar; nome do paciente no Financeiro abre a ficha; detalhes do lançamento com Abrir ficha e Ver pedido de origem. |
 | Quem utiliza | Yasmim |
 | Dependências | — |
 | Regras de negócio | Não apaga lançamento automático “no pacote” nem de pacote ativo; confirmação extra para pago. |
@@ -613,7 +626,7 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Item | Descrição |
 |---|---|
 | Objetivo | Visão geral. |
-| Como funciona | Em três partes. Hoje: O que fazer hoje (solicitações novas e as sem resposta há mais de 24 h, comprovantes, mensagens novas, atendimentos de hoje e amanhã, a receber), Próximos atendimentos, Sem resposta há mais de 24 horas, Pacientes para retomar contato. Atendimentos e financeiro: indicadores, Receita por mês, Recebido por tipo, Receitas e pendências com a média Recebido por atendimento, Solicitações recentes. Seu site e divulgação: indicadores do site, Desempenho diário, funil, avaliações, mensagens, por serviço/turno/bairro/origem/dia, leitura rápida e origem. Período 7/30/90 dias. |
+| Como funciona | Em três partes. Hoje: O que fazer hoje (solicitações novas e as sem resposta há mais de 24 h, comprovantes, mensagens novas, atendimentos de hoje e amanhã, a receber), Próximos atendimentos (com a situação do lembrete e os botões Lembrar pelo WhatsApp, Ver pedido, Ficha e Pôr na agenda do celular), Sem resposta há mais de 24 horas, Pacientes para retomar contato. Atendimentos e financeiro: indicadores, Receita por mês, Recebido por tipo, Receitas e pendências com a média Recebido por atendimento, Solicitações recentes. Seu site e divulgação: indicadores do site, Desempenho diário, funil, avaliações, mensagens, por serviço/turno/bairro/origem/dia, leitura rápida e origem. Período 7/30/90 dias. |
 | Quem utiliza | Yasmim |
 | Dependências | D1. |
 | Regras de negócio | Visitas são anônimas. Valores sempre dos lançamentos reais (o “Financeiro estimado” por preços fixos saiu na 28.4). Recebido conta pela data em que o pagamento foi confirmado. Média = recebido no período ÷ atendimentos no período. |
@@ -794,6 +807,19 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Limitações | Se no futuro for preciso publicar um PDF ou JSON, a regra deve ser ajustada. Testado em simulação. |
 | Status | **Implementada e funcional** |
 
+### I9 Agendador de lembretes
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Disparar os lembretes automáticos (D7) mesmo sem ninguém usar o site. |
+| Como funciona | Tarefa agendada no GitHub (“Lembretes de atendimento”) chama o site a cada 2 horas; o site também confere sempre que o painel ou a Área do Paciente é aberto. A resposta não traz dados pessoais. |
+| Quem utiliza | Sistema |
+| Dependências | GitHub Actions ativo no repositório. |
+| Regras de negócio | Confere no máximo a cada 5 minutos; nunca repete um lembrete. |
+| Resultado esperado | Lembretes no prazo. |
+| Limitações | O GitHub pode atrasar tarefas agendadas em alguns minutos; repositório sem atividade por 60 dias pausa a tarefa (basta reativar em Actions). |
+| Status | **Implementada, depende de configuração** |
+
 ### I3 Domínio próprio
 
 | Item | Descrição |
@@ -824,14 +850,14 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 
 | Status | Quantidade |
 |---|---|
-| Implementada e funcional | 44 |
-| Implementada, depende de configuração | 6 |
-| Parcialmente implementada | 4 |
+| Implementada e funcional | 46 |
+| Implementada, depende de configuração | 7 |
+| Parcialmente implementada | 3 |
 | Apenas visual | 0 |
 | Não implementada | 6 |
-| **Total** | 60 |
+| **Total** | 62 |
 
-**Itens que dependem de configuração ou validação:** login e 2FA (variáveis do Cloudflare), formulários públicos (Turnstile), SEO/Search Console, hospedagem e banco D1, integração opcional com planilha.
+**Itens que dependem de configuração ou validação:** login e 2FA (variáveis do Cloudflare), formulários públicos (Turnstile), SEO/Search Console, hospedagem e banco D1, integração opcional com planilha, agendador de lembretes (GitHub).
 
 **Não implementados:** Termos de Uso, notificação automática de nova solicitação, gateway/confirmação automática de pagamento, link da Área do Paciente no site, domínio próprio e Cloudflare Access (planejados).
 

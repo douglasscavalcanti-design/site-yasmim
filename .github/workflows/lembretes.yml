@@ -1,0 +1,25 @@
+# V28.5 — Lembretes automáticos dos atendimentos.
+# A cada 2 horas, pede ao site que envie os lembretes que estão no prazo
+# (cerca de 1 dia antes de cada atendimento confirmado). Cada paciente recebe
+# um lembrete por atendimento; chamar de novo não repete nada.
+name: Lembretes de atendimento
+
+on:
+  schedule:
+    - cron: "23 */2 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  lembrar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Enviar lembretes no prazo
+        run: |
+          for i in 1 2 3; do
+            if curl -fsS --max-time 30 https://yasmim-araujo.pages.dev/api/lembretes; then echo; exit 0; fi
+            sleep 20
+          done
+          exit 1
