@@ -59,6 +59,36 @@ function ind(){var e=$("i");e.textContent="";
  e.appendChild(h("div",{class:"hd"},[h("div",0,[h("h1",0,"Indicações e QR"),h("span",0,"Códigos de indicação, benefício e QR codes do site.")])]));
  e.appendChild(h("div",{class:"g2"},[cf,gc,qc]));
  e.appendChild(h("div",{class:"k"},[h("h3",0,"Códigos criados"),(D.indicacoes||[]).length?lt:h("span",0,"Nenhum código criado ainda.")]))}
+/* Solicitação → paciente com acesso, num clique: cria a ficha (se faltar), confirma o pedido, gera o convite da Área do Paciente (se ainda não tem senha) e abre o WhatsApp com tudo pronto. */
+function waNum(w){var d=String(w||"").replace(/\D/g,"");return d.indexOf("55")===0&&d.length>=12?d:"55"+d}
+function pacDoLead(l){if(l.paciente_id)return Number(l.paciente_id);var w=String(l.whatsapp||"").replace(/\D/g,""),p=(D.pacientes||[]).filter(function(x){var a=String(x.whatsapp||"").replace(/\D/g,"");return a===w||a==="55"+w||"55"+a===w})[0];return p?Number(p.id):0}
+function temAcesso(pid){return pid>0&&(D.contas||[]).map(Number).indexOf(pid)>=0}
+function quandoL(l,agv){if(l.hdia)return l.hdia.split("-").reverse().join("/")+" às "+l.hhora;var a=String(agv||l.agendado||"");if(!a)return "";return a.slice(8,10)+"/"+a.slice(5,7)+"/"+a.slice(0,4)+(a.length>10?" às "+a.slice(11,16):"")}
+function acessoLead(l,c,bt){
+ var jaConf=l.status==="Agendado",quando=quandoL(l,c.ag.value);
+ if(!jaConf&&!quando){alert("Escolha a data e a hora do atendimento antes de confirmar.");return}
+ var pid0=pacDoLead(l),acesso0=temAcesso(pid0);
+ if(!confirm((jaConf?"":"Confirmar o pedido de "+l.nome+" para "+quando+".\n")+(pid0?"":"Criar a ficha do paciente.\n")+(acesso0?"":"Gerar o convite da Área do Paciente (vale 48 horas, uso único).\n")+"Abrir o WhatsApp com a mensagem pronta.\n\nContinuar?"))return;
+ var win=window.open("about:blank","_blank");try{if(win)win.opener=null}catch(e){}
+ bt.disabled=true;var pid=pid0,url="";
+ (pid?Promise.resolve({id:pid}):api("/api/admin/paciente",{nome:l.nome,whatsapp:l.whatsapp,endereco:l.endereco,bairro:l.bairro}))
+ .then(function(r){pid=Number(r.id);if(jaConf)return;return api("/api/admin/lead",{id:l.id,status:"Agendado",agendado:c.ag.value,notas:c.nt.value,deslocamento:c.dl.value})})
+ .then(function(){if(acesso0)return;return api("/api/admin/convite",{paciente_id:pid}).then(function(r){url=r.url}).catch(function(er){if(!er||er.status!==409)throw er})})
+ .then(function(){return load()})
+ .then(function(){
+  var L=(D.leads||[]).filter(function(x){return x.id===l.id})[0]||l,q=quandoL(L,L.agendado),
+   cs=(D.lancamentos||[]).filter(function(x){return(x.referencia==="lead:"+l.id||x.referencia==="desl:"+l.id)&&x.status==="pendente"}),
+   v=cs.reduce(function(n,x){return n+(Number(x.valor)||0)},0),
+   txt="Olá, "+String(l.nome).split(" ")[0]+"! Aqui é a Yasmim. Seu atendimento de "+L.servico+" está confirmado"+(q?" para "+q:"")+"."+
+   (Number(L.deslocamento)>0?" O deslocamento ficou em R$ "+Number(L.deslocamento).toFixed(2).replace(".",",")+".":"")+
+   (v>0?" O valor total é R$ "+v.toFixed(2).replace(".",",")+", por Pix: o código e o envio do comprovante ficam na sua Área do Paciente.":"")+
+   (url?"\n\nCrie sua senha da Área do Paciente por este link (individual, vale 48 horas e só pode ser usado uma vez):\n"+url+"\n\nDepois, é só entrar com seu WhatsApp e a senha para acompanhar seus atendimentos, pagamentos e avisos.":"\n\nVocê acompanha tudo na sua Área do Paciente: "+location.origin+"/paciente");
+  var wa="https://wa.me/"+waNum(l.whatsapp)+"?text="+encodeURIComponent(txt);
+  if(win)win.location.href=wa;else prompt("Copie a mensagem e envie pelo WhatsApp:",txt);
+ })
+ .catch(function(er){if(win)win.close();alert(er&&er.message==="horario_indisponivel"?"Esse horário já está ocupado por outro pedido.":er&&er.message==="whatsapp_em_uso"?"Esse WhatsApp já pertence a outro paciente.":"Não foi possível concluir. Nada foi enviado; confira o pedido e tente de novo.");load()})
+ .then(function(){bt.disabled=false});
+}
 function fz(l){var d=l.whatsapp;if(d.indexOf("55")!==0||d.length<12)d="55"+d;return "https://wa.me/"+d+"?text="+encodeURIComponent("Olá, "+l.nome.split(" ")[0]+"! Aqui é a Yasmim. "+fzh(l))}
 function faseA(l){var cs=(D.lancamentos||[]).filter(function(x){return (x.referencia==="lead:"+l.id||x.referencia==="desl:"+l.id)&&x.status!=="cancelado"}),pend=cs.some(function(x){return x.status==="pendente"&&Number(x.valor)>0}),conf=cs.some(function(x){return x.status==="comprovante_enviado"}),pago=cs.length&&cs.every(function(x){return x.status==="pago"||x.status==="incluido_no_pacote"||Number(x.valor)===0});
  if(l.status==="Novo"||l.status==="Em contato")return "solicitado · aguardando sua confirmação";if(l.status==="Agendado")return pend?"confirmado · aguardando pagamento":conf?"pagamento enviado · conferir":pago?"pago · aguardando o atendimento":"confirmado";if(l.status==="Concluído")return "concluído";return lb(l.status).toLowerCase()}
@@ -166,7 +196,7 @@ function lista(){var box=$("lst");if(!box)return;box.textContent="";var q=F.q.to
    h("div",0,fm(l.whatsapp)+" · "+l.servico+" · "+(l.turno||"turno não informado")+" · Origem: "+(l.origem||"não informada")),
    h("small",0,l.endereco+(l.bairro?" · "+l.bairro:"")+(l.aceite?" · Aceitou a política em "+dt(l.aceite):"")+(l.ref?" · Indicação: "+refn(l.ref):"")),
    l.obs?h("div",0,"“"+l.obs+"”"):"",h("div",{class:"hzl"},[h("b",0,"Etapa: "),faseA(l)]),pgL(l),l.hdia?h("div",{class:"hzl"},"Horário escolhido: "+l.hdia.split("-").reverse().join("/")+" às "+l.hhora+(l.status==="Novo"||l.status==="Em contato"?(Number(l.reserva_expira)>0?" · reservado até "+dt(l.reserva_expira):""):"")):"",
-   h("div",{class:"a"},[st,ag,dl,nt,h("button",{class:"s",onclick:save},"Salvar"),h("a",{class:"b",href:fz(l),target:"_blank",rel:"noopener"},"WhatsApp"),l.status==="Concluído"?h("a",{class:"b",href:fa(l),target:"_blank",rel:"noopener"},"Pedir avaliação"):"",(l.paciente_id||(D.pacientes||[]).some(function(x){var a=String(x.whatsapp||"").replace(/\D/g,""),w=String(l.whatsapp||"").replace(/\D/g,"");return a===w||a==="55"+w||"55"+a===w}))?"":h("button",{class:"b",onclick:function(){api("/api/admin/paciente",{nome:l.nome,whatsapp:l.whatsapp,endereco:l.endereco,bairro:l.bairro}).then(function(r){PS=r.id;load()}).catch(function(){alert("Não foi possível cadastrar.")})}},"Cadastrar paciente"),h("button",{class:"r",onclick:function(){if(confirm("Apagar esta solicitação?"))api("/api/admin/lead",{id:l.id,apagar:1}).then(load)}},"Apagar")])]))})}
+   h("div",{class:"a"},[st,ag,dl,nt,h("button",{class:"s",onclick:save},"Salvar"),h("a",{class:"b",href:fz(l),target:"_blank",rel:"noopener"},"WhatsApp"),["Novo","Em contato","Agendado"].indexOf(l.status)>-1&&!(l.status==="Agendado"&&temAcesso(pacDoLead(l)))?h("button",{class:"s",title:"Cria a ficha se faltar, confirma o pedido, gera o acesso à Área do Paciente e abre o WhatsApp com a mensagem pronta.",onclick:function(){acessoLead(l,{ag:ag,nt:nt,dl:dl},this)}},l.status==="Agendado"?"Enviar acesso":"Confirmar e enviar acesso"):"",l.status==="Concluído"?h("a",{class:"b",href:fa(l),target:"_blank",rel:"noopener"},"Pedir avaliação"):"",(l.paciente_id||(D.pacientes||[]).some(function(x){var a=String(x.whatsapp||"").replace(/\D/g,""),w=String(l.whatsapp||"").replace(/\D/g,"");return a===w||a==="55"+w||"55"+a===w}))?"":h("button",{class:"b",onclick:function(){api("/api/admin/paciente",{nome:l.nome,whatsapp:l.whatsapp,endereco:l.endereco,bairro:l.bairro}).then(function(r){PS=r.id;load()}).catch(function(){alert("Não foi possível cadastrar.")})}},"Cadastrar paciente"),h("button",{class:"r",onclick:function(){if(confirm("Apagar esta solicitação?"))api("/api/admin/lead",{id:l.id,apagar:1}).then(load)}},"Apagar")])]))})}
 function csv(){if(!confirm("O arquivo exportado contém dados pessoais dos clientes (nome, telefone e endereço). Guarde em local privado e apague quando não precisar mais. Continuar?"))return;var c=["Data","Nome","WhatsApp","Endereço","Bairro","Serviço","Turno","Observações","Status","Agendado","Anotações","Origem","Aceite da política","Código de indicação"],rows=[c].concat(D.leads.map(function(l){return[dt(l.criado),l.nome,l.whatsapp,l.endereco,l.bairro,l.servico,l.turno,l.obs,l.status,l.agendado,l.notas,l.origem,l.aceite?dt(l.aceite):"",l.ref||""]}));
  var safe=function(x){var v=String(x==null?"":x);return /^[\s\u0000-\u001f]*[=+\-@]/.test(v)?"'"+v:v};
  var t="\ufeff"+rows.map(function(r){return r.map(function(x){return '"'+safe(x).replace(/"/g,'""')+'"'}).join(";")}).join("\r\n");

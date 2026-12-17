@@ -1,0 +1,5 @@
+V28.2 — BOTÃO "CONFIRMAR E ENVIAR ACESSO"
+- Na solicitação: cria a ficha se faltar, confirma o pedido (gera as cobranças), gera o convite da Área do Paciente se ainda não há senha e abre o WhatsApp com a mensagem pronta.
+- Pede confirmação antes; exige data/hora quando o pedido veio só com turno; não duplica ficha.
+- Sem variáveis novas e sem mudança no banco ou no servidor (_worker.js igual à V28.1).
+- Testes: node testes/e2e-acesso.mjs (navegador) e todos os da pasta testes/.

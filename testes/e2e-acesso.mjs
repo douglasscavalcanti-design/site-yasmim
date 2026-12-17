@@ -1,0 +1,85 @@
+// Teste ponta a ponta no navegador real (Chromium) contra o Worker + D1 simulado. Dados fictícios.
+// Uso: node testes/e2e-local.mjs [pasta-de-capturas]
+import { makeD1 } from './d1shim.mjs';
+import fs from 'node:fs';import http from 'node:http';import path from 'node:path';import { createRequire } from 'node:module';
+const require=createRequire(import.meta.url);const { chromium }=require('playwright');
+const ROOT=new URL('../',import.meta.url).pathname,TMP=fs.mkdtempSync('/tmp/yasmim-acesso-');
+const OUT=process.argv[2]||TMP+'/capturas';fs.mkdirSync(OUT,{recursive:true});
+fs.copyFileSync(ROOT+'_worker.js',TMP+'/worker.mjs');const worker=(await import(TMP+'/worker.mjs')).default;
+const db=makeD1(TMP+'/db.sqlite');const SECRET='s'.repeat(40);
+const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.png':'image/png','.svg':'image/svg+xml','.ico':'image/x-icon','.xml':'application/xml','.txt':'text/plain','.webmanifest':'application/manifest+json'};
+const env={DB:db,ADMIN_USER:'admin',ADMIN_KEY:'k'.repeat(20),SESSION_SECRET:SECRET,TURNSTILE_SECRET:'x',TURNSTILE_SITEKEY:'y',ASSETS:{fetch:async(r)=>{let p=new URL(r.url).pathname;if(p==='/')p='/index.html';if(p==='/admin')p='/admin.html';if(p==='/paciente')p='/paciente.html';if(p==='/privacidade')p='/privacidade.html';const f=ROOT+p.slice(1);if(!fs.existsSync(f)||fs.statSync(f).isDirectory())return new Response('nf',{status:404});return new Response(fs.readFileSync(f),{headers:{'content-type':MIME[path.extname(f)]||'application/octet-stream'}})}}};
+const realFetch=globalThis.fetch;globalThis.fetch=async(u,o)=>String(u).includes('siteverify')?new Response(JSON.stringify({success:true,hostname:'localhost'}),{status:200}):realFetch(u,o);
+const enc=new TextEncoder();async function hmac(key,msg){const k=await crypto.subtle.importKey('raw',enc.encode(key),{name:'HMAC',hash:'SHA-256'},false,['sign']);return [...new Uint8Array(await crypto.subtle.sign('HMAC',k,enc.encode(msg)))].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const i0=Date.now(),e0=i0+8*3600000,ADM='__Host-ya='+i0+'.'+e0+'.'+await hmac(SECRET,'adm|'+i0+'|'+e0);
+let seq=0,PC='';
+const srv=http.createServer(async(q,s)=>{const ch=[];for await(const c of q)ch.push(c);const h=new Headers();for(const[k,v]of Object.entries(q.headers))h.set(k,String(v));h.set('cf-connecting-ip','10.5.'+Math.floor(++seq/250)+'.'+(seq%250));
+  if(q.url.startsWith('/api/admin/')||q.url==='/admin'){h.set('cookie',ADM)}
+  if(PC&&q.url.startsWith('/api/paciente/'))h.set('cookie',PC);
+  if(q.headers.origin)h.set('origin','http://localhost:8798');
+  const r=await worker.fetch(new Request('http://localhost:8798'+q.url,{method:q.method,headers:h,body:['GET','HEAD'].includes(q.method)?undefined:Buffer.concat(ch)}),env,{waitUntil(){}});
+  const hd={};r.headers.forEach((v,k)=>{hd[k]=v});s.writeHead(r.status,hd);s.end(Buffer.from(await r.arrayBuffer()))}).listen(8798);
+// o Worker valida a origem pelo host; usamos https simulado via cabeçalho x-forwarded? não: confiamos em origin==url.origin (http://localhost:8798)
+const addDias=n=>new Date(Date.now()+n*86400000-3*3600e3).toISOString().slice(0,10);
+await realFetch('http://localhost:8798/api/public');
+const ins=db.raw.prepare('INSERT OR IGNORE INTO horarios(dia,hora,criado) VALUES(?,?,?)');
+for(let n=2;n<=16;n++){const d=new Date(Date.now()+n*86400000-3*3600e3),w=d.getUTCDay();if(w===0)continue;for(const h of (w===6?['08:00','09:30']:['08:00','09:30','14:00','15:30','17:00','18:30']))ins.run(d.toISOString().slice(0,10),h,Date.now())}
+let ok=0,bad=0;const ck=(n,v,x='')=>{console.log((v?'OK    ':'FALHA ')+n+(v?'':'  '+x));v?ok++:bad++};
+const br=await chromium.launch();
+const stub=`window.turnstile={render:function(){return 1},getResponse:function(){return 'tok'},reset:function(){}}`;
+async function ctx(vp,mobile){const c=await br.newContext({viewport:vp,deviceScaleFactor:2,isMobile:!!mobile,hasTouch:!!mobile,locale:'pt-BR',timezoneId:'America/Recife'});await c.grantPermissions(['notifications'],{origin:'http://localhost:8798'}).catch(()=>{});await c.route('**/challenges.cloudflare.com/**',r=>r.fulfill({contentType:'text/javascript',body:stub}));await c.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());return c}
+const B='http://localhost:8798';
+// ===== Botão "Confirmar e enviar acesso" (solicitação → paciente com acesso) =====
+const D5=addDias(5),D6=addDias(6);
+db.raw.prepare('INSERT OR IGNORE INTO horarios(dia,hora,criado) VALUES(?,?,?)').run(D5,'10:00',Date.now());
+const api=(u,b)=>realFetch(B+u,{method:b?'POST':'GET',headers:{'content-type':'application/json',origin:B},body:b?JSON.stringify(b):undefined}).then(r=>r.json().then(j=>({status:r.status,json:j})));
+const pedido=(nome,w,extra={})=>api('/api/lead',{nome,whatsapp:w,endereco:'Rua Exemplo, 5',bairro:'Casa Amarela',servico:'Massagem relaxante + Ventosaterapia',turno:'Tarde',consent:true,cf:'tok',...extra});
+await pedido('Visitante Novo Souza','81999990011',{horario:D5+'T10:00'});
+const L1=db.raw.prepare("SELECT * FROM leads WHERE whatsapp='81999990011'").get();
+let c2=await ctx({width:1280,height:900});await c2.route(/wa\.me/,r=>r.fulfill({contentType:'text/html',body:'<p>WhatsApp (simulado)</p>'}));const adm=await c2.newPage();const aerr=[];adm.on('pageerror',e=>aerr.push(String(e)));
+let dlg=[];adm.on('dialog',d=>{dlg.push(d.message());d.accept()});
+await adm.goto(B+'/admin');await adm.waitForSelector('#app:not([hidden])');await adm.click('[data-t=s]');await adm.waitForSelector('.l');
+let card=adm.locator('.l',{hasText:'Visitante Novo Souza'});
+ck('pedido novo mostra o botão "Confirmar e enviar acesso"',await card.getByRole('button',{name:'Confirmar e enviar acesso'}).isVisible());
+await card.locator('input[type=number]').fill('15');await card.screenshot({path:OUT+'/doc-painel-acesso.png'});
+let [pop]=await Promise.all([c2.waitForEvent('page'),card.getByRole('button',{name:'Confirmar e enviar acesso'}).click()]);
+await pop.waitForURL(/wa\.me|whatsapp/,{timeout:10000}).catch(()=>{});
+let wa=decodeURIComponent(pop.url());await pop.close();
+ck('pede confirmação antes, dizendo o que vai fazer',dlg.some(m=>/Confirmar o pedido/.test(m)&&/Criar a ficha/.test(m)&&/convite/.test(m)));
+ck('abre o WhatsApp do paciente (com 55)',/wa\.me\/5581999990011/.test(wa),wa.slice(0,60));
+ck('mensagem traz confirmação, data/hora e total (R$ 50 + R$ 15)',/confirmado para \d\d\/\d\d\/\d{4} às 10:00/.test(wa)&&/R\$ 65,00/.test(wa),wa);
+ck('mensagem traz o link de criação de senha',/\/paciente\?ativar=[a-f0-9]+/.test(wa));
+const P1=db.raw.prepare("SELECT * FROM pacientes WHERE whatsapp='81999990011'").get(),L1b=db.raw.prepare('SELECT * FROM leads WHERE id=?').get(L1.id);
+ck('ficha criada com os dados do pedido',P1&&P1.nome==='Visitante Novo Souza'&&P1.endereco==='Rua Exemplo, 5'&&P1.bairro==='Casa Amarela');
+ck('pedido confirmado e ligado à ficha',L1b.status==='Agendado'&&L1b.paciente_id===P1.id&&L1b.deslocamento===15);
+ck('cobranças geradas: atendimento e deslocamento',db.raw.prepare("SELECT COUNT(*) n FROM lancamentos WHERE paciente_id=? AND status='pendente' AND referencia IN (?,?)").get(P1.id,'lead:'+L1.id,'desl:'+L1.id).n===2);
+// paciente usa o link
+const tok=wa.match(/ativar=([a-f0-9]+)/)[1];
+const at=await realFetch(B+'/api/paciente/ativar',{method:'POST',headers:{'content-type':'application/json',origin:B},body:JSON.stringify({token:tok,senha:'SenhaAcesso#2026'})});
+ck('o link do convite cria a senha',at.status===200);
+PC=(at.headers.get('set-cookie')||'').split(';')[0];
+const dd=await (await realFetch(B+'/api/paciente/dados')).json();
+ck('Área do Paciente mostra o pedido confirmado e as duas cobranças',dd.solicitacoes.some(x=>x.id===L1.id&&x.status==='Agendado')&&dd.lancamentos.filter(x=>x.status==='pendente').length===2);
+PC='';
+await adm.reload();await adm.waitForSelector('#app:not([hidden])');await adm.click('[data-t=s]');await adm.waitForSelector('.l');
+card=adm.locator('.l',{hasText:'Visitante Novo Souza'});
+ck('com senha criada e pedido confirmado, o botão some',!(await card.getByRole('button',{name:/enviar acesso/i}).count()));
+ck('e "Cadastrar paciente" também some',!(await card.getByRole('button',{name:'Cadastrar paciente'}).count()));
+
+// paciente que já tem senha pede de novo (sem horário): exige data; depois manda o endereço da área, sem convite
+await pedido('Visitante Novo Souza','5581999990011',{servico:'Liberação miofascial + Ventosaterapia',turno:'Manhã'});
+db.raw.prepare("UPDATE leads SET criado=criado-700000 WHERE whatsapp='5581999990011'").run();
+await adm.reload();await adm.waitForSelector('#app:not([hidden])');await adm.click('[data-t=s]');await adm.waitForSelector('.l');
+card=adm.locator('.l',{hasText:'Liberação miofascial'});dlg=[];
+await card.getByRole('button',{name:'Confirmar e enviar acesso'}).click();await adm.waitForTimeout(300);
+const L2=db.raw.prepare("SELECT * FROM leads WHERE whatsapp='5581999990011'").get();
+ck('sem data/hora: avisa e não muda nada',dlg.some(m=>/data e a hora/.test(m))&&L2.status==='Novo');
+await card.locator('input[type=datetime-local]').fill(D6+'T08:30');
+[pop]=await Promise.all([c2.waitForEvent('page'),card.getByRole('button',{name:'Confirmar e enviar acesso'}).click()]);
+await pop.waitForURL(/wa\.me|whatsapp/,{timeout:10000}).catch(()=>{});wa=decodeURIComponent(pop.url());await pop.close();
+ck('paciente com senha: mensagem leva o endereço da área, sem novo convite',/\/paciente(?!\?ativar)/.test(wa)&&!/ativar=/.test(wa)&&/às 08:30/.test(wa),wa);
+ck('não cria segunda ficha (mesmo número com 55)',db.raw.prepare("SELECT COUNT(*) n FROM pacientes WHERE whatsapp LIKE '%999990011'").get().n===1);
+ck('pedido ligado à mesma ficha e confirmado',(()=>{const x=db.raw.prepare('SELECT * FROM leads WHERE id=?').get(L2.id);return x.status==='Agendado'&&x.paciente_id===P1.id})());
+ck('nenhum erro de JavaScript no painel',!aerr.length,aerr.join(' | '));
+await br.close();srv.close();
+console.log('\n'+ok+' passaram; '+bad+' falharam.');process.exit(bad?1:0);

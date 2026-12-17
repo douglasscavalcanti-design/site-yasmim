@@ -1,7 +1,7 @@
 ---
 titulo: Manual de Uso e Administração da Plataforma
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "28.1"
+versao: "28.2"
 data: 17/12/2026
 ---
 
@@ -485,8 +485,9 @@ Na **Área do Paciente**, o paciente pode pedir novos horários (capítulo 8). E
 3. Altere o status, a data/hora e as **Anotações**, e clique em **Salvar**.
 4. **WhatsApp** abre a conversa com mensagem pronta.
 5. **Cadastrar paciente** (aparece só quando o WhatsApp do pedido, com ou sem o 55, ainda não tem ficha) cria a ficha.
-6. **Apagar** remove a solicitação.
-7. **Exportar CSV** baixa uma planilha com os dados.
+6. **Confirmar e enviar acesso** faz tudo de uma vez (veja abaixo).
+7. **Apagar** remove a solicitação.
+8. **Exportar CSV** baixa uma planilha com os dados.
 
 **O que acontece depois?** A mudança de status vale para o painel e, se o paciente estiver cadastrado, aparece na Área do Paciente.
 
@@ -568,6 +569,36 @@ Na **Área do Paciente**, o paciente pode pedir novos horários (capítulo 8). E
 ![Solicitação com horário](img/doc-painel-solicitacao.png "maxW=620 maxH=330")
 
 *Figura – Solicitação com horário escolhido e campo de deslocamento.*
+
+### Confirmar e enviar acesso
+
+**O que é?** Um botão na solicitação que transforma o pedido em atendimento confirmado e dá ao paciente o acesso à Área do Paciente, num clique só.
+
+**Onde encontrar?** Em cada solicitação **Aguardando confirmação** ou **Em contato**. Quando o pedido já está **Confirmado** e o paciente ainda não criou a senha, o botão aparece como **Enviar acesso**. Ele some quando o pedido está confirmado e o paciente já tem senha.
+
+![Confirmar e enviar acesso](img/doc-painel-acesso.png "maxW=620 maxH=200")
+
+*Figura – Botão Confirmar e enviar acesso na solicitação.*
+
+**Como utilizar?**
+
+1. Se o pedido veio só com turno, preencha a **data e hora**. Se veio com horário escolhido, não precisa.
+2. Se houver, preencha o **Deslocamento (R$)**.
+3. Clique em **Confirmar e enviar acesso**. Uma janela diz o que vai acontecer; clique em **OK**.
+4. O WhatsApp abre com a mensagem pronta. Confira e envie.
+
+**O que acontece?**
+
+- Se a pessoa ainda não é paciente, a **ficha é criada** com nome, WhatsApp, endereço e bairro do pedido. Se já é paciente (mesmo com o número com ou sem 55), usa a ficha que existe.
+- O pedido fica **Confirmado** e as **cobranças** (atendimento e deslocamento) aparecem no Financeiro do paciente.
+- Se o paciente ainda não tem senha, é gerado o **convite** (vale 48 horas e só pode ser usado uma vez), e o link vai na mensagem. Se já tem senha, a mensagem leva o endereço da Área do Paciente.
+- A mensagem traz serviço, data e hora, deslocamento e o valor total a pagar por Pix.
+
+**Cuidados importantes**
+
+- O botão só **abre** o WhatsApp: quem envia a mensagem é você.
+- Se o horário já tiver sido ocupado por outro pedido, aparece o aviso e nada é enviado.
+- Se o navegador bloquear a janela do WhatsApp, aparece a mensagem para você copiar e enviar.
 
 **O que o paciente recebe.** Quando o paciente tem cadastro (Área do Paciente), tudo sobre o agendamento dele aparece em **Minhas solicitações**: o horário reservado e até quando ele fica guardado, a confirmação com data, hora e deslocamento, e um registro de cada mudança (reserva, confirmação, remarcação, expiração, cancelamento). Um paciente nunca vê o agendamento de outro. Quem pede pelo site sem cadastro recebe a resposta pelo WhatsApp: ao clicar em **WhatsApp** na solicitação, a mensagem já vai pronta com o horário e, depois de confirmado, com o deslocamento.
 

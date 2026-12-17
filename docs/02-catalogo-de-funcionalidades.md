@@ -1,7 +1,7 @@
 ---
 titulo: Catálogo de Funcionalidades e Regras de Negócio
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "28.1"
+versao: "28.2"
 data: 17/12/2026
 ---
 
@@ -325,6 +325,19 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Regras de negócio | Ao confirmar, gera a cobrança do atendimento (se ainda não existir) e a do deslocamento (referência própria); o paciente só envia comprovante depois da confirmação; cancelar cancela as duas cobranças; nada vira pago sem a Yasmim. Os dados antigos não foram alterados: “Novo” é exibido como Aguardando confirmação e “Agendado” como Confirmado. Não compareceu libera o horário. Toda mudança de estado e de horário grava quem, o quê e quando. |
 | Resultado esperado | Histórico preservado e relatórios iguais. |
 | Limitações | A cobrança (atendimento + deslocamento) só é gerada quando o pedido está ligado a um paciente cadastrado com o mesmo WhatsApp. O pedido do site é ligado à ficha só por ação da Yasmim (confirmar, concluir ou cadastrar o paciente), nunca sozinho. Concluir direto (sem passar por Confirmado) também liga e registra o atendimento. |
+| Status | **Implementada e funcional** |
+
+### C12 Confirmar e enviar acesso
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Levar a solicitação até o paciente com acesso à Área do Paciente num clique. |
+| Como funciona | Botão na solicitação: cria a ficha se faltar, confirma o pedido (gera as cobranças), gera o convite da Área do Paciente se ainda não há senha e abre o WhatsApp com a mensagem pronta (confirmação, data/hora, deslocamento, total e link). |
+| Quem utiliza | Yasmim |
+| Dependências | Itens C6, C11 e D6; WhatsApp. |
+| Regras de negócio | Pede confirmação antes. Exige data/hora quando o pedido veio só com turno. Não duplica ficha (WhatsApp com ou sem 55). Convite de 48 h e uso único; se o paciente já tem senha, manda o endereço da área. Aparece em Aguardando confirmação e Em contato; em Confirmado, só enquanto o paciente não tem senha. |
+| Resultado esperado | Pedido confirmado, cobranças na área do paciente e mensagem pronta no WhatsApp. |
+| Limitações | Não envia sozinho; quem envia é a Yasmim. O pedido do site continua sem entrar na Área do Paciente antes dessa confirmação. |
 | Status | **Implementada e funcional** |
 
 ### C8 Notificação de nova solicitação
@@ -811,12 +824,12 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 
 | Status | Quantidade |
 |---|---|
-| Implementada e funcional | 43 |
+| Implementada e funcional | 44 |
 | Implementada, depende de configuração | 6 |
 | Parcialmente implementada | 4 |
 | Apenas visual | 0 |
 | Não implementada | 6 |
-| **Total** | 59 |
+| **Total** | 60 |
 
 **Itens que dependem de configuração ou validação:** login e 2FA (variáveis do Cloudflare), formulários públicos (Turnstile), SEO/Search Console, hospedagem e banco D1, integração opcional com planilha.
 

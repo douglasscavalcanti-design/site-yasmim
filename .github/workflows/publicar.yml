@@ -44,7 +44,7 @@ jobs:
           set -e
           for f in testes/*.mjs; do
             case "$f" in
-              *e2e-local.mjs|*d1shim.mjs) continue ;;  # e2e precisa de navegador; d1shim é auxiliar
+              *e2e-*.mjs|*d1shim.mjs) continue ;;  # testes e2e precisam de navegador (rodam antes, localmente); d1shim é auxiliar
             esac
             echo "::group::$f"
             node "$f"

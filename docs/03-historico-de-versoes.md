@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "28.1"
+versao: "28.2"
 data: 17/12/2026
 ---
 
@@ -30,7 +30,8 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 26.6 | 17/12/2026 | Documentação permanente dentro do projeto. |
 | 27 | 17/12/2026 | Auditoria técnica de segurança e correções. |
 | 28 | 17/12/2026 | Meus horários, agendamento por horário e novos estados do pedido. |
-| 28.1 | 17/12/2026 | Publicação automática pelo GitHub e correções na ligação entre solicitação e paciente. **Versão documentada.** |
+| 28.1 | 17/12/2026 | Publicação automática pelo GitHub e correções na ligação entre solicitação e paciente. |
+| 28.2 | 17/12/2026 | Botão “Confirmar e enviar acesso” na solicitação. **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -171,7 +172,7 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Campo | Registro |
 |---|---|
 | Data | 17/12/2026 |
-| Objetivo | Guardar o site no GitHub com publicação automática e corrigir a ligação entre solicitação e paciente. **Versão documentada.** |
+| Objetivo | Guardar o site no GitHub com publicação automática e corrigir a ligação entre solicitação e paciente. |
 | Adicionado | Repositório privado no GitHub com o histórico de cada alteração.<br>Publicação automática: cada alteração salva roda os testes e, só se passarem, publica no Cloudflare Pages (mesmo endereço).<br>Teste automático novo: testes/fluxo-solicitacao-paciente.mjs. |
 | Alterado | Pedidos e fichas reconhecem o mesmo WhatsApp com ou sem o 55. |
 | Removido (com autorização) | Nada. |
@@ -183,6 +184,24 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Catálogo atualizado? | Sim (C6, C11, D2, I1). |
 | Testes realizados | Todos os testes da pasta testes/, inclusive o do navegador (e2e-local). No site real, conferido que /docs, /testes e LEIA-ME respondem “não encontrado” e que as rotas do painel e da Área do Paciente pedem login. |
 | Pendências de validação | Testar um pedido real ponta a ponta no site no ar (o banco real ainda não tem solicitações nem horários abertos). |
+
+## Versão 28.2
+
+| Campo | Registro |
+|---|---|
+| Data | 17/12/2026 |
+| Objetivo | Fluxo único da solicitação até o paciente com acesso à Área do Paciente. **Versão documentada.** |
+| Adicionado | Botão “Confirmar e enviar acesso” (ou “Enviar acesso”, quando já confirmado) na solicitação: cria a ficha se faltar, confirma, gera as cobranças, gera o convite se não há senha e abre o WhatsApp com a mensagem pronta.<br>Teste no navegador: testes/e2e-acesso.mjs. |
+| Alterado | Nada do que existia mudou; os botões Salvar, WhatsApp e Cadastrar paciente continuam iguais. |
+| Removido (com autorização) | Nada. |
+| Correções | — |
+| Mudanças de experiência | Um clique em vez de quatro (cadastrar, confirmar, convidar, enviar). |
+| Mudanças nas instruções | Manual: Solicitações, nova seção “Confirmar e enviar acesso”. Catálogo: item C12. |
+| Treinamento necessário | Não (o botão explica o que vai fazer antes). |
+| Manual atualizado? | Sim (Solicitações). |
+| Catálogo atualizado? | Sim (C12 e resumo por status). |
+| Testes realizados | Todos os testes da pasta testes/, inclusive os dois no navegador (e2e-local e e2e-acesso). |
+| Pendências de validação | Usar o botão com um pedido real no site no ar. |
 
 # Modelo para registrar novas versões
 
