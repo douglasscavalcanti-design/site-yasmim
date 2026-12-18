@@ -1,0 +1,31 @@
+VERSÃO 31 — Cópia de segurança e comprovantes no armazenamento de arquivos
+Yasmim Araújo – Práticas Integrativas — 18/12/2026
+
+1. O que mudou
+   - Financeiro > "Cópia de segurança": baixa a cópia dos dados e os comprovantes de um mês.
+     Mostra a data da última cópia e avisa (⚠) quando passa de 30 dias.
+   - "Onde ficam os comprovantes": tamanho do banco, quantos comprovantes estão no banco e
+     quantos no armazenamento de arquivos, e o botão "Mover comprovantes antigos".
+   - Comprovantes novos vão para o armazenamento de arquivos do Cloudflare (R2) quando a ligação
+     "ARQ" existir. Sem ela, tudo continua como antes, dentro do banco. Nada quebra.
+
+2. O que a cópia NÃO leva (de propósito)
+   Senhas e acessos dos pacientes, sessões abertas, convites, tentativas de login, inscrições de
+   aviso no celular e chaves internas. Depois de restaurar, cada paciente recebe novo convite.
+
+3. Restaurar (trabalho técnico)
+   node ferramentas/restaurar-copia.mjs copia-yasmim-AAAA-MM-DD.json comprovantes-yasmim-*.json > restaurar.sql
+   Aplicar num banco D1 NOVO, depois de o site abrir uma vez nele para criar as tabelas.
+   A pasta ferramentas/ não é acessível pela internet.
+
+4. Para ligar o armazenamento de arquivos (precisa de aprovação do proprietário)
+   a) O proprietário ativa o R2 no painel do Cloudflare (R2 Object Storage). O plano grátis cobre
+      10 GB; o Cloudflare pede um cartão cadastrado para ativar.
+   b) Criar o bucket "yasmim-comprovantes" e, no projeto Pages "yasmim-araujo", a ligação R2
+      com o nome ARQ (Produção). Publicar de novo para a ligação valer.
+   c) No painel: Financeiro > Cópia de segurança > Mover comprovantes antigos.
+
+5. Testes
+   - testes/arquivos-copia.mjs (40 checagens, banco e R2 simulados).
+   - testes/e2e-copia.mjs (navegador: computador e celular).
+   - Não testado: R2 real do Cloudflare.

@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "30"
+versao: "31"
 data: 18/12/2026
 ---
 
@@ -38,7 +38,8 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 28.5.1 | 17/12/2026 | Deslocamento sempre “a combinar”: campo vazio e editável, sem valor sugerido. |
 | 29 | 18/12/2026 | Novo visual da página pública: fotos reais, cartões verdes, próximo horário livre, seção de pacotes e link da Área do Paciente. |
 | 29.1 | 18/12/2026 | Correção: a verificação anti-robô da Cloudflare voltou a aparecer nos formulários dentro dos cartões verdes. Não foi publicada sozinha: a correção entra no ar junto com a versão 30. |
-| 30 | 18/12/2026 | Pacotes de sessões com preço fechado no site, no painel e na Área do paciente; avulso de R$ 50 para R$ 60 no Relaxamento; acabamento premium do site público. **Versão documentada.** |
+| 30 | 18/12/2026 | Pacotes de sessões com preço fechado no site, no painel e na Área do paciente; avulso de R$ 50 para R$ 60 no Relaxamento; acabamento premium do site público. |
+| 31 | 18/12/2026 | Cópia de segurança pelo painel (dados e comprovantes do mês) e comprovantes no armazenamento de arquivos do Cloudflare, com mudança dos antigos pelo painel. **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -323,7 +324,7 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Campo | Registro |
 |---|---|
 | Data | 18/12/2026 |
-| Objetivo | Integrar pacotes de sessões com preço fechado ao site, ao painel e à Área do paciente, mantendo o avulso, e dar acabamento premium ao site público, como pediu o proprietário. **Versão documentada.** |
+| Objetivo | Integrar pacotes de sessões com preço fechado ao site, ao painel e à Área do paciente, mantendo o avulso, e dar acabamento premium ao site público, como pediu o proprietário. |
 | Adicionado | Seção Pacotes no site (abas por atendimento, Essencial 4 sessões/45 dias, Equilíbrio 8/90 “Mais escolhido”, Completo 12/120, economia e regras). Escolha Sessão avulsa ou Pacote no formulário. Catálogo de pacotes editável no painel (aba Pacotes). Situações do pacote conferidas no servidor (Aguardando pagamento, Em conferência, Ativo, Concluído, Vencido, Cancelado, Encerrado com devolução). Prorrogar +15 dias (uma vez), Encerrar com devolução (com cálculo), Cancelar antes do pagamento. Um comprovante paga o pacote e o deslocamento da 1ª sessão. Alerta de pagamento pendente na véspera. Avisos de renovação e de vencimento (7 dias antes). Botão Renovar pacote. Documento docs/fluxo-pacotes.md com os fluxogramas P1 a P11 e das situações. Teste de ponta a ponta P1 a P8 (testes/e2e-pacotes.mjs) e testes de cada seta e bloqueio (testes/pacotes.mjs, testes/migracao-v30.mjs). |
 | Alterado | Relaxamento Terapêutico avulso de R$ 50 para R$ 60 em todo o site, no painel e na Área do paciente (pedidos antigos em aberto mantêm o valor que tinham). Topo do site com linha curta e linha de confiança; botões principais dourados preenchidos; cartões de atendimento com link Ver pacotes deste atendimento; Como funciona em 4 passos; campos opcionais em Mais informações; avaliações só aparecem com 3 ou mais; fontes e imagens AVIF servidas pelo próprio site; caixa anti-robô só aparece quando a Cloudflare pede interação. Inclui a correção da versão 29.1. |
 | Removido (com autorização) | Nada. O avulso continua. |
@@ -335,6 +336,24 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Catálogo atualizado? | Sim (A1, A2, A11, D3, D8, D9, D10, E4, E8, H2, H3, H4 e resumo). |
 | Testes realizados | Todos os testes da pasta testes/ com banco simulado local, incluindo e2e-pacotes (P1 a P8), que também confere o saldo único, o cartão único de pagamento e o agendamento pelos horários livres. Não testado no Cloudflare real nem com a caixa anti-robô real. |
 | Pendências de validação | Aprovação do proprietário para publicar. Depois de publicado: conferir a seção Pacotes no celular e no computador, a caixa anti-robô e um pedido de pacote real feito pela Yasmim. O código de indicação é só registrado; desconto fica para o futuro. |
+
+## Versão 31
+
+| Campo | Registro |
+|---|---|
+| Data | 18/12/2026 |
+| Objetivo | Proteger os dados com uma cópia de segurança fora do Cloudflare e tirar as imagens dos comprovantes de dentro do banco de dados, que tem limite de tamanho, como pediu o proprietário. **Versão documentada.** |
+| Adicionado | Financeiro → **Cópia de segurança**: baixa a cópia dos dados (pacientes, pedidos, agenda, pacotes, sessões, financeiro e configurações) e os comprovantes de um mês, cada um num arquivo; mostra a data da última cópia e avisa (⚠) quando passa de 30 dias. Seção **Onde ficam os comprovantes**, com o tamanho do banco e o botão **Mover comprovantes antigos para o armazenamento**. Ferramenta técnica para restaurar uma cópia num banco novo (ferramentas/restaurar-copia.mjs, não pública). |
+| Alterado | Com o armazenamento de arquivos ligado (R2, ligação ARQ), os comprovantes novos vão para lá; um comprovante que quita duas cobranças vira um arquivo só. Sem a ligação, tudo continua como antes, dentro do banco. Ao apagar lançamentos ou pacientes, o arquivo é apagado do armazenamento quando nenhum lançamento usa mais. |
+| Removido (com autorização) | Nada. |
+| Correções | — |
+| Mudanças de experiência | Nenhuma para o paciente. A Yasmim ganha o botão Cópia de segurança no Financeiro. |
+| Mudanças nas instruções | Nova seção 7.5 no Manual; item 12.1 atualizado. |
+| Treinamento necessário | Sim, curto: baixar a cópia uma vez por mês e guardar num lugar seguro. |
+| Manual atualizado? | Sim (7.5 e 12.1). |
+| Catálogo atualizado? | Sim (E9 e E10). |
+| Testes realizados | Novos: testes/arquivos-copia.mjs (40 checagens: cópia sem senhas nem chaves internas, bloqueios de acesso, armazenamento simulado, mudança dos antigos, arquivo idêntico byte a byte, restauração num banco novo, exclusões) e testes/e2e-copia.mjs (navegador, computador e celular). Todos os testes anteriores continuam passando. O armazenamento R2 foi simulado: não testado no Cloudflare real. |
+| Pendências de validação | Ligar o R2 na conta do Cloudflare (o proprietário ativa pelo painel do Cloudflare) e criar a ligação ARQ no projeto, com aprovação. Depois: anexar um comprovante de teste da própria Yasmim, mover os antigos e baixar a primeira cópia. |
 
 # Modelo para registrar novas versões
 

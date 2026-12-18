@@ -1,7 +1,7 @@
 ---
 titulo: Manual de Uso e Administração da Plataforma
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "30"
+versao: "31"
 data: 18/12/2026
 ---
 
@@ -892,6 +892,48 @@ Na Área do paciente, em **Meus pacotes**, o paciente vê a situação, as sess�
 ![Meus pacotes na Área do paciente](img/v30-paciente-pacotes.png "maxW=220 maxH=560")
 *Figura: Meus pacotes no celular, com pacote aguardando pagamento.*
 
+## 7.5 Cópia de segurança e comprovantes
+
+### Cópia de segurança
+
+**O que é?** Um arquivo com todos os dados do sistema, que fica com você, fora do Cloudflare. Se algo der muito errado (exclusão por engano, problema na conta), os dados podem ser recolocados a partir dele.
+
+**Onde encontrar?** Financeiro → botão **Cópia de segurança** (no topo). Quando a última cópia tem mais de 30 dias, ou nunca foi feita, o botão mostra **⚠**.
+
+**Como utilizar?**
+
+1. Clique em **Baixar cópia dos dados**. O arquivo se chama copia-yasmim-AAAA-MM-DD.json.
+2. Em **Comprovantes**, escolha o mês e clique em **Baixar comprovantes do mês** (um arquivo por mês, com as imagens e PDFs).
+3. Guarde os arquivos num lugar seu e seguro: pendrive ou nuvem pessoal com senha.
+
+**Cuidados importantes**
+
+- Faça uma vez por mês. Os comprovantes de cada mês só precisam ser baixados uma vez, depois que o mês acaba.
+- Os arquivos têm dados pessoais e de saúde dos pacientes: **não envie por WhatsApp nem por e-mail** e não deixe em computador compartilhado.
+- A cópia não leva senhas, acessos dos pacientes nem chaves internas. Depois de uma restauração, envie um novo convite de acesso para cada paciente.
+- Restaurar é um trabalho técnico (num banco novo, com a ferramenta do projeto). Não tente fazer sozinha: chame o suporte técnico.
+
+**Se apresentar problema:** se aparecer “muitas requisições”, aguarde 1 minuto. Se o comprovante vier marcado como ilegível, ele já estava com defeito; peça ao paciente para reenviar.
+
+### Onde ficam os comprovantes
+
+**O que é?** As imagens e PDFs dos comprovantes ocupam espaço. O banco de dados do site tem limite de tamanho, então o sistema pode guardá-los no armazenamento de arquivos do Cloudflare.
+
+**Onde encontrar?** Financeiro → **Cópia de segurança** → **Onde ficam os comprovantes**. Ali aparecem o tamanho do banco e quantos comprovantes estão em cada lugar.
+
+**Como utilizar?**
+
+1. Enquanto o armazenamento de arquivos não estiver ligado, nada muda: os comprovantes continuam dentro do banco.
+2. Depois de ligado, os comprovantes novos vão para lá sozinhos.
+3. Para levar os antigos, clique em **Mover comprovantes antigos para o armazenamento**. Pode fechar no meio e continuar depois.
+
+**Cuidados importantes**
+
+- Mover não apaga nada que não tenha sido gravado e conferido no armazenamento.
+- Para o paciente e para você, nada muda: o comprovante abre do mesmo jeito.
+
+**Se apresentar problema:** se aparecer “O armazenamento de arquivos ainda não foi ligado”, a ligação no Cloudflare ainda não foi feita; chame o suporte técnico.
+
 # 8. Área do paciente
 
 A Área do Paciente é um espaço reservado para quem a Yasmim cadastrou. Desde a versão 29, o site público tem o link **Área do Paciente** no menu e no rodapé. Mesmo assim, só entra quem você cadastrou: o primeiro acesso é pelo convite que você envia (capítulo 4); depois, o paciente entra por esse link ou pelo endereço **/paciente**.
@@ -1091,6 +1133,7 @@ O Início também traz **Funil**, **Leitura rápida**, **Solicitações recentes
 - Verificação anti-robô nos formulários públicos.
 - Limite de tentativas de login, de envios e de requisições em rajada (excesso recebe “muitas requisições”; basta aguardar cerca de 1 minuto).
 - Arquivos internos do projeto (testes, notas, documentação, backups) não são acessíveis pela internet.
+- Cópia de segurança dos dados e dos comprovantes pelo painel (7.5), sem senhas nem chaves internas.
 - Senhas de pacientes são guardadas de forma protegida (não legível).
 - A Área do Paciente não aparece nos buscadores.
 

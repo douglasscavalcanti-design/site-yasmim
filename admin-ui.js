@@ -44,7 +44,11 @@ var ERR = {
   use_encerrar_com_devolucao: "Pacote pago: use \"Encerrar com devolução\".",
   cancelamento_tardio: "Faltam menos de 12 horas: cancelar agora gasta a sessão.",
   valores_invalidos: "Confira os valores: preço, sessões e validade precisam ser números positivos.",
-  item_invalido: "Esse item do catálogo não existe ou está desativado."
+  item_invalido: "Esse item do catálogo não existe ou está desativado.",
+  armazenamento_nao_configurado: "O armazenamento de arquivos ainda não foi ligado no Cloudflare.",
+  falha_ao_gravar_arquivo: "O armazenamento de arquivos não confirmou a gravação. Nada foi apagado; tente de novo mais tarde.",
+  copia_muito_grande: "A cópia ficou grande demais. Tente de novo.",
+  mes_invalido: "Escolha um mês válido."
 };
 function msgErr(er) { var m = er && er.message; return ERR[m] || ("Não foi possível concluir" + (m && !/^Falha|Failed|NetworkError/.test(m) ? " (" + m + ")" : ". Verifique a conexão e tente de novo") + "."); }
 /* executa uma ação, avisa e recarrega os dados */
@@ -284,6 +288,61 @@ function pixModal() {
   });
 }
 
+/* ---------- V31: cópia de segurança e onde ficam os comprovantes ---------- */
+function baixarJson(obj, nome) { var u = URL.createObjectURL(new Blob([JSON.stringify(obj)], { type: "application/json" })), a = document.createElement("a"); a.href = u; a.download = nome; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(u); a.remove(); }, 2000); }
+function hojeIso() { return new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10); }
+function diasDesde(ms) { return ms ? Math.floor((Date.now() - ms) / 864e5) : -1; }
+function mbTxt(b) { return (Number(b || 0) / 1048576).toLocaleString("pt-BR", { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + " MB"; }
+function copiaPendente() { var d = diasDesde(Number(D.copia_ultima) || 0); return d < 0 || d >= 30; }
+function copiaModal() {
+  modal("Cópia de segurança", function (bd, close) {
+    var ult = el("p", "copia-ult"), sit = el("div", "copia-sit");
+    function mostraUlt() { var u = Number(D.copia_ultima) || 0, d = diasDesde(u); ult.className = "copia-ult" + (d < 0 || d >= 30 ? " attn" : ""); ult.textContent = u ? "Última cópia: " + new Date(u).toLocaleDateString("pt-BR") + (d >= 30 ? " (faz " + plural(d, "dia", "dias") + "). Baixe uma nova." : d === 0 ? " (hoje)." : " (faz " + plural(d, "dia", "dias") + ").") : "Nenhuma cópia baixada ainda."; }
+    mostraUlt();
+    bd.append(ult, el("p", "muted", "Baixe uma vez por mês e guarde num lugar seu e seguro (pendrive ou nuvem pessoal). O arquivo tem dados pessoais dos pacientes: não envie por WhatsApp nem por e-mail."));
+    var b1 = btn("Baixar cópia dos dados", "s", function () {
+      b1.disabled = true; b1.textContent = "Preparando…";
+      api("/api/admin/copia", { parte: "dados" }).then(function (d) { baixarJson(d, "copia-yasmim-" + hojeIso() + ".json"); D.copia_ultima = d.gerado; mostraUlt(); toast("Cópia baixada. Guarde o arquivo num lugar seguro.", "ok"); if (typeof finAll === "function" && $("f")) finAll(); })
+        .catch(function (e) { toast(msgErr(e), "err"); }).then(function () { b1.disabled = false; b1.textContent = "Baixar cópia dos dados"; });
+    });
+    bd.append(el("h3", "copia-h", "Dados"), el("p", "muted", "Pacientes, pedidos, agenda, pacotes, sessões, financeiro e configurações. Não inclui senhas nem acessos: depois de uma restauração, cada paciente recebe um novo convite."), b1);
+    var meses = [], hj = new Date(Date.now() - 3 * 3600e3); for (var i = 0; i < 13; i++) { var dt = new Date(Date.UTC(hj.getUTCFullYear(), hj.getUTCMonth() - i, 1)), v = dt.toISOString().slice(0, 7); meses.push([v, dt.toLocaleDateString("pt-BR", { month: "long", year: "numeric", timeZone: "UTC" })]); }
+    var ms = sel(meses, meses[0][0]); ms.setAttribute("aria-label", "Mês dos comprovantes");
+    var b2 = btn("Baixar comprovantes do mês", "t", function () {
+      var mes = ms.value, todos = [], apos = 0; b2.disabled = true; b2.textContent = "Baixando…";
+      (function passo() {
+        return api("/api/admin/copia", { parte: "comprovantes", mes: mes, apos: apos }).then(function (d) {
+          todos = todos.concat(d.arquivos || []); if (d.proximo) { apos = d.proximo; return passo(); }
+          if (!todos.length) return toast("Nenhum comprovante nesse mês.", "ok");
+          baixarJson({ tipo: "copia-yasmim-comprovantes", formato: 1, mes: mes, gerado: Date.now(), arquivos: todos }, "comprovantes-yasmim-" + mes + ".json");
+          var ileg = todos.filter(function (x) { return x.ilegivel; }).length;
+          toast(plural(todos.length, "comprovante baixado", "comprovantes baixados") + (ileg ? " (" + plural(ileg, "ilegível", "ilegíveis") + ")" : "") + ".", "ok");
+        });
+      })().catch(function (e) { toast(msgErr(e), "err"); }).then(function () { b2.disabled = false; b2.textContent = "Baixar comprovantes do mês"; });
+    });
+    var lin = el("div", "copia-mes"); lin.append(ms, b2);
+    bd.append(el("h3", "copia-h", "Comprovantes"), el("p", "muted", "As imagens e PDFs dos comprovantes, um mês por arquivo."), lin);
+    bd.append(el("h3", "copia-h", "Onde ficam os comprovantes"), sit);
+    function desenha(x) {
+      sit.textContent = "";
+      var tam = x.banco_bytes ? "Banco de dados: " + mbTxt(x.banco_bytes) + " de 500 MB. " : "";
+      if (!x.armazenamento) { sit.append(el("p", "muted", tam + "Os comprovantes ficam dentro do banco de dados (" + mbTxt(x.bytes_no_banco) + " em " + plural(x.total, "comprovante", "comprovantes") + "). O armazenamento de arquivos ainda não foi ligado; quando for, os novos comprovantes passam a ir para lá sozinhos.")); return; }
+      sit.append(el("p", "muted", tam + plural(x.no_arquivo, "comprovante", "comprovantes") + " no armazenamento de arquivos · " + plural(x.no_banco, "ainda no banco", "ainda no banco") + "."));
+      if (x.no_banco > 0) {
+        var bm = btn("Mover comprovantes antigos para o armazenamento", "t", function () {
+          var apos = 0, mov = 0, ileg = 0; bm.disabled = true;
+          (function passo() { return api("/api/admin/arquivos", { acao: "mover", apos: apos }).then(function (r) { mov += r.movidos; ileg += r.ilegiveis; apos = r.apos; bm.textContent = "Movendo… " + mov; if (!r.fim) return passo(); desenha(r); toast(plural(mov, "comprovante movido", "comprovantes movidos") + (ileg ? "; " + plural(ileg, "ilegível ficou", "ilegíveis ficaram") + " no banco" : "") + ".", "ok"); }); })()
+            .catch(function (e) { toast(msgErr(e), "err"); bm.disabled = false; bm.textContent = "Mover comprovantes antigos para o armazenamento"; });
+        });
+        sit.append(el("p", "muted", "Mover não apaga nada que não tenha sido gravado e conferido no armazenamento. Pode fechar e continuar depois."), bm);
+      }
+    }
+    sit.append(el("p", "muted", "Consultando…"));
+    api("/api/admin/arquivos", { acao: "situacao" }).then(desenha).catch(function (e) { sit.textContent = ""; sit.append(el("p", "muted", msgErr(e))); });
+    var ac = actions(bd); ac.append(btn("Fechar", "t", close));
+  });
+}
+
 /* ---------- aba Financeiro ---------- */
 function abrirAba(t) { var b = document.querySelector('.tabs button[data-t="' + t + '"]'); if (b) b.click(); }
 function kpi(label, value, sub, tone, fn) { var k = el(fn ? "button" : "div", "kpi " + (tone || "")); if (fn) { k.type = "button"; k.onclick = fn; } k.append(el("small", "", label), el("strong", "", value)); if (sub) k.appendChild(el("span", "", sub)); return k; }
@@ -294,7 +353,7 @@ function finAll() {
   var open = L.filter(function (x) { return x.status === "pendente"; }), conf = L.filter(function (x) { return x.status === "comprovante_enviado"; }), paid = L.filter(function (x) { return x.status === "pago"; });
   var now = new Date(), ym = now.getFullYear() * 12 + now.getMonth(), pm = paid.filter(function (x) { var d = new Date(Number(x.atualizado) || Number(x.criado)); return d.getFullYear() * 12 + d.getMonth() === ym; });
   var hd = el("div", "hd"), t = el("div"); t.append(el("h1", "", "Financeiro"), el("span", "", "Cobranças, pagamentos e comprovantes.")); var tb = el("div", "tbar");
-  tb.append(btn(D.pix && D.pix.chave ? "Chave Pix ✓" : "Cadastrar chave Pix", "t", pixModal), btn("+ Novo lançamento", "s", function () { novoLancModal(); })); hd.append(t, tb); root.appendChild(hd);
+  tb.append(btn(copiaPendente() ? "Cópia de segurança ⚠" : "Cópia de segurança", "t" + (copiaPendente() ? " copia-alerta" : ""), copiaModal), btn(D.pix && D.pix.chave ? "Chave Pix ✓" : "Cadastrar chave Pix", "t", pixModal), btn("+ Novo lançamento", "s", function () { novoLancModal(); })); hd.append(t, tb); root.appendChild(hd);
   var kp = el("div", "kpis");
   kp.append(kpi("A receber", brl(sum(open)), plural(open.length, "lançamento", "lançamentos"), "wait", function () { UI.chip = "pendente"; finAll(); }),
     kpi("Para conferir", String(conf.length), conf.length ? brl(sum(conf)) + " com comprovante" : "nada pendente", conf.length ? "attn" : "", function () { UI.chip = "comprovante_enviado"; finAll(); }),

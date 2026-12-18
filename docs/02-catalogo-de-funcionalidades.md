@@ -1,7 +1,7 @@
 ---
 titulo: Catálogo de Funcionalidades e Regras de Negócio
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "30"
+versao: "31"
 data: 18/12/2026
 ---
 
@@ -629,6 +629,32 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Resultado esperado | Pacote e deslocamento ficam Em conferência juntos. |
 | Limitações | — |
 | Status | **Implementada e funcional** |
+
+### E9 Cópia de segurança
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Ter uma cópia dos dados fora do Cloudflare. |
+| Como funciona | Financeiro → Cópia de segurança. Baixa os dados (todas as tabelas) e, separadamente, os comprovantes de um mês. Mostra a data da última cópia e avisa após 30 dias. |
+| Quem utiliza | Yasmim |
+| Dependências | Login do painel (B1). |
+| Regras de negócio | Não inclui senhas, sessões, convites, tentativas de login, inscrições de aviso nem chaves internas. Só pelo painel logado, do próprio site; limite de pedidos por minuto. Restauração só num banco novo, pela ferramenta técnica. |
+| Resultado esperado | Arquivos copia-yasmim-AAAA-MM-DD.json e comprovantes-yasmim-AAAA-MM.json. |
+| Limitações | Não é automática: a Yasmim baixa uma vez por mês. Restaurar exige suporte técnico. |
+| Status | **Implementada e funcional** |
+
+### E10 Armazenamento dos comprovantes
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Tirar as imagens dos comprovantes do banco de dados, que tem limite de tamanho. |
+| Como funciona | Com o armazenamento de arquivos do Cloudflare (R2) ligado, os comprovantes novos vão para lá e o banco guarda só a referência. Os antigos são levados pelo botão Mover, poucos por vez. Sem a ligação, tudo fica no banco como antes. |
+| Quem utiliza | Sistema; Yasmim (botão Mover) |
+| Dependências | E5, E8, E9. |
+| Regras de negócio | Só apaga a imagem do banco depois de confirmar a gravação no armazenamento. Um comprovante que quita várias cobranças é um arquivo só. Ao excluir lançamento ou paciente, o arquivo sai do armazenamento quando ninguém mais o usa. |
+| Resultado esperado | Banco de dados leve; comprovantes abrem igual para paciente e Yasmim. |
+| Limitações | Depende de ligar o R2 na conta do Cloudflare. |
+| Status | **Implementada; aguardando ligar o R2** |
 
 # F. Relacionamento
 

@@ -191,3 +191,12 @@ html[data-tema=escuro] .pk-cat .eco{color:#BFE0B5}
 /* V30: nome comercial com as técnicas numa linha secundária menor */
 .tec{display:block;font-size:12px;line-height:1.35;color:var(--mu);font-weight:400}
 .svc2{display:block}.svc2 b{display:block}
+
+/* V31 — cópia de segurança */
+.copia-ult{font-weight:600}
+.copia-ult.attn{color:#8a5a00}
+.copia-h{font-size:15px;margin:18px 0 4px}
+.copia-mes{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.copia-mes select{flex:1 1 180px;min-width:0}
+.copia-sit .btn,.copia-sit button{margin-top:6px}
+button.copia-alerta{border-color:#C9A15A}
