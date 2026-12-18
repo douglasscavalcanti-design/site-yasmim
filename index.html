@@ -94,15 +94,13 @@ button.lnk{background:none;border:0;padding:0;font:inherit;font-weight:500;color
 /* atendimentos */
 .atend{display:grid;gap:48px}
 .atend-foto img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+@media(max-width:959px){.atend-foto{display:none}}
 .atend-foto figcaption{font-size:14px;color:var(--suave);margin-top:12px}
 @media(min-width:960px){.atend{grid-template-columns:5fr 7fr;gap:clamp(48px,6vw,110px);align-items:start}.atend-foto{position:sticky;top:28px}}
 .servs{list-style:none;margin:48px 0 0;padding:0;border-top:1px solid var(--linha)}
 .serv{display:grid;grid-template-columns:1fr auto;gap:6px 24px;padding:30px 0 32px;border-bottom:1px solid var(--linha)}
-.serv .ilu{grid-column:1/-1;display:block;width:100%;aspect-ratio:2/1;max-height:150px;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#C9B38F,#8C7655);margin-bottom:16px}
-.serv:nth-child(2) .ilu{background:linear-gradient(135deg,#B7A07A,#6E5B42)}
-.serv:nth-child(3) .ilu{background:linear-gradient(135deg,#A58E68,#5B4A35)}
-.serv .ilu svg{width:100%;height:100%;display:block}
-@media(min-width:700px){.serv{grid-template-columns:190px 1fr auto;column-gap:28px}.serv .ilu{grid-column:1;grid-row:1/5;aspect-ratio:auto;height:100%;min-height:150px;max-height:none;margin:0}.serv h3,.serv .tec{grid-column:2}.serv .preco{grid-column:3}.serv .ds,.serv .ag{grid-column:2/-1}}
+.serv .ilu{grid-column:1/-1;display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:16px;margin-bottom:18px;background:var(--sup)}
+@media(min-width:700px){.serv{grid-template-columns:250px 1fr auto;column-gap:32px}.serv .ilu{grid-column:1;grid-row:1/5;aspect-ratio:auto;height:100%;min-height:200px;margin:0}.serv h3,.serv .tec{grid-column:2}.serv .preco{grid-column:3}.serv .ds,.serv .ag{grid-column:2/-1}}
 .serv h3{grid-column:1;grid-row:2}
 .serv .preco{grid-column:2;grid-row:2/4;text-align:right;font:400 clamp(30px,3vw,38px)/1 var(--serif);letter-spacing:-.02em;font-variation-settings:"opsz" 48;white-space:nowrap;color:var(--ouro-txt)}
 @media(min-width:700px){.serv .preco{grid-row:1/3}}
@@ -128,9 +126,9 @@ button.lnk{background:none;border:0;padding:0;font:inherit;font-weight:500;color
 .pac-tab th,.pac-tab td{padding:16px 10px 16px 0;border-bottom:1px solid var(--linha);text-align:left;vertical-align:baseline}
 .pac-tab thead th{font-size:14px;font-weight:500;color:var(--suave)}
 .pac-tab tbody th{font-weight:500}
-.pac-tab td,.pac-tab thead th+th{text-align:right;padding-right:0}
+.pac-tab td,.pac-tab thead th+th{text-align:right;padding-right:0;padding-left:12px}
 .pac-tab td{font:400 24px/1 var(--serif);color:var(--ouro-txt);white-space:nowrap;font-variation-settings:"opsz" 36}
-.pac-tab td small{display:block;font:400 13px/1.3 var(--sans);color:var(--suave);margin-top:6px}
+.pac-tab td small{display:block;font:400 13px/1.3 var(--sans);color:var(--suave);margin-top:6px;white-space:normal}
 .pac-obs{font-size:14px;color:var(--suave);margin-top:16px}
 /* como funciona */
 .escuro{background:var(--escuro);color:var(--claro);border-radius:clamp(28px,4vw,56px)}
@@ -343,11 +341,6 @@ dialog::backdrop{background:rgba(14,18,12,.66)}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<g id="cup"><path d="M-26 20Q-26-26 0-26Q26-26 26 20Z" fill="rgba(255,255,255,.3)" stroke="#F3ECDD" stroke-width="2"/><rect x="-6" y="-38" width="12" height="12" rx="3" fill="#F3ECDD"/><ellipse cx="0" cy="20" rx="26" ry="5" fill="rgba(255,255,255,.25)"/></g>
-<g id="needle"><rect x="-3" y="-66" width="6" height="24" rx="3" fill="#B8A06A"/><rect x="-1" y="-42" width="2" height="78" fill="#F3ECDD"/></g>
-<g id="leaf"><path d="M0 0C30-30 70-30 90-80C40-70 5-40 0 0Z"/><path d="M0 0C25-25 50-45 90-80" fill="none" stroke="#F3ECDD" stroke-opacity=".35" stroke-width="2"/></g>
-</defs></svg>
 <header class="topo" id="inicio">
   <nav class="nav wrap" aria-label="Principal">
     <a class="marca" href="#inicio"><i>YA</i><span><b>Yasmim Araújo</b><small>Práticas integrativas</small></span></a>
@@ -377,7 +370,7 @@ dialog::backdrop{background:rgba(14,18,12,.66)}
       <p class="intro">Três combinações de técnicas, todas com 60 minutos e feitas na sua casa. O deslocamento é combinado à parte.</p>
       <ul class="servs">
         <li class="serv">
-          <span class="ilu"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#leaf" x="14" y="150" style="fill:#3F4A2B;opacity:.55"/><use href="#cup" x="105" y="100"/><use href="#cup" x="185" y="92" transform="translate(185 92) scale(.8) translate(-185 -92)"/><use href="#leaf" x="286" y="150" style="fill:#566338;opacity:.5" transform="scale(-1 1) translate(-572 0)"/></svg></span>
+          <img class="ilu" src="/img/serv-relaxamento-600.webp" srcset="/img/serv-relaxamento-600.webp 600w, /img/serv-relaxamento-1200.webp 1200w" sizes="(min-width:700px) 250px, 100vw" width="1200" height="900" alt="Ventosas de vidro aplicadas nas costas" style="object-position:55% 50%" loading="lazy" decoding="async">
           <h3>Relaxamento Terapêutico</h3>
           <p class="preco">R$ 50<small>60 minutos</small></p>
           <p class="tec">Massagem relaxante e ventosaterapia</p>
@@ -385,7 +378,7 @@ dialog::backdrop{background:rgba(14,18,12,.66)}
           <a class="btn sm line ag" href="#solicitar" data-svc="Massagem relaxante + Ventosaterapia">Agendar este atendimento</a>
         </li>
         <li class="serv">
-          <span class="ilu"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#leaf" x="14" y="150" style="fill:#3F4A2B;opacity:.55"/><use href="#cup" x="95" y="95"/><g transform="translate(150 80)"><rect width="104" height="44" rx="22" fill="#E6DAC3" stroke="#F3ECDD" stroke-width="2"/><path d="M24 5v34M46 5v34M68 5v34M90 7v30" stroke="#B8A06A" stroke-width="2"/></g></svg></span>
+          <img class="ilu" src="/img/serv-alivio-600.webp" srcset="/img/serv-alivio-600.webp 600w, /img/serv-alivio-1200.webp 1200w" sizes="(min-width:700px) 250px, 100vw" width="1200" height="900" alt="Mãos pressionando a musculatura das costas" style="object-position:50% 50%" loading="lazy" decoding="async">
           <h3>Alívio e Recuperação</h3>
           <p class="preco">R$ 80<small>60 minutos</small></p>
           <p class="tec">Liberação miofascial e ventosaterapia</p>
@@ -393,7 +386,7 @@ dialog::backdrop{background:rgba(14,18,12,.66)}
           <a class="btn sm line ag" href="#solicitar" data-svc="Liberação miofascial + Ventosaterapia">Agendar este atendimento</a>
         </li>
         <li class="serv">
-          <span class="ilu"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#leaf" x="14" y="150" style="fill:#3F4A2B;opacity:.55"/><use href="#cup" x="80" y="100"/><use href="#needle" x="170" y="100" transform="rotate(25 170 100)"/><use href="#needle" x="200" y="104" transform="rotate(10 200 104)"/><use href="#needle" x="230" y="104" transform="rotate(-8 230 104)"/><use href="#needle" x="256" y="100" transform="rotate(-22 256 100)"/></svg></span>
+          <img class="ilu" src="/img/serv-integrada-600.webp" srcset="/img/serv-integrada-600.webp 600w, /img/serv-integrada-1200.webp 1200w" sizes="(min-width:700px) 250px, 100vw" width="1200" height="900" alt="Agulhas sendo aplicadas nas costas, perto do ombro" style="object-position:78% 50%" loading="lazy" decoding="async">
           <h3>Recuperação Integrada</h3>
           <p class="preco">R$ 100<small>60 minutos</small></p>
           <p class="tec">Ventosaterapia, liberação miofascial e dry needling, com avaliação individual</p>
