@@ -123,7 +123,7 @@ dd=await call('GET','/api/admin/dados',{admin:true});const LP=dd.json.leads.find
 ck('pedido pelo site ainda não aparece na área do paciente antes da confirmação',!(await call('GET','/api/paciente/dados',{cookie:cA})).json.solicitacoes.some(x=>x.id===LP.id));
 await call('POST','/api/admin/lead',{admin:true,body:{id:LP.id,status:'Agendado',agendado:'',deslocamento:10}});
 dA=await call('GET','/api/paciente/dados',{cookie:cA});
-ck('confirmado pela Yasmim: pedido do site passa a aparecer no perfil do paciente com as cobranças',dA.json.solicitacoes.some(x=>x.id===LP.id&&x.status==='Agendado')&&dA.json.lancamentos.some(x=>x.referencia==='lead:'+LP.id&&x.valor===50)&&dA.json.lancamentos.some(x=>x.referencia==='desl:'+LP.id&&x.valor===10));
+ck('confirmado pela Yasmim: pedido do site passa a aparecer no perfil do paciente com as cobranças',dA.json.solicitacoes.some(x=>x.id===LP.id&&x.status==='Agendado')&&dA.json.lancamentos.some(x=>x.referencia==='lead:'+LP.id&&x.valor===60)&&dA.json.lancamentos.some(x=>x.referencia==='desl:'+LP.id&&x.valor===10));
 await call('POST','/api/admin/lead',{admin:true,body:{id:LP.id,status:'Cancelado',agendado:''}});
 dA=await call('GET','/api/paciente/dados',{cookie:cA});ck('cancelar cancela também a cobrança do deslocamento',dA.json.lancamentos.filter(x=>x.referencia==='lead:'+LP.id||x.referencia==='desl:'+LP.id).every(x=>x.status==='cancelado'));
 
@@ -143,12 +143,12 @@ const ph=PUSHES.find(x=>x.url.includes('aparelhoA'));ck('a notificação vai sem
 {const m=/^vapid t=([^.]+)\.([^.]+)\.([^,]+), k=(.+)$/.exec(ph.headers.Authorization);const pub=await crypto.subtle.importKey('raw',Buffer.from(m[4],'base64url'),{name:'ECDSA',namedCurve:'P-256'},false,['verify']);const okSig=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},pub,Buffer.from(m[3],'base64url'),enc.encode(m[1]+'.'+m[2]));const cl=JSON.parse(Buffer.from(m[2],'base64url').toString());
 ck('assinatura VAPID válida e destinada ao serviço certo',okSig&&cl.aud==='https://fcm.googleapis.com'&&cl.exp>Date.now()/1000&&m[4]===pkv.json.chave)}
 ck('aparelho com inscrição vencida (410) é removido',db.raw.prepare("SELECT COUNT(*) n FROM push_inscricoes WHERE endpoint LIKE '%expirado%'").get().n===0);
-let av=await call('GET','/api/paciente/avisos',{cookie:cA});ck('o aparelho busca o texto: "Agendamento confirmado … Aguardando pagamento de R$ 62,00"',/Agendamento confirmado: .* às 20:00\. Aguardando pagamento de R\$ 62,00/.test(av.json.novos[0].texto),JSON.stringify(av.json.novos));
+let av=await call('GET','/api/paciente/avisos',{cookie:cA});ck('o aparelho busca o texto: "Agendamento confirmado … Aguardando pagamento de R$ 72,00"',/Agendamento confirmado: .* às 20:00\. Aguardando pagamento de R\$ 72,00/.test(av.json.novos[0].texto),JSON.stringify(av.json.novos));
 ck('aviso entregue não se repete',(await call('GET','/api/paciente/avisos',{cookie:cA})).json.novos.length===0);
 ck('outro paciente não recebe nem vê os avisos alheios',(await call('GET','/api/paciente/avisos',{cookie:cB})).json.novos.every(a=>!/20:00/.test(a.texto))&&(await call('GET','/api/paciente/dados',{cookie:cB})).json.avisos.every(a=>!/20:00/.test(a.texto)));
 const lp=(await call('GET','/api/paciente/dados',{cookie:cA})).json.lancamentos.find(x=>x.referencia==='lead:'+lN);PUSHES.length=0;
 await call('POST','/api/admin/lancamento',{admin:true,body:{id:lp.id,status:'pago',forma_pagamento:'Pix'}});
-av=await call('GET','/api/paciente/avisos',{cookie:cA});ck('pagamento confirmado pela Yasmim gera aviso e notificação',PUSHES.length>=1&&/Pagamento de R\$ 50,00 confirmado/.test(av.json.novos[0].texto),JSON.stringify(av.json));
+av=await call('GET','/api/paciente/avisos',{cookie:cA});ck('pagamento confirmado pela Yasmim gera aviso e notificação',PUSHES.length>=1&&/Pagamento de R\$ 60,00 confirmado/.test(av.json.novos[0].texto),JSON.stringify(av.json));
 await call('POST','/api/admin/lead',{admin:true,body:{id:lN,status:'Concluído',agendado:D3+'T20:00'}});
 av=await call('GET','/api/paciente/avisos',{cookie:cA});ck('concluído gera aviso',/Atendimento concluído/.test(av.json.novos[0].texto));
 ck('desativar remove o aparelho',(await call('POST','/api/paciente/push',{cookie:cA,body:{endpoint:'https://fcm.googleapis.com/fcm/send/aparelhoA',ativo:false}})).status===200&&db.raw.prepare("SELECT COUNT(*) n FROM push_inscricoes WHERE paciente_id=?").get(pac.json.id).n===0);
