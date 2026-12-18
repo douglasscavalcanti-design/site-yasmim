@@ -4,7 +4,7 @@ Todas vêm do Unsplash (unsplash.com), sob a Licença Unsplash: uso comercial gr
 sem obrigação de citar o autor. Foram recortadas, convertidas para WebP e tiveram as cores
 suavizadas para combinar com a paleta do site.
 
-topo-*.webp          imagem photo-1591343395082-e120087004b4 (espelhada)
+topo-*.webp          imagem photo-1544161515-4ab6ce6db874 (colorida, recortada)
 atendimentos-*.webp  imagem photo-1519823551278-64ac92734fb1
 casa-*.webp          imagem photo-1515377905703-c4788e51af15
 cuidado-*.webp       imagem photo-1519824145371-296894a0daa9

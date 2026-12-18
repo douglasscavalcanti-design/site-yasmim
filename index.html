@@ -21,12 +21,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,400&display=swap" rel="stylesheet">
 <style>
 :root{
---papel:#F8F7F3;--sup:#ECEEE7;--tinta:#1C2418;--suave:#596250;--linha:#D3D8CB;--ameixa:#7B3045;--escuro:#1C2418;--claro:#F3F2EC;
+--papel:#F7F5EF;--sup:#ECEADF;--tinta:#1F2A17;--suave:#5A624D;--linha:#D8D3C3;--ameixa:#7F6B3A;--ouro:#B8A06A;--ouro-txt:#7F6B3A;--escuro:#1F2A17;--claro:#F3ECDD;
 --serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--wa:#25D366;
 --bg:var(--papel);--card:var(--papel);--sand:var(--sup);--ink:var(--tinta);--muted:var(--suave);--line:var(--linha);--gold:var(--ameixa);
 color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--papel:#121610;--sup:#1A2017;--tinta:#ECEBE4;--suave:#A8AF9E;--linha:#2F3729;--ameixa:#E3A2B4;--escuro:#0B0E09;color-scheme:dark}}
-:root[data-theme="dark"]{--papel:#121610;--sup:#1A2017;--tinta:#ECEBE4;--suave:#A8AF9E;--linha:#2F3729;--ameixa:#E3A2B4;--escuro:#0B0E09;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--papel:#121810;--sup:#1A2216;--tinta:#F0E9D8;--suave:#A9B097;--linha:#34402B;--ameixa:#C9B27C;--ouro-txt:#C9B27C;--escuro:#0C110A;color-scheme:dark}}
+:root[data-theme="dark"]{--papel:#121810;--sup:#1A2216;--tinta:#F0E9D8;--suave:#A9B097;--linha:#34402B;--ameixa:#C9B27C;--ouro-txt:#C9B27C;--escuro:#0C110A;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:20px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--papel);color:var(--tinta);font:400 17px/1.6 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
@@ -51,39 +51,44 @@ h3{font-size:clamp(23px,2.1vw,28px);line-height:1.15;letter-spacing:-.01em;font-
 .lnk:hover{text-decoration-color:currentColor}
 button.lnk{background:none;border:0;padding:0;font:inherit;font-weight:500;color:inherit;cursor:pointer}
 /* topo */
-.topo{position:relative;min-height:min(100svh,900px);display:flex;flex-direction:column;color:#fff;background:#2C3326;isolation:isolate}
-.topo-foto{position:absolute;inset:0;z-index:-2}
-.topo-foto{display:block}.topo-foto img{width:100%;height:100%;object-fit:cover;object-position:70% 40%}
-.topo::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,18,12,.62) 0,rgba(14,18,12,.3) 45%,rgba(14,18,12,0) 70%),linear-gradient(180deg,rgba(14,18,12,.5) 0,rgba(14,18,12,0) 26%,rgba(14,18,12,0) 42%,rgba(14,18,12,.78) 100%)}
-@media(max-width:699px){.topo::before{background:linear-gradient(180deg,rgba(14,18,12,.55) 0,rgba(14,18,12,.15) 22%,rgba(14,18,12,.45) 40%,rgba(14,18,12,.85) 100%)}}
+.topo{background:var(--escuro);color:var(--claro);border-radius:0 0 clamp(28px,4vw,56px) clamp(28px,4vw,56px);overflow:hidden}
 .nav{display:flex;align-items:center;gap:28px;padding:22px 0;position:relative}
-.marca{display:grid;text-decoration:none;color:inherit;line-height:1.1;margin-right:auto}
-.marca b{font:400 clamp(22px,2vw,25px)/1 var(--serif);white-space:nowrap;letter-spacing:-.01em;font-variation-settings:"opsz" 30}
-.marca span{font-size:13px;opacity:.82;margin-top:5px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;margin-right:auto}
+.marca i{font:500 34px/1 var(--serif);font-style:normal;letter-spacing:-.08em;color:var(--ouro);font-variation-settings:"opsz" 48}
+.marca span{display:grid;line-height:1.1}
+.marca b{font:400 clamp(21px,2vw,24px)/1 var(--serif);letter-spacing:-.01em;font-variation-settings:"opsz" 30;white-space:nowrap}
+.marca small{font-size:13px;opacity:.75;margin-top:5px}
 .nav-l{display:none;gap:28px;font-size:15px}
-.nav-l a{text-decoration:none;opacity:.88}
-.nav-l a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
-.btn.claro{background:#fff;color:#1C2418;border-color:#fff}
-.btn.claro:hover{background:transparent;color:#fff}
+.nav-l a{text-decoration:none;opacity:.86}
+.nav-l a:hover{opacity:1;color:var(--ouro)}
+.btn.ouro{background:var(--ouro);border-color:var(--ouro);color:#1F2A17}
+.btn.ouro:hover{background:transparent;color:var(--ouro)}
+.btn.ouro-l{background:transparent;border-color:var(--ouro);color:var(--claro)}
+.btn.ouro-l:hover{background:var(--ouro);color:#1F2A17}
 .nav .btn{min-height:44px;padding:0 20px;font-size:15px}
 .nav-m{position:static}
-.nav-m summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 4px;font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.nav-m summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 4px;font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;text-decoration-color:var(--ouro)}
 .nav-m summary::-webkit-details-marker{display:none}
-.nav-m[open] summary{text-decoration:none}
-.nav-m div{position:absolute;right:0;top:calc(100% - 6px);z-index:20;width:min(280px,80vw);background:var(--papel);color:var(--tinta);border-radius:16px;padding:10px;box-shadow:0 18px 50px rgba(0,0,0,.28);display:grid}
+.nav-m div{position:absolute;right:0;top:calc(100% - 6px);z-index:20;width:min(280px,80vw);background:var(--papel);color:var(--tinta);border-radius:16px;padding:10px;box-shadow:0 18px 50px rgba(0,0,0,.3);display:grid}
 .nav-m div a{padding:12px 14px;border-radius:10px;text-decoration:none;font-size:16px}
 .nav-m div a:hover{background:var(--sup)}
 @media(min-width:1000px){.nav-l{display:flex}.nav-m{display:none}}
-.topo-txt{margin-top:auto;padding:80px 0 clamp(40px,7vw,84px)}
-.topo h1{font-size:clamp(50px,8.2vw,118px);line-height:.94;letter-spacing:-.035em;font-weight:350;font-variation-settings:"opsz" 72;max-width:11.5ch}
-.topo-sub{font-size:clamp(17px,1.5vw,19px);line-height:1.55;max-width:44ch;margin-top:26px;color:rgba(255,255,255,.9)}
-.topo-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:34px}
-.topo-acoes .lnk{color:#fff}
-.prox{display:flex;align-items:center;gap:10px;margin-top:30px;padding-top:20px;border-top:1px solid rgba(255,255,255,.28);font-size:15px;color:rgba(255,255,255,.86);max-width:620px}
+@media(max-width:520px){.nav>.btn{display:none}.nav{gap:18px}}
+.topo-g{display:grid;gap:36px;padding:clamp(20px,4vw,56px) 0 clamp(36px,5vw,72px)}
+@media(min-width:960px){.topo-g{grid-template-columns:1.08fr 1fr;gap:clamp(40px,5vw,88px);align-items:center}}
+.topo h1{font-size:clamp(48px,6.6vw,96px);line-height:.95;letter-spacing:-.035em;font-weight:350;font-variation-settings:"opsz" 72;max-width:11ch}
+.topo-lede{font:400 clamp(21px,2vw,26px)/1.35 var(--serif);font-style:italic;color:var(--ouro);margin-top:26px;max-width:30ch;font-variation-settings:"opsz" 30}
+.topo-sub{font-size:clamp(16px,1.4vw,18px);line-height:1.6;max-width:46ch;margin-top:14px;color:rgba(243,236,221,.82)}
+.topo-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:32px}
+.topo-acoes .lnk{color:var(--claro)}
+.topo-foto{display:block;position:relative}
+.topo-foto img{width:100%;aspect-ratio:6/7;object-fit:cover;border-radius:clamp(18px,2vw,28px)}
+@media(max-width:959px){.topo-foto img{aspect-ratio:3/2}}
+.prox{display:flex;align-items:center;gap:10px;margin-top:30px;padding-top:20px;border-top:1px solid rgba(243,236,221,.2);font-size:15px;color:rgba(243,236,221,.82);max-width:560px}
 .prox[hidden]{display:none}
-.prox i{flex:none;width:8px;height:8px;border-radius:50%;background:#9FD39A;box-shadow:0 0 0 4px rgba(159,211,154,.22)}
-.prox a{color:#fff}
-.bdg{margin-top:12px;font-size:14px;color:rgba(255,255,255,.8)}
+.prox i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--ouro);box-shadow:0 0 0 4px rgba(184,160,106,.22)}
+.prox a{color:var(--claro)}
+.bdg{margin-top:12px;font-size:14px;color:rgba(243,236,221,.75)}
 .bdg[hidden]{display:none}
 /* atendimentos */
 .atend{display:grid;gap:48px}
@@ -92,16 +97,42 @@ button.lnk{background:none;border:0;padding:0;font:inherit;font-weight:500;color
 @media(min-width:960px){.atend{grid-template-columns:5fr 7fr;gap:clamp(48px,6vw,110px);align-items:start}.atend-foto{position:sticky;top:28px}}
 .servs{list-style:none;margin:48px 0 0;padding:0;border-top:1px solid var(--linha)}
 .serv{display:grid;grid-template-columns:1fr auto;gap:6px 24px;padding:30px 0 32px;border-bottom:1px solid var(--linha)}
-.serv h3{grid-column:1}
-.serv .preco{grid-column:2;grid-row:1/3;text-align:right;font:400 clamp(30px,3vw,38px)/1 var(--serif);letter-spacing:-.02em;font-variation-settings:"opsz" 48;white-space:nowrap}
+.serv .ilu{grid-column:1/-1;display:block;width:100%;aspect-ratio:2/1;max-height:150px;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#C9B38F,#8C7655);margin-bottom:16px}
+.serv:nth-child(2) .ilu{background:linear-gradient(135deg,#B7A07A,#6E5B42)}
+.serv:nth-child(3) .ilu{background:linear-gradient(135deg,#A58E68,#5B4A35)}
+.serv .ilu svg{width:100%;height:100%;display:block}
+@media(min-width:700px){.serv{grid-template-columns:190px 1fr auto;column-gap:28px}.serv .ilu{grid-column:1;grid-row:1/5;aspect-ratio:auto;height:100%;min-height:150px;max-height:none;margin:0}.serv h3,.serv .tec{grid-column:2}.serv .preco{grid-column:3}.serv .ds,.serv .ag{grid-column:2/-1}}
+.serv h3{grid-column:1;grid-row:2}
+.serv .preco{grid-column:2;grid-row:2/4;text-align:right;font:400 clamp(30px,3vw,38px)/1 var(--serif);letter-spacing:-.02em;font-variation-settings:"opsz" 48;white-space:nowrap;color:var(--ouro-txt)}
+@media(min-width:700px){.serv .preco{grid-row:1/3}}
 .serv .preco small{display:block;font:400 14px/1.4 var(--sans);letter-spacing:0;color:var(--suave);margin-top:8px}
-.serv .tec{grid-column:1;font-size:15px;font-weight:500;color:var(--suave)}
+.serv .tec{grid-column:1;grid-row:3;font-size:15px;font-weight:500;color:var(--suave)}
+@media(min-width:700px){.serv h3{grid-column:2;grid-row:1}.serv .tec{grid-column:2;grid-row:2}.serv .preco{grid-column:3}}
 .serv .ds{grid-column:1/-1;max-width:62ch;color:var(--suave);font-size:16px;margin-top:10px}
-.serv .ag{grid-column:1/-1;justify-self:start;margin-top:14px}
+.serv .ag{grid-column:1/-1;justify-self:start;margin-top:14px;background:var(--ouro);border-color:var(--ouro);color:#1F2A17}
+.serv .ag:hover{background:transparent;color:var(--tinta)}
 .ajuda{margin-top:34px;font-size:16px;color:var(--suave)}
 .ajuda .lnk{color:var(--tinta)}
+/* pacotes */
+.pac{margin-top:clamp(56px,7vw,96px);background:var(--sup);border-radius:clamp(20px,3vw,32px);padding:clamp(26px,4vw,56px);display:grid;gap:36px}
+@media(min-width:960px){.pac{grid-template-columns:5fr 6fr;gap:clamp(40px,5vw,80px);align-items:start}}
+.pac h2{font-size:clamp(32px,3.6vw,46px)}
+.pac p.l{margin-top:16px;color:var(--suave);max-width:44ch}
+.pac-passos{margin:24px 0 0;padding:0;list-style:none;counter-reset:q;display:grid;gap:12px}
+.pac-passos li{counter-increment:q;display:grid;grid-template-columns:34px 1fr;gap:10px;font-size:16px}
+.pac-passos li::before{content:counter(q);width:28px;height:28px;border-radius:50%;border:1px solid var(--ouro);color:var(--ouro-txt);display:grid;place-items:center;font:500 14px var(--sans)}
+.pac .btn{margin-top:28px}
+.pac-tab{width:100%;border-collapse:collapse;font-size:16px}
+.pac-tab caption{text-align:left;font:400 22px/1.2 var(--serif);padding-bottom:14px}
+.pac-tab th,.pac-tab td{padding:16px 10px 16px 0;border-bottom:1px solid var(--linha);text-align:left;vertical-align:baseline}
+.pac-tab thead th{font-size:14px;font-weight:500;color:var(--suave)}
+.pac-tab tbody th{font-weight:500}
+.pac-tab td,.pac-tab thead th+th{text-align:right;padding-right:0}
+.pac-tab td{font:400 24px/1 var(--serif);color:var(--ouro-txt);white-space:nowrap;font-variation-settings:"opsz" 36}
+.pac-tab td small{display:block;font:400 13px/1.3 var(--sans);color:var(--suave);margin-top:6px}
+.pac-obs{font-size:14px;color:var(--suave);margin-top:16px}
 /* como funciona */
-.escuro{background:var(--escuro);color:var(--claro)}
+.escuro{background:var(--escuro);color:var(--claro);border-radius:clamp(28px,4vw,56px)}
 .escuro .intro{color:rgba(243,242,236,.72)}
 .como-top{display:grid;gap:40px;align-items:end}
 .como-top img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:4px}
@@ -109,7 +140,7 @@ button.lnk{background:none;border:0;padding:0;font:inherit;font-weight:500;color
 .passos{list-style:none;margin:clamp(56px,7vw,96px) 0 0;padding:0;display:grid;gap:36px;counter-reset:p}
 @media(min-width:800px){.passos{grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,64px)}}
 .passos li{counter-increment:p;border-top:1px solid rgba(243,242,236,.22);padding-top:22px}
-.passos li::before{content:counter(p);display:block;font:300 56px/1 var(--serif);font-variation-settings:"opsz" 72;color:rgba(243,242,236,.5);margin-bottom:22px}
+.passos li::before{content:counter(p);display:block;font:300 56px/1 var(--serif);font-variation-settings:"opsz" 72;color:var(--ouro);margin-bottom:22px}
 .passos h3{color:var(--claro)}
 .passos p{margin-top:10px;color:rgba(243,242,236,.75);font-size:16px;max-width:34ch}
 .fatos{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:28px;margin:clamp(56px,7vw,90px) 0 0;padding:28px 0 0;border-top:1px solid rgba(243,242,236,.22)}
@@ -169,7 +200,7 @@ textarea{min-height:110px;resize:vertical}
 .ag-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
 .ag-h{font-size:13px;color:var(--suave);padding:6px 0}
 .ag-cal button{height:44px;border-radius:50%;border:1px solid transparent;background:transparent;font:inherit;font-size:16px;color:inherit;max-width:48px;width:100%;margin:0 auto}
-.ag-cal .ag-d{background:var(--sup);cursor:pointer;font-weight:600}
+.ag-cal .ag-d{background:transparent;border-color:var(--ouro);cursor:pointer;font-weight:600}
 .ag-cal .ag-d:hover{border-color:var(--tinta)}
 .ag-cal .ag-d.on{background:var(--tinta);color:var(--papel)}
 .ag-cal .ag-x{color:var(--suave);opacity:.45;cursor:default}
@@ -193,12 +224,12 @@ textarea{min-height:110px;resize:vertical}
 .deps{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;margin-top:44px}
 .deps[hidden]{display:none}
 .dep{border-top:1px solid var(--linha);padding-top:22px}
-.dep b{color:var(--ameixa);letter-spacing:2px;font-size:15px}
+.dep b{color:var(--ouro);letter-spacing:2px;font-size:15px}
 .dep p{margin:12px 0;font:400 21px/1.4 var(--serif);font-style:italic;font-variation-settings:"opsz" 24}
 .dep small{color:var(--suave);font-size:14px}
 .stars{display:flex;gap:4px}
 .stars button{background:none;border:0;font-size:34px;line-height:1;cursor:pointer;color:var(--linha);padding:2px;min-height:0}
-.stars button.on{color:var(--ameixa)}
+.stars button.on{color:var(--ouro)}
 .row{display:flex;flex-wrap:wrap;gap:12px}
 /* contato */
 .cont{display:grid;gap:44px;border-top:1px solid var(--linha);padding-top:clamp(56px,7vw,100px)}
@@ -209,10 +240,10 @@ textarea{min-height:110px;resize:vertical}
 .canais span{font-size:15px;color:var(--suave)}
 .canais a:hover b{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 /* rodapé */
-footer{background:var(--escuro);color:var(--claro);padding:clamp(56px,7vw,90px) 0 calc(100px + env(safe-area-inset-bottom,0px))}
+footer{background:var(--escuro);color:var(--claro);border-radius:clamp(28px,4vw,56px) clamp(28px,4vw,56px) 0 0;padding:clamp(56px,7vw,90px) 0 calc(100px + env(safe-area-inset-bottom,0px))}
 .rod{display:grid;gap:36px}
 @media(min-width:860px){.rod{grid-template-columns:6fr 3fr 3fr}}
-footer .marca b{font-size:34px}
+footer .marca b{font-size:30px}
 footer .marca span{font-size:14px}
 .rod p.frase{margin-top:18px;color:rgba(243,242,236,.68);max-width:34ch}
 .rod h4{margin:0 0 12px;font:500 14px var(--sans);color:rgba(243,242,236,.6)}
@@ -269,20 +300,28 @@ dialog::backdrop{background:rgba(14,18,12,.66)}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="cup"><path d="M-26 20Q-26-26 0-26Q26-26 26 20Z" fill="rgba(255,255,255,.3)" stroke="#F3ECDD" stroke-width="2"/><rect x="-6" y="-38" width="12" height="12" rx="3" fill="#F3ECDD"/><ellipse cx="0" cy="20" rx="26" ry="5" fill="rgba(255,255,255,.25)"/></g>
+<g id="needle"><rect x="-3" y="-66" width="6" height="24" rx="3" fill="#B8A06A"/><rect x="-1" y="-42" width="2" height="78" fill="#F3ECDD"/></g>
+<g id="leaf"><path d="M0 0C30-30 70-30 90-80C40-70 5-40 0 0Z"/><path d="M0 0C25-25 50-45 90-80" fill="none" stroke="#F3ECDD" stroke-opacity=".35" stroke-width="2"/></g>
+</defs></svg>
 <header class="topo" id="inicio">
-  <picture class="topo-foto"><source media="(max-width:700px)" srcset="/img/topo-cel-900.webp" width="900" height="1452"><img src="/img/topo-1920.webp" srcset="/img/topo-1200.webp 1200w, /img/topo-1920.webp 1920w" sizes="100vw" width="1920" height="1280" alt="Terapeuta fazendo massagem nas costas de uma paciente deitada, em ambiente com plantas" fetchpriority="high"></picture>
   <nav class="nav wrap" aria-label="Principal">
-    <a class="marca" href="#inicio"><b>Yasmim Araújo</b><span>Práticas integrativas</span></a>
-    <div class="nav-l"><a href="#atendimentos">Atendimentos</a><a href="#domiciliar">Como funciona</a><a href="#avaliacoes">Avaliações</a><a href="#contato">Contato</a><a href="/paciente">Área do Paciente</a></div>
-    <details class="nav-m"><summary>Menu</summary><div><a href="#atendimentos">Atendimentos</a><a href="#domiciliar">Como funciona</a><a href="#cuidados">Antes da sessão</a><a href="#avaliacoes">Avaliações</a><a href="#contato">Contato</a><a href="/paciente">Área do Paciente</a></div></details>
-    <a class="btn claro" href="#solicitar" data-abrir="1">Agendar</a>
+    <a class="marca" href="#inicio"><i>YA</i><span><b>Yasmim Araújo</b><small>Práticas integrativas</small></span></a>
+    <div class="nav-l"><a href="#atendimentos">Atendimentos</a><a href="#pacotes">Pacotes</a><a href="#domiciliar">Como funciona</a><a href="#avaliacoes">Avaliações</a><a href="/paciente">Área do Paciente</a></div>
+    <details class="nav-m"><summary>Menu</summary><div><a href="#atendimentos">Atendimentos</a><a href="#pacotes">Pacotes</a><a href="#domiciliar">Como funciona</a><a href="#cuidados">Antes da sessão</a><a href="#avaliacoes">Avaliações</a><a href="#contato">Contato</a><a href="/paciente">Área do Paciente</a></div></details>
+    <a class="btn ouro-l" href="#solicitar" data-abrir="1">Agendar</a>
   </nav>
-  <div class="topo-txt wrap">
-    <h1>Terapia manual na sua casa, no Recife.</h1>
-    <p class="topo-sub">Ventosaterapia, liberação miofascial e dry needling com a Yasmim Araújo. Sessões de 60 minutos, a partir de R$ 50.</p>
-    <div class="topo-acoes"><a class="btn claro" href="#solicitar" data-abrir="1">Ver horários livres</a><a class="lnk" href="https://wa.me/5581985498280?text=Ol%C3%A1%2C%20Yasmim!%20Gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">Prefiro conversar pelo WhatsApp</a></div>
-    <p class="prox" id="prox" hidden><i aria-hidden="true"></i><span>Próximo horário livre: <a class="lnk" id="proxb" href="#solicitar" data-abrir="1"></a></span></p>
-    <div class="bdg" id="bdg" hidden></div>
+  <div class="topo-g wrap">
+    <div class="topo-txt">
+      <h1>Terapia manual na sua casa, no Recife.</h1>
+      <p class="topo-lede">Um cuidado que vai além do atendimento, pensado para a sua necessidade.</p>
+      <p class="topo-sub">Ventosaterapia, liberação miofascial e dry needling com a Yasmim Araújo. Sessões de 60&nbsp;minutos, a partir de R$&nbsp;50.</p>
+      <div class="topo-acoes"><a class="btn ouro" href="#solicitar" data-abrir="1">Ver horários livres</a><a class="lnk" href="https://wa.me/5581985498280?text=Ol%C3%A1%2C%20Yasmim!%20Gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">Prefiro conversar pelo WhatsApp</a></div>
+      <p class="prox" id="prox" hidden><i aria-hidden="true"></i><span>Próximo horário livre: <a class="lnk" id="proxb" href="#solicitar" data-abrir="1"></a></span></p>
+      <div class="bdg" id="bdg" hidden></div>
+    </div>
+    <picture class="topo-foto"><source media="(max-width:959px)" srcset="/img/topo-larga-1000.webp" width="1000" height="667"><img src="/img/topo-1100.webp" srcset="/img/topo-700.webp 700w, /img/topo-1100.webp 1100w" sizes="(min-width:960px) 46vw, 100vw" width="1100" height="1284" alt="Terapeuta despejando óleo na mão durante uma sessão; ao fundo, uma mulher relaxa deitada na maca" fetchpriority="high"></picture>
   </div>
 </header>
 
@@ -295,6 +334,7 @@ dialog::backdrop{background:rgba(14,18,12,.66)}
       <p class="intro">Três combinações de técnicas, todas com 60 minutos e feitas na sua casa. O deslocamento é combinado à parte.</p>
       <ul class="servs">
         <li class="serv">
+          <span class="ilu"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#leaf" x="14" y="150" style="fill:#3F4A2B;opacity:.55"/><use href="#cup" x="105" y="100"/><use href="#cup" x="185" y="92" transform="translate(185 92) scale(.8) translate(-185 -92)"/><use href="#leaf" x="286" y="150" style="fill:#566338;opacity:.5" transform="scale(-1 1) translate(-572 0)"/></svg></span>
           <h3>Relaxamento Terapêutico</h3>
           <p class="preco">R$ 50<small>60 minutos</small></p>
           <p class="tec">Massagem relaxante e ventosaterapia</p>
@@ -302,6 +342,7 @@ dialog::backdrop{background:rgba(14,18,12,.66)}
           <a class="btn sm line ag" href="#solicitar" data-svc="Massagem relaxante + Ventosaterapia">Agendar este atendimento</a>
         </li>
         <li class="serv">
+          <span class="ilu"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#leaf" x="14" y="150" style="fill:#3F4A2B;opacity:.55"/><use href="#cup" x="95" y="95"/><g transform="translate(150 80)"><rect width="104" height="44" rx="22" fill="#E6DAC3" stroke="#F3ECDD" stroke-width="2"/><path d="M24 5v34M46 5v34M68 5v34M90 7v30" stroke="#B8A06A" stroke-width="2"/></g></svg></span>
           <h3>Alívio e Recuperação</h3>
           <p class="preco">R$ 80<small>60 minutos</small></p>
           <p class="tec">Liberação miofascial e ventosaterapia</p>
@@ -309,6 +350,7 @@ dialog::backdrop{background:rgba(14,18,12,.66)}
           <a class="btn sm line ag" href="#solicitar" data-svc="Liberação miofascial + Ventosaterapia">Agendar este atendimento</a>
         </li>
         <li class="serv">
+          <span class="ilu"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#leaf" x="14" y="150" style="fill:#3F4A2B;opacity:.55"/><use href="#cup" x="80" y="100"/><use href="#needle" x="170" y="100" transform="rotate(25 170 100)"/><use href="#needle" x="200" y="104" transform="rotate(10 200 104)"/><use href="#needle" x="230" y="104" transform="rotate(-8 230 104)"/><use href="#needle" x="256" y="100" transform="rotate(-22 256 100)"/></svg></span>
           <h3>Recuperação Integrada</h3>
           <p class="preco">R$ 100<small>60 minutos</small></p>
           <p class="tec">Ventosaterapia, liberação miofascial e dry needling, com avaliação individual</p>
@@ -317,6 +359,32 @@ dialog::backdrop{background:rgba(14,18,12,.66)}
         </li>
       </ul>
       <p class="ajuda">Não sabe qual escolher? <button class="lnk" type="button" id="ajo">Descubra qual combina com você</button></p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="pac" id="pacotes">
+      <div>
+        <h2>Pacotes de sessões</h2>
+        <p class="l">Para quem quer fazer um acompanhamento. Você escolhe o atendimento e a quantidade de sessões, paga uma vez e marca cada sessão quando quiser.</p>
+        <ol class="pac-passos">
+          <li>Peça o pacote à Yasmim pelo WhatsApp. Ela cadastra e envia o seu acesso à Área do Paciente.</li>
+          <li>Pague uma vez, por Pix, e envie o comprovante pela Área do Paciente.</li>
+          <li>Marque cada sessão pela Área do Paciente e veja quantas ainda restam.</li>
+        </ol>
+        <a class="btn" href="https://wa.me/5581985498280?text=Ol%C3%A1%2C%20Yasmim!%20Tenho%20interesse%20em%20um%20pacote%20de%20sess%C3%B5es." target="_blank" rel="noopener">Quero um pacote</a>
+      </div>
+      <div>
+        <table class="pac-tab">
+          <caption>Valores dos pacotes</caption>
+          <thead><tr><th scope="col">Atendimento</th><th scope="col">4 sessões</th><th scope="col">8 sessões</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Relaxamento Terapêutico</th><td>R$ 200<small>R$ 50 por sessão</small></td><td>R$ 400<small>R$ 50 por sessão</small></td></tr>
+            <tr><th scope="row">Alívio e Recuperação</th><td>R$ 320<small>R$ 80 por sessão</small></td><td>R$ 640<small>R$ 80 por sessão</small></td></tr>
+            <tr><th scope="row">Recuperação Integrada</th><td>R$ 400<small>R$ 100 por sessão</small></td><td>R$ 800<small>R$ 100 por sessão</small></td></tr>
+          </tbody>
+        </table>
+        <p class="pac-obs">O deslocamento de cada sessão é combinado à parte, como nos atendimentos avulsos.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -455,9 +523,9 @@ dialog::backdrop{background:rgba(14,18,12,.66)}
 <footer>
   <div class="wrap">
     <div class="rod">
-      <div><div class="marca"><b>Yasmim Araújo</b><span>Práticas integrativas em domicílio, Recife/PE</span></div><p class="frase">Cuidado, conforto e respeito em cada atendimento.</p></div>
+      <div><div class="marca"><i>YA</i><span><b>Yasmim Araújo</b><small>Práticas integrativas em domicílio, Recife/PE</small></span></div><p class="frase">Cuidado, conforto e respeito em cada atendimento.</p></div>
       <div><h4>Contato</h4><ul><li><a href="https://wa.me/5581985498280" target="_blank" rel="noopener">WhatsApp 81 98549-8280</a></li><li><a href="mailto:Yasmimaraujo7@gmail.com">Yasmimaraujo7@gmail.com</a></li><li><a href="https://instagram.com/yasmimaaraujo_" target="_blank" rel="noopener">Instagram @yasmimaaraujo_</a></li></ul></div>
-      <div><h4>Para pacientes</h4><ul><li><a href="/paciente">Área do Paciente</a></li><li><a href="#solicitar" data-abrir="1">Solicitar atendimento</a></li><li><a href="/privacidade">Política de privacidade</a></li></ul></div>
+      <div><h4>Para pacientes</h4><ul><li><a href="/paciente">Área do Paciente</a></li><li><a href="#pacotes">Pacotes de sessões</a></li><li><a href="#solicitar" data-abrir="1">Solicitar atendimento</a></li><li><a href="/privacidade">Política de privacidade</a></li></ul></div>
     </div>
     <p class="copy">© <span class="ano">2026</span> Yasmim Araújo – Práticas Integrativas. Todos os direitos reservados.</p>
   </div>
