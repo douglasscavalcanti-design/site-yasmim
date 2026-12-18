@@ -60,3 +60,14 @@ PENDENTE (no ar)
 - Definir os pacotes (quantidade de sessões e desconto).
 
 Documentação atualizada: docs/ (Manual, Catálogo e Histórico, versão 29).
+
+==============================================================
+VERSÃO 29.1 (18/12/2026) - CORREÇÃO DA VERIFICAÇÃO ANTI-ROBÔ
+==============================================================
+Depois da versão 29, a caixa "Confirme que você é humano" da Cloudflare
+aparecia cinza e vazia nos formulários dentro dos cartões verdes.
+Sem ela, os pedidos e as mensagens não podiam ser enviados.
+Causa: o cartão verde usa o modo escuro, e a caixa vinha no modo claro.
+Correção: a caixa agora usa o mesmo tema do lugar onde está (escura
+nos cartões verdes, clara fora deles). Um teste automático confere isso.
+Nada foi removido.

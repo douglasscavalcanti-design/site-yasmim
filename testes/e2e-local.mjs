@@ -26,12 +26,13 @@ const ins=db.raw.prepare('INSERT OR IGNORE INTO horarios(dia,hora,criado) VALUES
 for(let n=2;n<=16;n++){const d=new Date(Date.now()+n*86400000-3*3600e3),w=d.getUTCDay();if(w===0)continue;for(const h of (w===6?['08:00','09:30']:['08:00','09:30','14:00','15:30','17:00','18:30']))ins.run(d.toISOString().slice(0,10),h,Date.now())}
 let ok=0,bad=0;const ck=(n,v,x='')=>{console.log((v?'OK    ':'FALHA ')+n+(v?'':'  '+x));v?ok++:bad++};
 const br=await chromium.launch();
-const stub=`window.turnstile={render:function(){return 1},getResponse:function(){return 'tok'},reset:function(){}}`;
+const stub=`window.__tsTema={};window.turnstile={render:function(el,o){window.__tsTema[el.getAttribute('data-for')]=o.theme+'/'+el.style.colorScheme;return 1},getResponse:function(){return 'tok'},reset:function(){}}`;
 async function ctx(vp,mobile){const c=await br.newContext({viewport:vp,deviceScaleFactor:2,isMobile:!!mobile,hasTouch:!!mobile,locale:'pt-BR',timezoneId:'America/Recife'});await c.grantPermissions(['notifications'],{origin:'http://localhost:8799'}).catch(()=>{});await c.route('**/challenges.cloudflare.com/**',r=>r.fulfill({contentType:'text/javascript',body:stub}));await c.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());return c}
 const B='http://localhost:8799';
 // ---- site público (computador)
 let c=await ctx({width:1280,height:900}),p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e)));p.on('console',m=>{if(m.type()==='error'&&!/fonts|ERR_FAILED|net::/.test(m.text()))errs.push(m.text())});
 await p.goto(B+'/');await p.waitForSelector('#agbox:not([hidden])',{timeout:8000}).catch(()=>{});
+const tsT=await p.evaluate(()=>window.__tsTema||{});ck('caixa anti-robô usa o tema escuro dentro do cartão verde e claro fora dele',tsT.fl==='dark/dark'&&tsT.fc==='dark/dark'&&tsT.fa==='light/light',JSON.stringify(tsT));
 ck('calendário aparece porque há horários abertos',await p.locator('#agbox').isVisible());
 const dias=await p.locator('.ag-d').count();ck('só os dias abertos são tocáveis ('+dias+' dias)',dias>5&&await p.locator('.ag-x').first().isDisabled());
 await p.locator('#fl').scrollIntoViewIfNeeded();

@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "29"
+versao: "29.1"
 data: 18/12/2026
 ---
 
@@ -36,7 +36,8 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 28.4 | 17/12/2026 | Painel mais simples: Solicitações por etapa, Início organizado, menu compacto no celular e ações perigosas com confirmação. |
 | 28.5 | 17/12/2026 | Lembretes automáticos (paciente e Yasmim), Novo lançamento com os serviços e pacotes do site, e telas interligadas. |
 | 28.5.1 | 17/12/2026 | Deslocamento sempre “a combinar”: campo vazio e editável, sem valor sugerido. |
-| 29 | 18/12/2026 | Novo visual da página pública: fotos reais, cartões verdes, próximo horário livre, seção de pacotes e link da Área do Paciente. **Versão documentada.** |
+| 29 | 18/12/2026 | Novo visual da página pública: fotos reais, cartões verdes, próximo horário livre, seção de pacotes e link da Área do Paciente. |
+| 29.1 | 18/12/2026 | Correção: a verificação anti-robô da Cloudflare voltou a aparecer nos formulários dentro dos cartões verdes. **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -285,7 +286,7 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Campo | Registro |
 |---|---|
 | Data | 18/12/2026 |
-| Objetivo | Dar à página pública um visual mais profissional, que não pareça feito por IA, como pediu o proprietário: fotos reais, tipografia nova e os cartões verdes e dourados do visual anterior, aprovados em protótipo antes da publicação. **Versão documentada.** |
+| Objetivo | Dar à página pública um visual mais profissional, que não pareça feito por IA, como pediu o proprietário: fotos reais, tipografia nova e os cartões verdes e dourados do visual anterior, aprovados em protótipo antes da publicação. |
 | Adicionado | Topo com título “Terapia manual na sua casa, no Recife.”, foto, botão Ver horários livres e “Próximo horário livre” (primeiro horário aberto dos próximos 3 meses; ao tocar, abre o pedido com ele escolhido).<br>Seção Pacotes de sessões (3 passos, preço por sessão e botão Quero um pacote pelo WhatsApp), com link no menu e no rodapé.<br>Link Área do Paciente no menu e no rodapé.<br>Barra fixa no celular com Agendar horário e WhatsApp.<br>Bloco “O atendimento vai até você” com os 3 passos do pedido.<br>Fotos reais em cada atendimento (Pexels) e nas demais seções (Unsplash), com créditos em img/CREDITOS-FOTOS.txt. |
 | Alterado | Página inteira redesenhada: tipografia Newsreader e Hanken Grotesk, fotos, verde-oliva e dourado; modo claro e escuro conforme o aparelho.<br>Formulário, Informações importantes, Avaliações e Ficou com dúvida? em cartões verdes com títulos dourados; rodapé com o monograma YA e os contatos com ícones.<br>“Seu atendimento com cuidado” e “Informações importantes” viraram uma só seção, com todos os itens das duas.<br>Desenhos das ventosas, do rolo e das agulhas trocados por fotos reais das técnicas. |
 | Removido (com autorização) | Nada. Os desenhos dos atendimentos foram substituídos por fotos, a pedido do proprietário. |
@@ -297,6 +298,24 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Catálogo atualizado? | Sim. |
 | Testes realizados | Todos os testes da pasta testes/ (incluindo e2e-local, e2e-v285, e2e-acesso e e2e-comprovante no navegador); conferência visual no celular e no computador, nos modos claro e escuro. |
 | Pendências de validação | Conferir o novo visual no ar, no celular da Yasmim. Trocar as fotos provisórias por fotos reais da Yasmim. Definir os pacotes (quantidade de sessões e desconto) para mostrar valores de pacote no site. |
+
+## Versão 29.1
+
+| Campo | Registro |
+|---|---|
+| Data | 18/12/2026 |
+| Objetivo | Corrigir a verificação anti-robô (Cloudflare Turnstile), que aparecia como uma caixa cinza vazia depois da versão 29, como relatou o proprietário. **Versão documentada.** |
+| Adicionado | Teste automático que confere o tema da caixa anti-robô: escuro dentro dos cartões verdes e claro fora deles. |
+| Alterado | Nada além da correção. |
+| Removido (com autorização) | Nada. |
+| Correções | A caixa anti-robô dos formulários Solicite seu atendimento e Ficou com dúvida? ficava cinza e vazia, porque o cartão verde usa o modo escuro e a caixa da Cloudflare vinha no modo claro. Agora a caixa usa o mesmo tema do lugar onde está, e os pedidos e mensagens voltam a poder ser enviados. |
+| Mudanças de experiência | A caixa anti-robô aparece em tons escuros, combinando com o cartão verde. |
+| Mudanças nas instruções | Nenhuma. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Não precisou (nenhuma instrução mudou). |
+| Catálogo atualizado? | Não precisou. |
+| Testes realizados | Todos os testes da pasta testes/, incluindo a nova conferência do tema da caixa anti-robô no e2e-local. |
+| Pendências de validação | Conferir no ar, no computador e no celular, que a caixa “Confirme que você é humano” aparece no formulário. |
 
 # Modelo para registrar novas versões
 
@@ -330,4 +349,3 @@ A cada nova versão (V26.6 em diante), copie esta ficha e preencha. A versão s�
 - Atualizar tudo ao comprar o domínio próprio.
 - Conferir o visual da versão 29 no ar e trocar as fotos provisórias por fotos reais da Yasmim.
 - Definir os pacotes (quantidade de sessões e desconto) antes de mostrar valores de pacote no site.
-

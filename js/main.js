@@ -1,5 +1,5 @@
 var TS={key:"",ids:{}};
-function tsInit(k){if(!k||TS.key)return;TS.key=k;var s=document.createElement("script");s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";s.async=true;s.onload=function(){[].forEach.call(document.querySelectorAll(".cft"),function(el){try{TS.ids[el.getAttribute("data-for")]=turnstile.render(el,{sitekey:k})}catch(e){}})};document.head.appendChild(s)}
+function tsInit(k){if(!k||TS.key)return;TS.key=k;var s=document.createElement("script");s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";s.async=true;s.onload=function(){[].forEach.call(document.querySelectorAll(".cft"),function(el){try{var tm=/dark/.test(getComputedStyle(el).colorScheme||"")?"dark":"light";el.style.colorScheme=tm;TS.ids[el.getAttribute("data-for")]=turnstile.render(el,{sitekey:k,theme:tm})}catch(e){}})};document.head.appendChild(s)}
 function tsTok(f){if(!TS.key)return"";try{return turnstile.getResponse(TS.ids[f])||""}catch(e){return""}}
 function tsReset(f){if(!TS.key)return;try{turnstile.reset(TS.ids[f])}catch(e){}}
 function tsPre(f,m,btn){if(TS.key&&!tsTok(f)){m.textContent="Confirme a verificação de segurança antes de enviar.";btn.disabled=false;return false}return true}
