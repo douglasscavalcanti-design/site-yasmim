@@ -1,0 +1,13 @@
+Fotos do protótipo visual (provisórias)
+
+Todas vêm do Unsplash (unsplash.com), sob a Licença Unsplash: uso comercial gratuito,
+sem obrigação de citar o autor. Foram recortadas, convertidas para WebP e tiveram as cores
+suavizadas para combinar com a paleta do site.
+
+topo-*.webp          imagem photo-1591343395082-e120087004b4 (espelhada)
+atendimentos-*.webp  imagem photo-1519823551278-64ac92734fb1
+casa-*.webp          imagem photo-1515377905703-c4788e51af15
+cuidado-*.webp       imagem photo-1519824145371-296894a0daa9
+
+O ideal é trocar por fotos reais da Yasmim atendendo (mãos, ventosas de vidro, sessão em casa).
+Para trocar, basta salvar as novas fotos com os mesmos nomes de arquivo.
