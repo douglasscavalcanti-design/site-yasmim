@@ -1,7 +1,7 @@
 ---
 titulo: Catálogo de Funcionalidades e Regras de Negócio
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "32"
+versao: "33"
 data: 18/12/2026
 ---
 
@@ -570,8 +570,8 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Item | Descrição |
 |---|---|
 | Objetivo | Gerar código de pagamento. |
-| Como funciona | Gera código (padrão BR Code com verificação) para um valor; copiar ou enviar por WhatsApp. |
-| Quem utiliza | Yasmim |
+| Como funciona | Gera código (padrão BR Code com verificação) para um valor; copiar ou enviar por WhatsApp. Desde a versão 33, a Área do paciente mostra em cada pagamento em aberto o código copia e cola com o valor e o QR code, com o identificador YA + número da cobrança. |
+| Quem utiliza | Yasmim; paciente |
 | Dependências | Chave Pix cadastrada. |
 | Regras de negócio | Gerar não cria lançamento nem confirma pagamento. |
 | Resultado esperado | Código pronto. |

@@ -23,6 +23,15 @@
 .pk-tag{display:inline-block;margin:6px 0 2px;padding:4px 10px;border-radius:8px;background:#F4EBD7;color:#6E531F;font-size:13px}
 .pk-saldo{margin:8px 0 2px;font-weight:600}
 .pk-item{border-left:3px solid var(--gold)}.proofs{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:8px;font-size:12px;color:var(--muted)}.proofs a{color:var(--forest);font-weight:650}.btn.small{padding:8px 15px;font-size:12px}.status.muted{background:#EFEBE1;color:#8A8470}.fold{margin-top:14px}.fold>summary{cursor:pointer;font-weight:650;color:var(--forest);list-style:none}.fold>summary::-webkit-details-marker{display:none}.fold>summary:after{content:"▾";float:right;color:var(--gold)}.fold[open]>summary:after{content:"▴"}.pixbox{background:#F6F0E4;border:1px dashed #D6C9AE;border-radius:12px;padding:12px 14px;margin:10px 0;word-break:break-all}.pixbox b{display:block;font-size:15px}
+/* V33 — Pix copia e cola e QR code por pagamento */
+.pix-pagar{margin:12px 0 4px;padding:14px;border:1px solid #E2D6BC;border-radius:14px;background:#FBF7EE}
+.pix-passo{margin:0 0 8px;font-weight:700;font-size:15px}
+.pix-pagar .pix-passo:last-child{margin:14px 0 0}
+.pix-dica{font-size:14px;margin:0 0 10px}
+.pix-cod{width:100%;font:13px/1.4 ui-monospace,monospace;margin-top:8px;padding:8px;border-radius:10px;border:1px solid #D6C9AE;word-break:break-all}
+.pix-qrbox{margin-top:12px}
+.pix-qrbox summary{cursor:pointer;font-size:15px;color:var(--forest,#2F3E26);text-decoration:underline;text-underline-offset:3px}
+.pix-qr{display:block;width:220px;max-width:100%;height:auto;margin:12px 0 8px;border-radius:8px;image-rendering:pixelated}
 @media(max-width:520px){.row{flex-direction:column}.row .right{text-align:left;align-items:flex-start;flex-direction:row;align-items:center;gap:10px}}
 .agenda-add{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}.agenda-add .btn{width:auto}.agenda-g{font-size:13.5px;color:var(--forest2);font-weight:650;text-underline-offset:3px}.agenda-n{flex-basis:100%;font-size:12.5px}
 </style>
@@ -44,5 +53,6 @@
  <section id="page-home"></section><section id="page-booking" class="hidden"></section><section id="page-packages" class="hidden"></section><section id="page-history" class="hidden"></section><section id="page-finance" class="hidden"></section><section id="page-profile" class="hidden"></section>
  <p class="footer-note">Yasmim Araújo · Práticas Integrativas · Área reservada e protegida</p>
 </main>
-<script src="/paciente-inline.js?v=30" defer></script>
+<script src="/qrcode.js?v=33" defer></script>
+<script src="/paciente-inline.js?v=33" defer></script>
 </body></html>

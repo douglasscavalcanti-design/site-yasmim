@@ -1,7 +1,7 @@
 ---
 titulo: Manual de Uso e Administração da Plataforma
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "32"
+versao: "33"
 data: 18/12/2026
 ---
 
@@ -794,6 +794,8 @@ Na **Área do Paciente**, o paciente pode pedir novos horários (capítulo 8). E
 
 - Confira o valor antes de enviar.
 - Gerar o código **não** cria lançamento nem marca pagamento.
+
+**Na Área do paciente (versão 33):** o paciente não precisa mais deste código enviado por você. Em **Financeiro**, cada pagamento em aberto já mostra **Copiar código Pix** (com o valor certo) e o **QR code**. No cartão do pacote, o código leva o total do pacote + deslocamento. Cada código leva o identificador **YA + número da cobrança**, que alguns bancos mostram no extrato e ajuda a achar o pagamento. O paciente continua anexando o comprovante e você confere como sempre.
 
 ### Conferir comprovante e confirmar recebimento
 

@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "32"
+versao: "33"
 data: 18/12/2026
 ---
 
@@ -40,7 +40,8 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 29.1 | 18/12/2026 | Correção: a verificação anti-robô da Cloudflare voltou a aparecer nos formulários dentro dos cartões verdes. Não foi publicada sozinha: a correção entra no ar junto com a versão 30. |
 | 30 | 18/12/2026 | Pacotes de sessões com preço fechado no site, no painel e na Área do paciente; avulso de R$ 50 para R$ 60 no Relaxamento; acabamento premium do site público. |
 | 31 | 18/12/2026 | Cópia de segurança pelo painel (dados e comprovantes do mês) e comprovantes no armazenamento de arquivos do Cloudflare, com mudança dos antigos pelo painel. |
-| 32 | 18/12/2026 | Planilhas no painel: Pacientes (botão Planilha na lista) e Financeiro por mês (botão Planilha no Financeiro), que abrem no Excel e no Google Planilhas. **Versão documentada.** |
+| 32 | 18/12/2026 | Planilhas no painel: Pacientes (botão Planilha na lista) e Financeiro por mês (botão Planilha no Financeiro), que abrem no Excel e no Google Planilhas. |
+| 33 | 18/12/2026 | Pix com o valor certo na Área do paciente: botão Copiar código Pix (copia e cola) e QR code em cada pagamento em aberto. **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -361,7 +362,7 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Campo | Registro |
 |---|---|
 | Data | 18/12/2026 |
-| Objetivo | Permitir que a Yasmim consulte os dados numa planilha, para o dia a dia e a contabilidade, como pediu o proprietário. **Versão documentada.** |
+| Objetivo | Permitir que a Yasmim consulte os dados numa planilha, para o dia a dia e a contabilidade, como pediu o proprietário. |
 | Adicionado | Pacientes → **Planilha**: uma linha por paciente com WhatsApp, endereço, bairro, observações, acesso à Área do paciente, pacotes em andamento, sessões disponíveis (mesma regra do saldo), atendimentos registrados, último atendimento, total pago e em aberto. Financeiro → **Planilha**: escolhe o mês (ou todos os lançamentos) e baixa uma linha por lançamento (data, paciente, descrição, atendimento com nome comercial, sessões, valor, situação, forma de pagamento, atualização, motivo), com Total pago, Total a receber e Total em conferência no fim. |
 | Alterado | — |
 | Removido (com autorização) | Nada. |
@@ -373,6 +374,24 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Catálogo atualizado? | Sim (D11 e E11). |
 | Testes realizados | Novo testes/e2e-planilhas.mjs (navegador, computador e celular): conteúdo das duas planilhas, saldo, totais, nome comercial, WhatsApp legível no Excel e proteção contra texto que vira fórmula. Todos os testes anteriores continuam passando. Não testado: abrir o arquivo no Excel real (conferido lendo o arquivo gerado). |
 | Pendências de validação | Aprovação do proprietário para publicar. |
+
+## Versão 33
+
+| Campo | Registro |
+|---|---|
+| Data | 18/12/2026 |
+| Objetivo | Evitar Pix com valor errado e facilitar o pagamento do paciente, sem taxa e sem empresa de pagamentos, como pediu o proprietário. **Versão documentada.** |
+| Adicionado | Área do paciente → Financeiro: cada pagamento em aberto mostra “1. Pague R$ X com Pix”, o botão **Copiar código Pix** (copia e cola com o valor, a chave e o nome da Yasmim já preenchidos) e **Pagar pelo QR code** (aberto no computador, recolhido no celular), seguido de “2. Depois, anexe o comprovante”. No cartão único do pacote, o Pix leva o total (pacote + deslocamento). Cada código leva um identificador da cobrança (YA + número), que alguns bancos mostram no extrato. |
+| Alterado | O quadro com a chave Pix virou “Prefere digitar a chave Pix?”, recolhido, para quem quiser digitar o valor à mão. |
+| Removido (com autorização) | Nada. |
+| Correções | — |
+| Mudanças de experiência | O paciente não digita mais o valor. A conferência pela Yasmim continua igual (comprovante + extrato). |
+| Mudanças nas instruções | Manual 7.3 (Gerar cobrança Pix) e 8 (O que o paciente vê). |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Sim (7.3). |
+| Catálogo atualizado? | Sim (E3). |
+| Testes realizados | Novo testes/e2e-pix.mjs (navegador, computador e celular): código Pix conferido por um segundo cálculo independente (CRC), chave, valor, nome e identificador; botão copia o código inteiro; QR code lido de volta por um leitor de QR traz exatamente o mesmo código; sem chave cadastrada nada muda. e2e-pacotes confere o Pix de R$ 460,00 do cartão único. Todos os testes anteriores continuam passando. Não testado: pagar de verdade num aplicativo de banco. |
+| Pendências de validação | Depois de publicar: a Yasmim faz um Pix pequeno de teste para ela mesma pela Área do paciente (ou confere que o app do banco abre o código com valor e nome certos e cancela antes de confirmar). |
 
 # Modelo para registrar novas versões
 
