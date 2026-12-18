@@ -19,5 +19,5 @@ d.getElementById("agx").onclick=function(){agd.close()};
 agd.addEventListener("click",function(e){if(e.target===agd)agd.close()});
 d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-svc],a[data-abrir],#aj a[href='#solicitar']");if(!a)return;e.preventDefault();abrir(a.dataset.svc||"",a.dataset.pk||"")});
 /* V30: links da Área do paciente — /?avaliar=1 abre a avaliação; /?pacote=ID abre o pedido com o pacote escolhido */
-try{var q=new URLSearchParams(location.search);if(q.get("avaliar")==="1")avd.showModal();else if(window.YA_PACOTE_INICIAL){var pi=window.YA_PACOTE_INICIAL,sv={s1:"Massagem relaxante + Ventosaterapia",s2:"Liberação miofascial + Ventosaterapia",s3:"Ventosa + Liberação + Dry needling"}[pi.slice(0,2)];if(sv)abrir(sv,pi)}}catch(x){}
+try{var q=new URLSearchParams(location.search),SQ={s1:"Massagem relaxante + Ventosaterapia",s2:"Liberação miofascial + Ventosaterapia",s3:"Ventosa + Liberação + Dry needling"};if(q.get("avaliar")==="1")avd.showModal();else if(SQ[q.get("servico")])abrir(SQ[q.get("servico")],"");else if(window.YA_PACOTE_INICIAL){var pi=window.YA_PACOTE_INICIAL,sv={s1:"Massagem relaxante + Ventosaterapia",s2:"Liberação miofascial + Ventosaterapia",s3:"Ventosa + Liberação + Dry needling"}[pi.slice(0,2)];if(sv)abrir(sv,pi)}}catch(x){}
 })();

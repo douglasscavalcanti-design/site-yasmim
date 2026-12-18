@@ -51,8 +51,26 @@ ck('robots libera o site e bloqueia admin, paciente e api',/Allow: \//.test(rb)&
 ck('robots aponta para o sitemap',rb.includes('Sitemap: '+DOM+'/sitemap.xml'));
 const sm=rd('sitemap.xml'),locs=[...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
 ck('sitemap é XML bem formado com urlset',/^<\?xml/.test(sm)&&sm.includes('<urlset')&&sm.trim().endsWith('</urlset>')&&(sm.match(/<url>/g)||[]).length===(sm.match(/<\/url>/g)||[]).length);
-ck('sitemap lista só páginas públicas existentes',locs.join()===DOM+'/,'+DOM+'/privacidade'&&fs.existsSync(ROOT+'privacidade.html'));
+const TEC=['ventosaterapia-recife','liberacao-miofascial-recife','dry-needling-recife'];
+ck('sitemap lista só páginas públicas existentes (V34: + 3 páginas de técnicas)',locs.join()===[DOM+'/',...TEC.map(t=>DOM+'/'+t),DOM+'/privacidade'].join()&&['privacidade',...TEC].every(f=>fs.existsSync(ROOT+f+'.html')));
 ck('sitemap não contém admin/paciente/api',!/admin|paciente|\/api/.test(sm));
+console.log('— V34: páginas de técnicas, Sobre e Perguntas frequentes');
+for(const t of TEC){const h=rd(t+'.html');
+ const tt=meta(h,/<title>([^<]*)<\/title>/),dd=meta(h,/<meta name="description" content="([^"]*)"/);
+ ck(t+': título 20–65 e description 70–170 citando Recife',tt.length>=20&&tt.length<=65&&dd.length>=70&&dd.length<=170&&/Recife/.test(tt+dd),tt.length+'/'+dd.length);
+ ck(t+': canonical e og:url próprios, sem .html',meta(h,/<link rel="canonical" href="([^"]*)"/)===DOM+'/'+t&&meta(h,/property="og:url" content="([^"]*)"/)===DOM+'/'+t);
+ ck(t+': um único h1 e lang pt-BR',(h.match(/<h1[ >]/g)||[]).length===1&&/<html lang="pt-BR"/.test(h));
+ const lds=[...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>{try{return JSON.parse(m[1])}catch(e){return null}});
+ ck(t+': JSON-LD válido (Service, BreadcrumbList, FAQPage)',lds.length===3&&lds.every(Boolean)&&lds.map(x=>x['@type']).join()==='Service,BreadcrumbList,FAQPage');
+ const pr=(lds[0]&&lds[0].offers||[]).map(o=>+o.price);ck(t+': preços do JSON-LD iguais aos da página inicial',pr.length&&pr.every(v=>[60,80,100].includes(v)&&idx.includes('R$ '+v)));
+ ck(t+': sem termos proibidos nem script executável',!/fisioterap|crefito|cl[ií]nica/i.test(h)&&!/<script(?![^>]*application\/ld\+json)/.test(h));
+ ck(t+': links para agendar levam ao formulário da home',/href="\/(\?servico=s[123])?#solicitar"/.test(h));
+ ck('home tem link interno para /'+t,idx.includes('href="/'+t+'"'));}
+ck('home: seção Sobre e Perguntas frequentes visíveis (sem hidden)',/<section id="sobre" class="sec sobre">/.test(idx)&&/<section id="duvidas" class="sec faq">/.test(idx));
+const faqs=[...idx.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>{try{return JSON.parse(m[1])}catch(e){return null}}).find(x=>x&&x['@type']==='FAQPage');
+const visQ=[...(idx.split('id="duvidas"')[1]||'').split('</section>')[0].matchAll(/<summary>([^<]+)<\/summary>/g)].map(m=>m[1]);
+ck('home: FAQPage do JSON-LD tem exatamente as perguntas visíveis',faqs&&faqs.mainEntity.map(q=>q.name).join('|')===visQ.join('|')&&visQ.length>=8,visQ.length);
+ck('home e páginas novas sem "fisioterap"/"clínica"',!/fisioterap|cl[ií]nica/i.test(idx));
 console.log('— Ícones');
 ck('favicon.ico é ICO válido (cabeçalho 00 00 01 00)',fs.readFileSync(ROOT+'favicon.ico').subarray(0,4).equals(Buffer.from([0,0,1,0])));
 const png=fs.readFileSync(ROOT+'apple-touch-icon.png');ck('apple-touch-icon é PNG 180x180',png.subarray(1,4).toString()==='PNG'&&png.readUInt32BE(16)===180&&png.readUInt32BE(20)===180);
@@ -60,7 +78,7 @@ ck('favicon.svg é SVG',/^<svg/.test(rd('favicon.svg')));
 const hd=rd('_headers');
 ck('_headers fixa o tipo do favicon.ico, sitemap.xml e robots.txt',/\/favicon\.ico\s+Content-Type: image\/x-icon/.test(hd)&&/\/sitemap\.xml\s+Content-Type: application\/xml/.test(hd)&&/\/robots\.txt\s+Content-Type: text\/plain/.test(hd));
 console.log('— Entrega pelo Worker (emulando Cloudflare Pages)');
-const files=new Set(['index.html','admin.html','paciente.html','privacidade.html']);
+const files=new Set(['index.html','admin.html','paciente.html','privacidade.html',...TEC.map(t=>t+'.html')]);
 const types={txt:'text/plain',xml:'application/xml',svg:'image/svg+xml',ico:'image/x-icon',png:'image/png'};
 const ASSETS={fetch:async req=>{const p=new URL(req.url).pathname;
  if(p.endsWith('.html')&&files.has(p.slice(1)))return new Response(null,{status:308,headers:{location:p.slice(0,-5)}});
@@ -75,6 +93,9 @@ for(const [p,tp] of [['/robots.txt','text/plain'],['/sitemap.xml','xml'],['/favi
 const r1=await get('/'),r2=await get('/privacidade');
 ck('home e /privacidade respondem 200 sem redirecionamento',r1.status===200&&r2.status===200);
 const r3=await get('/privacidade.html');ck('/privacidade.html redireciona uma única vez para /privacidade',r3.status===308&&r3.headers.get('location')==='/privacidade');
+for(const t of TEC){const r=await get('/'+t);ck('/'+t+' responde 200 sem noindex',r.status===200&&!/noindex/.test(r.headers.get('x-robots-tag')||''),r.status)}
+const rc=await get('/css/paginas.css');ck('/css/paginas.css é entregue (não bloqueado)',rc.status===200,rc.status);
+const rf=await get('/ferramentas/gerar-paginas-tecnicas.py');ck('gerador das páginas (.py) não é público',rf.status===404,rf.status);
 const ra=await get('/admin');ck('/admin segue com noindex',/noindex/.test(ra.headers.get('x-robots-tag')||''),ra.headers.get('x-robots-tag'));
 const rp=await get('/paciente');ck('/paciente segue protegido (sem cache público)',!/public/.test(rp.headers.get('cache-control')||''),rp.headers.get('cache-control'));
 console.log(fails?`\n${fails} falhas`:'\nSEO: todas as verificações passaram');process.exit(fails?1:0);

@@ -4,7 +4,7 @@
   var MESES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"],DS=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
   function z(n){return n<10?"0"+n:""+n}
   var h=new Date(),a=h.getFullYear(),m=h.getMonth(),tent=0,v="";
-  function busca(){fetch("/api/agenda?mes="+a+"-"+z(m+1),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){
+  function busca(){(window.YA_AG_MES?window.YA_AG_MES(a+"-"+z(m+1)):fetch("/api/agenda?mes="+a+"-"+z(m+1),{cache:"no-store"}).then(function(r){return r.ok?r.json():null})).then(function(d){
     var dias=d&&d.dias||{},ks=Object.keys(dias).sort();
     for(var i=0;i<ks.length;i++){var hs=(dias[ks[i]]||[]).slice().sort();if(hs.length){mostra(ks[i],hs[0]);return}}
     if(++tent<3){m++;if(m>11){m=0;a++}busca()}}).catch(function(){})}

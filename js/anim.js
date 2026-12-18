@@ -3,6 +3,8 @@
 (function () {
   "use strict";
   var d = document, b = d.body;
+  /* V34: no celular, listas longas começam recolhidas (sem JavaScript, ficam abertas) */
+  if (window.matchMedia && matchMedia("(max-width:699px)").matches) [].forEach.call(d.querySelectorAll("details.dobra"), function (x) { x.open = false; });
   var topo = d.getElementById("inicio");
   if (topo && "IntersectionObserver" in window) {
     b.classList.add("hero-vis");

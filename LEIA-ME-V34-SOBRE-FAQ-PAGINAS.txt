@@ -1,0 +1,15 @@
+VERSÃO 34 — Sobre, Perguntas frequentes, páginas das técnicas e celular mais curto
+
+O que mudou no site
+- Nova seção "Quem vai até você" (Sobre a Yasmim). Texto provisório e as iniciais YA no lugar da foto, até chegar uma foto real.
+- Nova seção "Perguntas frequentes" com 10 perguntas, visível na página inicial.
+- 3 páginas novas para o Google: /ventosaterapia-recife, /liberacao-miofascial-recife e /dry-needling-recife.
+- Celular: regras dos pacotes, lista de condições e formulário de mensagem começam recolhidos (um toque abre). Passos mais compactos. A página ficou mais curta que a V33.
+- Fotos dos atendimentos com uma versão intermediária de 800 px (sem perder nitidez).
+- A agenda do site passou a fazer um só pedido por mês.
+
+Depois de publicar
+- No Google Search Console: enviar de novo o sitemap e pedir a indexação das 3 páginas novas.
+- Trocar o texto provisório e a foto do Sobre quando a Yasmim enviar.
+
+Para refazer as páginas das técnicas: python3 ferramentas/gerar-paginas-tecnicas.py (o arquivo .py não é público).

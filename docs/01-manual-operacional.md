@@ -1,7 +1,7 @@
 ---
 titulo: Manual de Uso e Administração da Plataforma
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "33"
+versao: "34"
 data: 18/12/2026
 ---
 
@@ -1087,11 +1087,17 @@ Desde a versão 30, a página inicial segue esta ordem (no formulário, o pacien
 | Atendimentos | Os 3 serviços com foto, preço, duração e o botão **Agendar este atendimento**, que abre o formulário com o serviço já escolhido. Abaixo, **Descubra qual combina com você**. |
 | Pacotes | Abas por atendimento (Relaxamento, Alívio, Integrada) com 3 pacotes cada; o Equilíbrio aparece como “Mais escolhido”. Cada cartão mostra o preço avulso riscado, o preço por sessão, quanto se economiza, a validade e o botão **Quero este pacote**, que abre o formulário com o pacote escolhido. Abaixo, as regras em texto curto (7.4). |
 | O atendimento vai até você | Os 3 passos do pedido, as recomendações (roupas leves, região livre) e a base em Macaxeira, Recife - PE. |
+| Sobre (V34) | “Quem vai até você”: apresentação da Yasmim, com texto provisório e as iniciais YA no lugar da foto até chegar uma foto real. |
 | Solicite seu atendimento | O formulário com o calendário (capítulo 6). |
+| Perguntas frequentes (V34) | 10 perguntas abertas por toque (dor, marcas, quantas sessões, quem não pode fazer, deslocamento, horário, pagamento, remarcar, pacotes, preparo). |
 | Informações importantes | O que o paciente deve avisar no agendamento e o aviso sobre as marcas da ventosaterapia. |
 | Avaliações | Aparece só quando há pelo menos 3 avaliações aprovadas. O botão **Avaliar meu atendimento** fica no rodapé. |
 | Ficou com dúvida? | O formulário de mensagem (vai para Mensagens). |
 | Rodapé | Contatos, **Área do paciente**, Pacotes, Solicitar atendimento, **Avaliar meu atendimento** e Política de privacidade. |
+
+Desde a V34, no **celular**, a página ficou mais curta: as regras dos pacotes, a lista de condições de “Informações importantes” e o formulário de mensagem começam recolhidos (um toque abre), os passos ficam mais compactos e a foto decorativa de “O atendimento vai até você” não aparece. No computador tudo continua aberto.
+
+Também há 3 páginas próprias para o Google, ligadas pelo link “Conheça as técnicas” e pelo rodapé: **/ventosaterapia-recife**, **/liberacao-miofascial-recife** e **/dry-needling-recife**. Cada uma explica a técnica, como é a sessão em casa, em quais atendimentos ela está (com preço) e tem perguntas frequentes e o botão **Agendar horário**, que abre o pedido na página inicial já com o atendimento certo. Mudar o texto dessas páginas exige alteração técnica.
 
 No celular, uma barra fixa embaixo mostra **Agendar horário** e o botão do WhatsApp (ela some enquanto os botões do topo estão na tela). O site fica claro ou escuro conforme a configuração do aparelho de quem visita.
 

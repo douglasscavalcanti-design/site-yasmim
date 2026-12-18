@@ -1,7 +1,7 @@
 ---
 titulo: Catálogo de Funcionalidades e Regras de Negócio
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "33"
+versao: "34"
 data: 18/12/2026
 ---
 
@@ -29,7 +29,7 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Item | Descrição |
 |---|---|
 | Objetivo | Apresentar a profissional, os atendimentos e o atendimento domiciliar. |
-| Como funciona | Página única (visual da V29, acabamento da V30), na ordem: topo com título, linha curta, botões Ver horários livres e Conversar pelo WhatsApp, linha de confiança e próximo horário livre; Atendimentos (foto de cada técnica, link Ver pacotes deste atendimento); Pacotes (abas e cartões); O atendimento vai até você; Solicite seu atendimento; Informações importantes; Avaliações; Ficou com dúvida?; rodapé. Botões de WhatsApp; no celular, barra fixa Agendar horário + WhatsApp; modo claro ou escuro conforme o aparelho; seção “Indique e ganhe” só aparece se ativada no painel. |
+| Como funciona | Página única (visual da V29, acabamento da V30), na ordem: topo com título, linha curta, botões Ver horários livres e Conversar pelo WhatsApp, linha de confiança e próximo horário livre; Atendimentos (foto de cada técnica, link Ver pacotes deste atendimento); Pacotes (abas e cartões); O atendimento vai até você; Sobre (“Quem vai até você”, V34); Solicite seu atendimento; Perguntas frequentes (V34); Informações importantes; Avaliações; Ficou com dúvida?; rodapé. Botões de WhatsApp; no celular, barra fixa Agendar horário + WhatsApp; modo claro ou escuro conforme o aparelho; seção “Indique e ganhe” só aparece se ativada no painel. No celular (V34), regras dos pacotes, lista de condições e formulário de mensagem começam recolhidos. |
 | Quem utiliza | Visitantes |
 | Dependências | Hospedagem Cloudflare Pages. |
 | Regras de negócio | Preço avulso fixo no código (R$ 60, 80 e 100; 60 min). Preços dos pacotes vêm do catálogo do painel (D8). Avaliações só aparecem com 3 ou mais aprovadas. Fontes e imagens servidas pelo próprio site (AVIF com reserva em WebP). |
@@ -165,6 +165,19 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Regras de negócio | Deslocamento à parte; Pix integral antes da 1ª sessão; cancelamento com menos de 12h usa a sessão; pacote pessoal e de um só atendimento; desistência devolve pago − usadas × avulso. |
 | Resultado esperado | Visitante pede o pacote certo já no formulário. |
 | Limitações | Sem pagamento online; o Pix é feito depois da confirmação. |
+| Status | **Implementada e funcional** |
+
+### A12 Páginas das técnicas (V34)
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Aparecer no Google em buscas como “ventosaterapia Recife”, “liberação miofascial Recife” e “dry needling Recife”. |
+| Como funciona | Três páginas: /ventosaterapia-recife, /liberacao-miofascial-recife e /dry-needling-recife. Cada uma tem: o que é, como é a sessão em casa, aviso de saúde, em quais atendimentos está (com preço), perguntas frequentes e botões Agendar horário e WhatsApp. O Agendar abre o pedido na página inicial com o atendimento escolhido (/?servico=s1, s2 ou s3). Estão no sitemap, com dados estruturados (serviço, trilha e perguntas). |
+| Quem utiliza | Visitantes / Google |
+| Dependências | Página inicial (A1, A2); sitemap (A9). |
+| Regras de negócio | Sem as palavras fisioterapia, fisioterapeuta ou clínica. Preços iguais aos da página inicial. O texto é gerado por ferramentas/gerar-paginas-tecnicas.py (não público). |
+| Resultado esperado | Mais visitas vindas do Google e pedidos com o atendimento já escolhido. |
+| Limitações | O Google leva semanas para mostrar páginas novas. Mudar textos ou preços exige alteração técnica. |
 | Status | **Implementada e funcional** |
 
 # B. Acesso e segurança do painel

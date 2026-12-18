@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "33"
+versao: "34"
 data: 18/12/2026
 ---
 
@@ -41,7 +41,8 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 30 | 18/12/2026 | Pacotes de sessões com preço fechado no site, no painel e na Área do paciente; avulso de R$ 50 para R$ 60 no Relaxamento; acabamento premium do site público. |
 | 31 | 18/12/2026 | Cópia de segurança pelo painel (dados e comprovantes do mês) e comprovantes no armazenamento de arquivos do Cloudflare, com mudança dos antigos pelo painel. |
 | 32 | 18/12/2026 | Planilhas no painel: Pacientes (botão Planilha na lista) e Financeiro por mês (botão Planilha no Financeiro), que abrem no Excel e no Google Planilhas. |
-| 33 | 18/12/2026 | Pix com o valor certo na Área do paciente: botão Copiar código Pix (copia e cola) e QR code em cada pagamento em aberto. **Versão documentada.** |
+| 33 | 18/12/2026 | Pix com o valor certo na Área do paciente: botão Copiar código Pix (copia e cola) e QR code em cada pagamento em aberto. |
+| 34 | 18/12/2026 | Site: seção Sobre (“Quem vai até você”), Perguntas frequentes visíveis, 3 páginas de técnicas para o Google e página mais curta no celular. **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -392,6 +393,24 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Catálogo atualizado? | Sim (E3). |
 | Testes realizados | Novo testes/e2e-pix.mjs (navegador, computador e celular): código Pix conferido por um segundo cálculo independente (CRC), chave, valor, nome e identificador; botão copia o código inteiro; QR code lido de volta por um leitor de QR traz exatamente o mesmo código; sem chave cadastrada nada muda. e2e-pacotes confere o Pix de R$ 460,00 do cartão único. Todos os testes anteriores continuam passando. Não testado: pagar de verdade num aplicativo de banco. |
 | Pendências de validação | Depois de publicar: a Yasmim faz um Pix pequeno de teste para ela mesma pela Área do paciente (ou confere que o app do banco abre o código com valor e nome certos e cancela antes de confirmar). |
+
+## Versão 34
+
+| Campo | Registro |
+|---|---|
+| Data | 18/12/2026 |
+| Objetivo | Passar mais confiança a quem visita, responder as dúvidas antes do contato, aparecer em mais buscas no Google e deixar a página mais curta no celular, como pediu o proprietário. **Versão documentada.** |
+| Adicionado | Seção **Sobre** (“Quem vai até você”) com texto provisório e as iniciais YA no lugar da foto. Seção **Perguntas frequentes** com 10 perguntas (também nos dados estruturados para o Google). Páginas **/ventosaterapia-recife**, **/liberacao-miofascial-recife** e **/dry-needling-recife**, no sitemap e com links na página inicial e no rodapé. Link **/?servico=s1, s2 ou s3** abre o pedido com o atendimento escolhido. Menu com Sobre e Dúvidas. |
+| Alterado | Celular: regras dos pacotes, lista de condições e formulário de mensagem começam recolhidos; passos mais compactos; foto decorativa de “O atendimento vai até você” e a frase repetida de recomendação ocultas; fotos dos atendimentos em 16:9. Fotos dos atendimentos ganharam uma versão de 800 px (escolhida pelo navegador conforme a tela, sem perder nitidez). A agenda do site faz um só pedido por mês (antes, o calendário e o “próximo horário livre” pediam o mesmo mês duas vezes). |
+| Removido (com autorização) | Nada. |
+| Correções | Pedido duplicado da agenda. |
+| Mudanças de experiência | No celular a página ficou mais curta que a V33 mesmo com as duas seções novas. No computador nada foi recolhido. |
+| Mudanças nas instruções | Manual 9.1. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Sim (9.1). |
+| Catálogo atualizado? | Sim (A1, novo A12). |
+| Testes realizados | Novo testes/e2e-v34.mjs (28 verificações no navegador: seções visíveis, listas recolhidas só no celular e abrindo ao toque, página mais curta que a V33, foto com resolução suficiente, um pedido de agenda por mês, /?servico= abre o pedido certo, as 3 páginas abrem sem erros e levam ao pedido). testes/seo.mjs ampliado (títulos, descrições, canonical, dados estruturados, preços, sitemap, gerador não público, sem termos proibidos). Todos os testes anteriores continuam passando. |
+| Pendências de validação | Foto real e texto da seção Sobre (formação, cursos, tempo de experiência) a confirmar com a Yasmim. Depois de publicar: enviar o sitemap no Google Search Console e pedir a indexação das 3 páginas novas. |
 
 # Modelo para registrar novas versões
 

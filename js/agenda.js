@@ -1,3 +1,5 @@
+/* V34: um único pedido por mês, compartilhado entre o calendário e o "próximo horário livre" do topo */
+window.YA_AG_MES=window.YA_AG_MES||(function(){var c={};return function(k,novo){if(novo||!c[k])c[k]=fetch("/api/agenda?mes="+k,{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){delete c[k];return null});return c[k]}})();
 /* Agenda pública: mostra só os horários que a Yasmim abriu. O servidor decide o que está livre. */
 (function(){
   var box=document.getElementById("agbox"),f=document.getElementById("fl");if(!box||!f)return;
@@ -10,7 +12,7 @@
   function define(v){sel=v;window.YA_HORARIO=v;if(tnr)tnr.required=!v;if(res)res.textContent=v?"Horário escolhido: "+fmtDia(v.slice(0,10))+", às "+v.slice(11)+". O horário fica reservado até a Yasmim confirmar.":"";}
   window.YA_AGENDA_LIMPAR=function(){define("");selDia="";desenha();carrega(true)};
   function carrega(forcar){var k=chave(cur.a,cur.m);if(dados[k]&&!forcar){desenha();return}
-    fetch("/api/agenda?mes="+k,{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d)return;dados[k]=d.dias||{};if(Object.keys(dados[k]).length)temAlgum=true;desenha()}).catch(function(){})}
+    window.YA_AG_MES(k,!!forcar).then(function(d){if(!d)return;dados[k]=d.dias||{};if(Object.keys(dados[k]).length)temAlgum=true;desenha()}).catch(function(){})}
   function turnoDe(h){var n=+h.slice(0,2);return n<12?"Manhã":n<18?"Tarde":"Noite"}
   function desenha(){
     var topo=box.querySelector(".ag-top"),hint=document.getElementById("agh");
@@ -29,7 +31,7 @@
     var agora=new Date(),antes=cur.a===agora.getFullYear()&&cur.m<=agora.getMonth();prev.disabled=antes}
   prev.onclick=function(){cur.m--;if(cur.m<0){cur.m=11;cur.a--}carrega()};next.onclick=function(){cur.m++;if(cur.m>11){cur.m=0;cur.a++}carrega()};
   /* procura o primeiro mês com horário nos próximos 3 meses */
-  var tent=0;(function busca(){var k=chave(cur.a,cur.m);fetch("/api/agenda?mes="+k,{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d)return;dados[k]=d.dias||{};if(Object.keys(dados[k]).length){temAlgum=true;desenha();return}if(++tent<3){cur.m++;if(cur.m>11){cur.m=0;cur.a++}busca()}else{cur.a=hoje.getFullYear();cur.m=hoje.getMonth();vazio=true;desenha()}}).catch(function(){})})();
+  var tent=0;(function busca(){var k=chave(cur.a,cur.m);window.YA_AG_MES(k).then(function(d){if(!d)return;dados[k]=d.dias||{};if(Object.keys(dados[k]).length){temAlgum=true;desenha();return}if(++tent<3){cur.m++;if(cur.m>11){cur.m=0;cur.a++}busca()}else{cur.a=hoje.getFullYear();cur.m=hoje.getMonth();vazio=true;desenha()}}).catch(function(){})})();
   window.YA_AGENDA_RECARREGAR=function(){dados={};define("");carrega(true)};
   /* usado pelo "Próximo horário livre" do topo: já deixa o horário escolhido */
   window.YA_AGENDA_ESCOLHER=function(v){if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(v))return;cur={a:+v.slice(0,4),m:+v.slice(5,7)-1};selDia=v.slice(0,10);temAlgum=true;define(v);carrega()};
