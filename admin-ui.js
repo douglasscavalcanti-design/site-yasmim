@@ -29,7 +29,22 @@ var ERR = {
   deslocamento_invalido: "O deslocamento deve ficar entre R$ 0 e R$ 500.",
   solicitacao_nao_encontrada: "Esta solicitação não existe mais. A lista foi atualizada.",
   pacote_indisponivel_para_conclusao: "O pacote deste pedido está desativado. Reative o pacote antes de concluir.",
-  pacote_sem_sessoes_para_conclusao: "O pacote deste pedido não tem mais sessões disponíveis."
+  pacote_sem_sessoes_para_conclusao: "O pacote deste pedido não tem mais sessões disponíveis.",
+  transicao_invalida: "Essa mudança de situação não é permitida a partir da situação atual. A lista foi atualizada.",
+  ja_prorrogado: "Este pacote já foi prorrogado uma vez.",
+  pacote_vencido: "A validade deste pacote terminou.",
+  pacote_nao_ativo: "O pacote ainda não está ativo (falta confirmar o pagamento).",
+  data_fora_da_validade: "A data escolhida fica depois do fim da validade do pacote.",
+  horario_ou_saldo_indisponivel: "O horário foi ocupado ou o pacote ficou sem saldo. Escolha outro horário.",
+  pacote_sem_sessoes: "O pacote não tem mais sessões disponíveis.",
+  pacote_com_agendamentos_abertos: "Há sessões abertas deste pacote. Cancele ou conclua as sessões antes.",
+  use_as_acoes_do_pacote: "Use as ações do pacote (Prorrogar, Encerrar ou Cancelar).",
+  pacote_so_editavel_antes_do_pagamento: "Depois do pagamento, o pacote não pode ser editado. Use Prorrogar ou Encerrar.",
+  pacote_ja_em_uso: "Este pacote já tem sessões usadas; o pagamento não pode ser desfeito.",
+  use_encerrar_com_devolucao: "Pacote pago: use \"Encerrar com devolução\".",
+  cancelamento_tardio: "Faltam menos de 12 horas: cancelar agora gasta a sessão.",
+  valores_invalidos: "Confira os valores: preço, sessões e validade precisam ser números positivos.",
+  item_invalido: "Esse item do catálogo não existe ou está desativado."
 };
 function msgErr(er) { var m = er && er.message; return ERR[m] || ("Não foi possível concluir" + (m && !/^Falha|Failed|NetworkError/.test(m) ? " (" + m + ")" : ". Verifique a conexão e tente de novo") + "."); }
 /* executa uma ação, avisa e recarrega os dados */
@@ -79,7 +94,7 @@ function menu(anchor, items) {
 function moreBtn(items) { var b = el("button", "more", "⋯"); b.type = "button"; b.setAttribute("aria-label", "Mais ações"); b.onclick = function (e) { e.stopPropagation(); menu(b, items); }; return b; }
 
 /* ---------- financeiro: modelos ---------- */
-var FS = { pendente: ["A receber", "wait"], comprovante_enviado: ["Conferir", "attn"], pago: ["Pago", "ok"], incluido_no_pacote: ["No pacote", "muted"], sem_status: ["Sem registro", "muted"], cancelado: ["Cancelado", "cancel"] };
+var FS = { pendente: ["A receber", "wait"], comprovante_enviado: ["Conferir", "attn"], pago: ["Pago", "ok"], incluido_no_pacote: ["No pacote", "muted"], sem_status: ["Sem registro", "muted"], cancelado: ["Cancelado", "cancel"], estornado: ["Devolvido", "muted"] };
 function fStat(x) { return FS[x.status] || FS.pendente; }
 function tipoLabel(x) { return x.tipo === "pacote" ? "Pacote" : x.tipo === "avulso" ? "Sessão avulsa" : x.tipo === "pacote_sessao" ? "Uso de pacote" : "Outro"; }
 function lancs() { return D.lancamentos || []; }
@@ -132,6 +147,7 @@ function lancMenu(x, o) {
   var s = x.status, items = [{ t: "Detalhes e comprovantes", f: function () { lancModal(x.id); } }];
   if (Number(x.valor) > 0 && s !== "cancelado") items.push({ t: "Anexar comprovante / recibo", f: function () { anexar(x.id); } });
   if (o && o.pac) items.push({ t: "Abrir ficha do paciente", f: function () { UI.pt = "financeiro"; PS = Number(x.paciente_id); abrirAba("c"); } });
+  if (dePaciente(x)) items.push({ t: "Recusar comprovante (com motivo)", f: function () { recusarModal(x.id); } });
   if (s === "pago" || s === "comprovante_enviado") items.push({ t: "Marcar como pendente", f: function () { run(null, api("/api/admin/lancamento", { id: x.id, status: "pendente" }), "Lançamento marcado como pendente."); } });
   if (s === "pendente" || s === "comprovante_enviado" || s === "sem_status") items.push({ t: "Cancelar lançamento", f: function () { ask("Cancelar lançamento", "O lançamento “" + x.descricao + "” ficará como cancelado e sairá dos valores a receber.", "Cancelar lançamento", true, function () { run(null, api("/api/admin/lancamento", { id: x.id, status: "cancelado" }), "Lançamento cancelado."); }); } });
   if (s !== "incluido_no_pacote") items.push({ t: "Excluir registro", danger: true, f: function () { excluirLanc(x); } });
@@ -167,7 +183,8 @@ function lancModal(id) {
     var pr = proofsOf(x.id), cb = el("div", "proofbox"); cb.appendChild(el("h4", "", "Comprovantes"));
     if (!pr.length) cb.appendChild(el("p", "muted", "Nenhum comprovante anexado.")); pr.forEach(function (z) { cb.appendChild(proofItem(z)); }); bd.appendChild(cb);
     var ac = actions(bd), s = x.status;
-    if (s !== "pago" && s !== "cancelado" && s !== "incluido_no_pacote") ac.appendChild(btn("Confirmar pagamento", "s", function () { close(); receberModal(x.id); }));
+    if (dePaciente(x)) ac.appendChild(btn("Aprovar ou recusar comprovante", "s", function () { close(); aprovarModal(x.id); }));
+    else if (s !== "pago" && s !== "cancelado" && s !== "incluido_no_pacote" && s !== "estornado") ac.appendChild(btn("Confirmar pagamento", "s", function () { close(); receberModal(x.id); }));
     if (Number(x.valor) > 0 && s !== "cancelado") ac.appendChild(btn("Anexar comprovante", "t", function () { close(); anexar(x.id); }));
     if (s === "pago" || s === "comprovante_enviado") ac.appendChild(btn("Marcar pendente", "t", function () { close(); run(null, api("/api/admin/lancamento", { id: x.id, status: "pendente" }), "Lançamento marcado como pendente."); }));
     var lk = el("div", "lm-links"), mref = /^(?:lead|desl):(\d+)$/.exec(String(x.referencia || "")), ld = mref ? (D.leads || []).filter(function (l) { return Number(l.id) === Number(mref[1]); })[0] : null;
@@ -177,8 +194,28 @@ function lancModal(id) {
     if (s !== "incluido_no_pacote") ac.appendChild(btn("Excluir", "r", function () { close(); excluirLanc(x); }));
   }, true);
 }
-function receberModal(id) {
+/* V30: comprovante enviado pelo paciente — aprovar (quita todo o lote) ou recusar com motivo */
+function loteDe(x) { var z = proofsOf(x.id).filter(function (p) { return p.enviado_por === "paciente"; })[0]; if (!z || !z.lote) return [x]; var ids = (D.comprovantes || []).filter(function (p) { return p.lote === z.lote; }).map(function (p) { return Number(p.lancamento_id); }); return U.lancs().filter(function (l) { return ids.indexOf(Number(l.id)) > -1; }); }
+function dePaciente(x) { return x.status === "comprovante_enviado" && proofsOf(x.id).some(function (p) { return p.enviado_por === "paciente"; }); }
+function aprovarModal(id) {
+  var x = lancById(id); if (!x) return; var lt = loteDe(x), tot = lt.reduce(function (a, l) { return a + (Number(l.valor) || 0); }, 0);
+  modal("Conferir comprovante", function (bd, close) {
+    bd.appendChild(el("p", "ask", pnome(x.paciente_id) + " enviou um comprovante de Pix."));
+    var ul = el("ul", "lote"); lt.forEach(function (l) { ul.appendChild(el("li", "", l.descricao + " — " + brl(l.valor))); }); bd.appendChild(fld(lt.length > 1 ? "Este comprovante paga " + lt.length + " cobranças (total " + brl(tot) + ")" : "Cobrança", ul));
+    var pr = proofsOf(x.id); if (pr.length) { var cb = el("div", "proofbox"); pr.forEach(function (z) { cb.appendChild(proofItem(z)); }); bd.appendChild(cb); }
+    var ac = actions(bd); ac.append(btn("Voltar", "t", close), btn("Recusar comprovante", "t", function () { close(); recusarModal(id); }), btn("Aprovar pagamento", "s", function () { var b = this; run(b, api("/api/admin/lancamento", { id: x.id, acao: "aprovar" }), "Pagamento aprovado" + (lt.length > 1 ? " (" + lt.length + " cobranças)" : "") + ". O paciente foi avisado.").then(close); }));
+  }, true);
+}
+function recusarModal(id) {
   var x = lancById(id); if (!x) return;
+  modal("Recusar comprovante", function (bd, close) {
+    bd.appendChild(el("p", "ask", "O comprovante volta para o paciente, que vê o motivo e pode enviar de novo. As cobranças ficam a receber."));
+    var mt = inp("text", "", "Ex.: valor diferente do total", { maxlength: 200 }); bd.appendChild(fld("Motivo (o paciente vê)", mt));
+    var ac = actions(bd); ac.append(btn("Voltar", "t", close), btn("Recusar comprovante", "r", function () { if (!mt.value.trim()) return toast("Escreva o motivo para o paciente entender.", "err"); var b = this; run(b, api("/api/admin/lancamento", { id: x.id, acao: "recusar", motivo: mt.value.trim() }), "Comprovante recusado. O paciente foi avisado.").then(close); }));
+  }, true);
+}
+function receberModal(id) {
+  var x = lancById(id); if (!x) return; if (dePaciente(x)) return aprovarModal(id);
   modal("Confirmar recebimento", function (bd, close) {
     bd.appendChild(el("p", "ask", brl(x.valor) + " · " + pnome(x.paciente_id) + " — " + x.descricao));
     var pr = proofsOf(x.id); if (pr.length) { var cb = el("div", "proofbox"); cb.appendChild(el("h4", "", "Comprovante enviado")); pr.forEach(function (z) { cb.appendChild(proofItem(z)); }); bd.appendChild(cb); }
@@ -288,9 +325,9 @@ var cmp = function (a, b) { return String(a.nome).localeCompare(String(b.nome), 
 /* ---------- consultas ---------- */
 function byId(id) { return (D.pacientes || []).filter(function (x) { return Number(x.id) === Number(id); })[0]; }
 function mine(arr, id) { return (arr || []).filter(function (x) { return Number(x.paciente_id) === Number(id); }); }
-function used(k) { return (D.sessoes || []).filter(function (s) { return Number(s.pacote_id) === Number(k.id); }).length; }
+function used(k) { if (k.status) return Number(k.consumidas) || 0; return (D.sessoes || []).filter(function (s) { return Number(s.pacote_id) === Number(k.id); }).length; }
 function pkPay(k) { var l = U.lancs().filter(function (x) { return Number(x.pacote_id) === Number(k.id) && x.tipo === "pacote"; }).sort(function (a, b) { return b.id - a.id; })[0]; return l ? l.status : "sem_status"; }
-function pkUsable(k) { return Number(k.ativo) !== 0 && used(k) < Number(k.total) && (pkPay(k) === "pago" || pkPay(k) === "sem_status"); }
+function pkUsable(k) { if (k.status) return ["ativo", "vencido"].indexOf(k.status) > -1 && Number(k.saldo) > 0; return Number(k.ativo) !== 0 && used(k) < Number(k.total) && (pkPay(k) === "pago" || pkPay(k) === "sem_status"); }
 function openAmt(id) { return U.sum(mine(U.lancs(), id).filter(function (x) { return x.status === "pendente" || x.status === "comprovante_enviado"; })); }
 function toConf(id) { return mine(U.lancs(), id).filter(function (x) { return x.status === "comprovante_enviado"; }); }
 function nextAppt(P) {
@@ -386,6 +423,7 @@ function tabPacotes(P, body) {
   var head = el("div", "tabhead"); head.append(el("h3", "", "Pacotes"), btn("+ Novo pacote", "s sm", function () { pacModal(P); })); body.appendChild(head);
   var ps = mine(D.pacotes, P.id); if (!ps.length) { var em = el("div", "k empty"); em.append(el("b", "", "Nenhum pacote"), el("span", "", "Crie um pacote de sessões para este paciente.")); body.appendChild(em); return; }
   ps.sort(function (a, b) { return Number(b.ativo !== 0) - Number(a.ativo !== 0) || b.id - a.id; }).forEach(function (k) {
+    if (k.status) { body.appendChild(pkCard(P, k)); return; }
     var u = used(k), ativo = Number(k.ativo) !== 0, pay = pkPay(k), pst = U.fStat({ status: pay }), c = el("div", "k pk" + (ativo ? "" : " off"));
     var top = el("div", "pk-top"), nm = el("div"); nm.append(el("b", "", k.nome), el("small", "", (k.servico ? k.servico + " · " : "") + brl(k.valor))); var chips = el("div", "chips1");
     chips.appendChild(el("span", "chip " + (ativo ? (u >= k.total ? "ok" : "ok") : "muted"), ativo ? (u >= k.total ? "Concluído" : "Ativo") : "Arquivado"));
@@ -401,14 +439,66 @@ function tabPacotes(P, body) {
     ])); c.appendChild(ac); body.appendChild(c);
   });
 }
+/* ---------- V30: pacote com máquina de estados ---------- */
+var PKC = { aguardando_pagamento: "wait", em_conferencia: "attn", ativo: "ok", concluido: "muted", vencido: "cancel", cancelado: "cancel", encerrado_devolucao: "muted" };
+function dbr(d) { return d ? d.split("-").reverse().join("/") : ""; }
+function pkLanc(k) { return U.lancs().filter(function (x) { return Number(x.pacote_id) === Number(k.id) && x.tipo === "pacote"; }).sort(function (a, b) { return b.id - a.id; })[0]; }
+function pkCard(P, k) {
+  var c = el("div", "k pk pk-" + k.status), top = el("div", "pk-top"), nm = el("div"), chips = el("div", "chips1");
+  nm.append(el("b", "", k.nome + " · " + k.total + " sessões"), el("small", "", nomeSvc(k.servico) + " · " + brl(k.valor) + (k.vence ? " · vale até " + dbr(k.vence) + (Number(k.prorrogado) ? " (prorrogado)" : "") : k.status === "aguardando_pagamento" || k.status === "em_conferencia" ? " · validade de " + k.validade + " dias após o pagamento" : "")));
+  chips.appendChild(el("span", "chip " + (PKC[k.status] || "muted"), (D.pacote_status && D.pacote_status[k.status]) || k.status)); top.append(nm, chips); c.appendChild(top);
+  var pg = el("div", "prog"); pg.appendChild(el("i")); pg.firstChild.style.width = Math.min(100, Math.round(k.consumidas / Math.max(1, k.total) * 100)) + "%"; c.appendChild(pg);
+  c.appendChild(el("small", "pk-n", k.consumidas + " usada(s) · " + k.reservadas + " agendada(s) · saldo " + k.saldo + " de " + k.total));
+  var ac = el("div", "pk-ac"), lc = pkLanc(k), mais = [];
+  if (k.status === "em_conferencia" && lc) ac.appendChild(btn("Conferir comprovante", "s sm", function () { aprovarModal(lc.id); }));
+  if (k.status === "aguardando_pagamento" && lc) ac.appendChild(btn("Confirmar pagamento", "s sm", function () { receberModal(lc.id); }));
+  if (pkUsable(k)) ac.appendChild(btn("Registrar atendimento", k.status === "ativo" ? "s sm" : "t sm", function () { sessaoModal(P, k.id); }));
+  if (["ativo", "vencido"].indexOf(k.status) > -1 && !Number(k.prorrogado) && k.vence) mais.push({ t: "Prorrogar +15 dias (só 1 vez)", f: function () { ask("Prorrogar pacote", "A validade passa de " + dbr(k.vence) + " para 15 dias depois. Isso só pode ser feito uma vez e fica no histórico. O paciente é avisado.", "Prorrogar", false, function () { run(null, api("/api/admin/pacote", { id: k.id, acao: "prorrogar" }), "Pacote prorrogado por 15 dias."); }); } });
+  if (["ativo", "vencido"].indexOf(k.status) > -1) mais.push({ t: "Encerrar com devolução", danger: true, f: function () { encerrarModal(k); } });
+  if (["aguardando_pagamento", "em_conferencia"].indexOf(k.status) > -1) mais.push({ t: "Cancelar pacote (antes do pagamento)", danger: true, f: function () { cancelarPkModal(k); } });
+  if (k.status === "aguardando_pagamento") mais.push({ t: "Editar pacote", f: function () { pacModal(P, k); } });
+  mais.push({ t: "Histórico do pacote", f: function () { histPkModal(k); } });
+  ac.appendChild(moreBtn(mais)); c.appendChild(ac); return c;
+}
+function encerrarModal(k) {
+  modal("Encerrar com devolução", function (bd, close) {
+    var box = el("div", "calc"); box.appendChild(el("p", "muted", "Calculando…")); bd.appendChild(box); var ok = btn("Encerrar e registrar devolução", "r", function () {}); ok.disabled = true;
+    api("/api/admin/pacote", { id: k.id, acao: "encerrar", previa: true }).then(function (r) {
+      box.textContent = ""; var dl = el("dl", "facts");
+      [["Valor pago", brl(r.pago)], ["Sessões usadas", r.consumidas + " × " + brl(r.avulso) + " (preço avulso) = " + brl(r.usado)], ["Devolução", brl(r.devolucao)]].forEach(function (f) { dl.append(el("dt", "", f[0]), el("dd", "", f[1])); });
+      box.append(dl, el("p", "muted", "A devolução é o valor pago menos as sessões usadas pelo preço avulso (nunca menos que R$ 0). Os horários ainda reservados deste pacote são liberados. O Pix da devolução você faz por fora; aqui fica registrado."));
+      ok.disabled = false; ok.onclick = function () { run(ok, api("/api/admin/pacote", { id: k.id, acao: "encerrar" }), "Pacote encerrado. Devolução de " + brl(r.devolucao) + " registrada.").then(close); };
+    }).catch(function (e) { box.textContent = msgErr(e); });
+    actions(bd).append(btn("Voltar", "t", close), ok);
+  }, true);
+}
+function cancelarPkModal(k) {
+  modal("Cancelar pacote", function (bd, close) {
+    bd.appendChild(el("p", "ask", "Cancelar o pacote " + k.nome + " antes do pagamento? As cobranças ficam canceladas e os horários reservados são liberados. O paciente é avisado."));
+    var mt = inp("text", "", "Opcional", { maxlength: 200 }); bd.appendChild(fld("Motivo (o paciente vê)", mt));
+    actions(bd).append(btn("Voltar", "t", close), btn("Cancelar pacote", "r", function () { var b = this; run(b, api("/api/admin/pacote", { id: k.id, acao: "cancelar", motivo: mt.value.trim() }), "Pacote cancelado.").then(close); }));
+  }, true);
+}
+function histPkModal(k) {
+  modal("Histórico do pacote", function (bd, close) {
+    var hs = (D.pacote_historico || []).filter(function (x) { return Number(x.pacote_id) === Number(k.id); });
+    if (!hs.length) bd.appendChild(el("p", "muted", "Sem registros."));
+    hs.forEach(function (x) { bd.appendChild(el("p", "hrow", dstr(x.ts) + " · " + (x.quem === "admin" ? "Você" : x.quem === "paciente" ? "Paciente" : "Sistema") + " · " + x.detalhe)); });
+    actions(bd).append(btn("Fechar", "t", close));
+  }, true);
+}
 function pacModal(P, k) {
   modal(k ? "Editar pacote" : "Novo pacote", function (bd, close) {
     var nm = inp("text", k ? k.nome : "", "Ex.: Pacote 5 sessões", { maxlength: 80 }), tt = inp("number", k ? k.total : "", "10", { min: 1, max: 100 }), vl = inp("number", k ? k.valor : "", "0,00", { min: 0, step: "0.01", inputmode: "decimal" });
     var sv = sel([["", "Qualquer serviço (pacote livre)"]].concat(SVC.map(function (x) { return [x[0], x[0]]; })), k ? (k.servico || "") : "");
+    var cat = null; if (!k) { cat = sel([["", "Pacote livre (preencher à mão, como antes)"]].concat((D.catalogo || []).filter(function (x) { return x.ativo; }).map(function (x) { return [x.id, nomeSvc(x.servico) + " · " + x.nome + " · " + x.sessoes + " sessões · " + brl(x.valor)]; })), "");
+      cat.onchange = function () { var it = (D.catalogo || []).filter(function (x) { return x.id === cat.value; })[0]; [nm, tt, sv].forEach(function (i) { i.disabled = !!it; }); if (it) { nm.value = it.nome; tt.value = it.sessoes; vl.value = it.valor; sv.value = it.servico; } };
+      bd.append(fld("Escolher do catálogo", cat, "Com item do catálogo, o pacote segue as regras novas: validade de " + "45/90/120 dias após o pagamento, saldo, prorrogação e devolução. O valor ainda pode ser ajustado.")); }
     bd.append(fld("Nome do pacote", nm), fld("Quantidade de sessões", tt), fld("Valor total (R$)", vl), fld("Serviço incluído", sv, "Se escolher um serviço, o pacote só poderá ser usado nele."));
     var ac = actions(bd); ac.append(btn("Cancelar", "t", close), btn(k ? "Salvar alterações" : "Criar pacote", "s", function () {
       var n = parseInt(tt.value, 10), v = Number(String(vl.value).replace(",", ".")) || 0; if (!nm.value.trim()) return toast("Informe o nome do pacote.", "err"); if (!(n >= 1 && n <= 100)) return toast("A quantidade deve ficar entre 1 e 100.", "err"); if (v < 0) return toast("Valor inválido.", "err");
       var b = this, body_ = k ? { id: k.id, editar: 1, nome: nm.value.trim(), total: n, valor: v, servico: sv.value } : { paciente_id: P.id, nome: nm.value.trim(), total: n, valor: v, servico: sv.value };
+      if (!k && cat && cat.value) body_.item = cat.value;
       run(b, api("/api/admin/pacote", body_), k ? "Pacote atualizado." : "Pacote criado. O pagamento fica pendente até você confirmar.").then(close);
     }));
   });
@@ -625,6 +715,12 @@ function atencao() {
   (D.leads || []).filter(function (l) { return l.status === "Agendado" && l.agendado && [hoje, amanha].indexOf(String(l.agendado).slice(0, 10)) > -1; }).sort(function (a, b) { return String(a.agendado).localeCompare(String(b.agendado)); }).slice(0, 4).forEach(function (l) {
     var d = new Date(l.agendado); itens.push(["ok", (String(l.agendado).slice(0, 10) === hoje ? "Hoje" : "Amanhã") + " às " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) + " — " + l.nome + (l.servico && !/informa/i.test(l.servico) ? " · " + l.servico : ""), "WhatsApp", function () { window.open(wl(l, "Olá, " + String(l.nome).split(" ")[0] + "! Passando para lembrar do nosso atendimento " + (String(l.agendado).slice(0, 10) === hoje ? "hoje" : "amanhã") + " às " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) + ". Até já!"), "_blank"); }]);
   });
+  /* V30 P4c: 1ª sessão de pacote em até 24h sem pagamento confirmado. A Yasmim decide; o sistema não cancela sozinho. */
+  (D.pacotes || []).filter(function (k) { return ["aguardando_pagamento", "em_conferencia"].indexOf(k.status) > -1; }).forEach(function (k) {
+    var l = (D.leads || []).filter(function (x) { return Number(x.id) === Number(k.lead_id) && x.status === "Agendado"; })[0], t = l && window.iniMs ? iniMs(l) : 0;
+    if (t && t > Date.now() && t - Date.now() <= 24 * 3600e3) itens.unshift(["attn", "Pagamento pendente para a sessão de " + (dayKey(t) === hoje ? "hoje" : "amanhã") + " — " + l.nome + " · pacote " + k.nome + (k.status === "em_conferencia" ? " (comprovante para conferir)" : ""), "Decidir", function () { if (window.irPedido) irPedido(l); }]);
+  });
+  (D.pacotes || []).filter(function (k) { return k.status === "ativo" && k.vence && k.saldo > 0 && k.vence <= dayKey(Date.now() + 7 * 864e5); }).forEach(function (k) { itens.push(["info", "Pacote " + k.nome + " de " + pnome(k.paciente_id) + " vence em " + dbr(k.vence) + " com saldo " + k.saldo, "Ver ficha", function () { if (window.abrirFicha) abrirFicha(k.paciente_id, "pacotes"); }]); });
   if (msgs) itens.push(["info", msgs + (msgs === 1 ? " mensagem nova" : " mensagens novas") + " pelo site", "Abrir", function () { U.abrirAba("m"); }]);
   if (pend.length) itens.push(["wait", brl(U.sum(pend)) + " a receber em " + pend.length + (pend.length === 1 ? " lançamento" : " lançamentos"), "Ver", function () { goFin("pendente"); }]);
   var c = el("div", "k atencao"); c.appendChild(el("h3", "", "O que fazer hoje"));

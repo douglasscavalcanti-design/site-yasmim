@@ -29,13 +29,13 @@ $("esq").onclick=function(e){e.preventDefault();$("err").className="ok";$("err")
 $("sair").onclick=function(){sair(true)};
 function tema(t){if(t)localStorage.setItem("ya_tema",t);var e=localStorage.getItem("ya_tema")==="escuro";document.documentElement.dataset.tema=e?"escuro":"";$("tema2").textContent=e?"Tema claro":"Tema escuro"}
 $("tema1").onclick=$("tema2").onclick=function(){tema(localStorage.getItem("ya_tema")==="escuro"?"claro":"escuro")};tema();
-document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){var troca=!b.classList.contains("on");document.querySelectorAll(".tabs button").forEach(function(x){x.classList.toggle("on",x===b)});["p","s","h","a","m","c","f","i"].forEach(function(i){$(i).hidden=i!==b.dataset.t});
+document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){var troca=!b.classList.contains("on");document.querySelectorAll(".tabs button").forEach(function(x){x.classList.toggle("on",x===b)});["p","s","h","a","m","c","f","i","k"].forEach(function(i){if($(i))$(i).hidden=i!==b.dataset.t});
  /* celular: o menu vira uma faixa que rola para o lado; mantém a aba escolhida à vista e volta ao topo da tela */
  if(troca){try{b.scrollIntoView({block:"nearest",inline:"center"})}catch(e){}if(window.scrollY>0)window.scrollTo(0,0)}}});
 function wl(l,t){var d=l.whatsapp;if(d.indexOf("55")!==0||d.length<12)d="55"+d;return "https://wa.me/"+d+"?text="+encodeURIComponent(t)}
 function fa(l){var p=l.servico&&!/informa/i.test(l.servico)?" o atendimento de "+l.servico:" o seu atendimento";return wl(l,"Olá, "+l.nome.split(" ")[0]+"! Tudo bem? Aqui é a Yasmim. Foi um prazer realizar"+p+". Sua opinião é muito importante para mim: se puder, deixe sua avaliação neste link: "+location.origin+"/#avaliacoes . Agradeço desde já!")}
 function msi(o){var d=Math.floor((Date.now()-o.u)/864e5),p=o.s&&!/informa/i.test(o.s)?" o atendimento de "+o.s:" um atendimento";return "Olá, "+o.n.split(" ")[0]+"! Tudo bem? Aqui é a Yasmim. Há "+d+" dias você realizou"+p+" comigo. Gostaria de saber como você tem se sentido e se tem interesse em agendar uma nova sessão. Fico à disposição!"}
-var PS=0,SVC=[["Massagem relaxante + Ventosaterapia",50],["Liberação miofascial + Ventosaterapia",80],["Ventosa + Liberação + Dry needling",100]];
+var PS=0,SVC=[["Massagem relaxante + Ventosaterapia",60],["Liberação miofascial + Ventosaterapia",80],["Ventosa + Liberação + Dry needling",100]];
 function brl(v){return "R$ "+(+v||0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})}
 function crc(s){var c=65535;for(var i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(var j=0;j<8;j++)c=c&32768?((c<<1)^4129)&65535:(c<<1)&65535}return("000"+c.toString(16).toUpperCase()).slice(-4)}
 function tl(id,v){v=String(v);return id+("0"+v.length).slice(-2)+v}
@@ -63,6 +63,11 @@ function ind(){var e=$("i");e.textContent="";
  e.appendChild(h("div",{class:"k"},[h("h3",0,"Códigos criados"),(D.indicacoes||[]).length?lt:h("span",0,"Nenhum código criado ainda.")]))}
 /* Solicitação → paciente com acesso, num clique: cria a ficha (se faltar), confirma o pedido, gera o convite da Área do Paciente (se ainda não tem senha) e abre o WhatsApp com tudo pronto. */
 function waNum(w){var d=String(w||"").replace(/\D/g,"");return d.indexOf("55")===0&&d.length>=12?d:"55"+d}
+/* V30: pacotes no pedido */
+function snapL(l){try{var o=JSON.parse(l.pac_snap||"");return o&&o.sessoes?o:null}catch(e){return null}}
+function pkDe(id){return (D.pacotes||[]).filter(function(k){return Number(k.id)===Number(id)})[0]||null}
+function pkLinha(l){var sn=snapL(l),k=l.pacote_id?pkDe(l.pacote_id):null;if(k&&k.status&&Number(k.lead_id)!==Number(l.id)){var ord=(D.leads||[]).filter(function(x){return Number(x.pacote_id)===Number(k.id)&&["Cancelado"].indexOf(x.status)<0&&x.id<=l.id}).length;return "Sessão do pacote ("+ord+"/"+k.total+") · "+k.nome+" · saldo "+k.saldo+(k.vence?" · vale até "+k.vence.split("-").reverse().join("/"):"")}
+ if(sn)return "Pacote solicitado: "+sn.nome+" · "+sn.sessoes+" sessões · "+brl(sn.valor)+(k&&k.status?" · "+(D.pacote_status&&D.pacote_status[k.status]||k.status):"");return ""}
 function pacDoLead(l){if(l.paciente_id)return Number(l.paciente_id);var w=String(l.whatsapp||"").replace(/\D/g,""),p=(D.pacientes||[]).filter(function(x){var a=String(x.whatsapp||"").replace(/\D/g,"");return a===w||a==="55"+w||"55"+a===w})[0];return p?Number(p.id):0}
 function temAcesso(pid){return pid>0&&(D.contas||[]).map(Number).indexOf(pid)>=0}
 function quandoL(l,agv){if(l.hdia)return l.hdia.split("-").reverse().join("/")+" às "+l.hhora;var a=String(agv||l.agendado||"");if(!a)return "";return a.slice(8,10)+"/"+a.slice(5,7)+"/"+a.slice(0,4)+(a.length>10?" às "+a.slice(11,16):"")}
@@ -77,6 +82,7 @@ function confirmarModal(l){
  var jaConf=l.status==="Agendado",pid0=pacDoLead(l),acesso0=temAcesso(pid0),ag0=quandoIso(l);
  U.modal(jaConf?"Enviar acesso à Área do Paciente":"Confirmar pedido",function(bd,close){
   bd.appendChild(h("p",{class:"ask"},[h("b",0,l.nome),h("br"),l.servico+(jaConf&&quandoTx(l)?" · "+quandoTx(l):"")]));
+  var sn0=snapL(l);if(sn0&&!jaConf)bd.appendChild(h("div",{class:"sol-pk"},"Pacote solicitado: "+sn0.nome+" · "+sn0.sessoes+" sessões · "+brl(sn0.valor)+" (validade de "+sn0.validade+" dias, contada depois do pagamento)"));
   var ag=h("input",{type:"datetime-local",value:ag0}),dl=h("input",{type:"number",min:"0",max:"500",step:"0.01",inputmode:"decimal",placeholder:"A combinar",value:Number(l.deslocamento)>0?l.deslocamento:""}),nt=h("input",{value:l.notas||"",placeholder:"Só você vê",maxlength:"500"});
   if(!jaConf){
    bd.appendChild(U.fld("Data e hora do atendimento",ag,l.hdia?"É o horário que o paciente escolheu. Mude só se vocês combinaram outro.":"O pedido veio sem horário: preencha a data e a hora combinadas."));
@@ -84,7 +90,8 @@ function confirmarModal(l){
    bd.appendChild(U.fld("Anotações (só você vê)",nt));
   }
   var passos=[];
-  if(!jaConf)passos.push("Confirma o pedido e gera a cobrança (Pix) na Área do Paciente.");
+  if(!jaConf&&sn0)passos.push("Cria o pacote "+sn0.nome+" ("+sn0.sessoes+" sessões, "+brl(sn0.valor)+") aguardando pagamento e marca esta como a 1ª sessão.");
+  if(!jaConf)passos.push(sn0?"Gera as cobranças do pacote e do deslocamento da 1ª sessão (um só Pix pode pagar as duas).":"Confirma o pedido e gera a cobrança (Pix) na Área do Paciente.");
   if(!pid0)passos.push("Cria a ficha do paciente com os dados do pedido.");
   if(!acesso0)passos.push("Gera o convite da Área do Paciente (vale 48 horas, uso único).");
   passos.push("Abre o WhatsApp com a mensagem pronta. Quem envia é você.");
@@ -96,9 +103,15 @@ function confirmarModal(l){
    var c={ag:ag.value,dl:dl.value,nt:nt.value};
    if(!jaConf&&l.hdia&&ag.value&&ag.value!==ag0)c.horario=ag.value.slice(0,16);
    acessoLead(l,c,ok,close,er)});
-  U.actions(bd).append(U.btn("Voltar","t",close),ok);
+  var acs=U.actions(bd);acs.append(U.btn("Voltar","t",close));
+  if(!jaConf)acs.append(U.btn("Recusar pedido","t",function(){close();recusarLead(l)}));
+  acs.append(ok);
  });
 }
+/* V30 P2b: recusar com motivo opcional (o paciente vê o motivo, nada é cobrado) */
+function recusarLead(l){var U=window.__ui;U.modal("Recusar pedido",function(bd,close){bd.appendChild(h("p",{class:"ask"},"Recusar o pedido de "+l.nome+(quandoTx(l)?" para "+quandoTx(l):"")+"? O horário fica livre e nada é cobrado."));
+  var mt=h("input",{maxlength:"200",placeholder:"Ex.: não atendo nesse bairro nesse dia"});bd.appendChild(U.fld("Motivo (opcional, o paciente vê)",mt));
+  var ok=U.btn("Recusar pedido","r",function(){salvaLead(l,{status:"Cancelado",motivo:mt.value},ok,"Pedido recusado.");close()});U.actions(bd).append(U.btn("Voltar","t",close),ok)})}
 function acessoLead(l,c,bt,close,er){
  var jaConf=l.status==="Agendado",pid0=pacDoLead(l),acesso0=temAcesso(pid0);
  var win=window.open("about:blank","_blank");try{if(win)win.opener=null}catch(e){}
@@ -109,11 +122,13 @@ function acessoLead(l,c,bt,close,er){
  .then(function(){return load()})
  .then(function(){
   var L=(D.leads||[]).filter(function(x){return x.id===l.id})[0]||l,q=quandoL(L,L.agendado),
-   cs=(D.lancamentos||[]).filter(function(x){return(x.referencia==="lead:"+l.id||x.referencia==="desl:"+l.id)&&x.status==="pendente"}),
-   v=cs.reduce(function(n,x){return n+(Number(x.valor)||0)},0),
-   txt="Olá, "+String(l.nome).split(" ")[0]+"! Aqui é a Yasmim. Seu atendimento de "+L.servico+" está confirmado"+(q?" para "+q:"")+"."+
+   K=L.pacote_id?pkDe(L.pacote_id):null,prim=K&&Number(K.lead_id)===Number(l.id),
+   cs=(D.lancamentos||[]).filter(function(x){return(x.referencia==="lead:"+l.id||x.referencia==="desl:"+l.id||(prim&&x.referencia==="pacote:"+K.id))&&x.status==="pendente"}),
+   v=cs.reduce(function(n,x){return n+(Number(x.valor)||0)},0),px=D.pix&&D.pix.chave?D.pix:null,
+   txt="Olá, "+String(l.nome).split(" ")[0]+"! Aqui é a Yasmim. "+(prim?"Seu pacote "+K.nome+" ("+K.total+" sessões de "+L.servico+") está confirmado, e a 1ª sessão fica"+(q?" para "+q:"")+".":"Seu atendimento de "+L.servico+" está confirmado"+(q?" para "+q:"")+".")+
    (Number(L.deslocamento)>0?" O deslocamento ficou em R$ "+Number(L.deslocamento).toFixed(2).replace(".",",")+".":"")+
-   (v>0?" O valor total é R$ "+v.toFixed(2).replace(".",",")+", por Pix: o código e o envio do comprovante ficam na sua Área do Paciente.":"")+
+   (v>0?(prim?" Total a pagar agora (pacote + deslocamento da 1ª sessão): R$ ":" O valor total é R$ ")+v.toFixed(2).replace(".",",")+", por Pix"+(px?" (chave: "+px.chave+", em nome de "+px.nome+")":"")+". Depois de pagar, envie o comprovante na sua Área do Paciente — um comprovante só vale para tudo.":"")+
+   (prim&&K.validade?" A validade de "+K.validade+" dias começa a contar depois do pagamento.":"")+
    (url?"\n\nCrie sua senha da Área do Paciente por este link (individual, vale 48 horas e só pode ser usado uma vez):\n"+url+"\n\nDepois, é só entrar com seu WhatsApp e a senha para acompanhar seus atendimentos, pagamentos e avisos.":"\n\nVocê acompanha tudo na sua Área do Paciente: "+location.origin+"/paciente");
   var wa="https://wa.me/"+waNum(l.whatsapp)+"?text="+encodeURIComponent(txt);
   if(close)close();
@@ -131,10 +146,10 @@ function pgL(l){var FS={pendente:"a receber",comprovante_enviado:"comprovante en
  if(!cs.length){if(l.status==="Agendado"&&!l.paciente_id)return h("div",{class:"hzl"},"Pagamento: este pedido ainda não está ligado a uma ficha de paciente. Clique em Enviar acesso: a ficha e a cobrança (Pix) são criadas na hora.");return ""}
  var box=h("div",{class:"hzl"},"Pagamento: "+cs.map(function(x){return x.descricao.split(" – ")[0]+" R$ "+Number(x.valor).toFixed(2).replace(".",",")+" ("+(FS[x.status]||x.status)+")"}).join(" · "));
  cs.filter(function(x){return x.status==="comprovante_enviado"}).forEach(function(x){if(window.__ui&&__ui.lancModal)box.appendChild(h("button",{class:"b",type:"button",style:"margin-left:8px",onclick:function(){__ui.lancModal(x.id)}},"Conferir comprovante"))});return box}
-function fzh(l){var hr=l.hdia?l.hdia.split("-").reverse().join("/")+" às "+l.hhora:"",dl=Number(l.deslocamento)>0?" O deslocamento ficou em R$ "+Number(l.deslocamento).toFixed(2).replace(".",",")+".":"";if(l.status==="Agendado"&&hr)return "Seu atendimento de "+l.servico+" está confirmado para "+hr+"."+dl+" O pagamento por Pix é feito depois da confirmação; eu aviso por aqui. Combinado?";if(hr)return "Recebi seu pedido de "+l.servico+" para "+hr+". Deixei esse horário reservado para você. Posso confirmar?";return "Recebi sua solicitação de "+l.servico+". Vamos combinar o atendimento?"}
+function fzh(l){var sn=snapL(l);if(sn&&l.status!=="Agendado"){var hr0=l.hdia?l.hdia.split("-").reverse().join("/")+" às "+l.hhora:"";return "Recebi seu pedido do pacote "+sn.nome+" ("+sn.sessoes+" sessões de "+l.servico+", "+brl(sn.valor)+")"+(hr0?" com a 1ª sessão em "+hr0+". Deixei esse horário reservado.":".")+" Posso confirmar?"}var hr=l.hdia?l.hdia.split("-").reverse().join("/")+" às "+l.hhora:"",dl=Number(l.deslocamento)>0?" O deslocamento ficou em R$ "+Number(l.deslocamento).toFixed(2).replace(".",",")+".":"";if(l.status==="Agendado"&&hr)return "Seu atendimento de "+l.servico+" está confirmado para "+hr+"."+dl+" O pagamento por Pix é feito depois da confirmação; eu aviso por aqui. Combinado?";if(hr)return "Recebi seu pedido de "+l.servico+" para "+hr+". Deixei esse horário reservado para você. Posso confirmar?";return "Recebi sua solicitação de "+l.servico+". Vamos combinar o atendimento?"}
 function dt(x){return new Date(x).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})}
 function fm(w){return w.length>=11?"("+w.slice(-11,-9)+") "+w.slice(-9,-4)+"-"+w.slice(-4):w}
-function render(){painel();sol();aval();msgs();pac();finAll();ind();if(window.horarios)horarios();if(window.badges)badges()}
+function render(){painel();sol();aval();msgs();pac();finAll();ind();if(window.pacotesTela)pacotesTela();if(window.horarios)horarios();if(window.badges)badges()}
 var PD=30;
 function painel(){var p=$("p");p.textContent="";
  var now=Date.now(),DAY=864e5,base=new Date((D.hoje||new Date().toISOString().slice(0,10))+"T00:00:00Z").getTime(),M={};D.vis.forEach(function(x){M[x.dia]=x});
@@ -221,8 +236,12 @@ function apagarLead(l){pergunta("Apagar pedido","Apagar o pedido de "+l.nome+"? 
 function cadastrarLead(l){var p=api("/api/admin/paciente",{nome:l.nome,whatsapp:l.whatsapp,endereco:l.endereco,bairro:l.bairro}).then(function(r){PS=r.id;return r});if(window.__ui)__ui.run(null,p,"Paciente cadastrado. A ficha está em Pacientes.");else p.then(load).catch(function(){alert("Não foi possível cadastrar.")})}
 function maisBtn(itens){return window.__ui&&__ui.moreBtn?__ui.moreBtn(itens):h("span")}
 function campo(t,i,dica){return h("label",{class:"fld"},[h("span",{class:"fl"},t),i].concat(dica?[h("small",{class:"fh"},dica)]:[]))}
+var LT={"Novo":["Em contato","Agendado","Cancelado"],"Em contato":["Novo","Agendado","Cancelado"],"Agendado":["Concluído","Não compareceu","Cancelado"],"Concluído":[],"Cancelado":[],"Não compareceu":[]};
+function ehPacote(l){var k=l.pacote_id?pkDe(l.pacote_id):null;return !!(snapL(l)||(k&&k.status))}
 function editarLead(l){
- var d=h("details",{class:"sol-ed"}),st=h("select",0,ST.map(function(x){return h("option",{value:x},lb(x))}));st.value=l.status;
+ /* V30: em pedido de pacote, a situação só oferece as mudanças que a máquina de estados permite */
+ var ops=ehPacote(l)?[l.status].concat(LT[l.status]||[]):ST;
+ var d=h("details",{class:"sol-ed"}),st=h("select",0,ops.map(function(x){return h("option",{value:x},lb(x))}));st.value=l.status;
  var ag0=quandoIso(l),ag=h("input",{type:"datetime-local",value:ag0}),dl=h("input",{type:"number",min:"0",max:"500",step:"0.01",inputmode:"decimal",placeholder:"A combinar",value:Number(l.deslocamento)>0?l.deslocamento:"","aria-label":"Deslocamento em reais"}),nt=h("input",{placeholder:"Só você vê",value:l.notas||"",maxlength:"500"});
  var sv=h("button",{class:"s",type:"button"},"Salvar alterações");
  sv.onclick=function(){var novo=st.value,dados={status:novo,agendado:ag.value,notas:nt.value,deslocamento:dl.value};
@@ -254,6 +273,7 @@ function cartao(l){
  return h("div",{class:"l sol","data-id":l.id},[
   h("div",{class:"h"},[h("div",{class:"sol-t"},[h("b",0,l.nome),h("span",{class:"chip "+(STC[l.status]||"")},lb(l.status))]),h("small",0,"Pedido em "+dt(l.criado))]),
   h("div",0,fm(l.whatsapp)+" · "+l.servico+(l.turno?" · "+l.turno:"")),
+  pkLinha(l)?h("div",{class:"sol-pk"},pkLinha(l)):"",
   h("small",{class:"sol-end"},[l.endereco,l.bairro,"Origem: "+(l.origem||"não informada"),l.ref?"Indicação: "+refn(l.ref):""].filter(Boolean).join(" · ")),
   l.obs?h("div",{class:"sol-obs"},"“"+l.obs+"”"):"",
   h("div",{class:"sol-q"+(q?"":" vazio")},q?"Horário: "+q+reserva:"Sem horário marcado"),

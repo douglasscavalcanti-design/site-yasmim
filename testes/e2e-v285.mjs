@@ -91,7 +91,7 @@ ck('menu ⋯ tem Lembrar, Pôr na agenda e Nova cobrança',/Lembrar pelo WhatsAp
 await adm.locator('.mnu').getByText('Nova cobrança para este paciente').click();mdl=adm.locator('.mdl-box');await mdl.waitFor();
 ck('Nova cobrança já vem com o paciente e o serviço do pedido (R$ 80)',(await mdl.locator('select').first().inputValue())===String(P.id)&&(await mdl.locator('input[type=number]').last().inputValue())==='80',await mdl.locator('input[type=number]').last().inputValue());
 await mdl.getByRole('button',{name:/Relaxamento/}).click();
-ck('trocar para Relaxamento preenche R$ 50 e a descrição',(await mdl.locator('input[type=number]').last().inputValue())==='50'&&(await mdl.locator('input[type=text]').first().inputValue())==='Sessão – Relaxamento Terapêutico');
+ck('trocar para Relaxamento preenche R$ 60 e a descrição',(await mdl.locator('input[type=number]').last().inputValue())==='60'&&(await mdl.locator('input[type=text]').first().inputValue())==='Sessão – Relaxamento Terapêutico');
 await mdl.locator('input[type=number]').last().fill('45');await mdl.getByRole('button',{name:/Integrada/}).click();
 ck('escolher outra opção atualiza descrição e valor sugeridos',(await mdl.locator('input[type=number]').last().inputValue())==='100');
 await mdl.getByRole('button',{name:/Pacote de sessões/}).click();

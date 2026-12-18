@@ -51,7 +51,7 @@ await pop.waitForURL(/wa\.me|whatsapp/,{timeout:10000}).catch(()=>{});
 let wa=decodeURIComponent(pop.url());await pop.close();
 ck('pede confirmação antes, dizendo o que vai fazer',/Confirma o pedido/.test(mtx)&&/Cria a ficha/.test(mtx)&&/convite/.test(mtx),mtx);
 ck('abre o WhatsApp do paciente (com 55)',/wa\.me\/5581999990011/.test(wa),wa.slice(0,60));
-ck('mensagem traz confirmação, data/hora e total (R$ 50 + R$ 15)',/confirmado para \d\d\/\d\d\/\d{4} às 10:00/.test(wa)&&/R\$ 65,00/.test(wa),wa);
+ck('mensagem traz confirmação, data/hora e total (R$ 60 + R$ 15)',/confirmado para \d\d\/\d\d\/\d{4} às 10:00/.test(wa)&&/R\$ 75,00/.test(wa),wa);
 ck('mensagem traz o link de criação de senha',/\/paciente\?ativar=[a-f0-9]+/.test(wa));
 const P1=db.raw.prepare("SELECT * FROM pacientes WHERE whatsapp='81999990011'").get(),L1b=db.raw.prepare('SELECT * FROM leads WHERE id=?').get(L1.id);
 ck('ficha criada com os dados do pedido',P1&&P1.nome==='Visitante Novo Souza'&&P1.endereco==='Rua Exemplo, 5'&&P1.bairro==='Casa Amarela');

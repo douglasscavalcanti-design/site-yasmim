@@ -47,14 +47,14 @@ await api('/api/lead',{nome:'Paciente Comprovante',whatsapp:'81999990021',endere
 const L=db.raw.prepare("SELECT id FROM leads WHERE whatsapp='81999990021'").get();
 await api('/api/admin/lead',{id:L.id,status:'Agendado',agendado:addDias(4)+'T15:00',notas:'',deslocamento:''});
 const lan=db.raw.prepare("SELECT id FROM lancamentos WHERE referencia=?").get('lead:'+L.id);
-ck('cobrança de R$ 50 pronta para receber comprovante',!!lan);
+ck('cobrança de R$ 60 pronta para receber comprovante',!!lan);
 const c=await ctx({width:390,height:844},true),pp=await c.newPage();const perr=[];pp.on('pageerror',e=>perr.push(String(e)));
 await pp.goto(B+'/paciente');await pp.waitForSelector('[data-page=finance]',{timeout:8000});await pp.click('[data-page=finance]');await pp.waitForTimeout(300);
 ck('print de tela de teste é maior que o limite ('+Math.round(PRINT.length/1024)+' KB)',PRINT.length>900000);
 await pp.locator('#page-finance input[type=file]').first().setInputFiles({name:'Screenshot_pix.png',mimeType:'image/png',buffer:PRINT});
-await pp.waitForFunction(()=>/Comprovante enviado|Em conferência|Não foi possível/.test(document.getElementById('page-finance').innerText),null,{timeout:15000}).catch(()=>{});
+await pp.waitForFunction(()=>/Em conferência|Não foi possível/.test(document.getElementById('page-finance').innerText),null,{timeout:15000}).catch(()=>{});
 const txt=await pp.locator('#page-finance').innerText();
-ck('celular: print grande é aceito e fica "Em conferência"',/Em conferência/.test(txt),txt.slice(0,300));
+ck('celular: print grande é aceito e fica "Em conferência"',/Em conferência/.test(txt),txt.slice(0,900));
 const z=db.raw.prepare('SELECT id,mime,tamanho,nome FROM comprovantes WHERE lancamento_id=?').get(lan.id);
 ck('arquivo gravado reduzido, como JPG, abaixo de 900 KB',z&&z.mime==='image/jpeg'&&z.tamanho<=900000&&/\.jpg$/.test(z.nome),JSON.stringify(z));
 ck('cobrança passa a "comprovante enviado"',db.raw.prepare('SELECT status FROM lancamentos WHERE id=?').get(lan.id).status==='comprovante_enviado');

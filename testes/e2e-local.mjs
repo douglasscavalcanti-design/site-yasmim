@@ -85,7 +85,7 @@ ck('portal: após confirmar mostra Confirmado, deslocamento e a mudança de situ
 await pp.screenshot({path:OUT+'/08-paciente-confirmado-desktop.png',fullPage:true});
 ck('portal: etapas mostram "Agendamento confirmado · aguardando pagamento"',/Agendamento confirmado · aguardando pagamento/.test(await pp.locator('#page-booking').innerText())&&(await pp.locator('ol[aria-label="Etapas do agendamento"]').count())>=1);
 await pp.click('[data-page=home]');await pp.waitForSelector('#page-home >> text=Notificações no celular',{timeout:8000}).catch(()=>{});await pp.waitForTimeout(800);const hm=await pp.locator('#page-home').innerText();
-ck('portal início: "Últimos avisos" com a confirmação e o valor a pagar',/Últimos avisos/.test(hm)&&/Agendamento confirmado: .*Aguardando pagamento de R\$ 65,00/.test(hm),hm.slice(0,400));
+ck('portal início: "Últimos avisos" com a confirmação e o valor a pagar',/Últimos avisos/.test(hm)&&/Agendamento confirmado: .*Aguardando pagamento de R\$ 75,00/.test(hm),hm.slice(0,400));
 ck('portal início: cartão "Notificações no celular" aparece (o Chromium de teste bloqueia permissão, então mostra o aviso de bloqueio)',(await pp.locator('#page-home').getByText('Notificações no celular').count())===1);
 ck('service worker de notificações instala e ativa (escopo /paciente, permitido pela CSP)',await pp.evaluate(()=>navigator.serviceWorker.register('/sw-paciente.js',{scope:'/paciente'}).then(()=>navigator.serviceWorker.ready).then(r=>!!r.active&&r.scope.endsWith('/paciente')).catch(e=>String(e))));
 await pp.screenshot({path:OUT+'/15-paciente-inicio-avisos.png',fullPage:true});
@@ -95,7 +95,7 @@ try{const cdp=await c.newCDPSession(pp);let regId=null;cdp.on('ServiceWorker.wor
  ck('push simulado: o aparelho acorda e busca o aviso com a sessão do paciente',ent===1)}catch(e){ck('push simulado: o aparelho acorda e busca o aviso',false,String(e))}await pp.click('[data-page=booking]');
 ck('portal: solicitação confirmada mostra o botão de pagar com Pix',(await pp.getByRole('button',{name:/Pagar com Pix e enviar comprovante/}).count())===1);
 await pp.getByRole('button',{name:/Pagar com Pix e enviar comprovante/}).click();await pp.waitForTimeout(300);
-const fin=await pp.locator('#page-finance').innerText();ck('portal Financeiro: após confirmar, atendimento R$ 50 + deslocamento R$ 15 com "Anexar comprovante"',/Deslocamento/.test(fin)&&/R\$\s?15,00/.test(fin)&&/R\$\s?50,00/.test(fin)&&(await pp.locator('#page-finance').getByText('Anexar comprovante').count())===2);
+const fin=await pp.locator('#page-finance').innerText();ck('portal Financeiro: após confirmar, atendimento R$ 60 + deslocamento R$ 15 com "Anexar comprovante"',/Deslocamento/.test(fin)&&/R\$\s?15,00/.test(fin)&&/R\$\s?60,00/.test(fin)&&(await pp.locator('#page-finance').getByText('Anexar comprovante').count())===2);
 const PNG=Buffer.from('89504E470D0A1A0A0000000D49484452000000010000000108060000001F15C4890000000A49444154789C6300010000050001 0D0A2DB40000000049454E44AE426082'.replace(/ /g,''),'hex');
 const fi=pp.locator('#page-finance input[type=file]').first();await fi.setInputFiles({name:'comprovante-pix.png',mimeType:'image/png',buffer:PNG});
 await pp.waitForFunction(()=>/Em conferência/.test(document.getElementById('page-finance').innerText),null,{timeout:8000}).catch(()=>{});
