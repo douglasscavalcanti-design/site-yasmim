@@ -63,6 +63,7 @@ r=await up(lc1,jpg,'image/jpeg','pix.jpg','paciente',lc2);
 const g=db.raw.prepare('SELECT id,chave FROM comprovantes WHERE lancamento_id IN (?,?) ORDER BY id').all(lc1,lc2);
 ck('um comprovante para duas cobranças vira UM arquivo só no armazenamento',r.status===200&&g.length===2&&g[0].chave&&g[0].chave===g[1].chave&&store.size===2,{g,n:store.size});
 let lp=await lerPac(g[1].id);ck('paciente abre o comprovante guardado no armazenamento',lp.s===200&&same(lp.b,jpg));
+{const ry=await raw('GET','/api/admin/comprovante/'+g[0].id,{admin:true});ck('comprovante enviado pelo paciente aparece e abre no painel da Yasmim (com R2)',ry.status===200&&same(new Uint8Array(await ry.arrayBuffer()),jpg));const dd=await call('GET','/api/admin/dados',{admin:true});ck('painel lista o comprovante do paciente na cobrança',dd.json.comprovantes.some(x=>x.id===g[0].id&&x.enviado_por==='paciente'))}
 
 // 4) Mudança dos comprovantes antigos (banco → armazenamento)
 db.raw.prepare("INSERT INTO comprovantes(lancamento_id,paciente_id,nome,mime,tamanho,arquivo,enviado_por,criado) VALUES(?,?,?,?,?,?,?,?)").run(la,pid,'antigo.pdf','application/pdf',pdf.length,pdf,'paciente',Date.now());const idOld=q1('SELECT id FROM comprovantes ORDER BY id DESC LIMIT 1').id;
