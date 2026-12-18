@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "31"
+versao: "32"
 data: 18/12/2026
 ---
 
@@ -39,7 +39,8 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 29 | 18/12/2026 | Novo visual da página pública: fotos reais, cartões verdes, próximo horário livre, seção de pacotes e link da Área do Paciente. |
 | 29.1 | 18/12/2026 | Correção: a verificação anti-robô da Cloudflare voltou a aparecer nos formulários dentro dos cartões verdes. Não foi publicada sozinha: a correção entra no ar junto com a versão 30. |
 | 30 | 18/12/2026 | Pacotes de sessões com preço fechado no site, no painel e na Área do paciente; avulso de R$ 50 para R$ 60 no Relaxamento; acabamento premium do site público. |
-| 31 | 18/12/2026 | Cópia de segurança pelo painel (dados e comprovantes do mês) e comprovantes no armazenamento de arquivos do Cloudflare, com mudança dos antigos pelo painel. **Versão documentada.** |
+| 31 | 18/12/2026 | Cópia de segurança pelo painel (dados e comprovantes do mês) e comprovantes no armazenamento de arquivos do Cloudflare, com mudança dos antigos pelo painel. |
+| 32 | 18/12/2026 | Planilhas no painel: Pacientes (botão Planilha na lista) e Financeiro por mês (botão Planilha no Financeiro), que abrem no Excel e no Google Planilhas. **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -342,7 +343,7 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Campo | Registro |
 |---|---|
 | Data | 18/12/2026 |
-| Objetivo | Proteger os dados com uma cópia de segurança fora do Cloudflare e tirar as imagens dos comprovantes de dentro do banco de dados, que tem limite de tamanho, como pediu o proprietário. **Versão documentada.** |
+| Objetivo | Proteger os dados com uma cópia de segurança fora do Cloudflare e tirar as imagens dos comprovantes de dentro do banco de dados, que tem limite de tamanho, como pediu o proprietário. |
 | Adicionado | Financeiro → **Cópia de segurança**: baixa a cópia dos dados (pacientes, pedidos, agenda, pacotes, sessões, financeiro e configurações) e os comprovantes de um mês, cada um num arquivo; mostra a data da última cópia e avisa (⚠) quando passa de 30 dias. Seção **Onde ficam os comprovantes**, com o tamanho do banco e o botão **Mover comprovantes antigos para o armazenamento**. Ferramenta técnica para restaurar uma cópia num banco novo (ferramentas/restaurar-copia.mjs, não pública). |
 | Alterado | Com o armazenamento de arquivos ligado (R2, ligação ARQ), os comprovantes novos vão para lá; um comprovante que quita duas cobranças vira um arquivo só. Sem a ligação, tudo continua como antes, dentro do banco. Ao apagar lançamentos ou pacientes, o arquivo é apagado do armazenamento quando nenhum lançamento usa mais. |
 | Removido (com autorização) | Nada. |
@@ -354,6 +355,24 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Catálogo atualizado? | Sim (E9 e E10). |
 | Testes realizados | Novos: testes/arquivos-copia.mjs (40 checagens: cópia sem senhas nem chaves internas, bloqueios de acesso, armazenamento simulado, mudança dos antigos, arquivo idêntico byte a byte, restauração num banco novo, exclusões) e testes/e2e-copia.mjs (navegador, computador e celular). Todos os testes anteriores continuam passando. O armazenamento R2 foi simulado: não testado no Cloudflare real. |
 | Pendências de validação | Ligar o R2 na conta do Cloudflare (o proprietário ativa pelo painel do Cloudflare) e criar a ligação ARQ no projeto, com aprovação. Depois: anexar um comprovante de teste da própria Yasmim, mover os antigos e baixar a primeira cópia. |
+
+## Versão 32
+
+| Campo | Registro |
+|---|---|
+| Data | 18/12/2026 |
+| Objetivo | Permitir que a Yasmim consulte os dados numa planilha, para o dia a dia e a contabilidade, como pediu o proprietário. **Versão documentada.** |
+| Adicionado | Pacientes → **Planilha**: uma linha por paciente com WhatsApp, endereço, bairro, observações, acesso à Área do paciente, pacotes em andamento, sessões disponíveis (mesma regra do saldo), atendimentos registrados, último atendimento, total pago e em aberto. Financeiro → **Planilha**: escolhe o mês (ou todos os lançamentos) e baixa uma linha por lançamento (data, paciente, descrição, atendimento com nome comercial, sessões, valor, situação, forma de pagamento, atualização, motivo), com Total pago, Total a receber e Total em conferência no fim. |
+| Alterado | — |
+| Removido (com autorização) | Nada. |
+| Correções | — |
+| Mudanças de experiência | Antes de baixar, o painel avisa que a planilha tem dados pessoais. Mês sem lançamentos avisa em vez de baixar arquivo vazio. |
+| Mudanças nas instruções | Novas instruções em 4 (Lista de pacientes) e 7.3 (Planilha do Financeiro). |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Sim (4 e 7.3). |
+| Catálogo atualizado? | Sim (D11 e E11). |
+| Testes realizados | Novo testes/e2e-planilhas.mjs (navegador, computador e celular): conteúdo das duas planilhas, saldo, totais, nome comercial, WhatsApp legível no Excel e proteção contra texto que vira fórmula. Todos os testes anteriores continuam passando. Não testado: abrir o arquivo no Excel real (conferido lendo o arquivo gerado). |
+| Pendências de validação | Aprovação do proprietário para publicar. |
 
 # Modelo para registrar novas versões
 

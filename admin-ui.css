@@ -200,3 +200,6 @@ html[data-tema=escuro] .pk-cat .eco{color:#BFE0B5}
 .copia-mes select{flex:1 1 180px;min-width:0}
 .copia-sit .btn,.copia-sit button{margin-top:6px}
 button.copia-alerta{border-color:#C9A15A}
+
+/* V32 — planilhas */
+.pac-hd-ac{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}

@@ -1,7 +1,7 @@
 ---
 titulo: Manual de Uso e Administração da Plataforma
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "31"
+versao: "32"
 data: 18/12/2026
 ---
 
@@ -313,6 +313,19 @@ Paciente é quem tem ficha cadastrada. Quem apenas enviou uma solicitação aind
 | 4 | Abas da ficha: Resumo, Pacotes, Financeiro, Histórico, Contato e acesso |
 | 5 | Pendências do paciente |
 | 6 | Registrar atendimento |
+
+### Planilha de pacientes
+
+**O que é?** Uma planilha com todos os pacientes, que abre no Excel e no Google Planilhas.
+
+**Onde encontrar?** Pacientes → botão **Planilha**, ao lado de **+ Novo**.
+
+**Como utilizar?** Clique em **Planilha**, confirme o aviso de dados pessoais e o arquivo pacientes-yasmim-AAAA-MM-DD.csv é baixado. Cada linha traz WhatsApp, endereço, bairro, observações, se tem acesso à Área do paciente, pacotes em andamento, sessões disponíveis, atendimentos registrados, último atendimento, total pago e valor em aberto.
+
+**Cuidados importantes**
+
+- A planilha tem dados pessoais e de saúde: guarde num lugar seu, não envie por WhatsApp nem por e-mail e apague quando não precisar mais.
+- É uma foto do momento: mudanças feitas depois no painel não aparecem nela.
 
 ### Novo paciente
 
@@ -745,6 +758,23 @@ Na **Área do Paciente**, o paciente pode pedir novos horários (capítulo 8). E
 ![Novo lançamento](img/doc-novo-lancamento.png "maxW=420 maxH=700")
 
 *Figura – Novo lançamento com a opção Pacote de sessões. Dados de exemplo (pessoa fictícia); a tela é real.*
+
+### Planilha do Financeiro
+
+**O que é?** Uma planilha com os lançamentos de um mês (ou todos), com os totais no fim. Serve para a contabilidade e para conferir o mês.
+
+**Onde encontrar?** Financeiro → botão **Planilha** (no topo).
+
+**Como utilizar?**
+
+1. Escolha o **Período** (o mês atual já vem marcado) e clique em **Baixar planilha**.
+2. Confirme o aviso de dados pessoais. O arquivo se chama financeiro-yasmim-AAAA-MM.csv.
+3. Cada linha traz data, paciente, descrição, atendimento, sessões, valor, situação, forma de pagamento, data da última atualização e motivo (quando há recusa). No fim aparecem **Total pago**, **Total a receber** e **Total em conferência**.
+
+**Cuidados importantes**
+
+- O mês é o da criação do lançamento.
+- Se o mês não tiver lançamentos, o painel avisa e não baixa arquivo vazio.
 
 ### Gerar cobrança Pix (copia e cola)
 

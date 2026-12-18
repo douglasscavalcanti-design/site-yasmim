@@ -343,6 +343,53 @@ function copiaModal() {
   });
 }
 
+/* ---------- V32: planilhas de Pacientes e do Financeiro (abrem no Excel e no Google Planilhas) ---------- */
+function salvarPlanilha(rows, nome) {
+  var safe = function (x) { var v = String(x == null ? "" : x); return /^[\s\u0000-\u001f]*[=+\-@]/.test(v) ? "'" + v : v; };
+  var t = "\ufeff" + rows.map(function (r) { return r.map(function (x) { return '"' + safe(x).replace(/"/g, '""') + '"'; }).join(";"); }).join("\r\n");
+  var u = URL.createObjectURL(new Blob([t], { type: "text/csv;charset=utf-8" })), a = document.createElement("a"); a.href = u; a.download = nome; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(u); a.remove(); }, 2000);
+}
+function avisoDados() { return confirm("A planilha contém dados pessoais dos pacientes. Guarde num lugar seu e seguro, não envie por WhatsApp nem por e-mail e apague quando não precisar mais. Continuar?"); }
+function dataBr(ms) { return ms ? new Date(Number(ms)).toLocaleDateString("pt-BR", { timeZone: "America/Recife" }) : ""; }
+function num(v) { return (+v || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false }); }
+function mesRecife(ms) { return new Date(Number(ms) - 3 * 3600e3).toISOString().slice(0, 7); }
+function planilhaPacientes() {
+  var Ps = (D.pacientes || []).slice(); if (!Ps.length) return toast("Nenhum paciente cadastrado.", "err"); if (!avisoDados()) return;
+  var contas = D.contas || [], ses = D.sessoes || [], L = lancs(), pks = D.pacotes || [];
+  var rows = [["Nome", "WhatsApp", "Endereço", "Bairro", "Observações", "Acesso à Área do paciente", "Pacotes em andamento", "Sessões disponíveis", "Atendimentos registrados", "Último atendimento", "Total pago (R$)", "Em aberto (R$)"]];
+  Ps.sort(function (a, b) { return String(a.nome || "").localeCompare(String(b.nome || ""), "pt-BR"); }).forEach(function (pc) {
+    var id = Number(pc.id), meus = pks.filter(function (k) { return Number(k.paciente_id) === id; });
+    var anda = meus.filter(function (k) { return k.status ? ["aguardando_pagamento", "em_conferencia", "ativo"].indexOf(k.status) > -1 : Number(k.ativo) === 1; });
+    var saldo = anda.reduce(function (t, k) { var usados = k.status ? (Number(k.consumidas) || 0) + (Number(k.reservadas) || 0) : ses.filter(function (x) { return Number(x.pacote_id) === Number(k.id); }).length; return t + Math.max(0, Number(k.total) - usados); }, 0);
+    var at = ses.filter(function (x) { return Number(x.paciente_id) === id; }), ult = at.map(function (x) { return String(x.data || ""); }).sort().pop() || "";
+    var ml = L.filter(function (x) { return Number(x.paciente_id) === id; });
+    var pago = ml.filter(function (x) { return x.status === "pago"; }).reduce(function (t, x) { return t + (+x.valor || 0); }, 0);
+    var aberto = ml.filter(function (x) { return x.status === "pendente" || x.status === "comprovante_enviado"; }).reduce(function (t, x) { return t + (+x.valor || 0); }, 0);
+    rows.push([pc.nome, fm(String(pc.whatsapp || "")), pc.endereco, pc.bairro, pc.obs, contas.indexOf(id) > -1 ? "Sim" : "Não", anda.map(function (k) { return (k.nome || "Pacote") + " · " + nCom(k.servico || ""); }).join(" | "), saldo, at.length, ult ? ult.slice(8, 10) + "/" + ult.slice(5, 7) + "/" + ult.slice(0, 4) : "", num(pago), num(aberto)]);
+  });
+  salvarPlanilha(rows, "pacientes-yasmim-" + hojeIso() + ".csv"); toast(plural(Ps.length, "paciente exportado", "pacientes exportados") + ".", "ok");
+}
+window.planilhaPacientes = planilhaPacientes;
+function planilhaFinanceiro(mes) {
+  var nomes = {}; (D.pacientes || []).forEach(function (p) { nomes[Number(p.id)] = p.nome; });
+  var L = lancs().filter(function (x) { return mes === "tudo" || mesRecife(x.criado) === mes; }).sort(function (a, b) { return Number(a.criado) - Number(b.criado); });
+  if (!L.length) return toast("Nenhum lançamento nesse período.", "err"); if (!avisoDados()) return;
+  var rows = [["Data", "Paciente", "Descrição", "Atendimento", "Sessões", "Valor (R$)", "Situação", "Forma de pagamento", "Atualizado em", "Motivo"]];
+  L.forEach(function (x) { rows.push([dataBr(x.criado), nomes[Number(x.paciente_id)] || "", descTxt(x.descricao), x.servico ? nCom(x.servico) : "", x.sessoes || "", num(x.valor), (FS[x.status] || [x.status])[0], x.forma_pagamento || "", dataBr(x.atualizado), x.motivo || ""]); });
+  var soma = function (st) { return L.filter(function (x) { return st.indexOf(x.status) > -1; }).reduce(function (t, x) { return t + (+x.valor || 0); }, 0); };
+  rows.push([], ["", "", "Total pago", "", "", num(soma(["pago"]))], ["", "", "Total a receber", "", "", num(soma(["pendente"]))], ["", "", "Total em conferência", "", "", num(soma(["comprovante_enviado"]))]);
+  salvarPlanilha(rows, "financeiro-yasmim-" + (mes === "tudo" ? "completo-" + hojeIso() : mes) + ".csv"); toast(plural(L.length, "lançamento exportado", "lançamentos exportados") + ".", "ok");
+}
+function planilhaFinModal() {
+  modal("Planilha do Financeiro", function (bd, close) {
+    var meses = [], hj = new Date(Date.now() - 3 * 3600e3); for (var i = 0; i < 13; i++) { var d = new Date(Date.UTC(hj.getUTCFullYear(), hj.getUTCMonth() - i, 1)); meses.push([d.toISOString().slice(0, 7), d.toLocaleDateString("pt-BR", { month: "long", year: "numeric", timeZone: "UTC" })]); }
+    meses.push(["tudo", "Todos os lançamentos"]);
+    var ms = sel(meses, meses[0][0]); ms.setAttribute("aria-label", "Período da planilha");
+    bd.append(el("p", "muted", "Uma linha por lançamento, com data, paciente, valor e situação, e os totais no fim. Abre no Excel e no Google Planilhas; serve para a contabilidade e para conferir o mês."), fld("Período", ms));
+    var ac = actions(bd); ac.append(btn("Cancelar", "t", close), btn("Baixar planilha", "s", function () { planilhaFinanceiro(ms.value); close(); }));
+  });
+}
+
 /* ---------- aba Financeiro ---------- */
 function abrirAba(t) { var b = document.querySelector('.tabs button[data-t="' + t + '"]'); if (b) b.click(); }
 function kpi(label, value, sub, tone, fn) { var k = el(fn ? "button" : "div", "kpi " + (tone || "")); if (fn) { k.type = "button"; k.onclick = fn; } k.append(el("small", "", label), el("strong", "", value)); if (sub) k.appendChild(el("span", "", sub)); return k; }
@@ -353,7 +400,7 @@ function finAll() {
   var open = L.filter(function (x) { return x.status === "pendente"; }), conf = L.filter(function (x) { return x.status === "comprovante_enviado"; }), paid = L.filter(function (x) { return x.status === "pago"; });
   var now = new Date(), ym = now.getFullYear() * 12 + now.getMonth(), pm = paid.filter(function (x) { var d = new Date(Number(x.atualizado) || Number(x.criado)); return d.getFullYear() * 12 + d.getMonth() === ym; });
   var hd = el("div", "hd"), t = el("div"); t.append(el("h1", "", "Financeiro"), el("span", "", "Cobranças, pagamentos e comprovantes.")); var tb = el("div", "tbar");
-  tb.append(btn(copiaPendente() ? "Cópia de segurança ⚠" : "Cópia de segurança", "t" + (copiaPendente() ? " copia-alerta" : ""), copiaModal), btn(D.pix && D.pix.chave ? "Chave Pix ✓" : "Cadastrar chave Pix", "t", pixModal), btn("+ Novo lançamento", "s", function () { novoLancModal(); })); hd.append(t, tb); root.appendChild(hd);
+  tb.append(btn(copiaPendente() ? "Cópia de segurança ⚠" : "Cópia de segurança", "t" + (copiaPendente() ? " copia-alerta" : ""), copiaModal), btn("Planilha", "t", planilhaFinModal), btn(D.pix && D.pix.chave ? "Chave Pix ✓" : "Cadastrar chave Pix", "t", pixModal), btn("+ Novo lançamento", "s", function () { novoLancModal(); })); hd.append(t, tb); root.appendChild(hd);
   var kp = el("div", "kpis");
   kp.append(kpi("A receber", brl(sum(open)), plural(open.length, "lançamento", "lançamentos"), "wait", function () { UI.chip = "pendente"; finAll(); }),
     kpi("Para conferir", String(conf.length), conf.length ? brl(sum(conf)) + " com comprovante" : "nada pendente", conf.length ? "attn" : "", function () { UI.chip = "comprovante_enviado"; finAll(); }),
@@ -414,7 +461,7 @@ window.abrirFicha = function (pid, aba) { PS = Number(pid); UI.pt = aba || "resu
 
 function lista() {
   var side = el("aside", "pt-list k"), hd = el("div", "pt-lh"), Ps = (D.pacientes || []).slice().sort(cmp);
-  var t = el("div"); t.append(el("h2", "", "Pacientes"), el("small", "", Ps.length + (Ps.length === 1 ? " cadastrado" : " cadastrados"))); hd.append(t, btn("+ Novo", "s sm", novoPacModal)); side.appendChild(hd);
+  var t = el("div"); t.append(el("h2", "", "Pacientes"), el("small", "", Ps.length + (Ps.length === 1 ? " cadastrado" : " cadastrados"))); var hb = el("div", "pac-hd-ac"); hb.append(btn("Planilha", "t sm", function () { window.planilhaPacientes(); }), btn("+ Novo", "s sm", novoPacModal)); hd.append(t, hb); side.appendChild(hd);
   var q = inp("search", UI.pq, "Buscar por nome ou WhatsApp…"); q.className = "srch"; side.appendChild(q);
   var box = el("div", "pt-items"); side.appendChild(box);
   function draw() {

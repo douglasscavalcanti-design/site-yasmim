@@ -1,7 +1,7 @@
 ---
 titulo: Catálogo de Funcionalidades e Regras de Negócio
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "31"
+versao: "32"
 data: 18/12/2026
 ---
 
@@ -472,6 +472,19 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Limitações | — |
 | Status | **Implementada e funcional** |
 
+### D11 Planilha de pacientes
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Consultar todos os pacientes numa planilha. |
+| Como funciona | Pacientes → Planilha. Arquivo CSV com contato, endereço, acesso, pacotes em andamento, sessões disponíveis, atendimentos, último atendimento, total pago e em aberto. |
+| Quem utiliza | Yasmim |
+| Dependências | D1, D3, E1. |
+| Regras de negócio | Sessões disponíveis usam a mesma regra do saldo da ficha (total − usadas − agendadas). WhatsApp no formato (81) 9xxxx-xxxx. Avisa sobre dados pessoais antes de baixar. |
+| Resultado esperado | pacientes-yasmim-AAAA-MM-DD.csv. |
+| Limitações | Foto do momento; não se atualiza sozinha. |
+| Status | **Implementada e funcional** |
+
 ### D4 Registrar atendimento
 
 | Item | Descrição |
@@ -628,6 +641,19 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Regras de negócio | Só cobranças em aberto do próprio paciente. |
 | Resultado esperado | Pacote e deslocamento ficam Em conferência juntos. |
 | Limitações | — |
+| Status | **Implementada e funcional** |
+
+### E11 Planilha do Financeiro
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Levar os lançamentos para uma planilha (contabilidade e conferência). |
+| Como funciona | Financeiro → Planilha → período (mês ou todos) → Baixar planilha. Arquivo CSV que abre no Excel e no Google Planilhas, com totais no fim. |
+| Quem utiliza | Yasmim |
+| Dependências | E1. |
+| Regras de negócio | Mês pela data de criação do lançamento. Avisa sobre dados pessoais antes de baixar. Texto que começa como fórmula é neutralizado. |
+| Resultado esperado | financeiro-yasmim-AAAA-MM.csv com Total pago, a receber e em conferência. |
+| Limitações | Até os 5.000 lançamentos mais recentes que o painel carrega. |
 | Status | **Implementada e funcional** |
 
 ### E9 Cópia de segurança
