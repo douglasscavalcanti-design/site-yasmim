@@ -1,7 +1,7 @@
 ---
 titulo: Manual de Uso e Administração da Plataforma
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "29.1"
+versao: "30"
 data: 18/12/2026
 ---
 
@@ -151,6 +151,7 @@ O menu lateral é dividido em grupos. Os números vermelhos indicam pendências:
 | Solicitações | Atendimento | Pedidos feitos pelo site ou pela Área do Paciente. | 5 e 6 |
 | Pacientes | Atendimento | Fichas, pacotes, histórico e acesso à Área do Paciente. | 4 |
 | Financeiro | Gestão | Cobranças, Pix, comprovantes e recebimentos. | 7 |
+| Pacotes | Gestão | Todos os pacotes (situação, saldo, validade) e o catálogo de preços dos pacotes. | 7.4 |
 | Avaliações | Relacionamento | Aprovar, ocultar ou apagar avaliações. | 3.4 |
 | Mensagens | Relacionamento | Mensagens enviadas pelo formulário de contato. | 3.5 |
 | Indicações e QR | Relacionamento | Benefício “Indique e ganhe”, códigos de indicação e QR codes. | 3.6 |
@@ -348,6 +349,7 @@ Paciente é quem tem ficha cadastrada. Quem apenas enviou uma solicitação aind
 
 - Pacote com sessões registradas **não é apagado**: é arquivado e o histórico é preservado.
 - O paciente só consegue usar o pacote na Área do Paciente se ele estiver ativo, pago e com sessões restantes.
+- Pacotes pedidos pelo site (versão 30) são criados ao confirmar a solicitação e têm botões próprios (prorrogar, encerrar com devolução, cancelar). Veja 7.4.
 
 ![Ficha do paciente: Pacotes](img/a05_pacotes.png "maxW=620 maxH=480")
 
@@ -725,8 +727,8 @@ Na **Área do Paciente**, o paciente pode pedir novos horários (capítulo 8). E
 
 1. Escolha o **Paciente**.
 2. Em **O que você está cobrando?**, toque numa opção:
-   - **Relaxamento Terapêutico (R$ 50)**, **Alívio e Recuperação (R$ 80)** ou **Recuperação Integrada (R$ 100)**: uma sessão; descrição e valor do site já preenchidos.
-   - **Pacote de sessões**: informe a **Quantidade de sessões** e o **Serviço do pacote**. O valor é calculado (ex.: 4 × R$ 80 = R$ 320). Se der desconto, é só mudar o valor.
+   - **Relaxamento Terapêutico (R$ 60)**, **Alívio e Recuperação (R$ 80)** ou **Recuperação Integrada (R$ 100)**: uma sessão; descrição e valor do site já preenchidos.
+   - **Pacote de sessões**: informe a **Quantidade de sessões** e o **Serviço do pacote**. O valor é calculado (ex.: 4 × R$ 80 = R$ 320). Se der desconto, é só mudar o valor. Para pacotes pedidos pelo site, a cobrança já é criada ao confirmar a solicitação (7.4).
    - **Deslocamento**: é a combinar, então o valor vem vazio; digite o que combinou com o paciente.
    - **Outro valor**: cobrança avulsa; escreva a descrição e o valor.
 3. Confira a **Descrição** (é o que o paciente vê) e o **Valor**. Pode mudar os dois.
@@ -819,6 +821,76 @@ Na **Área do Paciente**, o paciente pode pedir novos horários (capítulo 8). E
 - Comprovantes enviados antes da versão 26 podem não abrir; o sistema pede para anexar novamente.
 
 **Se apresentar problema:** se o comprovante abrir em branco ou der erro, peça ao paciente para reenviar (capítulo 13).
+
+## 7.4 Pacotes de sessões
+
+Desde a versão 30, o paciente pode pedir um pacote direto pelo site ou pela Área do paciente. O pacote só nasce quando você confirma a solicitação, e só passa a valer quando você confirma o pagamento. O atendimento avulso continua igual.
+
+| Atendimento | Avulso | Essencial (4 sessões, 45 dias) | Equilíbrio (8 sessões, 90 dias) | Completo (12 sessões, 120 dias) |
+|---|---|---|---|---|
+| Relaxamento Terapêutico | R$ 60 | R$ 228 | R$ 440 | R$ 630 |
+| Alívio e Recuperação | R$ 80 | R$ 300 | R$ 570 | R$ 820 |
+| Recuperação Integrada | R$ 100 | R$ 380 | R$ 720 | R$ 1.020 |
+
+Regras mostradas ao paciente: deslocamento à parte; pagamento integral por Pix antes da 1ª sessão; cancelamento com menos de 12h conta como sessão usada; o pacote é pessoal e de um só atendimento; na desistência, devolve-se o valor pago menos as sessões usadas pelo preço avulso.
+
+![Seção Pacotes do site](img/v30-site-pacotes.png "maxW=520 maxH=420")
+*Figura: seção Pacotes do site, com abas por atendimento e o Equilíbrio em destaque.*
+
+### Confirmar uma solicitação de pacote
+
+**O que é?** A solicitação mostra “Pacote solicitado: Equilíbrio · 8 sessões · R$ 570”. Ao confirmar, o sistema cria o pacote, a cobrança do pacote, a cobrança do deslocamento da 1ª sessão e reserva essa sessão.
+
+**Como utilizar?**
+
+1. Abra a solicitação em **Solicitações**.
+2. Informe o **deslocamento** e clique em **Confirmar**. Clicar duas vezes não duplica nada.
+3. Use o botão **WhatsApp** da solicitação: a mensagem já traz o pacote, a data, o deslocamento, o total a pagar, a chave Pix e, se o paciente não tiver conta, o convite para a Área do paciente.
+4. Quando o comprovante chegar, aprove ou recuse em **Financeiro** (um único comprovante pode pagar o pacote e o deslocamento). Ao aprovar, o pacote fica **Ativo** e a validade começa a contar.
+
+> [!WARNING]
+> **Pagamento pendente na véspera**
+>
+> Se faltar 24h para a 1ª sessão e o pagamento não estiver confirmado, aparece o alerta “Pagamento pendente para a sessão de amanhã” em **Início**. O sistema não cancela sozinho: você decide manter ou cancelar.
+
+### Acompanhar e agir sobre um pacote
+
+**Onde encontrar?** Na aba **Pacotes** do menu (todos os pacotes, com filtro e busca) e na ficha do paciente, aba **Pacotes**.
+
+![Aba Pacotes do painel](img/v30-painel-pacotes.png "maxW=480 maxH=360")
+*Figura: aba Pacotes do painel, com a lista e o catálogo de preços.*
+
+![Pacote na ficha do paciente](img/v30-ficha-pacote.png "maxW=480 maxH=300")
+*Figura: pacote ativo na ficha do paciente, com saldo e validade.*
+
+Cada pacote mostra a situação, a barra de sessões usadas, o saldo e a validade. No menu **⋯** do pacote:
+
+- **Prorrogar +15 dias**: só uma vez por pacote, ativo ou vencido. Fica no histórico.
+- **Encerrar com devolução**: mostra o cálculo antes de confirmar (valor pago − sessões usadas × preço avulso, nunca menos que R$ 0), registra a devolução e libera os horários reservados. O Pix da devolução é feito por você, fora do sistema.
+- **Cancelar**: só antes do pagamento. Cancela o pacote e as cobranças e libera o horário.
+
+O saldo é calculado sozinho: sessão concluída, falta ou cancelamento do paciente com menos de 12h usam uma sessão; cancelamento com 12h ou mais, recusa sua ou pedido expirado devolvem a sessão. Com saldo zero o pacote fica **Concluído**; quando a validade passa, fica **Vencido** e não aceita novos pedidos (as sessões já confirmadas continuam). O paciente recebe um aviso 7 dias antes de vencer e outro para renovar quando usa a penúltima sessão.
+
+### Mudar preços, sessões ou validade dos pacotes
+
+Na aba **Pacotes**, em **Catálogo de pacotes**, altere preço, número de sessões, validade ou desative um pacote, e clique em **Salvar catálogo**. A economia é recalculada na hora. A mudança vale para os próximos pedidos; quem já pediu mantém o que escolheu (o pedido guarda uma cópia do pacote).
+
+### Fluxo completo
+
+O passo a passo P1 a P11 e as situações do pacote, da solicitação, da cobrança e da sessão estão em **docs/fluxo-pacotes.md**.
+
+![Fluxo do pacote](img/fluxo-p1-p11.png "maxW=460 maxH=640")
+*Figura: fluxo do pacote, do pedido ao fim.*
+
+![Situações do pacote](img/fluxo-pacote.png "maxW=480 maxH=380")
+*Figura: situações do pacote.*
+
+### O que o paciente vê
+
+Na Área do paciente, em **Meus pacotes**, o paciente vê a situação, as sessões usadas e agendadas, o saldo e a validade. Enquanto o pacote espera pagamento, aparece “Total a pagar agora” e o botão **Pagar com Pix e enviar comprovante**. Com o pacote ativo, ele usa **Agendar próxima sessão**; perto do fim, **Renovar pacote** já abre o pedido do mesmo pacote.
+
+![Meus pacotes na Área do paciente](img/v30-paciente-pacotes.png "maxW=220 maxH=560")
+*Figura: Meus pacotes no celular, com pacote aguardando pagamento.*
 
 # 8. Área do paciente
 
@@ -913,14 +985,14 @@ Os serviços e preços são exibidos no site e usados no formulário e na Área 
 
 | Serviço (como aparece no site) | Duração | Preço |
 |---|---|---|
-| Relaxamento Terapêutico (Massagem relaxante + Ventosaterapia) | 60 min | R$ 50 |
+| Relaxamento Terapêutico (Massagem relaxante + Ventosaterapia) | 60 min | R$ 60 |
 | Alívio e Recuperação (Liberação miofascial + Ventosaterapia) | 60 min | R$ 80 |
 | Recuperação Integrada (Ventosa + Liberação + Dry needling; inclui avaliação individual) | 60 min | R$ 100 |
 
 > [!WARNING]
 > **Como alterar serviços e preços**
 >
-> Hoje **não existe tela no painel** para editar serviços ou preços. Eles estão no código do site (e a tabela de valores da Área do Paciente também). **Qualquer mudança exige intervenção técnica** com novo envio do site ao Cloudflare.
+> Os **pacotes** (preço, sessões, validade) são editados no painel, em **Pacotes → Catálogo de pacotes** (7.4). Já os **serviços e o preço avulso** não têm tela no painel. Eles estão no código do site (e a tabela de valores da Área do Paciente também). **Qualquer mudança exige intervenção técnica** com novo envio do site ao Cloudflare.
 >
 > Ao mudar um preço, é preciso alterar o site, o formulário, a Área do Paciente e esta documentação (Manual, Catálogo e Histórico de Versões).
 
@@ -933,19 +1005,19 @@ Os serviços e preços são exibidos no site e usados no formulário e na Área 
 
 ## 9.1 Como o site público está organizado
 
-Desde a versão 29, a página inicial segue esta ordem:
+Desde a versão 30, a página inicial segue esta ordem (no formulário, o paciente escolhe **Sessão avulsa** ou **Pacote de sessões**; os campos indicação, origem e observações ficam em **Mais informações (opcional)**):
 
 | Parte | O que mostra |
 |---|---|
-| Topo | Título “Terapia manual na sua casa, no Recife.”, a frase “Um cuidado que vai além do atendimento”, os botões **Ver horários livres** e **Prefiro conversar pelo WhatsApp** e o **Próximo horário livre** (capítulo 6). |
+| Topo | Título “Terapia manual na sua casa, no Recife.”, a linha “Ventosaterapia e liberação miofascial com hora marcada. Sessões de 60 minutos.”, os botões **Ver horários livres** e **Conversar pelo WhatsApp**, a linha de confiança (Atende em todo o Recife · Materiais descartáveis · Horário marcado pelo site) e o **Próximo horário livre** (capítulo 6). |
 | Atendimentos | Os 3 serviços com foto, preço, duração e o botão **Agendar este atendimento**, que abre o formulário com o serviço já escolhido. Abaixo, **Descubra qual combina com você**. |
-| Pacotes de sessões | Como funciona o pacote em 3 passos, o preço por sessão de cada atendimento e o botão **Quero um pacote** (WhatsApp). A quantidade de sessões e o valor do pacote são combinados com você; o site não mostra preço fechado de pacote. |
+| Pacotes | Abas por atendimento (Relaxamento, Alívio, Integrada) com 3 pacotes cada; o Equilíbrio aparece como “Mais escolhido”. Cada cartão mostra o preço avulso riscado, o preço por sessão, quanto se economiza, a validade e o botão **Quero este pacote**, que abre o formulário com o pacote escolhido. Abaixo, as regras em texto curto (7.4). |
 | O atendimento vai até você | Os 3 passos do pedido, as recomendações (roupas leves, região livre) e a base em Macaxeira, Recife - PE. |
 | Solicite seu atendimento | O formulário com o calendário (capítulo 6). |
 | Informações importantes | O que o paciente deve avisar no agendamento e o aviso sobre as marcas da ventosaterapia. |
-| Avaliações | As avaliações aprovadas e o botão **Avaliar meu atendimento**. |
+| Avaliações | Aparece só quando há pelo menos 3 avaliações aprovadas. O botão **Avaliar meu atendimento** fica no rodapé. |
 | Ficou com dúvida? | O formulário de mensagem (vai para Mensagens). |
-| Rodapé | Contatos, **Área do Paciente**, Pacotes, Solicitar atendimento e Política de privacidade. |
+| Rodapé | Contatos, **Área do paciente**, Pacotes, Solicitar atendimento, **Avaliar meu atendimento** e Política de privacidade. |
 
 No celular, uma barra fixa embaixo mostra **Agendar horário** e o botão do WhatsApp (ela some enquanto os botões do topo estão na tela). O site fica claro ou escuro conforme a configuração do aparelho de quem visita.
 

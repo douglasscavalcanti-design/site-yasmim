@@ -1,7 +1,7 @@
 ---
 titulo: Catálogo de Funcionalidades e Regras de Negócio
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "29.1"
+versao: "30"
 data: 18/12/2026
 ---
 
@@ -29,12 +29,12 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Item | Descrição |
 |---|---|
 | Objetivo | Apresentar a profissional, os atendimentos e o atendimento domiciliar. |
-| Como funciona | Página única (visual da V29), na ordem: topo com título, próximo horário livre e botão Ver horários livres; Atendimentos (foto de cada técnica); Pacotes de sessões; O atendimento vai até você; Solicite seu atendimento; Informações importantes; Avaliações; Ficou com dúvida?; rodapé. Botões de WhatsApp; no celular, barra fixa Agendar horário + WhatsApp; modo claro ou escuro conforme o aparelho; seção “Indique e ganhe” só aparece se ativada no painel. |
+| Como funciona | Página única (visual da V29, acabamento da V30), na ordem: topo com título, linha curta, botões Ver horários livres e Conversar pelo WhatsApp, linha de confiança e próximo horário livre; Atendimentos (foto de cada técnica, link Ver pacotes deste atendimento); Pacotes (abas e cartões); O atendimento vai até você; Solicite seu atendimento; Informações importantes; Avaliações; Ficou com dúvida?; rodapé. Botões de WhatsApp; no celular, barra fixa Agendar horário + WhatsApp; modo claro ou escuro conforme o aparelho; seção “Indique e ganhe” só aparece se ativada no painel. |
 | Quem utiliza | Visitantes |
 | Dependências | Hospedagem Cloudflare Pages. |
-| Regras de negócio | Valores e serviços fixos no código (R$ 50, 80 e 100; 60 min). |
+| Regras de negócio | Preço avulso fixo no código (R$ 60, 80 e 100; 60 min). Preços dos pacotes vêm do catálogo do painel (D8). Avaliações só aparecem com 3 ou mais aprovadas. Fontes e imagens servidas pelo próprio site (AVIF com reserva em WebP). |
 | Resultado esperado | Visitante entende os serviços e consegue pedir atendimento. |
-| Limitações | Preços/serviços não editáveis no painel. Fotos provisórias de banco de imagens (Unsplash/Pexels, licença gratuita); trocar por fotos reais exige alteração técnica. |
+| Limitações | Serviços e preço avulso não editáveis no painel. Fotos provisórias de banco de imagens (Unsplash/Pexels, licença gratuita); trocar por fotos reais exige alteração técnica. |
 | Status | **Implementada e funcional** |
 
 ### A2 Formulário “Solicite seu atendimento”
@@ -42,10 +42,10 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Item | Descrição |
 |---|---|
 | Objetivo | Receber pedidos de atendimento. |
-| Como funciona | Campos: Nome completo, WhatsApp, Endereço de atendimento, Bairro, Serviço, Turno, Como conheceu (opcional), Código de indicação (opcional), Observações (opcional), aceite da política e Turnstile. Botão Enviar solicitação. |
+| Como funciona | Campos: Nome completo, WhatsApp, Endereço de atendimento, Bairro, Serviço, Como prefere fazer? (Sessão avulsa ou Pacote de sessões, com a escolha do pacote), dia e horário ou turno, Mais informações (opcional: como conheceu, código de indicação, observações), aceite da política e Turnstile. Botão Enviar solicitação. |
 | Quem utiliza | Visitantes |
 | Dependências | Banco D1; Turnstile (TURNSTILE_SITEKEY e SECRET). |
-| Regras de negócio | Aceite da política obrigatório; anti-robô obrigatório (falha = recusa); limite de envios; bloqueio de duplicado do mesmo número por 10 min; campo oculto anti-spam. |
+| Regras de negócio | Aceite da política obrigatório; anti-robô obrigatório (falha = recusa); limite de envios; bloqueio de duplicado do mesmo número por 10 min; campo oculto anti-spam. Pedido de pacote guarda uma cópia do pacote escolhido (preço, sessões, validade) e só aceita pacote ativo do catálogo. O código de indicação é apenas registrado, sem desconto (versão 30). A caixa anti-robô só aparece quando a Cloudflare pede interação. |
 | Resultado esperado | Solicitação gravada com status Novo, aparece em Solicitações. |
 | Limitações | Sem notificação automática para a Yasmim (por decisão do cliente). |
 | Status | **Implementada, depende de configuração** |
@@ -158,13 +158,13 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 
 | Item | Descrição |
 |---|---|
-| Objetivo | Explicar como funciona o pacote e levar o interessado ao WhatsApp. |
-| Como funciona | Três passos (pedir pelo WhatsApp, pagar por Pix e enviar o comprovante, marcar cada sessão pela Área do Paciente), preço por sessão de cada atendimento e botão Quero um pacote (WhatsApp com mensagem pronta). Link “Pacotes” no menu e no rodapé. |
+| Objetivo | Mostrar os pacotes com preço fechado e levar ao pedido. |
+| Como funciona | Abas por atendimento (Relaxamento, Alívio, Integrada), 3 cartões por aba (Essencial 4 sessões/45 dias, Equilíbrio 8/90 em destaque “Mais escolhido”, Completo 12/120), com preço avulso riscado, preço por sessão, “Você economiza R$ X”, validade, “Recomendado: 1 sessão por semana” e botão Quero este pacote, que abre o formulário com o pacote escolhido. Regras em texto curto abaixo. Funciona com teclado. |
 | Quem utiliza | Visitantes |
-| Dependências | WhatsApp; pacote cadastrado pela Yasmim no painel (C, Pacotes). |
-| Regras de negócio | Quantidade de sessões e valor do pacote combinados com a Yasmim; deslocamento à parte. |
-| Resultado esperado | Interessado fala com a Yasmim pelo WhatsApp. |
-| Limitações | O site não mostra preço fechado de pacote até a Yasmim definir os pacotes (quantidade de sessões e desconto). |
+| Dependências | Catálogo de pacotes (D8); formulário (A2). |
+| Regras de negócio | Deslocamento à parte; Pix integral antes da 1ª sessão; cancelamento com menos de 12h usa a sessão; pacote pessoal e de um só atendimento; desistência devolve pago − usadas × avulso. |
+| Resultado esperado | Visitante pede o pacote certo já no formulário. |
+| Limitações | Sem pagamento online; o Pix é feito depois da confirmação. |
 | Status | **Implementada e funcional** |
 
 # B. Acesso e segurança do painel
@@ -425,11 +425,50 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Item | Descrição |
 |---|---|
 | Objetivo | Controlar sessões compradas. |
-| Como funciona | Nome, serviço incluído, nº de sessões, valor total; barra de progresso; Editar; Desativar/Reativar; Arquivar ou Excluir. |
+| Como funciona | Nome, serviço incluído, nº de sessões, valor total; barra de progresso; Editar; Desativar/Reativar; Arquivar ou Excluir. Pacotes pedidos pelo site (versão 30) têm situação própria (D9) e mostram usadas, agendadas, saldo e validade. |
 | Quem utiliza | Yasmim |
 | Dependências | Financeiro. |
 | Regras de negócio | Pacote com sessões é arquivado (histórico preservado); sem sessões é excluído; cria lançamento A receber. |
 | Resultado esperado | Saldo correto. |
+| Limitações | — |
+| Status | **Implementada e funcional** |
+
+### D8 Catálogo de pacotes
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Permitir que a Yasmim mude preços, sessões e validade dos pacotes sem alteração técnica. |
+| Como funciona | Aba Pacotes → Catálogo de pacotes: tabela com atendimento, pacote, preço, sessões, validade, economia calculada na hora e Ativo. Botão Salvar catálogo. |
+| Quem utiliza | Yasmim |
+| Dependências | Banco D1. |
+| Regras de negócio | Valores válidos obrigatórios; pacote desativado some do site e da Área do paciente; pedidos já feitos mantêm a cópia do que foi escolhido. |
+| Resultado esperado | Site, formulário e Área do paciente mostram os novos valores. |
+| Limitações | O preço avulso continua no código. |
+| Status | **Implementada e funcional** |
+
+### D9 Situações e ações do pacote
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Controlar o pacote do pedido ao fim, sem erros de saldo. |
+| Como funciona | Situações: Aguardando pagamento, Em conferência, Ativo, Concluído, Vencido, Cancelado, Encerrado com devolução. Ações no menu ⋯: Prorrogar +15 dias, Encerrar com devolução (mostra o cálculo antes), Cancelar pacote (antes do pagamento). Fluxo completo em docs/fluxo-pacotes.md. |
+| Quem utiliza | Yasmim; paciente (cancelar antes do pagamento) |
+| Dependências | Financeiro (E); solicitações (C). |
+| Regras de negócio | Toda mudança é conferida no servidor (erro 409 se não permitida). Confirmar a solicitação cria pacote e cobranças uma só vez. Validade conta da confirmação do pagamento. Saldo = total − consumidas − reservadas. Prorrogar só uma vez. Devolução = pago − usadas × avulso, mínimo R$ 0. Vencido pode ser encerrado com devolução. Cancelamento pela Yasmim sempre devolve a sessão. Varredura automática marca Concluído/Vencido e avisa 7 dias antes de vencer. |
+| Resultado esperado | Saldo e situação sempre corretos para os dois lados. |
+| Limitações | O Pix da devolução é feito pela Yasmim fora do sistema. |
+| Status | **Implementada e funcional** |
+
+### D10 Aba Pacotes do painel
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Ver todos os pacotes num lugar. |
+| Como funciona | Lista com filtro (em aberto, cada situação, antigos, todos) e busca; cada linha mostra barra de progresso, saldo, agendadas, situação e vencimento, e abre a ficha do paciente. |
+| Quem utiliza | Yasmim |
+| Dependências | D9. |
+| Regras de negócio | — |
+| Resultado esperado | Yasmim acha rápido quem precisa pagar, renovar ou está para vencer. |
 | Limitações | — |
 | Status | **Implementada e funcional** |
 
@@ -534,7 +573,7 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Como funciona | Modal “Confirmar recebimento” pede forma de pagamento. |
 | Quem utiliza | Yasmim |
 | Dependências | — |
-| Regras de negócio | **Sempre manual.** Comprovante não é prova de pagamento. |
+| Regras de negócio | **Sempre manual.** Comprovante não é prova de pagamento. Aprovar ou recusar vale para todas as cobranças pagas pelo mesmo comprovante; a recusa leva motivo, que o paciente vê. Aprovar o pacote o torna Ativo. |
 | Resultado esperado | Lançamento Pago. |
 | Limitações | Sem confirmação automática por Pix ou banco. |
 | Status | **Implementada e funcional** |
@@ -577,6 +616,19 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Resultado esperado | — |
 | Limitações | Não existe. |
 | Status | **Não implementada** |
+
+### E8 Um comprovante para várias cobranças
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Evitar que o paciente envie o mesmo Pix várias vezes. |
+| Como funciona | Na cobrança do pacote, o comprovante enviado também quita o deslocamento da 1ª sessão (até 4 cobranças juntas). A Yasmim confere uma vez. |
+| Quem utiliza | Paciente; Yasmim |
+| Dependências | E5. |
+| Regras de negócio | Só cobranças em aberto do próprio paciente. |
+| Resultado esperado | Pacote e deslocamento ficam Em conferência juntos. |
+| Limitações | — |
+| Status | **Implementada e funcional** |
 
 # F. Relacionamento
 
@@ -680,7 +732,7 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Item | Descrição |
 |---|---|
 | Objetivo | Informar o paciente. |
-| Como funciona | Indicadores, próximos atendimentos, pacotes e histórico. |
+| Como funciona | Indicadores, próximos atendimentos, pacotes e histórico. Meus pacotes mostra situação, usadas, agendadas, saldo, validade, total a pagar, motivo de recusa, Cancelar pacote (antes do pagamento), Agendar próxima sessão e Renovar pacote. Avisos de pagamento pendente e de vencimento próximo. |
 | Quem utiliza | Paciente |
 | Dependências | — |
 | Regras de negócio | Mostra só os dados dele. |
@@ -693,10 +745,10 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Item | Descrição |
 |---|---|
 | Objetivo | Pedir atendimento. |
-| Como funciona | Escolhe pacote/avulso, serviço, data preferida, turno e observação; vê valor previsto; envia; pode Solicitar cancelamento (Novo/Agendado). |
+| Como funciona | Escolhe Usar meu pacote, Contratar pacote novo ou avulso, serviço, data preferida, turno e observação; vê valor previsto; envia; pode Solicitar cancelamento (Novo/Agendado), com aviso quando faltam menos de 12h. |
 | Quem utiliza | Paciente |
 | Dependências | Yasmim confirma. |
-| Regras de negócio | Data não pode ser no passado; pacote precisa estar ativo, pago e com saldo; limite 5/hora. |
+| Regras de negócio | Data não pode ser no passado nem depois da validade; pacote precisa estar ativo, pago e com saldo; o saldo é reservado de forma atômica (duas abas não usam a mesma sessão); limite 5/hora. |
 | Resultado esperado | Solicitação Novo com origem “Área do Paciente”. |
 | Limitações | **Não é agendamento automático.** |
 | Status | **Parcialmente implementada** |
@@ -709,7 +761,7 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Como funciona | Em aberto/Já pago; Como pagar com Pix (copiar chave); Anexar comprovante; Abrir/Baixar; histórico. |
 | Quem utiliza | Paciente |
 | Dependências | Chave Pix cadastrada. |
-| Regras de negócio | Comprovante gera “Em conferência”; não quita. |
+| Regras de negócio | Comprovante gera “Em conferência”; não quita. Um comprovante pode pagar o pacote e o deslocamento (E8). Devolução aparece como “Devolvido”. |
 | Resultado esperado | — |
 | Limitações | — |
 | Status | **Implementada e funcional** |
@@ -876,14 +928,14 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 
 | Status | Quantidade |
 |---|---|
-| Implementada e funcional | 46 |
+| Implementada e funcional | 53 |
 | Implementada, depende de configuração | 7 |
 | Parcialmente implementada | 3 |
 | Apenas visual | 0 |
-| Não implementada | 6 |
-| **Total** | 62 |
+| Não implementada | 5 |
+| **Total** | 68 |
 
 **Itens que dependem de configuração ou validação:** login e 2FA (variáveis do Cloudflare), formulários públicos (Turnstile), SEO/Search Console, hospedagem e banco D1, integração opcional com planilha, agendador de lembretes (GitHub).
 
-**Não implementados:** Termos de Uso, notificação automática de nova solicitação, gateway/confirmação automática de pagamento, link da Área do Paciente no site, domínio próprio e Cloudflare Access (planejados).
+**Não implementados:** Termos de Uso, notificação automática de nova solicitação, gateway/confirmação automática de pagamento, domínio próprio e Cloudflare Access (planejados).
 

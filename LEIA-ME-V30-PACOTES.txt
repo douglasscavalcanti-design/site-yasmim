@@ -1,0 +1,58 @@
+VERSÃO 30 — PACOTES DE SESSÕES E ACABAMENTO DO SITE
+Data: 18/12/2026
+Situação: pronta no ramo v30-pacotes. AINDA NÃO PUBLICADA (aguarda aprovação).
+
+O QUE MUDOU
+1. Preços
+   - Relaxamento Terapêutico avulso: de R$ 50 para R$ 60. Alívio (R$ 80) e
+     Integrada (R$ 100) não mudaram. O avulso continua existindo.
+   - Pedidos antigos ainda em aberto mantêm o valor que tinham.
+
+2. Pacotes com preço fechado
+   Atendimento   Essencial (4/45 dias)  Equilíbrio (8/90)  Completo (12/120)
+   Relax         R$ 228                 R$ 440             R$ 630
+   Alívio        R$ 300                 R$ 570             R$ 820
+   Integrada     R$ 380                 R$ 720             R$ 1.020
+   - A validade conta a partir da confirmação do pagamento.
+   - Deslocamento à parte; Pix integral antes da 1ª sessão; cancelamento com
+     menos de 12h usa a sessão; pacote pessoal e de um só atendimento;
+     desistência devolve o valor pago menos as sessões usadas pelo preço avulso.
+
+3. Site
+   - Nova seção Pacotes com abas por atendimento e o Equilíbrio em destaque.
+   - No formulário: Sessão avulsa ou Pacote de sessões.
+   - Topo mais limpo, botões dourados, linha de confiança, campos opcionais em
+     "Mais informações", avaliações só aparecem com 3 ou mais.
+   - A caixa anti-robô só aparece quando a Cloudflare pede (inclui a correção
+     da versão 29.1).
+
+4. Painel
+   - Menu Pacotes: todos os pacotes e o Catálogo de pacotes (mudar preço,
+     sessões e validade sem ajuda técnica).
+   - Confirmar uma solicitação de pacote cria o pacote e as cobranças sozinho.
+   - Prorrogar +15 dias (uma vez), Encerrar com devolução (mostra o cálculo),
+     Cancelar antes do pagamento.
+   - Alerta de pagamento pendente na véspera da 1ª sessão.
+
+5. Área do paciente
+   - Meus pacotes: situação, sessões usadas e agendadas, saldo, validade, total
+     a pagar, motivo de recusa do comprovante, Renovar pacote.
+   - Um comprovante paga o pacote e o deslocamento da 1ª sessão.
+
+6. Código de indicação
+   - Só é registrado. Desconto fica para o futuro.
+
+DOCUMENTAÇÃO
+   - docs/fluxo-pacotes.md: fluxogramas P1 a P11 e das situações.
+   - Manual (seção 7.4), Catálogo e Histórico na versão 30, em MD, PDF e DOCX.
+
+TESTES
+   - Todos os testes da pasta testes/ passaram, com banco simulado local.
+   - Novos: testes/pacotes.mjs (113), testes/migracao-v30.mjs (9),
+     testes/e2e-pacotes.mjs (28, do pedido ao pacote concluído).
+   - Não testado: Cloudflare real, caixa anti-robô real, banco de produção.
+
+DEPOIS DE PUBLICAR
+   - Conferir a seção Pacotes no celular e no computador.
+   - Conferir que a caixa anti-robô deixa enviar o formulário.
+   - Yasmim conferir os preços em Pacotes → Catálogo de pacotes.

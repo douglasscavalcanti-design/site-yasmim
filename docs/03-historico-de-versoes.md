@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "29.1"
+versao: "30"
 data: 18/12/2026
 ---
 
@@ -37,7 +37,8 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 28.5 | 17/12/2026 | Lembretes automáticos (paciente e Yasmim), Novo lançamento com os serviços e pacotes do site, e telas interligadas. |
 | 28.5.1 | 17/12/2026 | Deslocamento sempre “a combinar”: campo vazio e editável, sem valor sugerido. |
 | 29 | 18/12/2026 | Novo visual da página pública: fotos reais, cartões verdes, próximo horário livre, seção de pacotes e link da Área do Paciente. |
-| 29.1 | 18/12/2026 | Correção: a verificação anti-robô da Cloudflare voltou a aparecer nos formulários dentro dos cartões verdes. **Versão documentada.** |
+| 29.1 | 18/12/2026 | Correção: a verificação anti-robô da Cloudflare voltou a aparecer nos formulários dentro dos cartões verdes. |
+| 30 | 18/12/2026 | Pacotes de sessões com preço fechado no site, no painel e na Área do paciente; avulso de R$ 50 para R$ 60 no Relaxamento; acabamento premium do site público. **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -304,7 +305,7 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Campo | Registro |
 |---|---|
 | Data | 18/12/2026 |
-| Objetivo | Corrigir a verificação anti-robô (Cloudflare Turnstile), que aparecia como uma caixa cinza vazia depois da versão 29, como relatou o proprietário. **Versão documentada.** |
+| Objetivo | Corrigir a verificação anti-robô (Cloudflare Turnstile), que aparecia como uma caixa cinza vazia depois da versão 29, como relatou o proprietário. |
 | Adicionado | Teste automático que confere o tema da caixa anti-robô: escuro dentro dos cartões verdes e claro fora deles. |
 | Alterado | Nada além da correção. |
 | Removido (com autorização) | Nada. |
@@ -316,6 +317,24 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Catálogo atualizado? | Não precisou. |
 | Testes realizados | Todos os testes da pasta testes/, incluindo a nova conferência do tema da caixa anti-robô no e2e-local. |
 | Pendências de validação | Conferir no ar, no computador e no celular, que a caixa “Confirme que você é humano” aparece no formulário. |
+
+## Versão 30
+
+| Campo | Registro |
+|---|---|
+| Data | 18/12/2026 |
+| Objetivo | Integrar pacotes de sessões com preço fechado ao site, ao painel e à Área do paciente, mantendo o avulso, e dar acabamento premium ao site público, como pediu o proprietário. **Versão documentada.** |
+| Adicionado | Seção Pacotes no site (abas por atendimento, Essencial 4 sessões/45 dias, Equilíbrio 8/90 “Mais escolhido”, Completo 12/120, economia e regras). Escolha Sessão avulsa ou Pacote no formulário. Catálogo de pacotes editável no painel (aba Pacotes). Situações do pacote conferidas no servidor (Aguardando pagamento, Em conferência, Ativo, Concluído, Vencido, Cancelado, Encerrado com devolução). Prorrogar +15 dias (uma vez), Encerrar com devolução (com cálculo), Cancelar antes do pagamento. Um comprovante paga o pacote e o deslocamento da 1ª sessão. Alerta de pagamento pendente na véspera. Avisos de renovação e de vencimento (7 dias antes). Botão Renovar pacote. Documento docs/fluxo-pacotes.md com os fluxogramas P1 a P11 e das situações. Teste de ponta a ponta P1 a P8 (testes/e2e-pacotes.mjs) e testes de cada seta e bloqueio (testes/pacotes.mjs, testes/migracao-v30.mjs). |
+| Alterado | Relaxamento Terapêutico avulso de R$ 50 para R$ 60 em todo o site, no painel e na Área do paciente (pedidos antigos em aberto mantêm o valor que tinham). Topo do site com linha curta e linha de confiança; botões principais dourados preenchidos; cartões de atendimento com link Ver pacotes deste atendimento; Como funciona em 4 passos; campos opcionais em Mais informações; avaliações só aparecem com 3 ou mais; fontes e imagens AVIF servidas pelo próprio site; caixa anti-robô só aparece quando a Cloudflare pede interação. Inclui a correção da versão 29.1. |
+| Removido (com autorização) | Nada. O avulso continua. |
+| Correções | Ficha do paciente travava ao abrir um pacote do novo modelo; alerta de vencimento em Início mostrava data errada; lista de serviços do formulário ficava cortada no celular. |
+| Mudanças de experiência | O paciente vê o preço do pacote antes de pedir e acompanha saldo, validade e pagamento em Meus pacotes. A Yasmim confirma a solicitação e o sistema cria pacote e cobranças sozinho. |
+| Mudanças nas instruções | Nova seção 7.4 Pacotes de sessões no Manual; menu Pacotes; tabelas de preços e do site atualizadas. |
+| Treinamento necessário | Sim, curto: confirmar pedido de pacote, conferir comprovante, prorrogar, encerrar com devolução e editar o catálogo. |
+| Manual atualizado? | Sim (3, 4, 7.3, 7.4, 9, 9.1). |
+| Catálogo atualizado? | Sim (A1, A2, A11, D3, D8, D9, D10, E4, E8, H2, H3, H4 e resumo). |
+| Testes realizados | Todos os testes da pasta testes/ com banco simulado local, incluindo e2e-pacotes (P1 a P8). Não testado no Cloudflare real nem com a caixa anti-robô real. |
+| Pendências de validação | Aprovação do proprietário para publicar. Depois de publicado: conferir a seção Pacotes no celular e no computador, a caixa anti-robô e um pedido de pacote real feito pela Yasmim. O código de indicação é só registrado; desconto fica para o futuro. |
 
 # Modelo para registrar novas versões
 
