@@ -402,7 +402,7 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Como funciona | Lista com busca e botão + Novo; ficha com indicadores e abas Resumo, Pacotes, Financeiro, Histórico e Contato e acesso. |
 | Quem utiliza | Yasmim |
 | Dependências | D1. |
-| Regras de negócio | Selo Conferir quando há comprovante pendente. |
+| Regras de negócio | Selo Conferir quando há comprovante pendente. Saldo de pacotes do resumo usa a mesma regra do cartão: total − usadas − agendadas. |
 | Resultado esperado | Visão completa do paciente. |
 | Limitações | Não é prontuário clínico. |
 | Status | **Implementada e funcional** |
@@ -732,7 +732,7 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Item | Descrição |
 |---|---|
 | Objetivo | Informar o paciente. |
-| Como funciona | Indicadores, próximos atendimentos, pacotes e histórico. Meus pacotes mostra situação, usadas, agendadas, saldo, validade, total a pagar, motivo de recusa, Cancelar pacote (antes do pagamento), Agendar próxima sessão e Renovar pacote. Avisos de pagamento pendente e de vencimento próximo. |
+| Como funciona | Indicadores, próximos atendimentos, pacotes e histórico. Meus pacotes mostra situação, usadas, agendadas, saldo, validade, total a pagar, motivo de recusa, Cancelar pacote no menu ⋯ (antes do pagamento, com confirmação), Agendar próxima sessão e Renovar pacote. Avisos de pagamento pendente e de vencimento próximo. |
 | Quem utiliza | Paciente |
 | Dependências | — |
 | Regras de negócio | Mostra só os dados dele. |
@@ -745,7 +745,7 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Item | Descrição |
 |---|---|
 | Objetivo | Pedir atendimento. |
-| Como funciona | Escolhe Usar meu pacote, Contratar pacote novo ou avulso, serviço, data preferida, turno e observação; vê valor previsto; envia; pode Solicitar cancelamento (Novo/Agendado), com aviso quando faltam menos de 12h. |
+| Como funciona | Escolhe Usar meu pacote, Contratar pacote novo ou avulso e o serviço; os horários livres do calendário aparecem primeiro como botões por dia (Prefiro informar data e turno é a alternativa); observação; vê valor previsto; envia; pode Solicitar cancelamento (Novo/Agendado), com aviso quando faltam menos de 12h. |
 | Quem utiliza | Paciente |
 | Dependências | Yasmim confirma. |
 | Regras de negócio | Data não pode ser no passado nem depois da validade; pacote precisa estar ativo, pago e com saldo; o saldo é reservado de forma atômica (duas abas não usam a mesma sessão); limite 5/hora. |
@@ -758,7 +758,7 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Item | Descrição |
 |---|---|
 | Objetivo | Pagar e comprovar. |
-| Como funciona | Em aberto/Já pago; Como pagar com Pix (copiar chave); Anexar comprovante; Abrir/Baixar; histórico. |
+| Como funciona | Indicadores Em aberto, Em conferência e Já pago; Como pagar com Pix (copiar chave); Anexar comprovante; Abrir/Baixar; histórico. Pacote e deslocamento da 1ª sessão pendentes viram um cartão “Total a pagar” com um botão de comprovante para os dois; em conferência, o cartão não oferece novo envio. |
 | Quem utiliza | Paciente |
 | Dependências | Chave Pix cadastrada. |
 | Regras de negócio | Comprovante gera “Em conferência”; não quita. Um comprovante pode pagar o pacote e o deslocamento (E8). Devolução aparece como “Devolvido”. |

@@ -52,9 +52,9 @@ const c=await ctx({width:390,height:844},true),pp=await c.newPage();const perr=[
 await pp.goto(B+'/paciente');await pp.waitForSelector('[data-page=finance]',{timeout:8000});await pp.click('[data-page=finance]');await pp.waitForTimeout(300);
 ck('print de tela de teste é maior que o limite ('+Math.round(PRINT.length/1024)+' KB)',PRINT.length>900000);
 await pp.locator('#page-finance input[type=file]').first().setInputFiles({name:'Screenshot_pix.png',mimeType:'image/png',buffer:PRINT});
-await pp.waitForFunction(()=>/Em conferência|Não foi possível/.test(document.getElementById('page-finance').innerText),null,{timeout:15000}).catch(()=>{});
+await pp.waitForFunction(()=>/Enviar outro comprovante|Não foi possível/.test(document.getElementById('page-finance').innerText),null,{timeout:15000}).catch(()=>{});
 const txt=await pp.locator('#page-finance').innerText();
-ck('celular: print grande é aceito e fica "Em conferência"',/Em conferência/.test(txt),txt.slice(0,900));
+ck('celular: print grande é aceito e fica "Em conferência"',/Em conferência\s*R\$\s?60,00/.test(txt)&&/Enviar outro comprovante/.test(txt),txt.slice(0,900));
 const z=db.raw.prepare('SELECT id,mime,tamanho,nome FROM comprovantes WHERE lancamento_id=?').get(lan.id);
 ck('arquivo gravado reduzido, como JPG, abaixo de 900 KB',z&&z.mime==='image/jpeg'&&z.tamanho<=900000&&/\.jpg$/.test(z.nome),JSON.stringify(z));
 ck('cobrança passa a "comprovante enviado"',db.raw.prepare('SELECT status FROM lancamentos WHERE id=?').get(lan.id).status==='comprovante_enviado');

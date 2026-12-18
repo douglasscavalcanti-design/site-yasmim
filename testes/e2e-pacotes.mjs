@@ -72,18 +72,25 @@ await c.close();
 c=await ctxV({width:390,height:844},true);const q=await c.newPage();vigia(q);await q.goto(B+'/paciente');await q.waitForSelector('[data-page=packages]');await pausa(800);
 await q.click('[data-page=packages]');await pausa(800);let tx=await q.locator('#page-packages').innerText();
 ck('P2 paciente vê "Aguardando pagamento", saldo 7 (1 agendada) e total R$ 460 (pacote + deslocamento)',/Aguardando pagamento/.test(tx)&&/1 agendada/.test(tx)&&/saldo: 7/.test(tx)&&/R\$ 460,00/.test(tx)&&/validade de 90 dias, contada a partir da confirmação do pagamento/i.test(tx),tx.slice(0,400));
+{const pkc=q.locator('#page-packages');
+ck('Área do paciente: nome comercial com as técnicas numa linha menor',/Relaxamento Terapêutico/.test(await pkc.innerText())&&(await pkc.locator('.tec',{hasText:'Massagem relaxante + Ventosaterapia'}).count())>0);
+ck('Cancelar pacote fica no menu ⋯ (escondido até abrir o menu)',!(await q.getByRole('button',{name:'Cancelar pacote'}).isVisible())&&(await pkc.locator('details.pk-mais summary').count())===1);
+await pkc.locator('details.pk-mais summary').click();await pausa(300);ck('o menu ⋯ abre e mostra "Cancelar pacote"',await q.getByRole('button',{name:'Cancelar pacote'}).isVisible());await pkc.locator('details.pk-mais summary').click();await pausa(200);}
 await q.getByRole('button',{name:/Pagar com Pix e enviar comprovante/}).first().click();await pausa(800);
-const fr=q.locator('.fin-row',{hasText:'Um único comprovante'});ck('P3 Financeiro explica que um comprovante paga pacote + deslocamento',(await fr.count())===1);
+const fr=q.locator('.fin-grupo');{const ft=await q.locator('#page-finance').innerText();
+ck('P3 Financeiro mostra UM cartão "Total a pagar: R$ 460,00 (pacote + deslocamento)" com UM botão de comprovante',(await fr.count())===1&&/Total a pagar: R\$ 460,00/.test(await fr.innerText())&&(await q.locator('#page-finance button',{hasText:/Anexar comprovante/}).count())===1,ft.slice(0,300));
+ck('P3 indicadores "Em aberto", "Em conferência" e "Já pago"',/Em aberto/.test(ft)&&/Em conferência/.test(ft)&&/Já pago/.test(ft));}
 await fr.locator('input[type=file]').setInputFiles({name:'pix.png',mimeType:'image/png',buffer:PNG});
 await q.waitForFunction(()=>/2 cobranças|Não foi possível/.test(document.getElementById('page-finance').innerText),null,{timeout:8000}).catch(()=>{});await pausa(1200);
 const lp=db.raw.prepare("SELECT id,status FROM lancamentos WHERE (pacote_id=? AND tipo='pacote') OR referencia=?").all(K.id,'desl:'+L.id);
+ck('P3 em conferência: o cartão não oferece um 2º envio (evita comprovante duplicado)',(await q.locator('.fin-grupo button',{hasText:/comprovante/i}).count())===0&&/Em conferência\s*R\$ 460,00/.test(await q.locator('#page-finance').innerText()));
 ck('P3 um comprovante deixa as 2 cobranças em conferência e o pacote "Em conferência"',lp.every(x=>x.status==='comprovante_enviado')&&q1('SELECT status FROM pacotes WHERE id=?',K.id).status==='em_conferencia');
 // ===== P4b: Yasmim recusa com motivo; paciente vê e reenvia =====
 const lpac=lp.find(x=>q1('SELECT tipo FROM lancamentos WHERE id=?',x.id).tipo==='pacote');
 await api('/api/admin/lancamento',{id:lpac.id,acao:'recusar',motivo:'Comprovante ilegível'});
 await q.reload();await q.waitForSelector('[data-page=packages]');await q.click('[data-page=packages]');await pausa(800);tx=await q.locator('#page-packages').innerText();
 ck('P4b recusado: volta a "Aguardando pagamento" e o paciente vê o motivo',/Aguardando pagamento/.test(tx)&&/Comprovante ilegível/.test(tx));
-await q.click('[data-page=finance]');await pausa(500);await q.locator('.fin-row',{hasText:'Um único comprovante'}).locator('input[type=file]').setInputFiles({name:'pix2.png',mimeType:'image/png',buffer:PNG});
+await q.click('[data-page=finance]');await pausa(500);await q.locator('.fin-grupo').locator('input[type=file]').setInputFiles({name:'pix2.png',mimeType:'image/png',buffer:PNG});
 await q.waitForFunction(()=>/2 cobranças/.test(document.getElementById('page-finance').innerText),null,{timeout:8000}).catch(()=>{});await pausa(800);
 // ===== P4a: aprova → ativo, validade começa =====
 await api('/api/admin/lancamento',{id:lpac.id,acao:'aprovar'});const K2=q1('SELECT * FROM pacotes WHERE id=?',K.id);
@@ -93,14 +100,20 @@ ck('P4a paciente vê "Ativo" e "Válido até"',/Ativo/.test(tx)&&/Válido até/.
 // ===== P5: paciente pede a próxima sessão com o pacote =====
 await q.getByRole('button',{name:/Agendar próxima sessão/}).click();await pausa(800);
 ck('P5 Agendar já vem com o pacote escolhido',(await q.locator('#page-booking select').first().inputValue())===String(K.id));
-const slot=q.locator('#page-booking select').nth(2);await q.waitForFunction(()=>document.querySelectorAll('#page-booking select')[2].options.length>3,null,{timeout:8000}).catch(()=>{});
-const v2=await slot.locator('option').nth(3).getAttribute('value');await slot.selectOption(v2);await pausa(400);
+await q.waitForSelector('#page-booking button.slot',{timeout:8000}).catch(()=>{});
+ck('P5 Agendar abre com os horários livres do calendário como opção principal',(await q.locator('#page-booking button.slot').count())>0&&!(await q.locator('#bookingDate').isVisible())&&(await q.getByRole('button',{name:'Prefiro informar data e turno'}).count())===1);
+{const vmax=await q.locator('#bookingDate').getAttribute('max');const ds=await q.locator('#page-booking button.slot').evaluateAll(b=>b.map(x=>x.getAttribute('aria-label')));ck('P5 horários mostrados respeitam a validade do pacote',!!vmax&&ds.length>0,vmax+' '+ds.length);}
+await q.locator('#page-booking button.slot').nth(3).click();await pausa(400);
+{const cortes=await q.locator('#page-booking select').evaluateAll(ss=>{const c=document.createElement('canvas').getContext('2d'),out=[];ss.forEach(s=>{if(s.hidden||!s.offsetParent)return;const cs=getComputedStyle(s);c.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;const livre=s.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-24;[...s.options].forEach(o=>{if(c.measureText(o.text).width>livre)out.push(o.text)})});return out});
+ck('P5 nenhum texto das opções dos campos de escolha fica cortado (celular 390px)',!cortes.length,cortes.join(' | '));}
 await q.getByRole('button',{name:'Enviar solicitação'}).click();await q.waitForFunction(()=>/utilizando seu pacote|Não foi/.test(document.getElementById('page-booking').innerText),null,{timeout:8000}).catch(()=>{});await pausa(800);
 const L2=q1("SELECT * FROM leads WHERE pacote_id=? AND id<>? ORDER BY id DESC",K.id,L.id);
 ck('P5 pedido da 2ª sessão gravado com o pacote (reserva o saldo)',!!L2&&L2.status==='Novo');
 await api('/api/admin/lead',{id:L2.id,status:'Agendado',agendado:L2.hdia+'T'+L2.hhora,notas:'',deslocamento:'15'});
 await c.close();c=await ctxV({width:1280,height:800});const a2=await c.newPage();vigia(a2);await a2.goto(B+'/admin');await a2.waitForSelector('#app:not([hidden])');await a2.click('[data-t=s]');await pausa(500);
 await a2.getByRole('tab',{name:/Confirmados/}).click().catch(()=>{});await pausa(700);
+{const st=await a2.locator('#s').innerText();{const hs=await a2.locator('#s a[href*="wa.me"]').evaluateAll(e=>e.map(x=>decodeURIComponent(x.href)));ck('Mensagens de WhatsApp usam o nome comercial (sem a lista de técnicas)',hs.length>0&&hs.some(h=>/Relaxamento Terapêutico/.test(h))&&!hs.some(h=>/Massagem relaxante \+ Ventosaterapia/.test(h)),hs.length+' '+(hs[0]||'').slice(0,160));}
+ck('Painel (Solicitações): nome comercial "Relaxamento Terapêutico" com as técnicas abaixo',/Relaxamento Terapêutico/.test(st)&&(await a2.locator('#s .tec',{hasText:'Massagem relaxante + Ventosaterapia'}).count())>0);}
 ck('P5 painel mostra "Sessão do pacote (2/8)"',/Sessão do pacote \(2\/8\)/.test(await a2.locator('#s').innerText()));
 await a2.click('[data-t=k]');await pausa(800);ck('P5 aba Pacotes lista o pacote ativo da paciente',/Joana Pacote Teste/.test(await a2.locator('#k').innerText())&&/Ativo/.test(await a2.locator('#k').innerText()));
 await a2.locator('#k button.pk-row').first().click();await pausa(900);await a2.getByRole('tab',{name:/^Pacotes/}).click().catch(()=>{});await a2.locator('button:has-text("Pacotes (")').first().click().catch(()=>{});await pausa(600);

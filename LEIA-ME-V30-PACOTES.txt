@@ -23,8 +23,8 @@ O QUE MUDOU
    - No formulário: Sessão avulsa ou Pacote de sessões.
    - Topo mais limpo, botões dourados, linha de confiança, campos opcionais em
      "Mais informações", avaliações só aparecem com 3 ou mais.
-   - A caixa anti-robô só aparece quando a Cloudflare pede (inclui a correção
-     da versão 29.1).
+   - A caixa anti-robô só aparece quando a Cloudflare pede. Inclui a correção
+     29.1, que não chegou a ser publicada sozinha.
 
 4. Painel
    - Menu Pacotes: todos os pacotes e o Catálogo de pacotes (mudar preço,
@@ -39,7 +39,20 @@ O QUE MUDOU
      a pagar, motivo de recusa do comprovante, Renovar pacote.
    - Um comprovante paga o pacote e o deslocamento da 1ª sessão.
 
-6. Código de indicação
+6. Ajustes pedidos antes da publicação (continua sendo a versão 30)
+   - Saldo único: o resumo da ficha usa a mesma conta do cartão
+     (total − usadas − agendadas).
+   - Nome comercial dos atendimentos em todo o sistema, com as técnicas numa
+     linha menor. Os dados gravados não mudaram.
+   - Plurais corretos (1 sessão, 2 sessões), sem "(s)".
+   - Área do paciente: Cancelar pacote no menu ⋯; pacote + deslocamento num
+     cartão só "Total a pagar" com um botão de comprovante; indicadores Em
+     aberto, Em conferência e Já pago; agendar abre com os horários livres.
+   - Site: abas de pacotes numa linha no celular; itens de confiança do topo
+     alinhados; texto mínimo de 16px; Atendimentos sem coluna vazia; Bairro em
+     largura total.
+
+7. Código de indicação
    - Só é registrado. Desconto fica para o futuro.
 
 DOCUMENTAÇÃO
@@ -49,7 +62,7 @@ DOCUMENTAÇÃO
 TESTES
    - Todos os testes da pasta testes/ passaram, com banco simulado local.
    - Novos: testes/pacotes.mjs (113), testes/migracao-v30.mjs (9),
-     testes/e2e-pacotes.mjs (28, do pedido ao pacote concluído).
+     testes/e2e-pacotes.mjs (do pedido ao pacote concluído, com os ajustes).
    - Não testado: Cloudflare real, caixa anti-robô real, banco de produção.
 
 DEPOIS DE PUBLICAR

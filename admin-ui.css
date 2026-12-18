@@ -188,6 +188,6 @@ html[data-tema=escuro] .pk-cat .eco{color:#BFE0B5}
 .pk-z{text-align:right}.pk-z small{margin-top:3px}
 @media(max-width:620px){.pk-row{grid-template-columns:1fr auto}.pk-m{grid-column:1/-1;grid-row:2}.pk-sec{padding:12px}}
 
-/* V30.1: nome comercial com as técnicas numa linha secundária menor */
+/* V30: nome comercial com as técnicas numa linha secundária menor */
 .tec{display:block;font-size:12px;line-height:1.35;color:var(--mu);font-weight:400}
 .svc2{display:block}.svc2 b{display:block}

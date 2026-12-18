@@ -651,7 +651,7 @@ Na **Área do Paciente**, o paciente pode pedir novos horários (capítulo 8). E
 
 **O que o paciente recebe.** Quando o paciente tem cadastro (Área do Paciente), tudo sobre o agendamento dele aparece em **Minhas solicitações**: o horário reservado e até quando ele fica guardado, a confirmação com data, hora e deslocamento, e um registro de cada mudança (reserva, confirmação, remarcação, expiração, cancelamento). Um paciente nunca vê o agendamento de outro. Quem pede pelo site sem cadastro recebe a resposta pelo WhatsApp: ao clicar em **WhatsApp** na solicitação, a mensagem já vai pronta com o horário e, depois de confirmado, com o deslocamento.
 
-**Agendar pela Área do Paciente.** Na aba **Agendar**, o campo **Horário disponível** lista os horários abertos. Ao escolher um, a data e o turno somem, o horário fica reservado e vale a mesma regra do site: ninguém mais consegue pedir aquele horário.
+**Agendar pela Área do Paciente.** Na aba **Agendar**, os horários abertos aparecem primeiro, agrupados por dia, como botões (**Ver mais dias** mostra o restante). Ao tocar num horário, ele fica reservado e vale a mesma regra do site: ninguém mais consegue pedir aquele horário. Quem prefere tocar em **Prefiro informar data e turno** vê os campos de data e turno. Para sessão de pacote, só aparecem horários dentro da validade.
 
 ![Paciente vê a confirmação](img/doc-paciente-solicitacao.png "maxW=620 maxH=300")
 
@@ -869,7 +869,7 @@ Cada pacote mostra a situação, a barra de sessões usadas, o saldo e a validad
 - **Encerrar com devolução**: mostra o cálculo antes de confirmar (valor pago − sessões usadas × preço avulso, nunca menos que R$ 0), registra a devolução e libera os horários reservados. O Pix da devolução é feito por você, fora do sistema.
 - **Cancelar**: só antes do pagamento. Cancela o pacote e as cobranças e libera o horário.
 
-O saldo é calculado sozinho: sessão concluída, falta ou cancelamento do paciente com menos de 12h usam uma sessão; cancelamento com 12h ou mais, recusa sua ou pedido expirado devolvem a sessão. Com saldo zero o pacote fica **Concluído**; quando a validade passa, fica **Vencido** e não aceita novos pedidos (as sessões já confirmadas continuam). O paciente recebe um aviso 7 dias antes de vencer e outro para renovar quando usa a penúltima sessão.
+O saldo é o mesmo no cartão do pacote, no resumo da ficha (“Saldo de pacotes”) e na Área do paciente: sessões do pacote − usadas − agendadas. O resumo soma os pacotes em andamento e avisa quantas sessões ainda aguardam pagamento. Os atendimentos aparecem pelo nome comercial (Relaxamento Terapêutico, Alívio e Recuperação, Recuperação Integrada), com as técnicas numa linha menor abaixo; os dados gravados não mudaram. O saldo é calculado sozinho: sessão concluída, falta ou cancelamento do paciente com menos de 12h usam uma sessão; cancelamento com 12h ou mais, recusa sua ou pedido expirado devolvem a sessão. Com saldo zero o pacote fica **Concluído**; quando a validade passa, fica **Vencido** e não aceita novos pedidos (as sessões já confirmadas continuam). O paciente recebe um aviso 7 dias antes de vencer e outro para renovar quando usa a penúltima sessão.
 
 ### Mudar preços, sessões ou validade dos pacotes
 
@@ -887,7 +887,7 @@ O passo a passo P1 a P11 e as situações do pacote, da solicitação, da cobran
 
 ### O que o paciente vê
 
-Na Área do paciente, em **Meus pacotes**, o paciente vê a situação, as sessões usadas e agendadas, o saldo e a validade. Enquanto o pacote espera pagamento, aparece “Total a pagar agora” e o botão **Pagar com Pix e enviar comprovante**. Com o pacote ativo, ele usa **Agendar próxima sessão**; perto do fim, **Renovar pacote** já abre o pedido do mesmo pacote.
+Na Área do paciente, em **Meus pacotes**, o paciente vê a situação, as sessões usadas e agendadas, o saldo e a validade. Enquanto o pacote espera pagamento, aparece “Total a pagar agora” e o botão **Pagar com Pix e enviar comprovante**. No Financeiro, o pacote e o deslocamento da 1ª sessão formam um cartão só, “Total a pagar: R$ X (pacote + deslocamento)”, com um único botão de comprovante; enquanto a Yasmim confere, o cartão não oferece um segundo envio. **Cancelar pacote** fica no menu **⋯** do cartão (só antes do pagamento, com confirmação). Com o pacote ativo, ele usa **Agendar próxima sessão**; perto do fim, **Renovar pacote** já abre o pedido do mesmo pacote.
 
 ![Meus pacotes na Área do paciente](img/v30-paciente-pacotes.png "maxW=220 maxH=560")
 *Figura: Meus pacotes no celular, com pacote aguardando pagamento.*
@@ -925,7 +925,7 @@ A Área do Paciente é um espaço reservado para quem a Yasmim cadastrou. Desde 
 | Agendar (“Central de agendamento”) | Pedir atendimento: escolher forma de uso (avulso ou pacote), tipo de atendimento, data preferida, turno e observações. Mostra o **valor previsto**. Lista “Minhas solicitações” com status e botão **Solicitar cancelamento** enquanto estiver Novo ou Agendado. |
 | Meus pacotes | Pacotes, sessões usadas e restantes. |
 | Atendimentos | Histórico de atendimentos realizados. |
-| Financeiro | Em aberto e já pago; “Como pagar com Pix” (copiar chave); botões **Anexar comprovante**, Abrir e Baixar. |
+| Financeiro | Indicadores **Em aberto**, **Em conferência** e **Já pago**; “Como pagar com Pix” (copiar chave); botões **Anexar comprovante**, Abrir e Baixar. Pacote e deslocamento da 1ª sessão pendentes aparecem num cartão só, “Total a pagar”, com um botão de comprovante que paga os dois. |
 | Meu perfil | Editar nome, endereço e bairro; **Alterar senha**. O telefone só é alterado pela Yasmim. |
 
 ![Área do Paciente: Visão geral](img/p02_home.png "maxW=250 maxH=420")

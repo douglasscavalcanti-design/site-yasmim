@@ -46,7 +46,7 @@ const tsOn=env=>typeof env.TURNSTILE_SECRET==="string"&&env.TURNSTILE_SECRET.tri
 const tsOk=async(env,token,req,host)=>{if(!tsOn(env)||typeof token!=="string"||!token||token.length>2048)return false;try{const f=new FormData();f.append("secret",String(env.TURNSTILE_SECRET));f.append("response",token);const ip=req.headers.get("cf-connecting-ip");if(ip)f.append("remoteip",ip);const r=await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify",{method:"POST",body:f,signal:AbortSignal.timeout(5000)});if(!r.ok)return false;const d=await r.json();return !!d&&d.success===true&&typeof d.hostname==="string"&&d.hostname===host}catch(e){return false}};
 const ST=["Novo","Em contato","Agendado","Concluído","Cancelado","Não compareceu"];
 const ATIVO="('Novo','Em contato','Agendado')";
-/* V30: preços avulsos e catálogo padrão de pacotes (a Yasmim pode editar no painel: Mais > Pacotes). */
+/* V30: preços avulsos e catálogo padrão de pacotes (a Yasmim pode editar no painel: menu Pacotes). */
 const PRECOS={"Massagem relaxante + Ventosaterapia":60,"Liberação miofascial + Ventosaterapia":80,"Ventosa + Liberação + Dry needling":100};
 const NOMES={"Massagem relaxante + Ventosaterapia":"Relaxamento Terapêutico","Liberação miofascial + Ventosaterapia":"Alívio e Recuperação","Ventosa + Liberação + Dry needling":"Recuperação Integrada"};
 const PLANOS=[["essencial","Essencial",4,45],["equilibrio","Equilíbrio",8,90],["completo","Completo",12,120]];
@@ -495,7 +495,7 @@ async fetch(req,env,ctx){
     const horarios=(await db.prepare("SELECT dia,hora FROM horarios WHERE dia>=date(?,'-7 days') ORDER BY dia,hora LIMIT 1500").bind(REC().dia).all()).results,agenda_cfg=await agCfg(),agenda_hist=(await db.prepare("SELECT h.id,h.lead_id,h.quem,h.acao,h.detalhe,h.ts,l.nome FROM agenda_historico h LEFT JOIN leads l ON l.id=h.lead_id ORDER BY h.id DESC LIMIT 200").all()).results;
     return J({horarios,agenda_cfg,agenda_hist,agora_recife:REC(),leads,reviews,vis,tot,mensagens,hoje:dia,contas,pacientes,pacotes,sessoes,lancamentos,comprovantes,origens,pix:(await cfg(db,"pix"))||{chave:"",nome:""},agenda_link:await (async()=>{const c=await cfg(db,"agenda_ics");return c&&c.t?url.origin+"/api/agenda-celular/"+c.t+".ics":""})(),indicacoes,beneficio:(await cfg(db,"beneficio"))||{ativo:0,texto:""},catalogo:await catalogo(),precos:PRECOS,pacote_historico,pacote_status:PKST});
   }
-  /* V30: catálogo de pacotes editável (Mais > Pacotes). Só muda pedidos FUTUROS: cada pedido guarda sua cópia. */
+  /* V30: catálogo de pacotes editável (menu Pacotes). Só muda pedidos FUTUROS: cada pedido guarda sua cópia. */
   if(p==="/api/admin/catalogo"&&m==="POST"){
     const b=await body();if(!b||!Array.isArray(b.itens))return J({erro:"dados_invalidos"},400);const pad=catPadrao(),out=[];
     for(const x of b.itens.slice(0,30)){const base=pad.find(z=>z.id===String(x&&x.id));if(!base)return J({erro:"item_invalido"},400);const v=Number(x.valor),n=Number(x.sessoes),d=Number(x.validade);
