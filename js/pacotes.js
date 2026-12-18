@@ -1,0 +1,98 @@
+/* V30 — Pacotes no site público: abas por atendimento, cartões com economia e escolha Avulso/Pacote no formulário.
+   Os valores vêm do catálogo do painel (/api/public). Sem resposta, vale a tabela padrão abaixo (a mesma do servidor). */
+(function () {
+  "use strict";
+  var d = document;
+  var SV = [
+    ["s1", "Massagem relaxante + Ventosaterapia", "Relaxamento Terapêutico", "Relaxamento", 60],
+    ["s2", "Liberação miofascial + Ventosaterapia", "Alívio e Recuperação", "Alívio", 80],
+    ["s3", "Ventosa + Liberação + Dry needling", "Recuperação Integrada", "Integrada", 100]
+  ];
+  var PAD = [[228, 440, 630], [300, 570, 820], [380, 720, 1020]], PL = [["essencial", "Essencial", 4, 45], ["equilibrio", "Equilíbrio", 8, 90], ["completo", "Completo", 12, 120]];
+  var CAT = [];
+  SV.forEach(function (s, i) { PL.forEach(function (p, j) { CAT.push({ id: s[0] + "-" + p[0], servico: s[1], atendimento: s[2], plano: p[0], nome: p[1], sessoes: p[2], valor: PAD[i][j], validade: p[3], ativo: 1, destaque: p[0] === "equilibrio" ? 1 : 0, avulso: s[4] }); }); });
+
+  function brl(v) { v = Number(v) || 0; return "R$ " + v.toLocaleString("pt-BR", { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
+  function el(t, c, x) { var e = d.createElement(t); if (c) e.className = c; if (x != null) e.textContent = String(x); return e; }
+  function itensDe(svc) { return CAT.filter(function (x) { return x.servico === svc && Number(x.ativo); }); }
+
+  /* ---------- seção Pacotes ---------- */
+  var tabs = d.getElementById("pk-abas"), box = d.getElementById("pk-paineis");
+  function cartao(it) {
+    var a = el("article", "pk-c" + (Number(it.destaque) ? " dest" : ""));
+    if (Number(it.destaque)) a.appendChild(el("p", "pk-selo", "Mais escolhido"));
+    a.appendChild(el("h3", "", it.nome));
+    a.appendChild(el("p", "pk-ses", it.sessoes + " sessões · validade de " + it.validade + " dias"));
+    var cheio = Number(it.avulso) * Number(it.sessoes), eco = cheio - Number(it.valor);
+    var pr = el("p", "pk-pr");
+    if (eco > 0) { var s = el("s", "", brl(cheio)); s.setAttribute("aria-label", "Preço avulso " + brl(cheio)); pr.appendChild(s); }
+    pr.appendChild(el("b", "", brl(it.valor))); a.appendChild(pr);
+    a.appendChild(el("p", "pk-un", brl(Math.round(it.valor / it.sessoes * 100) / 100) + " por sessão"));
+    if (eco > 0) a.appendChild(el("p", "pk-eco", "Você economiza " + brl(eco)));
+    a.appendChild(el("p", "pk-rec", "Recomendado: 1 sessão por semana"));
+    var b = el("a", "btn" + (Number(it.destaque) ? "" : " line"), "Quero este pacote");
+    b.href = "#solicitar"; b.setAttribute("data-svc", it.servico); b.setAttribute("data-pk", it.id);
+    b.setAttribute("aria-label", "Quero o pacote " + it.nome + " de " + it.atendimento);
+    a.appendChild(b); return a;
+  }
+  function desenha(ativa) {
+    if (!tabs || !box) return;
+    tabs.textContent = ""; box.textContent = "";
+    var vis = SV.filter(function (s) { return itensDe(s[1]).length; });
+    d.getElementById("pacotes").hidden = !vis.length;
+    if (!vis.length) return;
+    if (!vis.some(function (s) { return s[0] === ativa; })) ativa = vis[0][0];
+    vis.forEach(function (s) {
+      var t = el("button", "pk-aba", s[3]); t.type = "button"; t.id = "pka-" + s[0];
+      t.setAttribute("role", "tab"); t.setAttribute("aria-controls", "pkp-" + s[0]);
+      var on = s[0] === ativa; t.setAttribute("aria-selected", on ? "true" : "false"); t.tabIndex = on ? 0 : -1;
+      t.onclick = function () { mostra(s[0], true); };
+      tabs.appendChild(t);
+      var p = el("div", "pk-painel"); p.id = "pkp-" + s[0]; p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", "pka-" + s[0]); p.hidden = !on;
+      p.appendChild(el("p", "pk-cab", s[2] + " · sessão avulsa " + brl(s[4])));
+      var g = el("div", "pk-g"); itensDe(s[1]).forEach(function (it) { g.appendChild(cartao(it)); }); p.appendChild(g);
+      box.appendChild(p);
+    });
+  }
+  function mostra(sid, foco) {
+    [].forEach.call(tabs.children, function (t) { var on = t.id === "pka-" + sid; t.setAttribute("aria-selected", on ? "true" : "false"); t.tabIndex = on ? 0 : -1; if (on && foco) t.focus(); });
+    [].forEach.call(box.children, function (p) { p.hidden = p.id !== "pkp-" + sid; });
+  }
+  if (tabs) tabs.addEventListener("keydown", function (e) {
+    var bs = [].slice.call(tabs.children), i = bs.indexOf(d.activeElement); if (i < 0) return;
+    var j = e.key === "ArrowRight" ? (i + 1) % bs.length : e.key === "ArrowLeft" ? (i - 1 + bs.length) % bs.length : e.key === "Home" ? 0 : e.key === "End" ? bs.length - 1 : -1;
+    if (j > -1) { e.preventDefault(); mostra(bs[j].id.slice(4), true); }
+  });
+  /* "Ver pacotes deste atendimento" nos cartões de atendimento */
+  d.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[data-ver-pk]"); if (!a) return;
+    var sid = a.getAttribute("data-ver-pk"); if (d.getElementById("pka-" + sid)) mostra(sid, false);
+  });
+
+  /* ---------- formulário: Avulso ou Pacote ---------- */
+  var ls = d.getElementById("ls"), lpk = d.getElementById("lpk"), wrap = d.getElementById("lpkw"), info = d.getElementById("lpki"), modoP = d.getElementById("lmp"), modoA = d.getElementById("lma"), ajuda = d.getElementById("lmh");
+  function modo() { return modoP && modoP.checked ? "pacote" : "avulso"; }
+  function preco() { var s = SV.filter(function (x) { return x[1] === (ls && ls.value); })[0]; return s ? s[4] : 0; }
+  function atualiza(pref) {
+    if (!ls || !lpk) return;
+    var its = itensDe(ls.value), temPk = its.length > 0;
+    if (modoP) { modoP.disabled = !temPk; if (!temPk && modoP.checked) modoA.checked = true; }
+    var atual = pref || lpk.value; lpk.textContent = "";
+    its.forEach(function (it) { var o = el("option", "", it.nome + " · " + it.sessoes + " sessões · " + brl(it.valor)); o.value = it.id; lpk.appendChild(o); });
+    if (its.some(function (x) { return x.id === atual; })) lpk.value = atual; else { var dd = its.filter(function (x) { return Number(x.destaque); })[0]; if (dd) lpk.value = dd.id; }
+    var p = modo() === "pacote"; wrap.hidden = !p;
+    if (p) {
+      var it = its.filter(function (x) { return x.id === lpk.value; })[0];
+      if (it) { var eco = it.avulso * it.sessoes - it.valor; info.textContent = brl(Math.round(it.valor / it.sessoes * 100) / 100) + " por sessão" + (eco > 0 ? " · você economiza " + brl(eco) : "") + ". Validade de " + it.validade + " dias, contada a partir do pagamento. Este pedido já marca a 1ª sessão. Nada é cobrado agora: depois da confirmação, você paga o pacote e o deslocamento por Pix."; }
+    }
+    if (ajuda) ajuda.textContent = p ? "" : (preco() ? "Sessão avulsa: " + brl(preco()) + " + deslocamento combinado com a Yasmim." : "A Yasmim responde com os valores pelo WhatsApp.");
+  }
+  [ls, lpk, modoP, modoA].forEach(function (x) { if (x) x.addEventListener("change", function () { atualiza(); }); });
+  window.YA_PACOTE = function () { return modo() === "pacote" && lpk && lpk.value ? lpk.value : ""; };
+  window.YA_PACOTE_ESCOLHER = function (id) { var it = CAT.filter(function (x) { return x.id === id; })[0]; if (!it || !modoP) return; ls.value = it.servico; modoP.checked = true; atualiza(id); };
+  window.YA_PACOTE_LIMPAR = function () { if (modoA) modoA.checked = true; atualiza(); };
+  window.YA_CATALOGO = function (c) { if (Array.isArray(c) && c.length) { CAT = c.map(function (x) { var s = SV.filter(function (y) { return y[1] === x.servico; })[0]; if (s && !x.avulso) x.avulso = s[4]; return x; }); } var ab = tabs && tabs.querySelector("[aria-selected=true]"); desenha(ab ? ab.id.slice(4) : "s1"); atualiza(); };
+  /* chegada pela Área do paciente: /?pacote=s1-equilibrio abre o pedido com o pacote escolhido */
+  try { var q = new URLSearchParams(location.search).get("pacote"); if (q && /^s\d-[a-z]+$/.test(q)) window.YA_PACOTE_INICIAL = q; } catch (e) {}
+  desenha("s1"); atualiza();
+})();

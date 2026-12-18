@@ -34,7 +34,8 @@ if(ld){
  ck('e-mail coincide com o do site',idx.includes(ld.email));
  ck('área atendida é Recife; sem endereço de rua exposto',ld.areaServed&&ld.areaServed.name==='Recife'&&!ld.address.streetAddress);
  const ofertas=(ld.hasOfferCatalog.itemListElement||[]);
- ck('3 serviços com preços iguais aos do site',ofertas.length===3&&ofertas.every(o=>idx.includes('R$ '+o.price))&&ofertas.map(o=>o.price).join()==='50,80,100');
+ ck('3 serviços com preços iguais aos do site',ofertas.length>=3&&ofertas.slice(0,3).every(o=>idx.includes('R$ '+o.price))&&ofertas.slice(0,3).map(o=>o.price).join()==='60,80,100');
+ck('V30: 9 pacotes no JSON-LD com os valores do catálogo padrão',ofertas.slice(3).map(o=>o.price).join()==='228,440,630,300,570,820,380,720,1020');
  ck('nomes dos serviços existem no texto do site',ofertas.every(o=>idx.includes(o.itemOffered.name.split(' (')[0])));
  ck('sem avaliação inventada (aggregateRating ausente)',!('aggregateRating' in ld)&&!('review' in ld));
  ck('sem alegação profissional indevida (fisioterap/CREFITO)',!/fisioterap|crefito/i.test(raw));

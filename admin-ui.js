@@ -314,12 +314,13 @@ function finAll() {
   drawList();
 }
 window.finAll = finAll;
-window.__ui = { el: el, modal: modal, ask: ask, actions: actions, btn: btn, inp: inp, sel: sel, fld: fld, run: run, toast: toast, menu: menu, moreBtn: moreBtn, lancRow: lancRow, novoLancModal: novoLancModal, receberModal: receberModal, lancModal: lancModal, pixModal: pixModal, pnome: pnome, dstr: dstr, sum: sum, proofsOf: proofsOf, lancs: lancs, abrirAba: abrirAba, kpi: kpi, msgErr: msgErr, fStat: fStat, FORMAS: FORMAS, nomeSvc: nomeSvc, precoSvc: precoSvc };
+window.__ui = { el: el, modal: modal, ask: ask, actions: actions, btn: btn, inp: inp, sel: sel, fld: fld, run: run, toast: toast, menu: menu, moreBtn: moreBtn, lancRow: lancRow, novoLancModal: novoLancModal, receberModal: receberModal, lancModal: lancModal, pixModal: pixModal, pnome: pnome, dstr: dstr, sum: sum, proofsOf: proofsOf, lancs: lancs, abrirAba: abrirAba, kpi: kpi, msgErr: msgErr, fStat: fStat, FORMAS: FORMAS, nomeSvc: nomeSvc, precoSvc: precoSvc, aprovarModal: aprovarModal, recusarModal: recusarModal };
 })();
 /* Aba Pacientes: lista + ficha com abas (Resumo, Pacotes, Financeiro, Histórico, Contato e acesso). */
 (function () {
 "use strict";
 var U = window.__ui, el = U.el, btn = U.btn, inp = U.inp, sel = U.sel, fld = U.fld, run = U.run, toast = U.toast, modal = U.modal, ask = U.ask, actions = U.actions, moreBtn = U.moreBtn, UI = window.UI;
+var nomeSvc = U.nomeSvc, dstr = U.dstr, msgErr = U.msgErr, aprovarModal = U.aprovarModal, receberModal = U.receberModal;
 var cmp = function (a, b) { return String(a.nome).localeCompare(String(b.nome), "pt-BR"); };
 
 /* ---------- consultas ---------- */
@@ -720,7 +721,7 @@ function atencao() {
     var l = (D.leads || []).filter(function (x) { return Number(x.id) === Number(k.lead_id) && x.status === "Agendado"; })[0], t = l && window.iniMs ? iniMs(l) : 0;
     if (t && t > Date.now() && t - Date.now() <= 24 * 3600e3) itens.unshift(["attn", "Pagamento pendente para a sessão de " + (dayKey(t) === hoje ? "hoje" : "amanhã") + " — " + l.nome + " · pacote " + k.nome + (k.status === "em_conferencia" ? " (comprovante para conferir)" : ""), "Decidir", function () { if (window.irPedido) irPedido(l); }]);
   });
-  (D.pacotes || []).filter(function (k) { return k.status === "ativo" && k.vence && k.saldo > 0 && k.vence <= dayKey(Date.now() + 7 * 864e5); }).forEach(function (k) { itens.push(["info", "Pacote " + k.nome + " de " + pnome(k.paciente_id) + " vence em " + dbr(k.vence) + " com saldo " + k.saldo, "Ver ficha", function () { if (window.abrirFicha) abrirFicha(k.paciente_id, "pacotes"); }]); });
+  (D.pacotes || []).filter(function (k) { return k.status === "ativo" && k.vence && k.saldo > 0 && k.vence <= dayKey(Date.now() + 7 * 864e5); }).forEach(function (k) { itens.push(["info", "Pacote " + k.nome + " de " + U.pnome(k.paciente_id) + " vence em " + String(k.vence).split("-").reverse().join("/") + " com saldo " + k.saldo, "Ver ficha", function () { if (window.abrirFicha) abrirFicha(k.paciente_id, "pacotes"); }]); });
   if (msgs) itens.push(["info", msgs + (msgs === 1 ? " mensagem nova" : " mensagens novas") + " pelo site", "Abrir", function () { U.abrirAba("m"); }]);
   if (pend.length) itens.push(["wait", brl(U.sum(pend)) + " a receber em " + pend.length + (pend.length === 1 ? " lançamento" : " lançamentos"), "Ver", function () { goFin("pendente"); }]);
   var c = el("div", "k atencao"); c.appendChild(el("h3", "", "O que fazer hoje"));
