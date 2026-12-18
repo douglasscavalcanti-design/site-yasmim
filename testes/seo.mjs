@@ -70,6 +70,8 @@ ck('home: seção Sobre e Perguntas frequentes visíveis (sem hidden)',/<section
 const faqs=[...idx.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>{try{return JSON.parse(m[1])}catch(e){return null}}).find(x=>x&&x['@type']==='FAQPage');
 const visQ=[...(idx.split('id="duvidas"')[1]||'').split('</section>')[0].matchAll(/<summary>([^<]+)<\/summary>/g)].map(m=>m[1]);
 ck('home: FAQPage do JSON-LD tem exatamente as perguntas visíveis',faqs&&faqs.mainEntity.map(q=>q.name).join('|')===visQ.join('|')&&visQ.length>=8,visQ.length);
+const ws=[...idx.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>{try{return JSON.parse(m[1])}catch(e){return null}}).find(x=>x&&x['@type']==='WebSite');
+ck('V34.1: dados de WebSite com o nome do site (para o Google não mostrar "Cloudflare")',ws&&ws.name==='Yasmim Araújo'&&ws.url===DOM+'/'&&/content="Yasmim Araújo"/.test(meta(idx,/(<meta property="og:site_name"[^>]*>)/)));
 ck('home e páginas novas sem "fisioterap"/"clínica"',!/fisioterap|cl[ií]nica/i.test(idx));
 console.log('— Ícones');
 ck('favicon.ico é ICO válido (cabeçalho 00 00 01 00)',fs.readFileSync(ROOT+'favicon.ico').subarray(0,4).equals(Buffer.from([0,0,1,0])));
