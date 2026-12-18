@@ -1,5 +1,5 @@
 // Ajustes da versão 30 pedidos antes da publicação: site público (celular e computador) e textos do sistema.
-// Rodar: NODE_PATH=$(npm root -g) node testes/ajustes-v30.mjs
+// Rodar: NODE_PATH=$(npm root -g) node testes/e2e-ajustes-v30.mjs
 import http from 'node:http';import fs from 'node:fs';import path from 'node:path';import {createRequire} from 'node:module';import {fileURLToPath} from 'node:url';
 const require=createRequire(import.meta.url);const {chromium}=require('playwright');
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..')+'/';

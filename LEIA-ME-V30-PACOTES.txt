@@ -63,6 +63,7 @@ TESTES
    - Todos os testes da pasta testes/ passaram, com banco simulado local.
    - Novos: testes/pacotes.mjs (113), testes/migracao-v30.mjs (9),
      testes/e2e-pacotes.mjs (do pedido ao pacote concluído, com os ajustes).
+     testes/e2e-ajustes-v30.mjs (navegador: plurais, abas e marcadores no celular, textos e alinhamento no computador).
    - Não testado: Cloudflare real, caixa anti-robô real, banco de produção.
 
 DEPOIS DE PUBLICAR
