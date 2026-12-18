@@ -1,6 +1,13 @@
 
 var D=null,ST=["Novo","Em contato","Agendado","Concluído","Cancelado","Não compareceu"],LB={"Novo":"Aguardando confirmação","Agendado":"Confirmado"},lb=function(x){return LB[x]||x},F={q:"",sv:"",bi:"",st:"",tab:"resp"};
 var $=function(i){return document.getElementById(i)};
+var NCOM={"Massagem relaxante + Ventosaterapia":"Relaxamento Terapêutico","Liberação miofascial + Ventosaterapia":"Alívio e Recuperação","Ventosa + Liberação + Dry needling":"Recuperação Integrada"};
+/* Exibição: nome comercial; as técnicas ficam numa linha secundária menor. O valor gravado não muda. */
+function nCom(s){return NCOM[s]||s||""}
+function descTxt(d){d=String(d||"");Object.keys(NCOM).forEach(function(k){d=d.split(k).join(NCOM[k])});return d}
+function tecEl(s){return NCOM[s]?h("small",{class:"tec"},s):""}
+function svcEl(s){return h("span",{class:"svc2"},[h("b",0,nCom(s)),tecEl(s)])}
+function plural(n,um,varios){n=Number(n)||0;return n+" "+(n===1?um:varios)}
 var ATS={key:"",widget:null,ready:false,loading:false};
 function initAdminTurnstile(){if(ATS.started)return;ATS.started=true;
  fetch("/api/public",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
@@ -33,7 +40,7 @@ document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function
  /* celular: o menu vira uma faixa que rola para o lado; mantém a aba escolhida à vista e volta ao topo da tela */
  if(troca){try{b.scrollIntoView({block:"nearest",inline:"center"})}catch(e){}if(window.scrollY>0)window.scrollTo(0,0)}}});
 function wl(l,t){var d=l.whatsapp;if(d.indexOf("55")!==0||d.length<12)d="55"+d;return "https://wa.me/"+d+"?text="+encodeURIComponent(t)}
-function fa(l){var p=l.servico&&!/informa/i.test(l.servico)?" o atendimento de "+l.servico:" o seu atendimento";return wl(l,"Olá, "+l.nome.split(" ")[0]+"! Tudo bem? Aqui é a Yasmim. Foi um prazer realizar"+p+". Sua opinião é muito importante para mim: se puder, deixe sua avaliação neste link: "+location.origin+"/#avaliacoes . Agradeço desde já!")}
+function fa(l){var p=l.servico&&!/informa/i.test(l.servico)?" o atendimento de "+nCom(l.servico):" o seu atendimento";return wl(l,"Olá, "+l.nome.split(" ")[0]+"! Tudo bem? Aqui é a Yasmim. Foi um prazer realizar"+p+". Sua opinião é muito importante para mim: se puder, deixe sua avaliação neste link: "+location.origin+"/#avaliacoes . Agradeço desde já!")}
 function msi(o){var d=Math.floor((Date.now()-o.u)/864e5),p=o.s&&!/informa/i.test(o.s)?" o atendimento de "+o.s:" um atendimento";return "Olá, "+o.n.split(" ")[0]+"! Tudo bem? Aqui é a Yasmim. Há "+d+" dias você realizou"+p+" comigo. Gostaria de saber como você tem se sentido e se tem interesse em agendar uma nova sessão. Fico à disposição!"}
 var PS=0,SVC=[["Massagem relaxante + Ventosaterapia",60],["Liberação miofascial + Ventosaterapia",80],["Ventosa + Liberação + Dry needling",100]];
 function brl(v){return "R$ "+(+v||0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})}
@@ -81,7 +88,7 @@ function confirmarModal(l){
  var U=window.__ui;if(!U)return;
  var jaConf=l.status==="Agendado",pid0=pacDoLead(l),acesso0=temAcesso(pid0),ag0=quandoIso(l);
  U.modal(jaConf?"Enviar acesso à Área do Paciente":"Confirmar pedido",function(bd,close){
-  bd.appendChild(h("p",{class:"ask"},[h("b",0,l.nome),h("br"),l.servico+(jaConf&&quandoTx(l)?" · "+quandoTx(l):"")]));
+  bd.appendChild(h("p",{class:"ask"},[h("b",0,l.nome),h("br"),nCom(l.servico)+(jaConf&&quandoTx(l)?" · "+quandoTx(l):""),tecEl(l.servico)]));
   var sn0=snapL(l);if(sn0&&!jaConf)bd.appendChild(h("div",{class:"sol-pk"},"Pacote solicitado: "+sn0.nome+" · "+sn0.sessoes+" sessões · "+brl(sn0.valor)+" (validade de "+sn0.validade+" dias, contada depois do pagamento)"));
   var ag=h("input",{type:"datetime-local",value:ag0}),dl=h("input",{type:"number",min:"0",max:"500",step:"0.01",inputmode:"decimal",placeholder:"A combinar",value:Number(l.deslocamento)>0?l.deslocamento:""}),nt=h("input",{value:l.notas||"",placeholder:"Só você vê",maxlength:"500"});
   if(!jaConf){
@@ -125,7 +132,7 @@ function acessoLead(l,c,bt,close,er){
    K=L.pacote_id?pkDe(L.pacote_id):null,prim=K&&Number(K.lead_id)===Number(l.id),
    cs=(D.lancamentos||[]).filter(function(x){return(x.referencia==="lead:"+l.id||x.referencia==="desl:"+l.id||(prim&&x.referencia==="pacote:"+K.id))&&x.status==="pendente"}),
    v=cs.reduce(function(n,x){return n+(Number(x.valor)||0)},0),px=D.pix&&D.pix.chave?D.pix:null,
-   txt="Olá, "+String(l.nome).split(" ")[0]+"! Aqui é a Yasmim. "+(prim?"Seu pacote "+K.nome+" ("+K.total+" sessões de "+L.servico+") está confirmado, e a 1ª sessão fica"+(q?" para "+q:"")+".":"Seu atendimento de "+L.servico+" está confirmado"+(q?" para "+q:"")+".")+
+   txt="Olá, "+String(l.nome).split(" ")[0]+"! Aqui é a Yasmim. "+(prim?"Seu pacote "+K.nome+" ("+K.total+" sessões de "+nCom(L.servico)+") está confirmado, e a 1ª sessão fica"+(q?" para "+q:"")+".":"Seu atendimento de "+nCom(L.servico)+" está confirmado"+(q?" para "+q:"")+".")+
    (Number(L.deslocamento)>0?" O deslocamento ficou em R$ "+Number(L.deslocamento).toFixed(2).replace(".",",")+".":"")+
    (v>0?(prim?" Total a pagar agora (pacote + deslocamento da 1ª sessão): R$ ":" O valor total é R$ ")+v.toFixed(2).replace(".",",")+", por Pix"+(px?" (chave: "+px.chave+", em nome de "+px.nome+")":"")+". Depois de pagar, envie o comprovante na sua Área do Paciente — um comprovante só vale para tudo.":"")+
    (prim&&K.validade?" A validade de "+K.validade+" dias começa a contar depois do pagamento.":"")+
@@ -144,9 +151,9 @@ function faseA(l){var cs=(D.lancamentos||[]).filter(function(x){return (x.refere
  if(l.status==="Novo")return "falta confirmar o pedido.";if(l.status==="Em contato")return "em conversa · falta confirmar o pedido.";if(l.status==="Agendado")return pend?"confirmado · aguardando o pagamento.":conf?"confirmado · o paciente enviou o comprovante: confira.":pago?"confirmado e pago · depois do atendimento, clique em Concluir atendimento.":"confirmado · depois do atendimento, clique em Concluir atendimento.";if(l.status==="Concluído")return "atendimento concluído.";if(l.status==="Cancelado")return "pedido cancelado.";return "o paciente não compareceu."}
 function pgL(l){var FS={pendente:"a receber",comprovante_enviado:"comprovante enviado, conferir",pago:"pago",incluido_no_pacote:"no pacote",cancelado:"cancelado"};var cs=(D.lancamentos||[]).filter(function(x){return x.referencia==="lead:"+l.id||x.referencia==="desl:"+l.id});
  if(!cs.length){if(l.status==="Agendado"&&!l.paciente_id)return h("div",{class:"hzl"},"Pagamento: este pedido ainda não está ligado a uma ficha de paciente. Clique em Enviar acesso: a ficha e a cobrança (Pix) são criadas na hora.");return ""}
- var box=h("div",{class:"hzl"},"Pagamento: "+cs.map(function(x){return x.descricao.split(" – ")[0]+" R$ "+Number(x.valor).toFixed(2).replace(".",",")+" ("+(FS[x.status]||x.status)+")"}).join(" · "));
+ var box=h("div",{class:"hzl"},"Pagamento: "+cs.map(function(x){return descTxt(x.descricao).split(" – ")[0]+" R$ "+Number(x.valor).toFixed(2).replace(".",",")+" ("+(FS[x.status]||x.status)+")"}).join(" · "));
  cs.filter(function(x){return x.status==="comprovante_enviado"}).forEach(function(x){if(window.__ui&&__ui.lancModal)box.appendChild(h("button",{class:"b",type:"button",style:"margin-left:8px",onclick:function(){__ui.lancModal(x.id)}},"Conferir comprovante"))});return box}
-function fzh(l){var sn=snapL(l);if(sn&&l.status!=="Agendado"){var hr0=l.hdia?l.hdia.split("-").reverse().join("/")+" às "+l.hhora:"";return "Recebi seu pedido do pacote "+sn.nome+" ("+sn.sessoes+" sessões de "+l.servico+", "+brl(sn.valor)+")"+(hr0?" com a 1ª sessão em "+hr0+". Deixei esse horário reservado.":".")+" Posso confirmar?"}var hr=l.hdia?l.hdia.split("-").reverse().join("/")+" às "+l.hhora:"",dl=Number(l.deslocamento)>0?" O deslocamento ficou em R$ "+Number(l.deslocamento).toFixed(2).replace(".",",")+".":"";if(l.status==="Agendado"&&hr)return "Seu atendimento de "+l.servico+" está confirmado para "+hr+"."+dl+" O pagamento por Pix é feito depois da confirmação; eu aviso por aqui. Combinado?";if(hr)return "Recebi seu pedido de "+l.servico+" para "+hr+". Deixei esse horário reservado para você. Posso confirmar?";return "Recebi sua solicitação de "+l.servico+". Vamos combinar o atendimento?"}
+function fzh(l){var sn=snapL(l);if(sn&&l.status!=="Agendado"){var hr0=l.hdia?l.hdia.split("-").reverse().join("/")+" às "+l.hhora:"";return "Recebi seu pedido do pacote "+sn.nome+" ("+sn.sessoes+" sessões de "+nCom(l.servico)+", "+brl(sn.valor)+")"+(hr0?" com a 1ª sessão em "+hr0+". Deixei esse horário reservado.":".")+" Posso confirmar?"}var hr=l.hdia?l.hdia.split("-").reverse().join("/")+" às "+l.hhora:"",dl=Number(l.deslocamento)>0?" O deslocamento ficou em R$ "+Number(l.deslocamento).toFixed(2).replace(".",",")+".":"";if(l.status==="Agendado"&&hr)return "Seu atendimento de "+nCom(l.servico)+" está confirmado para "+hr+"."+dl+" O pagamento por Pix é feito depois da confirmação; eu aviso por aqui. Combinado?";if(hr)return "Recebi seu pedido de "+nCom(l.servico)+" para "+hr+". Deixei esse horário reservado para você. Posso confirmar?";return "Recebi sua solicitação de "+nCom(l.servico)+". Vamos combinar o atendimento?"}
 function dt(x){return new Date(x).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})}
 function fm(w){return w.length>=11?"("+w.slice(-11,-9)+") "+w.slice(-9,-4)+"-"+w.slice(-4):w}
 function render(){painel();sol();aval();msgs();pac();finAll();ind();if(window.pacotesTela)pacotesTela();if(window.horarios)horarios();if(window.badges)badges()}
@@ -170,7 +177,7 @@ function painel(){var p=$("p");p.textContent="";
  p.appendChild(h("div",{"data-slot":"atencao"}));
  var pend=D.leads.filter(function(l){return l.status==="Novo"&&now-l.criado>DAY}),ac=h("div",{class:"k"},[h("h3",0,"Sem resposta há mais de 24 horas")].concat(pend.length?pend.slice(0,6).map(function(l){return h("div",{class:"rw al"},[h("span",0,l.nome),h("span",0,dt(l.criado)),h("a",{class:"b",href:fz(l),target:"_blank",rel:"noopener"},"WhatsApp")])}):[h("span",0,"Tudo respondido.")]));
  var pro=D.leads.filter(function(l){return l.status==="Agendado"&&l.agendado&&new Date(l.agendado)>=now}).sort(function(a,b){return a.agendado<b.agendado?-1:1}),ap=proximos(pro);
- var NOW=Date.now(),by={};D.leads.forEach(function(l){var o=by[l.whatsapp]||(by[l.whatsapp]={n:l.nome,w:l.whatsapp,c:0,u:0,ab:0,s:""});if(l.status==="Concluído"){o.c++;if(l.criado>=o.u)o.s=l.servico;o.u=Math.max(o.u,l.criado)}if(["Novo","Em contato","Agendado"].indexOf(l.status)>-1)o.ab++});
+ var NOW=Date.now(),by={};D.leads.forEach(function(l){var o=by[l.whatsapp]||(by[l.whatsapp]={n:l.nome,w:l.whatsapp,c:0,u:0,ab:0,s:""});if(l.status==="Concluído"){o.c++;if(l.criado>=o.u)o.s=nCom(l.servico);o.u=Math.max(o.u,l.criado)}if(["Novo","Em contato","Agendado"].indexOf(l.status)>-1)o.ab++});
  var su=Object.keys(by).map(function(k){return by[k]}).filter(function(o){return o.c&&!o.ab&&NOW-o.u>30*DAY}).sort(function(a,b){return a.u-b.u});
  var scard=h("div",{class:"k"},[h("h3",0,"Pacientes para retomar contato (30+ dias)")].concat(su.length?su.slice(0,8).map(function(o){return h("div",{class:"rw al"},[h("span",0,o.n),h("span",0,Math.floor((NOW-o.u)/DAY)+" dias"),h("a",{class:"b",href:wl({whatsapp:o.w},msi(o)),target:"_blank",rel:"noopener"},"WhatsApp")])}):[h("span",0,"Nenhum paciente precisa de contato neste momento.")]).concat([h("small",{class:"nota"},"Pacientes com atendimento concluído e sem nova solicitação em aberto.")]));
  p.appendChild(h("div",{class:"g2"},[ap,ac,scard]));
@@ -194,7 +201,7 @@ function painel(){var p=$("p");p.textContent="";
  var rchart=h("div",{class:"dashboard-chart","data-chart":"rev"});
  var rsummary=h("div",{class:"revenue-summary"},[h("div",0,[h("small",0,"Atendimentos no período"),h("b",0,String(periodSessions.length))]),h("div",0,[h("small",0,"Recebido por atendimento (média)"),h("b",0,periodSessions.length?moneyFmt(received/periodSessions.length):"–"),h("small",0,"Recebido no período ÷ atendimentos no período.")])]);
  var sts=ST,tb=h("table",0,[h("tr",0,["Nome","Serviço","Situação","Data"].map(function(x){return h("th",0,x)}))]);
- D.leads.slice(0,6).forEach(function(l){tb.appendChild(h("tr",0,[h("td",0,l.nome),h("td",0,(l.servico||"").split(" +")[0]),h("td",0,h("span",{class:"tag s"+sts.indexOf(l.status)},lb(l.status))),h("td",0,dt(l.criado).slice(0,5))]))});
+ D.leads.slice(0,6).forEach(function(l){tb.appendChild(h("tr",0,[h("td",0,l.nome),h("td",0,nCom(l.servico)),h("td",0,h("span",{class:"tag s"+sts.indexOf(l.status)},lb(l.status))),h("td",0,dt(l.criado).slice(0,5))]))});
  if(!D.leads.length)tb.appendChild(h("tr",0,h("td",{colspan:4},"Nenhuma solicitação ainda.")));
  p.appendChild(h("div",{class:"g2"},[h("div",{class:"k"},[h("div",{class:"section-head"},[h("div",0,[h("h3",0,"Receitas e pendências"),h("small",0,"Por dia, no período escolhido. Passe o mouse ou toque no gráfico.")])]),rchart,rsummary]),h("div",{class:"k"},[h("h3",0,"Solicitações recentes"),tb])]));
  /* 3. Site e divulgação */
@@ -217,7 +224,7 @@ function painel(){var p=$("p");p.textContent="";
  p.appendChild(h("div",{class:"k",style:"margin-bottom:18px"},[h("h3",0,"Origem das visitas e dos pedidos"),Object.keys(oc).length?ot:h("span",0,"Ainda sem dados de origem."),h("small",{class:"nota"},"Visitas com origem vêm do aviso do site ou do QR code. Quem não responde não entra aqui.")]));
 }
 function uniq(k){var o={};D.leads.forEach(function(l){if(l[k])o[l[k]]=1});return Object.keys(o).sort()}
-function sel(id,arr,ph,key){var s=h("select",{"aria-label":ph,onchange:function(){F[key]=s.value;lista()}},[h("option",{value:""},ph)].concat(arr.map(function(x){return h("option",{value:x},key==="st"?lb(x):x)})));s.value=F[key];return s}
+function sel(id,arr,ph,key){var s=h("select",{"aria-label":ph,onchange:function(){F[key]=s.value;lista()}},[h("option",{value:""},ph)].concat(arr.map(function(x){return h("option",{value:x},key==="st"?lb(x):key==="sv"?nCom(x):x)})));s.value=F[key];return s}
 /* ---------- Solicitações (V28.4): abas por etapa, um botão principal por cartão; nada muda sem clicar em Salvar ---------- */
 var ABAS=[["resp","Precisam de resposta",["Novo","Em contato"]],["conf","Confirmados",["Agendado"]],["enc","Encerrados",["Concluído","Cancelado","Não compareceu"]],["todos","Todos",ST]];
 var STC={"Novo":"wait","Em contato":"info","Agendado":"ok","Concluído":"muted","Cancelado":"cancel","Não compareceu":"cancel"};
@@ -272,7 +279,7 @@ function cartao(l){
  var reserva=(l.status==="Novo"||l.status==="Em contato")&&l.hdia&&Number(l.reserva_expira)>0?" · reservado até "+dt(l.reserva_expira):"";
  return h("div",{class:"l sol","data-id":l.id},[
   h("div",{class:"h"},[h("div",{class:"sol-t"},[h("b",0,l.nome),h("span",{class:"chip "+(STC[l.status]||"")},lb(l.status))]),h("small",0,"Pedido em "+dt(l.criado))]),
-  h("div",0,fm(l.whatsapp)+" · "+l.servico+(l.turno?" · "+l.turno:"")),
+  h("div",0,fm(l.whatsapp)+" · "+nCom(l.servico)+(l.turno?" · "+l.turno:"")),tecEl(l.servico),
   pkLinha(l)?h("div",{class:"sol-pk"},pkLinha(l)):"",
   h("small",{class:"sol-end"},[l.endereco,l.bairro,"Origem: "+(l.origem||"não informada"),l.ref?"Indicação: "+refn(l.ref):""].filter(Boolean).join(" · ")),
   l.obs?h("div",{class:"sol-obs"},"“"+l.obs+"”"):"",
@@ -320,8 +327,8 @@ function irPedido(l){F.tab=abaDe(l.status);F.q=l.nome||"";F.sv="";F.bi="";if(win
 function irFicha(pid){if(window.abrirFicha)abrirFicha(pid);else if(window.__ui)__ui.abrirAba("c")}
 function iniMs(l){var a=l.hdia?l.hdia+"T"+l.hhora:String(l.agendado||"");if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(a))return 0;var t=Date.parse(a.slice(0,16)+":00-03:00");return isNaN(t)?0:t}
 function quandoCurto(l){var t=iniMs(l);if(!t)return "";var d=(l.hdia||String(l.agendado).slice(0,10)),hj=(D.agora_recife&&D.agora_recife.dia)||D.hoje,am=new Date(Date.parse(hj+"T12:00:00Z")+864e5).toISOString().slice(0,10),h=(l.hhora||String(l.agendado).slice(11,16));return (d===hj?"hoje":d===am?"amanhã":d.split("-").reverse().slice(0,2).join("/"))+" às "+h}
-function lembreteTx(l){return "Olá, "+String(l.nome||"").split(" ")[0]+"! Passando para lembrar do seu atendimento"+(l.servico&&!/informa/i.test(l.servico)?" de "+l.servico:"")+" "+quandoCurto(l)+". Qualquer imprevisto, me avise por aqui. Até lá! – Yasmim"}
-function gcal(l){var t=iniMs(l);if(!t)return "";var u=function(x){return new Date(x).toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"")};return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Atendimento: "+l.nome+(l.servico?" – "+l.servico:""))+"&dates="+u(t)+"/"+u(t+36e5)+"&details="+encodeURIComponent("WhatsApp: "+fm(l.whatsapp)+(l.notas?"\nAnotações: "+l.notas:""))+"&location="+encodeURIComponent([l.endereco,l.bairro].filter(Boolean).join(" – "))}
+function lembreteTx(l){return "Olá, "+String(l.nome||"").split(" ")[0]+"! Passando para lembrar do seu atendimento"+(l.servico&&!/informa/i.test(l.servico)?" de "+nCom(l.servico):"")+" "+quandoCurto(l)+". Qualquer imprevisto, me avise por aqui. Até lá! – Yasmim"}
+function gcal(l){var t=iniMs(l);if(!t)return "";var u=function(x){return new Date(x).toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"")};return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Atendimento: "+l.nome+(l.servico?" – "+nCom(l.servico):""))+"&dates="+u(t)+"/"+u(t+36e5)+"&details="+encodeURIComponent("WhatsApp: "+fm(l.whatsapp)+(l.notas?"\nAnotações: "+l.notas:""))+"&location="+encodeURIComponent([l.endereco,l.bairro].filter(Boolean).join(" – "))}
 function lembreteSit(l){var t=iniMs(l),lb=Number(l.lembrete)||0;if(!l.paciente_id)return ["Sem Área do Paciente: lembre pelo WhatsApp.","attn"];if(lb>0)return ["Lembrete automático enviado ✓","ok"];if(t&&t-Date.now()<=26*36e5)return ["Lembrete automático sai em instantes.","info"];return ["Lembrete automático: 1 dia antes.","info"]}
 function proximos(pro){
  var c=h("div",{class:"k prox"}),hd=h("div",{class:"prox-hd"},[h("h3",0,"Próximos atendimentos"),h("button",{type:"button",class:"t sm",onclick:agendaCelular},D.agenda_link?"Agenda no celular ✓":"Pôr na agenda do celular")]);c.appendChild(hd);

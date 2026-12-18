@@ -132,8 +132,8 @@ function lancRow(x, o) {
   o = o || {};
   var st = fStat(x), r = el("div", "lrow st-" + st[1]), main = el("div", "lmain");
   if (o.pac) { var nb = el("button", "lnk lpac", pnome(x.paciente_id)); nb.type = "button"; nb.title = "Abrir a ficha do paciente"; nb.onclick = function () { if (window.abrirFicha) abrirFicha(x.paciente_id, "financeiro"); }; main.appendChild(nb); }
-  else main.appendChild(el("b", "", x.descricao));
-  main.appendChild(el("small", "", (o.pac ? x.descricao + " · " : "") + dstr(x.criado) + " · " + tipoLabel(x) + (x.forma_pagamento ? " · " + x.forma_pagamento : "")));
+  else main.appendChild(el("b", "", descTxt(x.descricao)));
+  main.appendChild(el("small", "", (o.pac ? descTxt(x.descricao) + " · " : "") + dstr(x.criado) + " · " + tipoLabel(x) + (x.forma_pagamento ? " · " + x.forma_pagamento : "")));
   var pr = proofsOf(x.id); if (pr.length) main.appendChild(el("small", "lproof", "📎 " + pr.length + (pr.length > 1 ? " comprovantes" : " comprovante")));
   var act = el("div", "lact"), primary;
   if (x.status === "comprovante_enviado") primary = btn("Conferir", "s sm", function () { lancModal(x.id); });
@@ -149,14 +149,14 @@ function lancMenu(x, o) {
   if (o && o.pac) items.push({ t: "Abrir ficha do paciente", f: function () { UI.pt = "financeiro"; PS = Number(x.paciente_id); abrirAba("c"); } });
   if (dePaciente(x)) items.push({ t: "Recusar comprovante (com motivo)", f: function () { recusarModal(x.id); } });
   if (s === "pago" || s === "comprovante_enviado") items.push({ t: "Marcar como pendente", f: function () { run(null, api("/api/admin/lancamento", { id: x.id, status: "pendente" }), "Lançamento marcado como pendente."); } });
-  if (s === "pendente" || s === "comprovante_enviado" || s === "sem_status") items.push({ t: "Cancelar lançamento", f: function () { ask("Cancelar lançamento", "O lançamento “" + x.descricao + "” ficará como cancelado e sairá dos valores a receber.", "Cancelar lançamento", true, function () { run(null, api("/api/admin/lancamento", { id: x.id, status: "cancelado" }), "Lançamento cancelado."); }); } });
+  if (s === "pendente" || s === "comprovante_enviado" || s === "sem_status") items.push({ t: "Cancelar lançamento", f: function () { ask("Cancelar lançamento", "O lançamento “" + descTxt(x.descricao) + "” ficará como cancelado e sairá dos valores a receber.", "Cancelar lançamento", true, function () { run(null, api("/api/admin/lancamento", { id: x.id, status: "cancelado" }), "Lançamento cancelado."); }); } });
   if (s !== "incluido_no_pacote") items.push({ t: "Excluir registro", danger: true, f: function () { excluirLanc(x); } });
   return items;
 }
 function excluirLanc(x) {
   var pago = x.status === "pago", n = proofsOf(x.id).length;
   ask(pago ? "Excluir pagamento recebido" : "Excluir lançamento",
-    "Excluir “" + x.descricao + "” (" + brl(x.valor) + ")" + (n ? " e " + n + " comprovante(s) anexado(s)" : "") + "? " + (pago ? "Este pagamento está CONFIRMADO: o total recebido vai diminuir. " : "") + "Esta ação não pode ser desfeita.",
+    "Excluir “" + x.descricao + "” (" + brl(x.valor) + ")" + (n ? " e " + (n === 1 ? "1 comprovante anexado" : n + " comprovantes anexados") : "") + "? " + (pago ? "Este pagamento está CONFIRMADO: o total recebido vai diminuir. " : "") + "Esta ação não pode ser desfeita.",
     "Excluir definitivamente", true,
     function () { run(null, api("/api/admin/lancamento", { id: x.id, apagar: 1, confirmar_pago: pago }), "Lançamento excluído."); });
 }
@@ -178,7 +178,7 @@ function lancModal(id) {
   modal("Lançamento", function (bd, close) {
     var st = fStat(x), top = el("div", "lm-top"); top.append(el("div", "lm-val", brl(x.valor)), el("span", "chip " + st[1], st[0])); bd.appendChild(top);
     var dl = el("dl", "facts");
-    [["Paciente", pnome(x.paciente_id)], ["Descrição", x.descricao], ["Tipo", tipoLabel(x)], ["Criado em", dstr(x.criado)], ["Forma de pagamento", x.forma_pagamento || "Não informada"]].concat(Number(x.sessoes) > 0 ? [["Sessões", x.sessoes]] : []).forEach(function (f) { dl.append(el("dt", "", f[0]), el("dd", "", f[1])); });
+    [["Paciente", pnome(x.paciente_id)], ["Descrição", descTxt(x.descricao)], ["Tipo", tipoLabel(x)], ["Criado em", dstr(x.criado)], ["Forma de pagamento", x.forma_pagamento || "Não informada"]].concat(Number(x.sessoes) > 0 ? [["Sessões", x.sessoes]] : []).forEach(function (f) { dl.append(el("dt", "", f[0]), el("dd", "", f[1])); });
     bd.appendChild(dl);
     var pr = proofsOf(x.id), cb = el("div", "proofbox"); cb.appendChild(el("h4", "", "Comprovantes"));
     if (!pr.length) cb.appendChild(el("p", "muted", "Nenhum comprovante anexado.")); pr.forEach(function (z) { cb.appendChild(proofItem(z)); }); bd.appendChild(cb);
@@ -201,7 +201,7 @@ function aprovarModal(id) {
   var x = lancById(id); if (!x) return; var lt = loteDe(x), tot = lt.reduce(function (a, l) { return a + (Number(l.valor) || 0); }, 0);
   modal("Conferir comprovante", function (bd, close) {
     bd.appendChild(el("p", "ask", pnome(x.paciente_id) + " enviou um comprovante de Pix."));
-    var ul = el("ul", "lote"); lt.forEach(function (l) { ul.appendChild(el("li", "", l.descricao + " — " + brl(l.valor))); }); bd.appendChild(fld(lt.length > 1 ? "Este comprovante paga " + lt.length + " cobranças (total " + brl(tot) + ")" : "Cobrança", ul));
+    var ul = el("ul", "lote"); lt.forEach(function (l) { ul.appendChild(el("li", "", descTxt(l.descricao) + " — " + brl(l.valor))); }); bd.appendChild(fld(lt.length > 1 ? "Este comprovante paga " + lt.length + " cobranças (total " + brl(tot) + ")" : "Cobrança", ul));
     var pr = proofsOf(x.id); if (pr.length) { var cb = el("div", "proofbox"); pr.forEach(function (z) { cb.appendChild(proofItem(z)); }); bd.appendChild(cb); }
     var ac = actions(bd); ac.append(btn("Voltar", "t", close), btn("Recusar comprovante", "t", function () { close(); recusarModal(id); }), btn("Aprovar pagamento", "s", function () { var b = this; run(b, api("/api/admin/lancamento", { id: x.id, acao: "aprovar" }), "Pagamento aprovado" + (lt.length > 1 ? " (" + lt.length + " cobranças)" : "") + ". O paciente foi avisado.").then(close); }));
   }, true);
@@ -217,7 +217,7 @@ function recusarModal(id) {
 function receberModal(id) {
   var x = lancById(id); if (!x) return; if (dePaciente(x)) return aprovarModal(id);
   modal("Confirmar recebimento", function (bd, close) {
-    bd.appendChild(el("p", "ask", brl(x.valor) + " · " + pnome(x.paciente_id) + " — " + x.descricao));
+    bd.appendChild(el("p", "ask", brl(x.valor) + " · " + pnome(x.paciente_id) + " — " + descTxt(x.descricao)));
     var pr = proofsOf(x.id); if (pr.length) { var cb = el("div", "proofbox"); cb.appendChild(el("h4", "", "Comprovante enviado")); pr.forEach(function (z) { cb.appendChild(proofItem(z)); }); bd.appendChild(cb); }
     var fm = sel(FORMAS, x.forma_pagamento || (pr.length ? "Pix" : "")); bd.appendChild(fld("Forma de pagamento", fm));
     var ac = actions(bd); ac.append(btn("Cancelar", "t", close), btn("Confirmar pagamento", "s", function () { var b = this; run(b, api("/api/admin/lancamento", { id: x.id, status: "pago", forma_pagamento: fm.value }), "Pagamento confirmado.").then(close); }));
@@ -248,7 +248,7 @@ function novoLancModal(preId, opt) {
     bd.append(fld("Paciente", sp), el("div", "fl", "O que você está cobrando?"), grid, pkw, fld("Descrição (aparece para o paciente)", desc), fld("Valor (R$)", val), hint, pgl, fmw, res);
     function sugerido() {
       if (cur.indexOf("svc:") === 0) { var s = cur.slice(4); return { d: "Sessão – " + nomeSvc(s), v: precoSvc(s), info: "Valor do site: " + brl(precoSvc(s)) + ". Pode mudar se combinou outro preço." }; }
-      if (cur === "pacote") { var n = Math.max(1, parseInt(qt.value, 10) || 1), s2 = psv.value, pr = precoSvc(s2); return { d: "Pacote " + n + " sessões" + (s2 ? " – " + nomeSvc(s2) : ""), v: pr ? pr * n : null, info: pr ? n + " × " + brl(pr) + " = " + brl(pr * n) + ". Se der desconto, é só mudar o valor." : "Informe o valor total do pacote." }; }
+      if (cur === "pacote") { var n = Math.max(1, parseInt(qt.value, 10) || 1), s2 = psv.value, pr = precoSvc(s2); return { d: "Pacote " + plural(n, "sessão", "sessões") + (s2 ? " – " + nomeSvc(s2) : ""), v: pr ? pr * n : null, info: pr ? n + " × " + brl(pr) + " = " + brl(pr * n) + ". Se der desconto, é só mudar o valor." : "Informe o valor total do pacote." }; }
       if (cur === "desl") return { d: "Deslocamento", v: null, info: "O deslocamento é a combinar: digite o valor que você combinou com o paciente." };
       return { d: "", v: null, info: "Escreva o que está sendo cobrado e o valor." };
     }
@@ -296,9 +296,9 @@ function finAll() {
   var hd = el("div", "hd"), t = el("div"); t.append(el("h1", "", "Financeiro"), el("span", "", "Cobranças, pagamentos e comprovantes.")); var tb = el("div", "tbar");
   tb.append(btn(D.pix && D.pix.chave ? "Chave Pix ✓" : "Cadastrar chave Pix", "t", pixModal), btn("+ Novo lançamento", "s", function () { novoLancModal(); })); hd.append(t, tb); root.appendChild(hd);
   var kp = el("div", "kpis");
-  kp.append(kpi("A receber", brl(sum(open)), open.length + " lançamento(s)", "wait", function () { UI.chip = "pendente"; finAll(); }),
+  kp.append(kpi("A receber", brl(sum(open)), plural(open.length, "lançamento", "lançamentos"), "wait", function () { UI.chip = "pendente"; finAll(); }),
     kpi("Para conferir", String(conf.length), conf.length ? brl(sum(conf)) + " com comprovante" : "nada pendente", conf.length ? "attn" : "", function () { UI.chip = "comprovante_enviado"; finAll(); }),
-    kpi("Recebido no mês", brl(sum(pm)), pm.length + " pagamento(s)", "ok"), kpi("Total recebido", brl(sum(paid)), paid.length + " pagamento(s)"));
+    kpi("Recebido no mês", brl(sum(pm)), plural(pm.length, "pagamento", "pagamentos"), "ok"), kpi("Total recebido", brl(sum(paid)), plural(paid.length, "pagamento", "pagamentos")));
   root.appendChild(kp);
   var bar = el("div", "chips"); CHIPS.forEach(function (c) { var n = L.filter(function (x) { return chipMatch(x, c[0]); }).length, b = el("button", "chipb" + (UI.chip === c[0] ? " on" : ""), c[1] + " "); b.type = "button"; b.appendChild(el("i", "", n)); b.onclick = function () { UI.chip = c[0]; UI.lim = 40; finAll(); }; bar.appendChild(b); });
   var q = inp("search", UI.q, "Buscar paciente ou descrição…"); q.className = "srch"; q.oninput = function () { UI.q = q.value; UI.lim = 40; drawList(); };
@@ -328,6 +328,9 @@ function byId(id) { return (D.pacientes || []).filter(function (x) { return Numb
 function mine(arr, id) { return (arr || []).filter(function (x) { return Number(x.paciente_id) === Number(id); }); }
 function used(k) { if (k.status) return Number(k.consumidas) || 0; return (D.sessoes || []).filter(function (s) { return Number(s.pacote_id) === Number(k.id); }).length; }
 function pkPay(k) { var l = U.lancs().filter(function (x) { return Number(x.pacote_id) === Number(k.id) && x.tipo === "pacote"; }).sort(function (a, b) { return b.id - a.id; })[0]; return l ? l.status : "sem_status"; }
+/* Saldo único (V30): a mesma regra no cartão do pacote e no resumo da ficha — total − usadas − agendadas. */
+function pkSaldo(k) { if (k.status) return Math.max(0, Number(k.total) - (Number(k.consumidas) || 0) - (Number(k.reservadas) || 0)); return Math.max(0, Number(k.total) - used(k)); }
+function pkConta(k) { if (k.status) return ["aguardando_pagamento", "em_conferencia", "ativo"].indexOf(k.status) > -1; return pkUsable(k); }
 function pkUsable(k) { if (k.status) return ["ativo", "vencido"].indexOf(k.status) > -1 && Number(k.saldo) > 0; return Number(k.ativo) !== 0 && used(k) < Number(k.total) && (pkPay(k) === "pago" || pkPay(k) === "sem_status"); }
 function openAmt(id) { return U.sum(mine(U.lancs(), id).filter(function (x) { return x.status === "pendente" || x.status === "comprovante_enviado"; })); }
 function toConf(id) { return mine(U.lancs(), id).filter(function (x) { return x.status === "comprovante_enviado"; }); }
@@ -380,9 +383,9 @@ function ficha() {
   var ac = el("div", "pt-acts"), wa = el("a", "b", "WhatsApp"); wa.href = "https://wa.me/" + (String(P.whatsapp).indexOf("55") === 0 && String(P.whatsapp).length >= 12 ? P.whatsapp : "55" + P.whatsapp); wa.target = "_blank"; wa.rel = "noopener";
   ac.append(wa, moreBtn([{ t: "Editar dados", f: function () { editPacModal(P); } }, { t: "Excluir paciente e histórico", danger: true, f: function () { excluirPac(P); } }])); hd.appendChild(ac); sec.appendChild(hd);
   /* indicadores */
-  var ps = mine(D.pacotes, P.id), saldo = ps.filter(pkUsable).reduce(function (n, k) { return n + Math.max(0, k.total - used(k)); }, 0), ls = lastSess(P.id), oa = openAmt(P.id);
+  var ps = mine(D.pacotes, P.id), saldo = ps.filter(pkConta).reduce(function (n, k) { return n + pkSaldo(k); }, 0), saldoPend = ps.filter(function (k) { return k.status === "aguardando_pagamento" || k.status === "em_conferencia"; }).reduce(function (n, k) { return n + pkSaldo(k); }, 0), ls = lastSess(P.id), oa = openAmt(P.id);
   var tiles = el("div", "kpis small");
-  tiles.append(U.kpi("Atendimentos", String(mine(D.sessoes, P.id).length), ls ? "último em " + U.dstr(ls.data) : "nenhum ainda"), U.kpi("Saldo de pacotes", String(saldo), saldo === 1 ? "sessão restante" : "sessões restantes"), U.kpi("Em aberto", brl(oa), oa ? "a receber" : "tudo pago", oa ? "wait" : "ok"), U.kpi("Próximo atendimento", (function () { var n = nextAppt(P); return n ? new Date(n.agendado).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) : "—"; })(), (function () { var n = nextAppt(P); return n ? new Date(n.agendado).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : "nada agendado"; })()));
+  tiles.append(U.kpi("Atendimentos", String(mine(D.sessoes, P.id).length), ls ? "último em " + U.dstr(ls.data) : "nenhum ainda"), U.kpi("Saldo de pacotes", String(saldo), (saldo === 1 ? "sessão restante" : "sessões restantes") + (saldoPend ? " · " + saldoPend + " aguardando pagamento" : "")), U.kpi("Em aberto", brl(oa), oa ? "a receber" : "tudo pago", oa ? "wait" : "ok"), U.kpi("Próximo atendimento", (function () { var n = nextAppt(P); return n ? new Date(n.agendado).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) : "—"; })(), (function () { var n = nextAppt(P); return n ? new Date(n.agendado).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : "nada agendado"; })()));
   sec.appendChild(tiles);
   /* abas */
   var TABS = [["resumo", "Resumo"], ["pacotes", "Pacotes" + (ps.length ? " (" + ps.length + ")" : "")], ["financeiro", "Financeiro"], ["historico", "Histórico"], ["contato", "Contato e acesso"]], tabs = el("div", "tabs2"), body = el("div", "pt-body");
@@ -401,7 +404,7 @@ function tabResumo(P, body) {
   ps.filter(function (k) { var r = k.total - used(k); return pkUsable(k) && r === 1; }).forEach(function (k) { itens.push(["info", "Pacote “" + k.nome + "” tem só 1 sessão restante", "Oferecer novo", function () { pacModal(P); }]); });
   if ((D.contas || []).indexOf(P.id) < 0) itens.push(["info", "Ainda não tem acesso à Área do Paciente", "Convidar", function () { UI.pt = "contato"; pac(); }]);
   var PL = (D.leads || []).filter(function (l) { return Number(l.paciente_id) === Number(P.id) || (!l.paciente_id && String(l.whatsapp || "").slice(-9) === String(P.whatsapp || "").slice(-9)); });
-  PL.filter(function (l) { return l.status === "Novo" || l.status === "Em contato"; }).forEach(function (l) { itens.unshift(["attn", "Pedido do site aguardando confirmação (" + (l.servico || "atendimento") + ")", "Ver pedido", function () { if (window.irPedido) irPedido(l); }]); });
+  PL.filter(function (l) { return l.status === "Novo" || l.status === "Em contato"; }).forEach(function (l) { itens.unshift(["attn", "Pedido do site aguardando confirmação (" + (l.servico ? nomeSvc(l.servico) : "atendimento") + ")", "Ver pedido", function () { if (window.irPedido) irPedido(l); }]); });
   var c = el("div", "k"); c.appendChild(el("h3", "", "Precisa de atenção"));
   if (!itens.length) c.appendChild(el("p", "okline", "✓ Tudo em dia com este paciente."));
   itens.forEach(function (i) { var r = el("div", "att " + i[0]); r.append(el("span", "", i[1]), btn(i[2], "t sm", i[3])); c.appendChild(r); });
@@ -412,7 +415,7 @@ function tabResumo(P, body) {
   var pd = el("div", "k"); pd.appendChild(el("h3", "", "Pedidos e atendimentos pelo site"));
   var at = PL.filter(function (l) { return ["Novo", "Em contato", "Agendado"].indexOf(l.status) > -1; }).sort(function (a, b) { return b.id - a.id; });
   if (!at.length) pd.appendChild(el("p", "muted", PL.length ? "Nenhum pedido em andamento. " + PL.length + (PL.length === 1 ? " pedido anterior." : " pedidos anteriores.") : "Nenhum pedido feito pelo site."));
-  at.forEach(function (l) { var r = el("div", "att " + (l.status === "Agendado" ? "ok" : "attn")), tx = el("span", "", (l.servico || "Atendimento") + " · " + (l.status === "Agendado" ? "confirmado" : "aguardando confirmação") + (window.quandoCurto && quandoCurto(l) ? " · " + quandoCurto(l) : ""));
+  at.forEach(function (l) { var r = el("div", "att " + (l.status === "Agendado" ? "ok" : "attn")), tx = el("span", "", (l.servico ? nomeSvc(l.servico) : "Atendimento") + " · " + (l.status === "Agendado" ? "confirmado" : "aguardando confirmação") + (window.quandoCurto && quandoCurto(l) ? " · " + quandoCurto(l) : ""));
     if (l.status === "Agendado" && window.lembreteSit && window.iniMs && iniMs(l) > Date.now()) { tx.appendChild(el("br")); tx.appendChild(el("small", "prox-l " + lembreteSit(l)[1], lembreteSit(l)[0])); }
     r.append(tx, btn("Ver pedido", "t sm", function () { if (window.irPedido) irPedido(l); })); pd.appendChild(r); });
   if (PL.length > at.length && at.length) pd.appendChild(btn("Ver todos os pedidos deste paciente", "t sm", function () { if (window.F) { F.tab = "todos"; F.q = P.nome; } U.abrirAba("s"); if (window.sol) sol(); }));
@@ -426,17 +429,17 @@ function tabPacotes(P, body) {
   ps.sort(function (a, b) { return Number(b.ativo !== 0) - Number(a.ativo !== 0) || b.id - a.id; }).forEach(function (k) {
     if (k.status) { body.appendChild(pkCard(P, k)); return; }
     var u = used(k), ativo = Number(k.ativo) !== 0, pay = pkPay(k), pst = U.fStat({ status: pay }), c = el("div", "k pk" + (ativo ? "" : " off"));
-    var top = el("div", "pk-top"), nm = el("div"); nm.append(el("b", "", k.nome), el("small", "", (k.servico ? k.servico + " · " : "") + brl(k.valor))); var chips = el("div", "chips1");
+    var top = el("div", "pk-top"), nm = el("div"); nm.append(el("b", "", k.nome), el("small", "", (k.servico ? nomeSvc(k.servico) + " · " : "") + brl(k.valor))); var chips = el("div", "chips1");
     chips.appendChild(el("span", "chip " + (ativo ? (u >= k.total ? "ok" : "ok") : "muted"), ativo ? (u >= k.total ? "Concluído" : "Ativo") : "Arquivado"));
     if (pay !== "pago" && pay !== "sem_status") chips.appendChild(el("span", "chip " + pst[1], pst[0])); else if (pay === "pago") chips.appendChild(el("span", "chip ok", "Pago"));
     top.append(nm, chips); c.appendChild(top);
     var pg = el("div", "prog"); pg.appendChild(el("i")); pg.firstChild.style.width = Math.min(100, Math.round(u / Math.max(1, k.total) * 100)) + "%"; c.appendChild(pg);
-    c.appendChild(el("small", "pk-n", u + " de " + k.total + " sessões usadas · " + Math.max(0, k.total - u) + " restantes"));
+    c.appendChild(el("small", "pk-n", u + " de " + k.total + " sessões usadas · saldo " + pkSaldo(k)));
     var ac = el("div", "pk-ac"); if (pkUsable(k)) ac.appendChild(btn("Registrar atendimento", "s sm", function () { sessaoModal(P, k.id); }));
     else if (pay === "pendente") ac.appendChild(btn("Confirmar pagamento", "s sm", function () { var l = U.lancs().filter(function (x) { return Number(x.pacote_id) === Number(k.id) && x.tipo === "pacote"; })[0]; if (l) U.receberModal(l.id); }));
     ac.append(btn("Editar", "t sm", function () { pacModal(P, k); }), moreBtn([
       { t: ativo ? "Desativar pacote" : "Reativar pacote", f: function () { ask(ativo ? "Desativar pacote" : "Reativar pacote", "Deseja " + (ativo ? "desativar" : "reativar") + " o pacote “" + k.nome + "”?", ativo ? "Desativar" : "Reativar", false, function () { run(null, api("/api/admin/pacote", { id: k.id, ativo: ativo ? 0 : 1 }), ativo ? "Pacote desativado." : "Pacote reativado."); }); } },
-      { t: u > 0 ? "Arquivar pacote" : "Excluir pacote", danger: true, f: function () { ask(u > 0 ? "Arquivar pacote" : "Excluir pacote", u > 0 ? "Este pacote tem " + u + " sessão(ões) registrada(s). Ele será arquivado e o histórico continua preservado." : "Este pacote não tem sessões e será excluído definitivamente, junto com o lançamento financeiro ainda não pago.", u > 0 ? "Arquivar" : "Excluir", true, function () { run(null, api("/api/admin/pacote", { id: k.id, apagar: 1 }).then(function (r) { toast(r.acao === "arquivado" ? "Pacote arquivado. O histórico foi preservado." : "Pacote excluído.", "ok"); return r; }), null); }); } }
+      { t: u > 0 ? "Arquivar pacote" : "Excluir pacote", danger: true, f: function () { ask(u > 0 ? "Arquivar pacote" : "Excluir pacote", u > 0 ? "Este pacote tem " + (u === 1 ? "1 sessão registrada" : u + " sessões registradas") + ". Ele será arquivado e o histórico continua preservado." : "Este pacote não tem sessões e será excluído definitivamente, junto com o lançamento financeiro ainda não pago.", u > 0 ? "Arquivar" : "Excluir", true, function () { run(null, api("/api/admin/pacote", { id: k.id, apagar: 1 }).then(function (r) { toast(r.acao === "arquivado" ? "Pacote arquivado. O histórico foi preservado." : "Pacote excluído.", "ok"); return r; }), null); }); } }
     ])); c.appendChild(ac); body.appendChild(c);
   });
 }
@@ -446,10 +449,10 @@ function dbr(d) { return d ? d.split("-").reverse().join("/") : ""; }
 function pkLanc(k) { return U.lancs().filter(function (x) { return Number(x.pacote_id) === Number(k.id) && x.tipo === "pacote"; }).sort(function (a, b) { return b.id - a.id; })[0]; }
 function pkCard(P, k) {
   var c = el("div", "k pk pk-" + k.status), top = el("div", "pk-top"), nm = el("div"), chips = el("div", "chips1");
-  nm.append(el("b", "", k.nome + " · " + k.total + " sessões"), el("small", "", nomeSvc(k.servico) + " · " + brl(k.valor) + (k.vence ? " · vale até " + dbr(k.vence) + (Number(k.prorrogado) ? " (prorrogado)" : "") : k.status === "aguardando_pagamento" || k.status === "em_conferencia" ? " · validade de " + k.validade + " dias após o pagamento" : "")));
+  nm.append(el("b", "", k.nome + " · " + plural(k.total, "sessão", "sessões")), el("small", "", nomeSvc(k.servico) + " · " + brl(k.valor) + (k.vence ? " · vale até " + dbr(k.vence) + (Number(k.prorrogado) ? " (prorrogado)" : "") : k.status === "aguardando_pagamento" || k.status === "em_conferencia" ? " · validade de " + k.validade + " dias após o pagamento" : "")));
   chips.appendChild(el("span", "chip " + (PKC[k.status] || "muted"), (D.pacote_status && D.pacote_status[k.status]) || k.status)); top.append(nm, chips); c.appendChild(top);
   var pg = el("div", "prog"); pg.appendChild(el("i")); pg.firstChild.style.width = Math.min(100, Math.round(k.consumidas / Math.max(1, k.total) * 100)) + "%"; c.appendChild(pg);
-  c.appendChild(el("small", "pk-n", k.consumidas + " usada(s) · " + k.reservadas + " agendada(s) · saldo " + k.saldo + " de " + k.total));
+  c.appendChild(el("small", "pk-n", plural(k.consumidas, "usada", "usadas") + " · " + plural(k.reservadas, "agendada", "agendadas") + " · saldo " + pkSaldo(k) + " de " + k.total));
   var ac = el("div", "pk-ac"), lc = pkLanc(k), mais = [];
   if (k.status === "em_conferencia" && lc) ac.appendChild(btn("Conferir comprovante", "s sm", function () { aprovarModal(lc.id); }));
   if (k.status === "aguardando_pagamento" && lc) ac.appendChild(btn("Confirmar pagamento", "s sm", function () { receberModal(lc.id); }));
@@ -491,8 +494,8 @@ function histPkModal(k) {
 function pacModal(P, k) {
   modal(k ? "Editar pacote" : "Novo pacote", function (bd, close) {
     var nm = inp("text", k ? k.nome : "", "Ex.: Pacote 5 sessões", { maxlength: 80 }), tt = inp("number", k ? k.total : "", "10", { min: 1, max: 100 }), vl = inp("number", k ? k.valor : "", "0,00", { min: 0, step: "0.01", inputmode: "decimal" });
-    var sv = sel([["", "Qualquer serviço (pacote livre)"]].concat(SVC.map(function (x) { return [x[0], x[0]]; })), k ? (k.servico || "") : "");
-    var cat = null; if (!k) { cat = sel([["", "Pacote livre (preencher à mão, como antes)"]].concat((D.catalogo || []).filter(function (x) { return x.ativo; }).map(function (x) { return [x.id, nomeSvc(x.servico) + " · " + x.nome + " · " + x.sessoes + " sessões · " + brl(x.valor)]; })), "");
+    var sv = sel([["", "Qualquer serviço (pacote livre)"]].concat(SVC.map(function (x) { return [x[0], nomeSvc(x[0])]; })), k ? (k.servico || "") : "");
+    var cat = null; if (!k) { cat = sel([["", "Pacote livre (preencher à mão, como antes)"]].concat((D.catalogo || []).filter(function (x) { return x.ativo; }).map(function (x) { return [x.id, nomeSvc(x.servico) + " · " + x.nome + " · " + plural(x.sessoes, "sessão", "sessões") + " · " + brl(x.valor)]; })), "");
       cat.onchange = function () { var it = (D.catalogo || []).filter(function (x) { return x.id === cat.value; })[0]; [nm, tt, sv].forEach(function (i) { i.disabled = !!it; }); if (it) { nm.value = it.nome; tt.value = it.sessoes; vl.value = it.valor; sv.value = it.servico; } };
       bd.append(fld("Escolher do catálogo", cat, "Com item do catálogo, o pacote segue as regras novas: validade de " + "45/90/120 dias após o pagamento, saldo, prorrogação e devolução. O valor ainda pode ser ajustado.")); }
     bd.append(fld("Nome do pacote", nm), fld("Quantidade de sessões", tt), fld("Valor total (R$)", vl), fld("Serviço incluído", sv, "Se escolher um serviço, o pacote só poderá ser usado nele."));
@@ -519,9 +522,9 @@ function tabHist(P, body) {
   if (!S.length) { var em = el("div", "empty"); em.append(el("b", "", "Nenhum atendimento registrado"), el("span", "", "Registre o primeiro para começar o histórico.")); c.appendChild(em); }
   S.forEach(function (s) {
     var pk = s.pacote_id ? (D.pacotes || []).filter(function (k) { return Number(k.id) === Number(s.pacote_id); })[0] : null, r = el("div", "lrow"), m = el("div", "lmain");
-    m.append(el("b", "", s.servico), el("small", "", U.dstr(s.data) + (pk ? " · Pacote: " + pk.nome : " · Avulso")));
+    m.append(el("b", "", nomeSvc(s.servico)), el("small", "tec", s.servico !== nomeSvc(s.servico) ? s.servico : ""), el("small", "", U.dstr(s.data) + (pk ? " · Pacote: " + pk.nome : " · Avulso")));
     var chip = pk ? el("span", "chip muted", "No pacote") : el("span", "chip " + (s.pago ? "ok" : "wait"), s.pago ? "Pago" : "A receber"), ac = el("div", "lact");
-    ac.appendChild(moreBtn([(!pk && !s.pago) ? { t: "Marcar como pago", f: function () { run(null, api("/api/admin/sessao", { id: s.id, pago: 1 }), "Pagamento registrado."); } } : null, { t: "Excluir registro", danger: true, f: function () { ask("Excluir atendimento", "Excluir o atendimento de " + U.dstr(s.data) + " (" + s.servico + ")? Se for de pacote, a sessão volta ao saldo. Esta ação não pode ser desfeita.", "Excluir", true, function () { run(null, api("/api/admin/sessao", { id: s.id, apagar: 1 }), "Atendimento excluído."); }); } }]));
+    ac.appendChild(moreBtn([(!pk && !s.pago) ? { t: "Marcar como pago", f: function () { run(null, api("/api/admin/sessao", { id: s.id, pago: 1 }), "Pagamento registrado."); } } : null, { t: "Excluir registro", danger: true, f: function () { ask("Excluir atendimento", "Excluir o atendimento de " + U.dstr(s.data) + " (" + nomeSvc(s.servico) + ")? Se for de pacote, a sessão volta ao saldo. Esta ação não pode ser desfeita.", "Excluir", true, function () { run(null, api("/api/admin/sessao", { id: s.id, apagar: 1 }), "Atendimento excluído."); }); } }]));
     r.append(m, el("div", "lval", pk ? "—" : brl(s.valor)), chip, ac); c.appendChild(r);
   });
   body.appendChild(c);
@@ -714,7 +717,7 @@ function atencao() {
   if (conf.length) itens.push(["attn", conf.length + (conf.length === 1 ? " comprovante para conferir" : " comprovantes para conferir") + " (" + brl(U.sum(conf)) + ")", "Conferir", function () { goFin("comprovante_enviado"); }]);
   var hoje = dayKey(Date.now()), amanha = dayKey(Date.now() + 864e5);
   (D.leads || []).filter(function (l) { return l.status === "Agendado" && l.agendado && [hoje, amanha].indexOf(String(l.agendado).slice(0, 10)) > -1; }).sort(function (a, b) { return String(a.agendado).localeCompare(String(b.agendado)); }).slice(0, 4).forEach(function (l) {
-    var d = new Date(l.agendado); itens.push(["ok", (String(l.agendado).slice(0, 10) === hoje ? "Hoje" : "Amanhã") + " às " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) + " — " + l.nome + (l.servico && !/informa/i.test(l.servico) ? " · " + l.servico : ""), "WhatsApp", function () { window.open(wl(l, "Olá, " + String(l.nome).split(" ")[0] + "! Passando para lembrar do nosso atendimento " + (String(l.agendado).slice(0, 10) === hoje ? "hoje" : "amanhã") + " às " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) + ". Até já!"), "_blank"); }]);
+    var d = new Date(l.agendado); itens.push(["ok", (String(l.agendado).slice(0, 10) === hoje ? "Hoje" : "Amanhã") + " às " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) + " — " + l.nome + (l.servico && !/informa/i.test(l.servico) ? " · " + nCom(l.servico) : ""), "WhatsApp", function () { window.open(wl(l, "Olá, " + String(l.nome).split(" ")[0] + "! Passando para lembrar do nosso atendimento " + (String(l.agendado).slice(0, 10) === hoje ? "hoje" : "amanhã") + " às " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) + ". Até já!"), "_blank"); }]);
   });
   /* V30 P4c: 1ª sessão de pacote em até 24h sem pagamento confirmado. A Yasmim decide; o sistema não cancela sozinho. */
   (D.pacotes || []).filter(function (k) { return ["aguardando_pagamento", "em_conferencia"].indexOf(k.status) > -1; }).forEach(function (k) {

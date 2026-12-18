@@ -49,7 +49,7 @@ r=await api('/api/lembretes');
 ck('agendador envia o lembrete no prazo',r.status===200&&r.json.enviados===1,JSON.stringify(r));
 ck('resposta do agendador não traz dados pessoais',Object.keys(r.json).sort().join()==='enviados,ok');
 const av=db.raw.prepare('SELECT texto FROM portal_avisos WHERE paciente_id=? ORDER BY id DESC').get(P.id);
-ck('aviso de lembrete fica na Área do Paciente',av&&/^Lembrete: seu atendimento de Liberação miofascial \+ Ventosaterapia é (hoje|amanhã \(\d\d\/\d\d\)) às \d\d:00/.test(av.texto),av&&av.texto);
+ck('aviso de lembrete fica na Área do Paciente',av&&/^Lembrete: seu atendimento de Alívio e Recuperação é (hoje|amanhã \(\d\d\/\d\d\)) às \d\d:00/.test(av.texto),av&&av.texto);
 db.raw.prepare("DELETE FROM config WHERE k='lembretes_ultimo'").run();
 r=await api('/api/lembretes');ck('chamar de novo não repete o lembrete',r.json.enviados===0);
 r=await api('/api/lembretes');ck('chamadas seguidas são ignoradas (no máximo a cada 5 min)',r.json.enviados===0);

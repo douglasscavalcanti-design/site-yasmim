@@ -103,6 +103,9 @@ await c.close();c=await ctxV({width:1280,height:800});const a2=await c.newPage()
 await a2.getByRole('tab',{name:/Confirmados/}).click().catch(()=>{});await pausa(700);
 ck('P5 painel mostra "Sessão do pacote (2/8)"',/Sessão do pacote \(2\/8\)/.test(await a2.locator('#s').innerText()));
 await a2.click('[data-t=k]');await pausa(800);ck('P5 aba Pacotes lista o pacote ativo da paciente',/Joana Pacote Teste/.test(await a2.locator('#k').innerText())&&/Ativo/.test(await a2.locator('#k').innerText()));
+await a2.locator('#k button.pk-row').first().click();await pausa(900);await a2.getByRole('tab',{name:/^Pacotes/}).click().catch(()=>{});await a2.locator('button:has-text("Pacotes (")').first().click().catch(()=>{});await pausa(600);
+{const fx=await a2.locator('#c').innerText();const kp=(fx.match(/Saldo de pacotes\s*(\d+)/)||[])[1],cd=(fx.match(/saldo (\d+) de 8/)||[])[1];
+ck('Saldo único: resumo da ficha e cartão do pacote mostram o mesmo saldo (8 − 0 usadas − 2 agendadas = 6)',kp==='6'&&cd==='6','resumo='+kp+' cartão='+cd);}
 // ===== P6: realizada consome; P7 penúltima avisa; P8 saldo 0 conclui =====
 await api('/api/admin/lead',{id:L.id,status:'Concluído'});await api('/api/admin/lead',{id:L2.id,status:'Concluído'});
 let kv=(await api('/api/admin/dados')).json.pacotes.find(x=>x.id===K.id);ck('P6 duas sessões realizadas: 2 usadas, saldo 6',kv.consumidas===2&&kv.saldo===6,JSON.stringify(kv&&{c:kv.consumidas,s:kv.saldo}));

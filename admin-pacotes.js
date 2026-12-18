@@ -62,10 +62,10 @@ function lista(box) {
     ks.forEach(function (k) {
       var r = el("button", "pk-row"); r.type = "button"; r.title = "Abrir na ficha da paciente";
       r.onclick = function () { if (window.abrirFicha) abrirFicha(k.paciente_id, "pacotes"); };
-      var a = el("div", "pk-a"); a.appendChild(el("strong", "", U.pnome(k.paciente_id))); a.appendChild(el("span", "", k.nome || "Pacote"));
+      var a = el("div", "pk-a"); a.appendChild(el("strong", "", U.pnome(k.paciente_id))); a.appendChild(el("span", "", (k.nome || "Pacote") + (k.servico ? " · " + nCom(k.servico) : "")));
       var tot = Number(k.total) || 0, us = Number(k.consumidas != null ? k.consumidas : 0), pc = tot ? Math.min(100, Math.round(us / tot * 100)) : 0;
       var m = el("div", "pk-m"); var bar2 = el("div", "pkprog"); var fill = el("i"); fill.style.width = pc + "%"; bar2.appendChild(fill); m.appendChild(bar2);
-      m.appendChild(el("small", "", k.status ? (us + " de " + tot + " usada(s) · saldo " + (k.saldo != null ? k.saldo : tot - us) + (Number(k.reservadas) ? " · " + k.reservadas + " agendada(s)" : "")) : (tot + " sessões")));
+      m.appendChild(el("small", "", k.status ? (us + " de " + tot + " " + (us === 1 ? "usada" : "usadas") + " · saldo " + (k.saldo != null ? k.saldo : tot - us) + (Number(k.reservadas) ? " · " + plural(k.reservadas, "agendada", "agendadas") : "")) : (tot + " sessões")));
       var z = el("div", "pk-z"); z.appendChild(el("span", "chip " + (TOM[k.status] || "muted"), stTxt(k)));
       z.appendChild(el("small", "", k.vence ? "Vence " + dbr(k.vence) + (Number(k.prorrogado) ? " (prorrogado)" : "") : (k.status === "aguardando_pagamento" || k.status === "em_conferencia" ? "Validade começa após o pagamento" : "")));
       r.append(a, m, z); ul.appendChild(r);
