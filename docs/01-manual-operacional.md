@@ -1,8 +1,8 @@
 ---
 titulo: Manual de Uso e Administração da Plataforma
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "28.5.1"
-data: 17/12/2026
+versao: "29"
+data: 18/12/2026
 ---
 
 # Como usar este manual
@@ -202,7 +202,7 @@ Detalhados nos capítulos 4 e 7.
 
 ### Avaliações
 
-**O que é?** Lista as avaliações enviadas pelo formulário **Avalie nosso atendimento** do site. Toda avaliação nova chega como **Aguardando** e não aparece no site até ser aprovada.
+**O que é?** Lista as avaliações enviadas pelo botão **Avaliar meu atendimento** do site. Toda avaliação nova chega como **Aguardando** e não aparece no site até ser aprovada.
 
 **Onde encontrar?** Menu **Avaliações**.
 
@@ -603,7 +603,7 @@ Na **Área do Paciente**, o paciente pode pedir novos horários (capítulo 8). E
 | 3 | Horário com pedido ou atendimento (vinho) |
 | 4 | Horário fechado (claro) |
 
-**Como o paciente escolhe?** No formulário “Solicite seu atendimento” aparece o calendário do mês, em que só os dias com horário aberto podem ser tocados, com os horários de manhã, tarde e noite. Quem não achar horário bom ainda pode informar o **turno**. O pedido com horário diz ao paciente que o horário fica **reservado, mas ainda não é uma confirmação**. Se alguém reservar o mesmo horário antes, o site avisa e pede para escolher outro.
+**Como o paciente escolhe?** No formulário “Solicite seu atendimento” aparece o calendário do mês, em que só os dias com horário aberto podem ser tocados, com os horários de manhã, tarde e noite. Quem não achar horário bom ainda pode informar o **turno**. No topo do site aparece **Próximo horário livre**, com o primeiro horário aberto dos próximos 3 meses; ao tocar nele, o pedido abre com esse horário já escolhido. Se não houver horário aberto, essa linha não aparece. Os botões **Ver horários livres** (topo) e **Agendar horário** (barra de baixo, no celular) abrem o mesmo formulário numa janela. O pedido com horário diz ao paciente que o horário fica **reservado, mas ainda não é uma confirmação**. Se alguém reservar o mesmo horário antes, o site avisa e pede para escolher outro.
 
 ![Calendário no site](img/doc-site-calendario.png "maxW=420 maxH=420")
 
@@ -822,7 +822,7 @@ Na **Área do Paciente**, o paciente pode pedir novos horários (capítulo 8). E
 
 # 8. Área do paciente
 
-A Área do Paciente é um espaço reservado para quem a Yasmim cadastrou. Ela **não tem link no site público**: o paciente só chega até ela pelo convite que você envia (capítulo 4) ou pelo endereço **/paciente**.
+A Área do Paciente é um espaço reservado para quem a Yasmim cadastrou. Desde a versão 29, o site público tem o link **Área do Paciente** no menu e no rodapé. Mesmo assim, só entra quem você cadastrou: o primeiro acesso é pelo convite que você envia (capítulo 4); depois, o paciente entra por esse link ou pelo endereço **/paciente**.
 
 ### Como o paciente ativa e entra
 
@@ -931,13 +931,36 @@ Os serviços e preços são exibidos no site e usados no formulário e na Área 
 >
 > O site apresenta “Práticas Integrativas”. Quando houver registro profissional (CREFITO), nome, categoria e textos poderão ser atualizados.
 
+## 9.1 Como o site público está organizado
+
+Desde a versão 29, a página inicial segue esta ordem:
+
+| Parte | O que mostra |
+|---|---|
+| Topo | Título “Terapia manual na sua casa, no Recife.”, a frase “Um cuidado que vai além do atendimento”, os botões **Ver horários livres** e **Prefiro conversar pelo WhatsApp** e o **Próximo horário livre** (capítulo 6). |
+| Atendimentos | Os 3 serviços com foto, preço, duração e o botão **Agendar este atendimento**, que abre o formulário com o serviço já escolhido. Abaixo, **Descubra qual combina com você**. |
+| Pacotes de sessões | Como funciona o pacote em 3 passos, o preço por sessão de cada atendimento e o botão **Quero um pacote** (WhatsApp). A quantidade de sessões e o valor do pacote são combinados com você; o site não mostra preço fechado de pacote. |
+| O atendimento vai até você | Os 3 passos do pedido, as recomendações (roupas leves, região livre) e a base em Macaxeira, Recife - PE. |
+| Solicite seu atendimento | O formulário com o calendário (capítulo 6). |
+| Informações importantes | O que o paciente deve avisar no agendamento e o aviso sobre as marcas da ventosaterapia. |
+| Avaliações | As avaliações aprovadas e o botão **Avaliar meu atendimento**. |
+| Ficou com dúvida? | O formulário de mensagem (vai para Mensagens). |
+| Rodapé | Contatos, **Área do Paciente**, Pacotes, Solicitar atendimento e Política de privacidade. |
+
+No celular, uma barra fixa embaixo mostra **Agendar horário** e o botão do WhatsApp (ela some enquanto os botões do topo estão na tela). O site fica claro ou escuro conforme a configuração do aparelho de quem visita.
+
+> [!NOTE]
+> **Fotos do site**
+>
+> As fotos são provisórias, de bancos de imagem com licença gratuita para uso comercial (Unsplash e Pexels). A lista está em **img/CREDITOS-FOTOS.txt**. O ideal é trocá-las por fotos reais da Yasmim atendendo; a troca exige alteração técnica e nova publicação.
+
 # 10. WhatsApp
 
 O WhatsApp é o principal canal de atendimento. O sistema **não envia** mensagens de WhatsApp sozinho (o lembrete automático vai pela Área do Paciente e pela notificação do celular, capítulo 5): ele abre o WhatsApp (Web ou aplicativo) com o texto pronto e **você decide se envia**.
 
 | Onde | O que faz |
 |---|---|
-| Site: botões “Agendar pelo WhatsApp” e ícone flutuante | A pessoa abre conversa com o número da Yasmim. Cada clique é contado em “Cliques no WhatsApp”. |
+| Site: “Prefiro conversar pelo WhatsApp” (topo), “Quero um pacote”, links de WhatsApp do formulário, da mensagem e do rodapé, ícone flutuante (computador) e botão redondo da barra de baixo (celular) | A pessoa abre conversa com o número da Yasmim (“Quero um pacote” já leva a mensagem pronta). Cada clique é contado em “Cliques no WhatsApp”. |
 | Solicitações → **WhatsApp** | Abre conversa com o paciente, com mensagem inicial pronta. |
 | Solicitações → **Pedir avaliação** | Mensagem convidando a avaliar (só quando Concluído). |
 | Ficha → Contato e acesso → **Enviar pelo WhatsApp** | Lembrete de atendimento. |
@@ -1112,4 +1135,6 @@ Como os testes foram feitos em simulação, faça uma vez, com dados de teste, e
 - Revisão jurídica da Política de Privacidade; decidir sobre Termos de Uso.
 - Trocar endereços ao comprar o domínio (e atualizar esta documentação).
 - Confirmar o status do sitemap no Google Search Console.
+- Conferir o novo visual do site (versão 29) no celular e no computador, nos modos claro e escuro.
+- Trocar as fotos provisórias por fotos reais da Yasmim e definir os pacotes (quantidade de sessões e desconto) antes de mostrar valores de pacote no site.
 

@@ -1,8 +1,8 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "28.5.1"
-data: 17/12/2026
+versao: "29"
+data: 18/12/2026
 ---
 
 # Como ler este histórico
@@ -35,7 +35,8 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 28.3 | 17/12/2026 | Comprovante: foto e print grandes do celular passam a ser aceitos (reduzidos antes do envio). |
 | 28.4 | 17/12/2026 | Painel mais simples: Solicitações por etapa, Início organizado, menu compacto no celular e ações perigosas com confirmação. |
 | 28.5 | 17/12/2026 | Lembretes automáticos (paciente e Yasmim), Novo lançamento com os serviços e pacotes do site, e telas interligadas. |
-| 28.5.1 | 17/12/2026 | Deslocamento sempre “a combinar”: campo vazio e editável, sem valor sugerido. **Versão documentada.** |
+| 28.5.1 | 17/12/2026 | Deslocamento sempre “a combinar”: campo vazio e editável, sem valor sugerido. |
+| 29 | 18/12/2026 | Novo visual da página pública: fotos reais, cartões verdes, próximo horário livre, seção de pacotes e link da Área do Paciente. **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -266,7 +267,7 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Campo | Registro |
 |---|---|
 | Data | 17/12/2026 |
-| Objetivo | Deixar claro que o deslocamento é a combinar, como pediu a proprietária: o campo precisa ser editável e não vir preenchido. **Versão documentada.** |
+| Objetivo | Deixar claro que o deslocamento é a combinar, como pediu a proprietária: o campo precisa ser editável e não vir preenchido. |
 | Adicionado | Explicação no campo Deslocamento da janela Confirmar pedido e do Editar pedido. |
 | Alterado | Campos de deslocamento (Confirmar pedido, Editar pedido e Novo lançamento → Deslocamento) mostram “A combinar” no lugar de “0,00”, que parecia um valor já preenchido. A opção Deslocamento do Novo lançamento diz “valor a combinar”. |
 | Removido (com autorização) | Nada. |
@@ -278,6 +279,24 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Catálogo atualizado? | Sim. |
 | Testes realizados | Todos os testes; e2e-v285 com 34 verificações (nova: deslocamento vem vazio, editável e marcado “A combinar”). |
 | Pendências de validação | As mesmas da 28.5. |
+
+## Versão 29
+
+| Campo | Registro |
+|---|---|
+| Data | 18/12/2026 |
+| Objetivo | Dar à página pública um visual mais profissional, que não pareça feito por IA, como pediu o proprietário: fotos reais, tipografia nova e os cartões verdes e dourados do visual anterior, aprovados em protótipo antes da publicação. **Versão documentada.** |
+| Adicionado | Topo com título “Terapia manual na sua casa, no Recife.”, foto, botão Ver horários livres e “Próximo horário livre” (primeiro horário aberto dos próximos 3 meses; ao tocar, abre o pedido com ele escolhido).<br>Seção Pacotes de sessões (3 passos, preço por sessão e botão Quero um pacote pelo WhatsApp), com link no menu e no rodapé.<br>Link Área do Paciente no menu e no rodapé.<br>Barra fixa no celular com Agendar horário e WhatsApp.<br>Bloco “O atendimento vai até você” com os 3 passos do pedido.<br>Fotos reais em cada atendimento (Pexels) e nas demais seções (Unsplash), com créditos em img/CREDITOS-FOTOS.txt. |
+| Alterado | Página inteira redesenhada: tipografia Newsreader e Hanken Grotesk, fotos, verde-oliva e dourado; modo claro e escuro conforme o aparelho.<br>Formulário, Informações importantes, Avaliações e Ficou com dúvida? em cartões verdes com títulos dourados; rodapé com o monograma YA e os contatos com ícones.<br>“Seu atendimento com cuidado” e “Informações importantes” viraram uma só seção, com todos os itens das duas.<br>Desenhos das ventosas, do rolo e das agulhas trocados por fotos reais das técnicas. |
+| Removido (com autorização) | Nada. Os desenhos dos atendimentos foram substituídos por fotos, a pedido do proprietário. |
+| Correções | O link “Política de privacidade” aparecia azul no fundo verde; agora segue as cores do site.<br>Depois de fechar a janela de agendamento, o formulário volta para o lugar certo na página. |
+| Mudanças de experiência | O visitante vê o próximo horário livre logo no topo e marca com menos toques; no celular, o botão Agendar horário fica sempre à mão. |
+| Mudanças nas instruções | Manual: 3.4 (nome do botão de avaliação), 6 (Próximo horário livre e janela do formulário), 8 (link da Área do Paciente), nova 9.1 (como o site está organizado e fotos), 10 (botões de WhatsApp do site) e pendências; capturas do site refeitas. Catálogo: A1, A3, H1, H6 (agora implementada) e novos A10 e A11. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Sim (capturas novas: início do site, formulário e calendário). |
+| Catálogo atualizado? | Sim. |
+| Testes realizados | Todos os testes da pasta testes/ (incluindo e2e-local, e2e-v285, e2e-acesso e e2e-comprovante no navegador); conferência visual no celular e no computador, nos modos claro e escuro. |
+| Pendências de validação | Conferir o novo visual no ar, no celular da Yasmim. Trocar as fotos provisórias por fotos reais da Yasmim. Definir os pacotes (quantidade de sessões e desconto) para mostrar valores de pacote no site. |
 
 # Modelo para registrar novas versões
 
@@ -309,4 +328,6 @@ A cada nova versão (V26.6 em diante), copie esta ficha e preencha. A versão s�
 - Validar “Dry needling” e “Práticas Integrativas” com a orientação profissional adequada.
 - Revisão jurídica da Política de Privacidade; decidir sobre Termos de Uso.
 - Atualizar tudo ao comprar o domínio próprio.
+- Conferir o visual da versão 29 no ar e trocar as fotos provisórias por fotos reais da Yasmim.
+- Definir os pacotes (quantidade de sessões e desconto) antes de mostrar valores de pacote no site.
 

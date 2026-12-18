@@ -1,8 +1,8 @@
 ---
 titulo: Catálogo de Funcionalidades e Regras de Negócio
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "28.5.1"
-data: 17/12/2026
+versao: "29"
+data: 18/12/2026
 ---
 
 # Como ler o catálogo
@@ -29,12 +29,12 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Item | Descrição |
 |---|---|
 | Objetivo | Apresentar a profissional, os atendimentos e o atendimento domiciliar. |
-| Como funciona | Página única com seções Atendimentos, Domiciliar, Solicitar, Avaliações e Contato; botões de WhatsApp; seção “Indique e ganhe” só aparece se ativada no painel. |
+| Como funciona | Página única (visual da V29), na ordem: topo com título, próximo horário livre e botão Ver horários livres; Atendimentos (foto de cada técnica); Pacotes de sessões; O atendimento vai até você; Solicite seu atendimento; Informações importantes; Avaliações; Ficou com dúvida?; rodapé. Botões de WhatsApp; no celular, barra fixa Agendar horário + WhatsApp; modo claro ou escuro conforme o aparelho; seção “Indique e ganhe” só aparece se ativada no painel. |
 | Quem utiliza | Visitantes |
 | Dependências | Hospedagem Cloudflare Pages. |
 | Regras de negócio | Valores e serviços fixos no código (R$ 50, 80 e 100; 60 min). |
 | Resultado esperado | Visitante entende os serviços e consegue pedir atendimento. |
-| Limitações | Preços/serviços não editáveis no painel. |
+| Limitações | Preços/serviços não editáveis no painel. Fotos provisórias de banco de imagens (Unsplash/Pexels, licença gratuita); trocar por fotos reais exige alteração técnica. |
 | Status | **Implementada e funcional** |
 
 ### A2 Formulário “Solicite seu atendimento”
@@ -55,7 +55,7 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Item | Descrição |
 |---|---|
 | Objetivo | Coletar depoimentos. |
-| Como funciona | Avalie nosso atendimento: nome (opcional), atendimento realizado, comentário e nota; botão Enviar avaliação. |
+| Como funciona | Botão Avaliar meu atendimento: nome (opcional), atendimento realizado, comentário e nota; botão Enviar avaliação. |
 | Quem utiliza | Visitantes/pacientes |
 | Dependências | D1; moderação no painel. |
 | Regras de negócio | Fica “Aguardando” até aprovação; o site exibe no máximo 20 aprovadas. |
@@ -140,6 +140,32 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Resultado esperado | Site indexável e com ícone. |
 | Limitações | Sitemap pode demorar a ser lido pelo Google; mudar de domínio exige atualizar tudo. |
 | Status | **Implementada, depende de configuração** |
+
+### A10 Próximo horário livre (topo do site)
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Mostrar logo no topo quando há horário livre e encurtar o caminho até o pedido. |
+| Como funciona | O site busca a mesma agenda do calendário (Meus horários) do mês atual e dos 2 seguintes e mostra o primeiro horário livre. Ao tocar, abre o formulário com esse dia e hora já escolhidos. |
+| Quem utiliza | Visitantes |
+| Dependências | Meus horários (horários abertos pela Yasmim); banco D1. |
+| Regras de negócio | Só mostra horário aberto, fora da antecedência mínima e sem pedido ativo no mesmo horário (mesma regra do calendário). |
+| Resultado esperado | Visitante vê “Próximo horário livre: dia, data, às hora”. |
+| Limitações | Sem horário aberto nos próximos 3 meses, a linha não aparece. |
+| Status | **Implementada e funcional** |
+
+### A11 Seção Pacotes de sessões
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Explicar como funciona o pacote e levar o interessado ao WhatsApp. |
+| Como funciona | Três passos (pedir pelo WhatsApp, pagar por Pix e enviar o comprovante, marcar cada sessão pela Área do Paciente), preço por sessão de cada atendimento e botão Quero um pacote (WhatsApp com mensagem pronta). Link “Pacotes” no menu e no rodapé. |
+| Quem utiliza | Visitantes |
+| Dependências | WhatsApp; pacote cadastrado pela Yasmim no painel (C, Pacotes). |
+| Regras de negócio | Quantidade de sessões e valor do pacote combinados com a Yasmim; deslocamento à parte. |
+| Resultado esperado | Interessado fala com a Yasmim pelo WhatsApp. |
+| Limitações | O site não mostra preço fechado de pacote até a Yasmim definir os pacotes (quantidade de sessões e desconto). |
+| Status | **Implementada e funcional** |
 
 # B. Acesso e segurança do painel
 
@@ -644,7 +670,7 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Como funciona | WhatsApp cadastrado + senha; ativação por link (senha mín. 10 caracteres); cookie __Host-yp; senha protegida (PBKDF2). |
 | Quem utiliza | Paciente |
 | Dependências | Convite da Yasmim. |
-| Regras de negócio | Limites de tentativas; sem link no site público; não indexada. |
+| Regras de negócio | Limites de tentativas; link “Área do Paciente” no menu e no rodapé do site (desde a V29); não indexada. |
 | Resultado esperado | Paciente entra. |
 | Limitações | Sem “esqueci a senha” automático. |
 | Status | **Implementada e funcional** |
@@ -719,13 +745,13 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Item | Descrição |
 |---|---|
 | Objetivo | Facilitar acesso. |
-| Como funciona | — |
-| Quem utiliza | — |
-| Dependências | — |
-| Regras de negócio | — |
-| Resultado esperado | — |
-| Limitações | O site público não tem link; acesso só por convite ou endereço /paciente. |
-| Status | **Não implementada** |
+| Como funciona | Link “Área do Paciente” no menu (computador e celular) e no rodapé do site, que leva a /paciente. |
+| Quem utiliza | Pacientes |
+| Dependências | Conta ativada pelo convite da Yasmim. |
+| Regras de negócio | Só entra quem foi cadastrado; o primeiro acesso continua sendo pelo convite. |
+| Resultado esperado | Paciente encontra a Área do Paciente pelo site. |
+| Limitações | Quem não tem cadastro vê a tela de acesso e não consegue entrar. |
+| Status | **Implementada e funcional** (desde a V29) |
 
 # I. Integrações e infraestrutura
 

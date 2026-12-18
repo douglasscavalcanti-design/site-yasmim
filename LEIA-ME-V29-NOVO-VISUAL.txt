@@ -1,0 +1,62 @@
+VERSÃO 29 — NOVO VISUAL DA PÁGINA PÚBLICA
+Data: 18/12/2026
+
+O QUE MUDOU
+1. Página inicial redesenhada
+   - Visual mais profissional, com fotos reais, letras novas (Newsreader e
+     Hanken Grotesk) e o verde e dourado da marca.
+   - Topo: "Terapia manual na sua casa, no Recife.", a frase "Um cuidado que
+     vai além do atendimento" e os botões Ver horários livres e Prefiro
+     conversar pelo WhatsApp.
+   - O site fica claro ou escuro conforme a configuração do celular de quem
+     visita.
+
+2. Próximo horário livre
+   - No topo aparece o primeiro horário aberto em Meus horários (mês atual e
+     os 2 seguintes). Ao tocar, o pedido abre com esse horário escolhido.
+   - Sem horário aberto, a linha não aparece.
+
+3. Atendimentos com fotos reais
+   - Os desenhos das ventosas, do rolo e das agulhas foram trocados por fotos
+     reais de cada técnica.
+   - As fotos são provisórias, de bancos de imagem com licença gratuita
+     (Unsplash e Pexels). Lista em img/CREDITOS-FOTOS.txt. O ideal é trocar
+     por fotos reais da Yasmim atendendo.
+
+4. Pacotes de sessões
+   - Nova seção (também no menu e no rodapé): como funciona em 3 passos,
+     preço por sessão de cada atendimento e o botão Quero um pacote, que abre
+     o WhatsApp com a mensagem pronta.
+   - O site NÃO mostra preço fechado de pacote: a quantidade de sessões e o
+     valor são combinados com a Yasmim. Quando os pacotes forem definidos
+     (sessões e desconto), a tabela pode ser incluída.
+
+5. Parte de baixo no estilo verde
+   - Solicite seu atendimento, Informações importantes, Avaliações e Ficou
+     com dúvida? em cartões verdes com títulos dourados.
+   - "Seu atendimento com cuidado" e "Informações importantes" viraram uma
+     só seção, com todos os itens das duas.
+   - Rodapé com o monograma YA e os contatos.
+
+6. Outras novidades
+   - Link Área do Paciente no menu e no rodapé (só entra quem foi cadastrado).
+   - No celular, barra fixa com Agendar horário e WhatsApp.
+
+CORREÇÕES
+- O link "Política de privacidade" aparecia azul no fundo verde.
+- Depois de fechar a janela de agendamento, o formulário volta ao lugar certo.
+
+NADA FOI REMOVIDO. Os formulários, o calendário, as avaliações, o guia
+"Descubra qual combina com você" e o "Indique e ganhe" continuam iguais por
+dentro.
+
+TESTES
+- Todos os testes da pasta testes/ passaram, incluindo os testes no navegador
+  (e2e-local, e2e-v285, e2e-acesso e e2e-comprovante).
+
+PENDENTE (no ar)
+- Conferir o novo visual no celular da Yasmim.
+- Trocar as fotos provisórias por fotos reais da Yasmim.
+- Definir os pacotes (quantidade de sessões e desconto).
+
+Documentação atualizada: docs/ (Manual, Catálogo e Histórico, versão 29).
