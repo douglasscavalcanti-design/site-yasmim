@@ -96,7 +96,7 @@
   function atualiza(pref) {
     if (!ls || !lpk) return;
     var its = itensDe(ls.value), temPk = its.length > 0;
-    if (modoP) { modoP.disabled = !temPk; if (!temPk && modoP.checked) modoA.checked = true; }
+    var dois = window.YA_PESSOAS === 2; if (modoP) { modoP.disabled = !temPk || dois; if ((!temPk || dois) && modoP.checked) modoA.checked = true; }
     var atual = pref || lpk.value; lpk.textContent = "";
     its.forEach(function (it) { var o = el("option", "", it.nome + " · " + it.sessoes + " sessões · " + brl(it.valor)); o.value = it.id; lpk.appendChild(o); });
     if (its.some(function (x) { return x.id === atual; })) lpk.value = atual; else { var dd = its.filter(function (x) { return Number(x.destaque); })[0]; if (dd) lpk.value = dd.id; }
@@ -105,9 +105,10 @@
       var it = its.filter(function (x) { return x.id === lpk.value; })[0];
       if (it) { var eco = it.avulso * it.sessoes - it.valor; info.textContent = brl(Math.round(it.valor / it.sessoes * 100) / 100) + " por sessão" + (eco > 0 ? " · você economiza " + brl(eco) : "") + ". Validade de " + it.validade + " dias, contada a partir do pagamento. Este pedido já marca a 1ª sessão. Nada é cobrado agora: depois da confirmação, você paga o pacote e o deslocamento por Pix."; }
     }
-    if (ajuda) ajuda.textContent = p ? "" : (preco() ? "Sessão avulsa: " + brl(preco()) + " + deslocamento combinado com a Yasmim." : "A Yasmim responde com os valores pelo WhatsApp.");
+    if (ajuda) ajuda.textContent = p ? "" : (preco() ? (dois ? "2 pessoas: 2 × " + brl(preco()) + " = " + brl(preco() * 2) + " + um deslocamento combinado com a Yasmim. Pacote é individual." : "Sessão avulsa: " + brl(preco()) + " + deslocamento combinado com a Yasmim.") : "A Yasmim responde com os valores pelo WhatsApp.");
   }
   [ls, lpk, modoP, modoA].forEach(function (x) { if (x) x.addEventListener("change", function () { atualiza(); }); });
+  window.YA_PACOTE_ATUALIZA = function () { atualiza(); };
   window.YA_PACOTE = function () { return modo() === "pacote" && lpk && lpk.value ? lpk.value : ""; };
   window.YA_PACOTE_ESCOLHER = function (id) { var it = CAT.filter(function (x) { return x.id === id; })[0]; if (!it || !modoP) return; ls.value = it.servico; modoP.checked = true; atualiza(id); };
   window.YA_PACOTE_LIMPAR = function () { if (modoA) modoA.checked = true; atualiza(); };

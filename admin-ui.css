@@ -203,3 +203,12 @@ button.copia-alerta{border-color:#C9A15A}
 
 /* V32 — planilhas */
 .pac-hd-ac{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+/* V38 */
+.ficha-s fieldset.ficha-cond{border:1px solid var(--linha,#DDD8CB);border-radius:12px;padding:10px 14px 12px;margin:0 0 14px;display:grid;gap:8px}
+@media(min-width:720px){.ficha-s fieldset.ficha-cond{grid-template-columns:1fr 1fr}}
+.ficha-s .ficha-cond legend{padding:0 6px;font-weight:600}
+.ficha-s .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400}.ficha-s .chk input{width:18px;height:18px;flex:none;margin-top:2px}
+.ficha-s .ficha-ok{margin:12px 0 4px;padding:10px 12px;border-radius:10px;background:rgba(184,160,106,.12)}
+.sol-2p{margin:4px 0;font-weight:600}
+.sub-s{display:block;margin:10px 0 2px;font-weight:600}
+.gcfg{margin-bottom:14px}

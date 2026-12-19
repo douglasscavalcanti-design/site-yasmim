@@ -26,6 +26,7 @@ function alterna(dia, hora) {
     D.horarios = (D.horarios || []).filter(function (y) { return !(y.dia === dia && y.hora === hora); });
     if (!ab) D.horarios.push({ dia: dia, hora: hora });
     if (ab && x.reservados && x.reservados.length) aviso("Horário fechado. O atendimento de " + x.reservados[0].nome + " continua reservado: remarque ou cancele em Solicitações.");
+    else if (!ab && x.espera) aviso("Horário aberto. " + (x.espera === 1 ? "1 pessoa está" : x.espera + " pessoas estão") + " na lista de espera" + (x.espera_avisados ? " (" + x.espera_avisados + " já " + (x.espera_avisados === 1 ? "recebeu" : "receberam") + " aviso na Área do Paciente)" : "") + ": veja em Início › Ver lista.");
     else aviso("");
     horarios();
   }).catch(function () { alert("Não foi possível salvar. Tente de novo."); });

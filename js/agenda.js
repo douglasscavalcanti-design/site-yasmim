@@ -1,5 +1,6 @@
 /* V34: um único pedido por mês, compartilhado entre o calendário e o "próximo horário livre" do topo */
-window.YA_AG_MES=window.YA_AG_MES||(function(){var c={};return function(k,novo){if(novo||!c[k])c[k]=fetch("/api/agenda?mes="+k,{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){delete c[k];return null});return c[k]}})();
+/* V38: com "2 pessoas", pede ao servidor só os horários com 2 horas livres */
+window.YA_AG_MES=window.YA_AG_MES||(function(){var c={};return function(k0,novo){var dois=window.YA_PESSOAS===2,k=k0+(dois?"|2":"");if(novo||!c[k])c[k]=fetch("/api/agenda?mes="+k0+(dois?"&pessoas=2":""),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){delete c[k];return null});return c[k]}})();
 /* Agenda pública: mostra só os horários que a Yasmim abriu. O servidor decide o que está livre. */
 (function(){
   var box=document.getElementById("agbox"),f=document.getElementById("fl");if(!box||!f)return;
@@ -32,7 +33,7 @@ window.YA_AG_MES=window.YA_AG_MES||(function(){var c={};return function(k,novo){
   prev.onclick=function(){cur.m--;if(cur.m<0){cur.m=11;cur.a--}carrega()};next.onclick=function(){cur.m++;if(cur.m>11){cur.m=0;cur.a++}carrega()};
   /* procura o primeiro mês com horário nos próximos 3 meses */
   var tent=0;(function busca(){var k=chave(cur.a,cur.m);window.YA_AG_MES(k).then(function(d){if(!d)return;dados[k]=d.dias||{};if(Object.keys(dados[k]).length){temAlgum=true;desenha();return}if(++tent<3){cur.m++;if(cur.m>11){cur.m=0;cur.a++}busca()}else{cur.a=hoje.getFullYear();cur.m=hoje.getMonth();vazio=true;desenha()}}).catch(function(){})})();
-  window.YA_AGENDA_RECARREGAR=function(){dados={};define("");carrega(true)};
+  window.YA_AGENDA_RECARREGAR=function(){dados={};define("");selDia="";carrega(true)};
   /* usado pelo "Próximo horário livre" do topo: já deixa o horário escolhido */
   window.YA_AGENDA_ESCOLHER=function(v){if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(v))return;cur={a:+v.slice(0,4),m:+v.slice(5,7)-1};selDia=v.slice(0,10);temAlgum=true;define(v);carrega()};
 })();

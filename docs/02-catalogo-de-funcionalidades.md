@@ -1,7 +1,7 @@
 ---
 titulo: Catálogo de Funcionalidades e Regras de Negócio
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "37"
+versao: "38"
 data: 19/12/2026
 ---
 
@@ -180,6 +180,32 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Limitações | O Google leva semanas para mostrar páginas novas. Mudar textos ou preços exige alteração técnica. |
 | Status | **Implementada e funcional** |
 
+### A13 Sessão para 2 pessoas (V38)
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Atender duas pessoas da mesma casa numa visita. |
+| Como funciona | Caixa “Somos 2 pessoas na mesma casa” no formulário e no Agendar da Área do Paciente; nome da 2ª pessoa obrigatório. |
+| Quem utiliza | Visitantes/pacientes; Yasmim |
+| Dependências | Agenda (Meus horários). |
+| Regras de negócio | Valor normal × 2 e um deslocamento; ocupa 2 horas na agenda; não vale com pacote. |
+| Resultado esperado | Pedido chega com as duas pessoas e o valor certo. |
+| Limitações | Só 2 pessoas; pacote é individual. |
+| Status | **Implementada e funcional** |
+
+### A14 Lista de espera (V38)
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Não perder quem não achou horário. |
+| Como funciona | Botão “Nenhum horário serve? Entrar na lista de espera” no site e na Área do Paciente. |
+| Quem utiliza | Visitantes/pacientes; Yasmim |
+| Dependências | Turnstile e aceite da política (site). |
+| Regras de negócio | Uma entrada por WhatsApp; sai sozinho ao agendar; até 300 pessoas. |
+| Resultado esperado | Pessoa aparece na lista do Início. |
+| Limitações | Aviso automático só para quem tem Área do Paciente; os demais pelo WhatsApp. |
+| Status | **Implementada e funcional** |
+
 # B. Acesso e segurança do painel
 
 ### B1 Login do painel
@@ -296,9 +322,9 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Como funciona | Aparece só em Concluído; abre WhatsApp com convite. |
 | Quem utiliza | Yasmim |
 | Dependências | WhatsApp. |
-| Regras de negócio | Link leva à seção Avaliações do site. |
+| Regras de negócio | Leva ao link do Google, se salvo em Avaliações; senão à Área do Paciente ou ao formulário do site. |
 | Resultado esperado | Paciente recebe o convite. |
-| Limitações | Sem integração com avaliações do Google. |
+| Limitações | O sistema não lê as avaliações feitas no Google. |
 | Status | **Implementada e funcional** |
 
 ### C6 Cadastrar paciente a partir da solicitação
@@ -496,6 +522,19 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Regras de negócio | Sessões disponíveis usam a mesma regra do saldo da ficha (total − usadas − agendadas). WhatsApp no formato (81) 9xxxx-xxxx. Avisa sobre dados pessoais antes de baixar. |
 | Resultado esperado | pacientes-yasmim-AAAA-MM-DD.csv. |
 | Limitações | Foto do momento; não se atualiza sozinha. |
+| Status | **Implementada e funcional** |
+
+### D12 Ficha de saúde (V38)
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Registrar as condições de saúde importantes para o atendimento. |
+| Como funciona | Aba Ficha de saúde na ficha do paciente: condições, queixa, regiões, dor 0–10, remédios, alergias, cirurgias, outras, contato de emergência; Salvar e Apagar. |
+| Quem utiliza | Yasmim (só ela preenche e vê) |
+| Dependências | Cadastro do paciente. |
+| Regras de negócio | Só salva com a marca de autorização do paciente (LGPD); o paciente não vê nem recebe aviso; entra na cópia de segurança. |
+| Resultado esperado | Ficha disponível antes do atendimento; Início avisa quem tem atendimento em 3 dias sem ficha. |
+| Limitações | Não é prontuário; sem anexos. |
 | Status | **Implementada e funcional** |
 
 ### D4 Registrar atendimento
@@ -762,6 +801,19 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Limitações | Muda se o domínio mudar. |
 | Status | **Implementada e funcional** |
 
+### F6 Pedido de avaliação automático e link do Google (V38)
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Conseguir avaliações sem esforço. |
+| Como funciona | Ao concluir, o paciente recebe aviso e vê o cartão Como foi seu atendimento? na Área do Paciente. Em Avaliações, a Yasmim cola o link do Google. |
+| Quem utiliza | Pacientes; Yasmim |
+| Dependências | Área do Paciente; link do Perfil da Empresa no Google (opcional). |
+| Regras de negócio | Um pedido por atendimento concluído nos últimos 90 dias, no máximo 1 a cada 30 dias; 4 ou 5 estrelas mostram o botão do Google; só aceita links do Google. |
+| Resultado esperado | Mais avaliações no site e no Google. |
+| Limitações | O sistema não lê as avaliações do Google. |
+| Status | **Implementada e funcional** |
+
 # G. Início e estatísticas
 
 ### G1 Início (antes Dashboard)
@@ -775,6 +827,19 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Regras de negócio | Visitas são anônimas. Valores sempre dos lançamentos reais (o “Financeiro estimado” por preços fixos saiu na 28.4). Recebido conta pela data em que o pagamento foi confirmado. Média = recebido no período ÷ atendimentos no período. |
 | Resultado esperado | Decisões com base em dados. |
 | Limitações | Poucos dados geram números instáveis. |
+| Status | **Implementada e funcional** |
+
+### G2 Pacientes sumidos e lista de espera no Início (V38)
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Trazer de volta quem parou. |
+| Como funciona | Cartão Pacientes sumidos (mais de 60 dias / 30 a 60 dias) com WhatsApp; aviso e janela da lista de espera. |
+| Quem utiliza | Yasmim |
+| Dependências | Atendimentos concluídos e registrados. |
+| Regras de negócio | Quem tem pedido em andamento não aparece. |
+| Resultado esperado | Contato rápido com quem sumiu. |
+| Limitações | Mensagem é enviada pela Yasmim no WhatsApp. |
 | Status | **Implementada e funcional** |
 
 # H. Área do Paciente
@@ -842,6 +907,19 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Regras de negócio | Avisos: confirmação (com valor a pagar), remarcação, cancelamento, não comparecimento, conclusão, pagamento confirmado e reserva expirada. Só serviços oficiais de notificação (Google, Mozilla, Apple, Microsoft) são aceitos. Até 5 aparelhos por paciente. Aparelho vencido é removido. |
 | Resultado esperado | Notificação no celular e aviso na Visão geral. |
 | Limitações | O paciente precisa ter cadastro e permitir notificações; no iPhone só funciona com o site adicionado à Tela de Início. A entrega real pelo Google/Apple só pode ser confirmada no Cloudflare real, num celular. |
+| Status | **Implementada e funcional** |
+
+### H8 Agendar de novo, avaliar e lista de espera (V38)
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Facilitar a volta do paciente. |
+| Como funciona | Botão Agendar de novo com o último serviço; cartão de avaliação; entrar ou sair da lista de espera. |
+| Quem utiliza | Pacientes |
+| Dependências | Área do Paciente. |
+| Regras de negócio | Agendar de novo só aparece sem atendimento marcado. |
+| Resultado esperado | Novo pedido em poucos toques. |
+| Limitações | — |
 | Status | **Implementada e funcional** |
 
 ### H5 Meu perfil
@@ -993,12 +1071,12 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 
 | Status | Quantidade |
 |---|---|
-| Implementada e funcional | 53 |
+| Implementada e funcional | 59 |
 | Implementada, depende de configuração | 7 |
 | Parcialmente implementada | 3 |
 | Apenas visual | 0 |
 | Não implementada | 5 |
-| **Total** | 68 |
+| **Total** | 74 |
 
 **Itens que dependem de configuração ou validação:** login e 2FA (variáveis do Cloudflare), formulários públicos (Turnstile), SEO/Search Console, hospedagem e banco D1, integração opcional com planilha, agendador de lembretes (GitHub).
 

@@ -500,11 +500,37 @@ function ficha() {
   tiles.append(U.kpi("Atendimentos", String(mine(D.sessoes, P.id).length), ls ? "último em " + U.dstr(ls.data) : "nenhum ainda"), U.kpi("Saldo de pacotes", String(saldo), (saldo === 1 ? "sessão restante" : "sessões restantes") + (saldoPend ? " · " + saldoPend + " aguardando pagamento" : "")), U.kpi("Em aberto", brl(oa), oa ? "a receber" : "tudo pago", oa ? "wait" : "ok"), U.kpi("Próximo atendimento", (function () { var n = nextAppt(P); return n ? new Date(n.agendado).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) : "—"; })(), (function () { var n = nextAppt(P); return n ? new Date(n.agendado).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : "nada agendado"; })()));
   sec.appendChild(tiles);
   /* abas */
-  var TABS = [["resumo", "Resumo"], ["pacotes", "Pacotes" + (ps.length ? " (" + ps.length + ")" : "")], ["financeiro", "Financeiro"], ["historico", "Histórico"], ["contato", "Contato e acesso"]], tabs = el("div", "tabs2"), body = el("div", "pt-body");
+  var TABS = [["resumo", "Resumo"], ["pacotes", "Pacotes" + (ps.length ? " (" + ps.length + ")" : "")], ["financeiro", "Financeiro"], ["historico", "Histórico"], ["saude", "Ficha de saúde" + (temFicha(P.id) ? " ✓" : "")], ["contato", "Contato e acesso"]], tabs = el("div", "tabs2"), body = el("div", "pt-body");
   TABS.forEach(function (t) { var b = el("button", UI.pt === t[0] ? "on" : "", t[1]); b.type = "button"; b.onclick = function () { UI.pt = t[0]; pac(); }; tabs.appendChild(b); });
   sec.append(tabs, body);
-  ({ resumo: tabResumo, pacotes: tabPacotes, financeiro: tabFin, historico: tabHist, contato: tabContato }[UI.pt] || tabResumo)(P, body);
+  ({ resumo: tabResumo, pacotes: tabPacotes, financeiro: tabFin, historico: tabHist, saude: tabSaude, contato: tabContato }[UI.pt] || tabResumo)(P, body);
   return sec;
+}
+
+/* ---------- V38: Ficha de saúde (só a Yasmim preenche e vê; o paciente não tem acesso) ---------- */
+var FICHA_COND = [["gestante", "Está grávida ou suspeita de gestação"], ["pressao", "Pressão alta ou baixa"], ["diabetes", "Diabetes"], ["medicamento", "Usa algum medicamento"], ["anticoagulante", "Anticoagulantes ou tendência a hematomas"], ["alergia_pele", "Alergias ou pele sensível"], ["lesao_pele", "Feridas, inflamações ou lesões na pele"], ["cirurgia", "Lesão ou cirurgia recente"], ["febre", "Febre ou infecção"], ["outra", "Outra condição que possa interferir"]];
+function temFicha(pid) { return (D.fichas || []).some(function (f) { return Number(f.paciente_id) === Number(pid); }); }
+window.temFichaSaude = temFicha;
+function tabSaude(P, body) {
+  var head = el("div", "tabhead"); head.append(el("h3", "", "Ficha de saúde")); body.appendChild(head);
+  var c = el("div", "k ficha-s"); c.appendChild(el("p", "muted", "Carregando…")); body.appendChild(c);
+  api("/api/admin/ficha", { paciente_id: P.id }).then(function (r) {
+    var f = (r && r.ficha) || null, d = (f && f.dados) || {}; c.textContent = "";
+    c.appendChild(el("p", "muted", "Só você vê esta ficha. O paciente não tem acesso a ela." + (f ? " Atualizada em " + new Date(Number(f.atualizado)).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }) + "." : " Ainda não preenchida: preencha na conversa antes da 1ª sessão.")));
+    var cg = el("fieldset", "ficha-cond"); cg.appendChild(el("legend", "", "O paciente informou que:")); var marc = {};
+    FICHA_COND.forEach(function (x) { var l = el("label", "chk"), i = el("input"); i.type = "checkbox"; i.checked = (d.condicoes || []).indexOf(x[0]) > -1; marc[x[0]] = i; l.append(i, el("span", "", x[1])); cg.appendChild(l); });
+    var dor = sel([["", "Não informado"]].concat([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return [String(n), String(n) + (n === 0 ? " (sem dor)" : n === 10 ? " (dor máxima)" : "")]; })), d.dor == null ? "" : String(d.dor));
+    var ta = function (v, ph, mx) { var t = el("textarea"); t.rows = 2; t.maxLength = mx; t.value = v || ""; t.placeholder = ph; return t; };
+    var queixa = ta(d.queixa, "O que a pessoa sente e quer melhorar", 500), reg = inp("text", d.regioes || "", "Ex.: lombar, ombros, pescoço", { maxlength: 200 }), med = ta(d.medicamentos, "Nomes dos remédios em uso", 300), ale = inp("text", d.alergias || "", "Ex.: látex, óleos, cremes", { maxlength: 200 }), cir = ta(d.cirurgias, "Lesões ou cirurgias, com a data aproximada", 300), out = ta(d.outras, "Outras observações de saúde", 500), em = inp("text", d.emergencia || "", "Nome e telefone", { maxlength: 120 });
+    var ac = el("label", "chk ficha-ok"), aci = el("input"); aci.type = "checkbox"; aci.checked = !!f; ac.append(aci, el("span", "", "O paciente autorizou o registro destas informações de saúde, só para o atendimento (LGPD)."));
+    c.append(cg, fld("Queixa principal", queixa), fld("Regiões do corpo", reg), fld("Nível de dor (0 a 10)", dor), fld("Medicamentos", med), fld("Alergias", ale), fld("Lesões ou cirurgias", cir), fld("Outras observações", out), fld("Contato de emergência", em), ac);
+    var bar = actions(c); if (f) bar.appendChild(btn("Apagar ficha", "t danger", function () { ask("Apagar ficha de saúde", "Apagar a ficha de saúde de " + P.nome + "? Use quando o paciente pedir. Esta ação não pode ser desfeita.", "Apagar", true, function () { run(null, api("/api/admin/ficha", { paciente_id: P.id, acao: "apagar" }), "Ficha apagada.").then(function () { UI.pt = "saude"; pac(); }); }); }));
+    bar.appendChild(btn("Salvar ficha", "s", function () {
+      if (!aci.checked) return toast("Marque que o paciente autorizou o registro.", "err");
+      var cond = FICHA_COND.filter(function (x) { return marc[x[0]].checked; }).map(function (x) { return x[0]; });
+      run(this, api("/api/admin/ficha", { paciente_id: P.id, acao: "salvar", aceite: true, condicoes: cond, dor: dor.value === "" ? "" : Number(dor.value), queixa: queixa.value, regioes: reg.value, medicamentos: med.value, alergias: ale.value, cirurgias: cir.value, outras: out.value, emergencia: em.value }), "Ficha de saúde salva.").then(function (x) { if (x) { UI.pt = "saude"; pac(); } });
+    }));
+  }).catch(function (e) { c.textContent = ""; c.appendChild(el("p", "err", msgErr(e))); });
 }
 
 /* ---------- Resumo ---------- */
@@ -514,6 +540,7 @@ function tabResumo(P, body) {
   if (oa > 0) itens.push(["wait", brl(oa) + " a receber", "Ver cobranças", function () { UI.pt = "financeiro"; pac(); }]);
   ps.filter(function (k) { return Number(k.ativo) !== 0 && pkPay(k) === "pendente"; }).forEach(function (k) { itens.push(["wait", "Pacote “" + k.nome + "” aguardando pagamento", "Receber", function () { var l = U.lancs().filter(function (x) { return Number(x.pacote_id) === Number(k.id) && x.tipo === "pacote"; })[0]; if (l) U.receberModal(l.id); }]); });
   ps.filter(function (k) { var r = k.total - used(k); return pkUsable(k) && r === 1; }).forEach(function (k) { itens.push(["info", "Pacote “" + k.nome + "” tem só 1 sessão restante", "Oferecer novo", function () { pacModal(P); }]); });
+  if (!temFicha(P.id)) itens.push([nextAppt(P) ? "attn" : "info", "Ficha de saúde ainda não preenchida", "Preencher", function () { UI.pt = "saude"; pac(); }]);
   if ((D.contas || []).indexOf(P.id) < 0) itens.push(["info", "Ainda não tem acesso à Área do Paciente", "Convidar", function () { UI.pt = "contato"; pac(); }]);
   var PL = (D.leads || []).filter(function (l) { return Number(l.paciente_id) === Number(P.id) || (!l.paciente_id && String(l.whatsapp || "").slice(-9) === String(P.whatsapp || "").slice(-9)); });
   PL.filter(function (l) { return l.status === "Novo" || l.status === "Em contato"; }).forEach(function (l) { itens.unshift(["attn", "Pedido do site aguardando confirmação (" + (l.servico ? nomeSvc(l.servico) : "atendimento") + ")", "Ver pedido", function () { if (window.irPedido) irPedido(l); }]); });
@@ -708,7 +735,7 @@ window.__ui.pacModal = pacModal; window.__ui.sessaoModal = sessaoModal;
 /* Dashboard: avisos do dia, gráficos interativos (passe o mouse ou toque) e selos de pendências no menu. */
 (function () {
 "use strict";
-var U = window.__ui, el = U.el, UI = window.UI, NS = "http://www.w3.org/2000/svg";
+var U = window.__ui, el = U.el, btn = U.btn, run = U.run, actions = U.actions, UI = window.UI, NS = "http://www.w3.org/2000/svg";
 function S(tag, a, p) { var e = document.createElementNS(NS, tag); for (var k in a || {}) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
 var MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
 function short(v) { v = Number(v) || 0; return v >= 1000 ? (v / 1000).toFixed(v >= 10000 ? 0 : 1).replace(".", ",") + " mil" : String(Math.round(v)); }
@@ -837,6 +864,9 @@ function atencao() {
     if (t && t > Date.now() && t - Date.now() <= 24 * 3600e3) itens.unshift(["attn", "Pagamento pendente para a sessão de " + (dayKey(t) === hoje ? "hoje" : "amanhã") + " — " + l.nome + " · pacote " + k.nome + (k.status === "em_conferencia" ? " (comprovante para conferir)" : ""), "Decidir", function () { if (window.irPedido) irPedido(l); }]);
   });
   (D.pacotes || []).filter(function (k) { return k.status === "ativo" && k.vence && k.saldo > 0 && k.vence <= dayKey(Date.now() + 7 * 864e5); }).forEach(function (k) { itens.push(["info", "Pacote " + k.nome + " de " + U.pnome(k.paciente_id) + " vence em " + String(k.vence).split("-").reverse().join("/") + " com saldo " + k.saldo, "Ver ficha", function () { if (window.abrirFicha) abrirFicha(k.paciente_id, "pacotes"); }]); });
+  /* V38: atendimento confirmado nos próximos 3 dias sem ficha de saúde */
+  (D.leads || []).filter(function (l) { var t = window.iniMs ? iniMs(l) : 0, pid = window.pacDoLead ? pacDoLead(l) : l.paciente_id; return l.status === "Agendado" && t > Date.now() && t - Date.now() <= 3 * 864e5 && pid && !(window.temFichaSaude && temFichaSaude(pid)); }).slice(0, 4).forEach(function (l) { var pid = window.pacDoLead ? pacDoLead(l) : l.paciente_id; itens.push(["info", "Ficha de saúde de " + l.nome + " ainda não preenchida (atendimento " + (window.quandoCurto ? quandoCurto(l) : "em breve") + ")", "Preencher", function () { if (window.abrirFicha) abrirFicha(pid, "saude"); }]); });
+  if ((D.espera || []).length) itens.push(["info", D.espera.length + (D.espera.length === 1 ? " pessoa na lista de espera" : " pessoas na lista de espera"), "Ver lista", esperaModal]);
   if (msgs) itens.push(["info", msgs + (msgs === 1 ? " mensagem nova" : " mensagens novas") + " pelo site", "Abrir", function () { U.abrirAba("m"); }]);
   if (pend.length) itens.push(["wait", brl(U.sum(pend)) + " a receber em " + pend.length + (pend.length === 1 ? " lançamento" : " lançamentos"), "Ver", function () { goFin("pendente"); }]);
   var c = el("div", "k atencao"); c.appendChild(el("h3", "", "O que fazer hoje"));
@@ -844,6 +874,23 @@ function atencao() {
   itens.forEach(function (i) { var r = el("div", "att " + i[0]); r.append(el("span", "", i[1]), U.btn(i[2], "t sm", i[3])); c.appendChild(r); });
   return c;
 }
+/* V38: lista de espera (site e Área do Paciente). Ao abrir horários, quem tem Área do Paciente já recebe aviso; os outros, pelo WhatsApp. */
+function esperaModal() {
+  U.modal("Lista de espera", function (bd, close) {
+    var L = D.espera || []; bd.appendChild(el("p", "muted", "Pessoas que não acharam horário. Quando você abrir horários, quem tem Área do Paciente recebe um aviso sozinho. Para os outros, chame pelo WhatsApp."));
+    if (!L.length) bd.appendChild(el("p", "", "Ninguém na lista agora."));
+    L.forEach(function (e) {
+      var r = el("div", "lrow"), m = el("div", "lmain"), w = String(e.whatsapp || ""), wa = el("a", "b", "WhatsApp"), txt = "Olá, " + String(e.nome || "").split(" ")[0] + "! Aqui é a Yasmim. Abri novos horários na agenda" + (e.turno ? " (você preferia " + String(e.turno).toLowerCase() + ")" : "") + ". Quer marcar? Pode agendar pelo site ou me responder por aqui.";
+      wa.href = "https://wa.me/" + (w.indexOf("55") === 0 && w.length >= 12 ? w : "55" + w) + "?text=" + encodeURIComponent(txt); wa.target = "_blank"; wa.rel = "noopener";
+      m.append(el("b", "", e.nome), el("small", "", [window.nCom ? nCom(e.servico) : e.servico, e.turno ? "prefere " + e.turno : "", e.bairro, e.paciente_id ? "tem Área do Paciente" : "", "desde " + new Date(Number(e.criado)).toLocaleDateString("pt-BR")].filter(Boolean).join(" · ")));
+      if (e.obs) m.appendChild(el("small", "", "“" + e.obs + "”"));
+      var ac = el("div", "lact"); ac.append(wa, btn("Tirar da lista", "t sm", function () { var b = this; run(b, api("/api/admin/espera", { id: e.id, acao: "remover" }), "Removido da lista.").then(function (x) { if (x) { close(); esperaModal(); } }); }));
+      r.append(m, ac); bd.appendChild(r);
+    });
+    var a = actions(bd); a.appendChild(btn("Fechar", "t", close));
+  });
+}
+window.esperaModal = esperaModal;
 function card(title, sub, node, cls) { var c = el("div", "k " + (cls || "")); c.appendChild(el("h3", "", title)); if (sub) c.appendChild(el("small", "", sub)); c.appendChild(node); return c; }
 
 var painel0 = window.painel;

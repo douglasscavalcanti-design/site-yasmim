@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "37"
+versao: "38"
 data: 19/12/2026
 ---
 
@@ -44,7 +44,9 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 33 | 18/12/2026 | Pix com o valor certo na Área do paciente: botão Copiar código Pix (copia e cola) e QR code em cada pagamento em aberto. |
 | 34 | 18/12/2026 | Site: seção Sobre (“Quem vai até você”), Perguntas frequentes visíveis, 3 páginas de técnicas para o Google e página mais curta no celular. |
 | 35 | 19/12/2026 | Recuperação Integrada avulsa passa de R$ 100 para R$ 120 e pacotes com preços novos (Relaxamento 220/420/600, Alívio 300/590/870, Integrada 460/900/1.320). |
-| 36 | 19/12/2026 | Domínio próprio: yasmimaraujointegrativa.com.br. O endereço antigo e o www levam ao novo. **Versão documentada.** |
+| 36 | 19/12/2026 | Domínio próprio: yasmimaraujointegrativa.com.br. O endereço antigo e o www levam ao novo. |
+| 37 | 19/12/2026 | Página inicial mais curta, pacotes para deslizar no celular e Aprovar/Recusar comprovante direto no lançamento. |
+| 38 | 19/12/2026 | Cliente fiel: agendar de novo, lista de espera, pacientes sumidos, sessão para 2 pessoas, ficha de saúde (só a Yasmim) e pedido de avaliação automático com link do Google. **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -437,7 +439,7 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Campo | Registro |
 |---|---|
 | Data | 19/12/2026 |
-| Objetivo | Usar o domínio próprio yasmimaraujointegrativa.com.br, para o Google mostrar o nome do site em vez de "Cloudflare". **Versão documentada.** |
+| Objetivo | Usar o domínio próprio yasmimaraujointegrativa.com.br, para o Google mostrar o nome do site em vez de "Cloudflare". |
 | Adicionado | Redirecionamento automático (301) do endereço antigo (yasmim-araujo.pages.dev) e do www para o domínio novo, mantendo o caminho da página. |
 | Alterado | Endereço do site em todas as páginas públicas (canonical, dados para o Google, Open Graph), sitemap, robots.txt, política de privacidade, cabeçalho das fontes e lembretes automáticos. |
 | Removido (com autorização) | Nada. |
@@ -448,14 +450,14 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Manual atualizado? | Sim. |
 | Catálogo atualizado? | Sem mudança de funcionalidade. |
 | Testes realizados | testes/seo.mjs com 6 verificações novas (redirecionamento do endereço antigo e do www, domínio novo abre o site, APIs sem redirecionar, prévias sem redirecionar, nenhuma página apontando para pages.dev). Todos os testes passando. |
-| Pendências de validação | Depois de publicar: Search Console (nova propriedade e mudança de endereço), link do site no perfil do Google e no Instagram. |
+| Pendências de validação | Publicada em 19/12/2026 (domínio e certificado ativos). Falta: Search Console (nova propriedade e mudança de endereço), link do site no perfil do Google e no Instagram. |
 
 ## Versão 37
 
 | Campo | Registro |
 |---|---|
 | Data | 19/12/2026 |
-| Objetivo | Página inicial mais curta, principalmente no celular (de cerca de 14 para 11,5 telas; no computador, de 12 para 10,6), e conferência de comprovantes mais direta no painel. **Versão documentada.** |
+| Objetivo | Página inicial mais curta, principalmente no celular (de cerca de 14 para 11,5 telas; no computador, de 12 para 10,6), e conferência de comprovantes mais direta no painel. |
 | Adicionado | No celular: **Ver detalhes** nos atendimentos; pacotes lado a lado para deslizar, começando no Equilíbrio, com aviso “Arraste para o lado e compare os 3 pacotes”, setas animadas, pontos que levam a cada cartão ao tocar e um balanço curto da faixa na primeira vez que ela aparece (desligado para quem pede menos movimento). Painel: botões **Aprovar pagamento** e **Recusar comprovante** direto na janela do lançamento e no menu ⋯. Lista de condições de saúde dentro da pergunta **Quem não pode fazer?**. Botão **Conversar no WhatsApp** em “Ficou com dúvida?”. |
 | Alterado | Área do paciente, Agendar: “Como você quer agendar?” com Só esta sessão (sessão avulsa), Usar um pacote que já tenho (quantas sessões restam) e Comprar pacote novo (sessões e preço). No celular, fotos dos atendimentos mais baixas e menos espaço entre as seções. Resposta de “Quem não pode fazer?” nos dados para o Google com a lista completa. |
 | Removido (com autorização) | Seção “Informações importantes” (o conteúdo foi para as Perguntas frequentes) e o formulário de mensagem de “Ficou com dúvida?” (substituído pelo WhatsApp e e-mail). |
@@ -466,7 +468,25 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Manual atualizado? | Sim. |
 | Catálogo atualizado? | Sim (A1, Confirmar recebimento, Agendar na Área do paciente). |
 | Testes realizados | testes/e2e-v37.mjs novo (27 verificações: altura da página, Ver detalhes, faixa de pacotes centrada no Equilíbrio, troca de aba, botão do pacote, condições no FAQ, dados para o Google, Avaliações escondida e visível com 3, contato pelo WhatsApp, avaliação pelo rodapé, aviso e pontos dos pacotes, balanço da faixa). testes/e2e-v37-painel.mjs novo (36 verificações: conferir pela ficha › Pacotes e › Financeiro, recusar com motivo, paciente reenviar, aprovar, tudo atualizado no Financeiro geral, na ficha e na Área do paciente, e os novos nomes no Agendar). e2e-v34, e2e-local e consentimento ajustados. Todos os testes passando. |
-| Pendências de validação | Publicar depois da V36 (domínio). |
+| Pendências de validação | Publicada em 19/12/2026, depois da V36. |
+
+## Versão 38
+
+| Campo | Registro |
+|---|---|
+| Data | 19/12/2026 |
+| Objetivo | Facilitar a volta do cliente e pedir avaliações sem esforço. **Versão documentada.** |
+| Adicionado | Área do Paciente: **Agendar de novo** com o último serviço, cartão **Como foi seu atendimento?** depois do atendimento concluído, entrar/sair da **lista de espera**. Site e Área do Paciente: **Somos 2 pessoas na mesma casa** (valor normal × 2, um deslocamento, 2 horas na agenda) e **lista de espera** quando nenhum horário serve. Painel: aba **Ficha de saúde** na ficha do paciente (só a Yasmim preenche e vê, com autorização do paciente), lista de espera no Início com WhatsApp pronto, aviso automático a quem está na lista ao abrir horários, caixa **Avaliações no Google** para colar o link do Google. |
+| Alterado | Cartão **Pacientes sumidos** do Início separa mais de 60 dias e entre 30 e 60 dias e conta também os atendimentos registrados na ficha. **Pedir avaliação** usa o link do Google quando salvo. Aviso de atendimento concluído convida a avaliar na Área do Paciente. Cobrança de sessão para 2 pessoas sai com o valor das duas. Política de Privacidade (ficha de saúde, lista de espera, 2ª pessoa, prazos de guarda). Cópia de segurança inclui fichas de saúde e lista de espera. |
+| Removido (com autorização) | Nada. Por decisão do proprietário, o paciente **não** preenche a ficha de saúde (planejado no início da V38) e não recebe aviso sobre ela. |
+| Correções | Nenhuma. |
+| Mudanças de experiência | Pacientes voltam a agendar em poucos toques; quem não acha horário fica na lista; 2 pessoas da mesma casa pedem juntas. |
+| Mudanças nas instruções | Manual: Início, Avaliações, Pacientes (Ficha de saúde), Concluir e pedir avaliação, Sessão para 2 pessoas, Lista de espera, Área do Paciente, Política de Privacidade. |
+| Treinamento necessário | Sim, rápido: Yasmim preencher a Ficha de saúde com a autorização do paciente e colar o link do Google quando o perfil estiver verificado. |
+| Manual atualizado? | Sim. |
+| Catálogo atualizado? | Sim (A13, A14, C5, D12, F6, G2, H8). |
+| Testes realizados | testes/v38.mjs novo (60 verificações no servidor: 2 pessoas e horário de 2 horas, ficha só no painel e com autorização, avaliação de atendimento concluído sem repetir, link do Google só do Google, lista de espera e aviso ao abrir horários, cópia de segurança). testes/e2e-v38.mjs novo (25 verificações no navegador: site, Área do Paciente e painel). Todos os testes anteriores passando. |
+| Pendências de validação | Aprovação do proprietário para publicar. Depois: colar o link do Google quando o perfil for verificado; Yasmim testar a ficha de saúde e a lista de espera no celular. |
 
 # Modelo para registrar novas versões
 

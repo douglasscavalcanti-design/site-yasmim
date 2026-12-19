@@ -145,7 +145,7 @@ async fetch(req,env,ctx){
     for(const l of ls){const t=inicioLead(l);if(!t||t<=now){await db.prepare("UPDATE leads SET lembrete=? WHERE id=? AND COALESCE(lembrete,0)=0").bind(-1,l.id).run();continue}if(t-now>JANELA_LEMBRETE)continue;
       const r=await db.prepare("UPDATE leads SET lembrete=? WHERE id=? AND COALESCE(lembrete,0)=0").bind(now,l.id).run();if(!(r.meta&&r.meta.changes))continue;
       const d=l.hdia||String(l.agendado).slice(0,10),h=l.hhora||String(l.agendado).slice(11,16),qd=d===hoje?"hoje":"amanhã ("+d.split("-").reverse().slice(0,2).join("/")+")";
-      await avisar(l.paciente_id,l.id,"Lembrete: seu atendimento"+(l.servico?" de "+(NOMES[l.servico]||l.servico):"")+" é "+qd+" às "+h+". Se precisar remarcar, fale com a Yasmim o quanto antes."+(await temFicha(l.paciente_id)?"":" Falta preencher sua ficha de saúde na Área do Paciente."));n++}
+      await avisar(l.paciente_id,l.id,"Lembrete: seu atendimento"+(l.servico?" de "+(NOMES[l.servico]||l.servico):"")+" é "+qd+" às "+h+". Se precisar remarcar, fale com a Yasmim o quanto antes.");n++}
     return n}catch(e){return 0}};
   /* Liga a solicitação ao paciente cadastrado (mesmo WhatsApp) e, se confirmada, gera as cobranças: atendimento e deslocamento (Pix só depois da confirmação). */
   const vincular=async id=>{const l=await db.prepare("SELECT id,whatsapp,paciente_id FROM leads WHERE id=?").bind(id).first();if(!l||l.paciente_id)return;const w=String(l.whatsapp||"");if(!w)return;const w2=w.startsWith("55")&&w.length>=12?w.slice(2):"55"+w;const pc=await db.prepare("SELECT id FROM pacientes WHERE whatsapp IN (?,?) ORDER BY id LIMIT 1").bind(w,w2).first();if(pc)await db.prepare("UPDATE leads SET paciente_id=? WHERE id=? AND paciente_id IS NULL").bind(pc.id,id).run()};
@@ -168,7 +168,6 @@ async fetch(req,env,ctx){
   const avisar=async(pid,leadId,texto,push=true)=>{if(!pid)return;await db.prepare("INSERT INTO portal_avisos(paciente_id,lead_id,texto,criado) VALUES(?,?,?,?)").bind(pid,leadId||null,String(texto).slice(0,300),Date.now()).run();if(push)ctx.waitUntil(empurrar(pid))};
   /* V38: quem agenda sai da lista de espera. */
   const saiuEspera=async(wa,pid)=>{try{const w=String(wa||"").replace(/\D/g,""),bs=w.startsWith("55")&&w.length>=12?w.slice(2):w;await db.prepare("UPDATE lista_espera SET status='agendou',atualizado=? WHERE status='aguardando' AND (whatsapp IN (?,?) OR (?>0 AND paciente_id=?))").bind(Date.now(),bs,"55"+bs,pid||0,pid||0).run()}catch(e){}};
-  const temFicha=async pid=>!!(pid&&await db.prepare("SELECT 1 FROM fichas_saude WHERE paciente_id=?").bind(pid).first());
   const quandoTxt=l=>l&&l.hdia?l.hdia.split("-").reverse().join("/").slice(0,5)+" às "+l.hhora:(l&&l.agendado?String(l.agendado).slice(8,10)+"/"+String(l.agendado).slice(5,7)+(String(l.agendado).length>10?" às "+String(l.agendado).slice(11,16):""):"");
   const plural=(n,um,varios)=>{n=Number(n)||0;return n+" "+(n===1?um:varios)};
   const reais=v=>"R$ "+Number(v||0).toFixed(2).replace(".",",");
@@ -376,22 +375,10 @@ async fetch(req,env,ctx){
       const comprovantes=(await db.prepare("SELECT id,lancamento_id,nome,mime,tamanho,enviado_por,criado FROM comprovantes WHERE paciente_id=? ORDER BY criado DESC LIMIT 200").bind(pid).all()).results;
       const agenda_historico=(await db.prepare("SELECT h.lead_id,h.acao,h.detalhe,h.ts,h.quem FROM agenda_historico h JOIN leads l ON l.id=h.lead_id WHERE l.paciente_id=? ORDER BY h.id DESC LIMIT 100").bind(pid).all()).results;
       const avisos=(await db.prepare("SELECT id,texto,criado FROM portal_avisos WHERE paciente_id=? ORDER BY id DESC LIMIT 10").bind(pid).all()).results;
-      /* V38: ficha de saúde (só a própria), lista de espera, atendimentos concluídos ainda sem avaliação (últimos 60 dias). */
-      const fr=await db.prepare("SELECT dados,criado,atualizado FROM fichas_saude WHERE paciente_id=?").bind(pid).first();let ficha=null;if(fr){try{ficha={dados:JSON.parse(fr.dados),criado:fr.criado,atualizado:fr.atualizado}}catch(e){ficha={dados:{},criado:fr.criado,atualizado:fr.atualizado}}}
+      /* V38: lista de espera, atendimentos concluídos ainda sem avaliação (últimos 60 dias). */
       const espera=await db.prepare("SELECT id,servico,turno,obs,criado FROM lista_espera WHERE paciente_id=? AND status='aguardando' ORDER BY id DESC LIMIT 1").bind(pid).first();
       const avaliar=(await db.prepare("SELECT l.id,l.servico,l.hdia,l.agendado FROM leads l WHERE l.paciente_id=? AND l.status='Concluído' AND l.criado>? AND NOT EXISTS(SELECT 1 FROM reviews r WHERE r.lead_id=l.id) AND NOT EXISTS(SELECT 1 FROM reviews r2 WHERE r2.paciente_id=l.paciente_id AND r2.criado>?) ORDER BY l.id DESC LIMIT 1").bind(pid,Date.now()-90*864e5,Date.now()-30*864e5).all()).results;
-      return J({ficha,espera:espera||null,avaliar,google:(await cfg(db,"google_avaliar"))||"",paciente,pacotes,sessoes,solicitacoes,agenda_historico,avisos,lancamentos,comprovantes,pix:(await cfg(db,"pix"))||{chave:"",nome:""},precos:PRECOS,catalogo:(await catalogo()).filter(x=>x.ativo),hoje:hojeR()});
-    }
-    /* V38 — Ficha de saúde. Dado sensível (LGPD art. 11): só o próprio paciente grava e lê a dele; no painel, só a Yasmim.
-       Exige o consentimento específico (aceite:true). O paciente pode apagar a ficha quando quiser. */
-    if(p==="/api/paciente/ficha"&&m==="POST"){
-      if(!jsonPost())return J({erro:"requisicao_invalida"},403);if(!await rate("portal_ficha",20,3600000))return J({erro:"limite"},429,{"Retry-After":"3600"});
-      const b=await body();if(!b)return J({erro:"dados_invalidos"},400);
-      if(b.acao==="apagar"){await db.prepare("DELETE FROM fichas_saude WHERE paciente_id=?").bind(pid).run();return J({ok:1})}
-      if(b.aceite!==true)return J({erro:"consentimento"},400);
-      const f=fichaLimpa(b),now=Date.now();
-      await db.prepare("INSERT INTO fichas_saude(paciente_id,dados,aceite,criado,atualizado) VALUES(?,?,1,?,?) ON CONFLICT(paciente_id) DO UPDATE SET dados=excluded.dados,aceite=1,atualizado=excluded.atualizado").bind(pid,JSON.stringify(f),now,now).run();
-      return J({ok:1,atualizado:now});
+      return J({espera:espera||null,avaliar,google:(await cfg(db,"google_avaliar"))||"",paciente,pacotes,sessoes,solicitacoes,agenda_historico,avisos,lancamentos,comprovantes,pix:(await cfg(db,"pix"))||{chave:"",nome:""},precos:PRECOS,catalogo:(await catalogo()).filter(x=>x.ativo),hoje:hojeR()});
     }
     /* V38 — Lista de espera pela Área do Paciente. */
     if(p==="/api/paciente/espera"&&m==="POST"){
@@ -662,7 +649,6 @@ async fetch(req,env,ctx){
       else if(b.status==="Cancelado")t="Seu agendamento"+(q?" de "+q:"")+" foi cancelado"+(lead.status==="Agendado"?"":" pela Yasmim")+"."+(motivo?" Motivo: "+motivo+".":"")+(lead.status!=="Agendado"?" Nada foi cobrado.":"")+" Fale com a Yasmim se quiser remarcar.";
       else if(b.status==="Concluído")t="Atendimento concluído. Obrigada pela confiança! Conte como foi: na Área do Paciente, toque em Avaliar (leva 1 minuto).";
       else if(b.status==="Não compareceu")t="O atendimento"+(q?" de "+q:"")+" foi registrado como não realizado. Fale com a Yasmim para remarcar.";
-      if(b.status==="Agendado"&&lead.status!=="Agendado"&&!await temFicha(L2.paciente_id))await avisar(L2.paciente_id,id,"Antes do atendimento, preencha sua ficha de saúde na Área do Paciente (2 minutos). Só a Yasmim vê.",false);
       if(t)await avisar(L2.paciente_id,id,t)}}
     if(b.status==="Agendado"&&(lead.status!=="Agendado"||novoH)){const L3=await db.prepare("SELECT hdia,hhora,agendado FROM leads WHERE id=?").bind(id).first(),t3=L3?inicioLead(L3):0;await db.prepare("UPDATE leads SET lembrete=? WHERE id=?").bind(t3&&t3-Date.now()<=JANELA_LEMBRETE?Date.now():0,id).run()}
     return J({ok:1});
@@ -853,10 +839,13 @@ async fetch(req,env,ctx){
     return fileResp(file,bytes,url.searchParams.get("baixar")==="1",true);
   }
   if(p==="/api/admin/agenda-celular"&&m==="POST"){const b=await body();if(!b)return J({erro:"dados invalidos"},400);if(b.desligar){await db.prepare("DELETE FROM config WHERE k='agenda_ics'").run();return J({ok:1,link:""})}const t=token();await db.prepare("INSERT INTO config(k,v) VALUES('agenda_ics',?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").bind(JSON.stringify({t})).run();return J({ok:1,link:url.origin+"/api/agenda-celular/"+t+".ics"})}
-  /* V38 — Ficha de saúde no painel: lida uma por vez (nunca vai na lista geral) e pode ser apagada a pedido do paciente. */
+  /* V38 — Ficha de saúde: só a Yasmim preenche e lê, pelo painel. Dado sensível (LGPD art. 11): exige a marcação de que o paciente
+     autorizou o registro; é lida uma por vez (nunca vai na lista geral) e pode ser apagada a pedido do paciente. O paciente não vê. */
   if(p==="/api/admin/ficha"&&m==="POST"){
     const b=await body();if(!b)return J({erro:"dados_invalidos"},400);const id=Number(b.paciente_id);if(!Number.isSafeInteger(id)||id<=0)return J({erro:"paciente_invalido"},400);
     if(b.acao==="apagar"){await db.prepare("DELETE FROM fichas_saude WHERE paciente_id=?").bind(id).run();return J({ok:1})}
+    if(b.acao==="salvar"){if(b.aceite!==true)return J({erro:"consentimento"},400);if(!await db.prepare("SELECT 1 FROM pacientes WHERE id=?").bind(id).first())return J({erro:"paciente_nao_encontrado"},404);
+      const f=fichaLimpa(b),now=Date.now();await db.prepare("INSERT INTO fichas_saude(paciente_id,dados,aceite,criado,atualizado) VALUES(?,?,1,?,?) ON CONFLICT(paciente_id) DO UPDATE SET dados=excluded.dados,aceite=1,atualizado=excluded.atualizado").bind(id,JSON.stringify(f),now,now).run();return J({ok:1,atualizado:now})}
     const r=await db.prepare("SELECT dados,criado,atualizado FROM fichas_saude WHERE paciente_id=?").bind(id).first();if(!r)return J({ficha:null});
     let d={};try{d=JSON.parse(r.dados)}catch(e){}const x=J({ficha:{dados:d,criado:r.criado,atualizado:r.atualizado}});x.headers.set("Cache-Control","no-store");return x;
   }

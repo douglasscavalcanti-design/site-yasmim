@@ -44,27 +44,26 @@ const ls=db.raw.prepare("SELECT descricao,valor,referencia FROM lancamentos WHER
 ck('confirmar gera 1 cobrança de R$ 160 (2 pessoas) e 1 deslocamento só',r.status===200&&ls.length===2&&ls[0].valor===160&&/2 pessoas/.test(ls[0].descricao)&&ls[1].valor===15,JSON.stringify(ls));
 r=await call('POST','/api/admin/lead',{admin:true,body:{id:L2.id,status:'Agendado',horario:D1+'T12:00'}});ck('remarcar 2 pessoas para 12:00 (colide com 13:30) → 409',r.status===409);
 
-console.log('\n— Ficha de saúde');
+console.log('\n— Ficha de saúde (só a Yasmim, pelo painel)');
 const cP=await sessao(pid);
-let d=await call('GET','/api/paciente/dados',{cookie:cP});ck('paciente sem ficha recebe ficha:null',d.status===200&&d.json.ficha===null);
+let d=await call('GET','/api/paciente/dados',{cookie:cP});ck('Área do Paciente não recebe ficha nenhuma',d.status===200&&!('ficha' in d.json));
 const avs=db.raw.prepare("SELECT texto FROM portal_avisos WHERE paciente_id=? ORDER BY id").all(pid).map(x=>x.texto);
-ck('ao confirmar sem ficha, o paciente recebe o lembrete da ficha (antes do aviso de confirmação)',avs.some(t=>/ficha de saúde/.test(t))&&/Agendamento confirmado/.test(avs[avs.length-1]),JSON.stringify(avs));
-r=await call('POST','/api/paciente/ficha',{cookie:cP,body:{queixa:'Dor lombar'}});ck('ficha sem consentimento → 400',r.status===400&&r.json.erro==='consentimento');
-r=await call('POST','/api/paciente/ficha',{body:{aceite:true,queixa:'x'}});ck('ficha sem login → 401',r.status===401);
-r=await call('POST','/api/paciente/ficha',{cookie:cP,body:{aceite:true,queixa:'Dor lombar <script>',condicoes:['pressao','medicamento','hack','pressao'],medicamentos:'Losartana',dor:7,alergias:'',regioes:'Lombar'}});
-ck('ficha com consentimento → 200',r.status===200);
+ck('paciente não recebe aviso sobre ficha',!avs.some(t=>/ficha/i.test(t))&&/Agendamento confirmado/.test(avs[avs.length-1]),JSON.stringify(avs));
+r=await call('POST','/api/paciente/ficha',{cookie:cP,body:{aceite:true,queixa:'x'}});ck('paciente não consegue gravar ficha (rota não existe)',r.status===404);
+r=await call('POST','/api/admin/ficha',{body:{paciente_id:pid,acao:'salvar',aceite:true}});ck('salvar ficha sem login do painel → 401',r.status===401);
+r=await call('POST','/api/admin/ficha',{admin:true,body:{paciente_id:pid,acao:'salvar',queixa:'Dor lombar'}});ck('salvar sem marcar a autorização do paciente → 400',r.status===400&&r.json.erro==='consentimento');
+r=await call('POST','/api/admin/ficha',{admin:true,body:{paciente_id:999,acao:'salvar',aceite:true}});ck('paciente inexistente → 404',r.status===404);
+r=await call('POST','/api/admin/ficha',{admin:true,body:{paciente_id:pid,acao:'salvar',aceite:true,queixa:'Dor lombar <script>',condicoes:['pressao','medicamento','hack','pressao'],medicamentos:'Losartana',dor:7,regioes:'Lombar'}});ck('Yasmim salva a ficha',r.status===200);
 const fr=db.raw.prepare("SELECT * FROM fichas_saude WHERE paciente_id=?").get(pid),fd=JSON.parse(fr.dados);
 ck('ficha guarda só condições conhecidas, sem repetir, e limpa o texto',JSON.stringify(fd.condicoes)==='["pressao","medicamento"]'&&fd.queixa==='Dor lombar script'&&fd.dor===7&&fr.aceite===1,fr.dados);
-d=await call('GET','/api/paciente/dados',{cookie:cP});ck('o paciente vê a própria ficha',d.json.ficha&&d.json.ficha.dados.medicamentos==='Losartana');
-// outro paciente não vê
+d=await call('GET','/api/paciente/dados',{cookie:cP});ck('mesmo com ficha salva, o paciente não a vê',!JSON.stringify(d.json).includes('Losartana'));
 let pac2=await call('POST','/api/admin/paciente',{admin:true,body:{nome:'Outra Pessoa',whatsapp:'81977770000',endereco:'Rua B',bairro:'Casa Forte'}});const c2=await sessao(pac2.json.id);
-d=await call('GET','/api/paciente/dados',{cookie:c2});ck('outro paciente não vê a ficha de ninguém',d.json.ficha===null);
-let ad=await call('GET','/api/admin/dados',{admin:true});ck('painel recebe só quem tem ficha e a data, sem o conteúdo',ad.json.fichas.length===1&&ad.json.fichas[0].paciente_id===pid&&!('dados' in ad.json.fichas[0])&&!JSON.stringify(ad.json).includes('Losartana'));
-r=await call('POST','/api/admin/ficha',{body:{paciente_id:pid}});ck('ficha pelo painel sem login → 401',r.status===401);
-r=await call('POST','/api/admin/ficha',{admin:true,body:{paciente_id:pid}});ck('a Yasmim abre a ficha no painel',r.status===200&&r.json.ficha.dados.medicamentos==='Losartana');
-r=await call('POST','/api/paciente/ficha',{cookie:cP,body:{aceite:true,queixa:'Melhorou',condicoes:[]}});ck('paciente atualiza a ficha',r.status===200&&JSON.parse(db.raw.prepare("SELECT dados FROM fichas_saude WHERE paciente_id=?").get(pid).dados).queixa==='Melhorou');
+let ad=await call('GET','/api/admin/dados',{admin:true});ck('lista geral do painel traz só quem tem ficha e a data, sem o conteúdo',ad.json.fichas.length===1&&ad.json.fichas[0].paciente_id===pid&&!JSON.stringify(ad.json).includes('Losartana'));
+r=await call('POST','/api/admin/ficha',{body:{paciente_id:pid}});ck('abrir ficha sem login → 401',r.status===401);
+r=await call('POST','/api/admin/ficha',{admin:true,body:{paciente_id:pid}});ck('a Yasmim abre a ficha',r.status===200&&r.json.ficha.dados.medicamentos==='Losartana');
+r=await call('POST','/api/admin/ficha',{admin:true,body:{paciente_id:pid,acao:'salvar',aceite:true,queixa:'Melhorou',condicoes:[]}});ck('Yasmim atualiza a ficha',r.status===200&&JSON.parse(db.raw.prepare("SELECT dados FROM fichas_saude WHERE paciente_id=?").get(pid).dados).queixa==='Melhorou');
 const cp=await call('POST','/api/admin/copia',{admin:true,body:{parte:'dados'}});ck('a cópia de segurança inclui as fichas',cp.status===200&&cp.json.contagem.fichas_saude===1);
-r=await call('POST','/api/paciente/ficha',{cookie:cP,body:{acao:'apagar'}});ck('paciente apaga a própria ficha',r.status===200&&!db.raw.prepare("SELECT 1 FROM fichas_saude WHERE paciente_id=?").get(pid));
+r=await call('POST','/api/admin/ficha',{admin:true,body:{paciente_id:pid,acao:'apagar'}});ck('Yasmim apaga a ficha (pedido do paciente)',r.status===200&&!db.raw.prepare("SELECT 1 FROM fichas_saude WHERE paciente_id=?").get(pid));
 
 console.log('\n— Avaliação depois do atendimento');
 r=await call('POST','/api/paciente/avaliacao',{cookie:cP,body:{lead_id:L2.id,nota:5,consent:true}});ck('avaliar atendimento ainda não concluído → 404',r.status===404);

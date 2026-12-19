@@ -1,7 +1,7 @@
 ---
 titulo: Manual de Uso e Administração da Plataforma
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "37"
+versao: "38"
 data: 19/12/2026
 ---
 
@@ -175,6 +175,16 @@ O menu lateral é dividido em grupos. Os números vermelhos indicam pendências:
 
 **O que acontece depois?** Os números mudam conforme o período. O cartão **O que fazer hoje** sempre mostra a situação atual.
 
+**Novidades da versão 38 no Início**
+
+- **Precisa de atenção** avisa quando um paciente com atendimento agendado nos próximos 3 dias ainda não tem **Ficha de saúde** (botão para abrir a ficha) e quantas pessoas estão na **lista de espera** (botão **Ver lista**).
+- **Ver lista** abre a lista de espera: nome, serviço, turno e bairro de cada pessoa, com **WhatsApp** (mensagem pronta avisando que abriram horários) e **Tirar da lista**.
+- O cartão **Pacientes sumidos** separa quem não é atendido **há mais de 60 dias** e **entre 30 e 60 dias**, com botão de WhatsApp para retomar contato. Conta atendimentos concluídos e os registrados na ficha; quem já tem pedido em andamento não aparece.
+
+![Lista de espera no Início](img/v38-painel-espera.png "maxW=620 maxH=420")
+
+*Figura – Lista de espera aberta pelo Início. Dados de exemplo (pessoas fictícias); a tela é real.*
+
 **Cuidados importantes**
 
 - Visitantes são visitas anônimas ao site, **não são pacientes** nem pessoas identificadas.
@@ -220,6 +230,13 @@ Detalhados nos capítulos 4 e 7.
 
 - Antes de aprovar, confira se o comentário não revela dados de saúde ou identifica outra pessoa. A política de privacidade pede cuidado com isso.
 - Apagar não tem desfazer.
+
+**Avaliações no Google (versão 38).** No topo da tela fica a caixa **Avaliações no Google**. Clique em **Colar link do Google** e cole o link de avaliação do seu Perfil da Empresa no Google (no Google, Perfil da Empresa → **Pedir avaliações** → copiar link). Só links do Google são aceitos. Com o link salvo:
+
+- quem der 4 ou 5 estrelas no site ou na Área do Paciente vê o botão **Avaliar também no Google**;
+- o botão **Pedir avaliação** (Solicitações) manda o link do Google no WhatsApp.
+
+Para desligar, abra **Trocar link do Google** e deixe o campo vazio. Enquanto o perfil do Google não estiver verificado, deixe sem link: tudo continua funcionando só com as avaliações do site.
 
 ![Avaliações](img/a10_avaliacoes.png "maxW=620 maxH=330")
 
@@ -293,7 +310,7 @@ Paciente é quem tem ficha cadastrada. Quem apenas enviou uma solicitação aind
 
 1. Use **Buscar por nome ou WhatsApp**.
 2. Clique no paciente. Um selo vermelho **Conferir** indica comprovante aguardando conferência.
-3. Use as abas **Resumo**, **Pacotes**, **Financeiro**, **Histórico** e **Contato e acesso**.
+3. Use as abas **Resumo**, **Pacotes**, **Financeiro**, **Histórico**, **Ficha de saúde** e **Contato e acesso**.
 4. Na aba **Resumo**, “Precisa de atenção” lista pendências (por exemplo, paciente sem acesso à Área do Paciente, com botão **Convidar**) e “Ações rápidas” oferece **Registrar atendimento**, **Novo pacote** e **Novo lançamento (cobrar)**. O bloco **Pedidos e atendimentos pelo site** mostra os pedidos em andamento desse paciente (aguardando ou confirmados, com a situação do lembrete) e o botão **Ver pedido** leva direto à solicitação. Pedido aguardando confirmação também aparece em “Precisa de atenção”.
 
 **Cuidados importantes**
@@ -313,6 +330,31 @@ Paciente é quem tem ficha cadastrada. Quem apenas enviou uma solicitação aind
 | 4 | Abas da ficha: Resumo, Pacotes, Financeiro, Histórico, Contato e acesso |
 | 5 | Pendências do paciente |
 | 6 | Registrar atendimento |
+
+### Ficha de saúde
+
+**O que é?** Uma ficha com as informações de saúde do paciente para o atendimento: condições (gestante, pressão alta ou baixa, diabetes, remédio de uso contínuo, anticoagulante, alergia de pele, ferida ou lesão na pele, cirurgia recente, febre ou infecção, outra), queixa principal, regiões, nível de dor de 0 a 10, remédios, alergias, cirurgias, outras observações e contato de emergência.
+
+**Onde encontrar?** Menu **Pacientes** → clique no paciente → aba **Ficha de saúde**. Quando a ficha já existe, a aba mostra **✓**.
+
+**Como utilizar?**
+
+1. Pergunte ao paciente na conversa ou no primeiro atendimento e preencha os campos.
+2. Marque **O paciente autorizou o registro destas informações de saúde, só para o atendimento (LGPD)**. Sem essa marca a ficha não é salva.
+3. Clique em **Salvar ficha**. Para corrigir, mude e salve de novo.
+4. Se o paciente pedir, clique em **Apagar ficha** e confirme.
+
+**O que acontece depois?** A ficha fica salva só no painel. O paciente **não vê** a ficha na Área do Paciente e não recebe aviso sobre ela.
+
+**Cuidados importantes**
+
+- São dados de saúde (dados sensíveis da LGPD): preencha só com a autorização do paciente e só o que for útil para o atendimento.
+- Se marcar gestante, anticoagulante, ferida na pele, febre ou cirurgia recente, confira antes de usar ventosa, agulha ou TENS.
+- A ficha entra na **Cópia de segurança**. Guarde o arquivo baixado em lugar seguro.
+
+![Ficha de saúde](img/v38-painel-ficha.png "maxW=620 maxH=420")
+
+*Figura – Aba Ficha de saúde. Dados de exemplo (pessoa fictícia); a tela é real.*
 
 ### Planilha de pacientes
 
@@ -468,9 +510,12 @@ Paciente é quem tem ficha cadastrada. Quem apenas enviou uma solicitação aind
 1. Clique em **Concluir atendimento** e confirme na janela. A solicitação passa para a aba **Encerrados** e, se a pessoa tem ficha, o atendimento entra no histórico dela.
 2. Clique em **Pedir avaliação**: abre o WhatsApp com mensagem convidando o paciente a avaliar.
 
+**O que acontece depois?** Desde a versão 38, ao concluir, o paciente com Área do Paciente recebe o aviso “Atendimento concluído. Obrigada pela confiança!” e passa a ver o cartão **Como foi seu atendimento?** na Visão geral (estrelas e comentário). Não é preciso mandar nada. O pedido aparece uma vez por atendimento concluído nos últimos 90 dias e no máximo uma vez a cada 30 dias.
+
 **Cuidados importantes**
 
-- A mensagem leva ao formulário de avaliação do próprio site. O sistema **não possui** integração com o link de avaliações do Google (veja o Catálogo).
+- A mensagem do botão **Pedir avaliação** leva ao link do Google, se você salvou um em **Avaliações**; senão, à Área do Paciente (quem tem acesso) ou ao formulário do site.
+- A avaliação chega em **Avaliações** como **Aguardando**, como as do site.
 - Se a pessoa faltou, use o menu **⋯** → **Registrar que não compareceu**.
 
 ### Lembretes do atendimento
@@ -588,6 +633,32 @@ Na **Área do Paciente**, o paciente pode pedir novos horários (capítulo 8). E
 > O formulário orienta a **não detalhar problemas de saúde**: isso deve ser conversado pelo WhatsApp.
 >
 > O site possui verificação anti-robô (Cloudflare Turnstile). Se ela falhar, o envio é recusado por segurança.
+
+### Sessão para 2 pessoas na mesma casa
+
+**O que é?** Desde a versão 38, no site e na Área do Paciente, a pessoa pode marcar **Somos 2 pessoas na mesma casa** e informar o nome da 2ª pessoa.
+
+**Como funciona?**
+
+- Cada pessoa paga o valor normal da sessão (por exemplo, 2 × R$ 80 = R$ 160) e o **deslocamento é um só**, combinado com você.
+- O horário ocupa cerca de **2 horas** na agenda: o site só mostra horários com 2 horas livres.
+- Pacote é individual: com 2 pessoas, a opção de pacote fica desligada.
+- No cartão da solicitação aparece “2 pessoas: nome e nome · valor + 1 deslocamento · cerca de 2 horas”. A cobrança gerada já sai com o valor das duas sessões.
+
+![Sessão para 2 pessoas no site](img/v38-site-2pessoas.png "maxW=250 maxH=520")
+
+*Figura – Pedido para 2 pessoas no site. Dados de exemplo; a tela é real.*
+
+### Lista de espera
+
+**O que é?** Quando nenhum horário serve, a pessoa toca em **Nenhum horário serve? Entrar na lista de espera** (site) ou **Entrar na lista de espera** (Área do Paciente, abaixo do formulário de Agendar).
+
+**Como funciona?**
+
+- A lista aparece no **Início** (“N pessoas na lista de espera” → **Ver lista**).
+- Ao abrir horários em **Meus horários**, quem está na lista e tem Área do Paciente recebe o aviso “Abriram novos horários na agenda da Yasmim” (no máximo um aviso a cada 12 horas). O painel mostra quantas pessoas foram avisadas.
+- Quem veio pelo site sem Área do Paciente: use o botão **WhatsApp** da lista, que já traz a mensagem pronta.
+- Quando a pessoa agenda, ela sai da lista sozinha. Você também pode usar **Tirar da lista**.
 
 ### Meus horários (abrir e fechar a agenda)
 
@@ -1008,6 +1079,18 @@ A Área do Paciente é um espaço reservado para quem a Yasmim cadastrou. Desde 
 | Financeiro | Indicadores **Em aberto**, **Em conferência** e **Já pago**; “Como pagar com Pix” (copiar chave); botões **Anexar comprovante**, Abrir e Baixar. Pacote e deslocamento da 1ª sessão pendentes aparecem num cartão só, “Total a pagar”, com um botão de comprovante que paga os dois. |
 | Meu perfil | Editar nome, endereço e bairro; **Alterar senha**. O telefone só é alterado pela Yasmim. |
 
+**Novidades da versão 38 na Área do Paciente**
+
+- **Agendar de novo:** na Visão geral, sem atendimento marcado, aparece o botão **Agendar de novo** seguido do nome do atendimento, que abre o Agendar com o último serviço (ou o pacote em uso) já escolhido.
+- **Avaliar:** depois de um atendimento concluído aparece **Como foi seu atendimento?**, com estrelas, comentário e aceite. Com 4 ou 5 estrelas e o link do Google salvo, aparece **Avaliar no Google**.
+- **2 pessoas:** no Agendar, **Somos 2 pessoas na mesma casa** (só em sessão avulsa).
+- **Lista de espera:** abaixo do Agendar, entrar ou sair da lista.
+- A **Ficha de saúde não aparece** para o paciente.
+
+![Área do Paciente: avaliar](img/v38-paciente-avaliar.png "maxW=250 maxH=520")
+
+*Figura – Área do Paciente: cartão de avaliação. Dados de exemplo; a tela é real.*
+
 ![Área do Paciente: Visão geral](img/p02_home.png "maxW=250 maxH=420")
 
 *Figura – Área do Paciente: Visão geral. Dados de exemplo (pessoas fictícias); a tela é real.*
@@ -1191,7 +1274,7 @@ O Início também traz **Funil**, **Leitura rápida**, **Solicitações recentes
 
 ## 12.3 Política de Privacidade e Termos de Uso
 
-A **Política de Privacidade** (endereço /privacidade, última atualização em 16/12/2026) explica quais dados o site coleta, para que, por quanto tempo e como o paciente exerce seus direitos. O formulário só é enviado com o aceite dela, e a data do aceite fica registrada.
+A **Política de Privacidade** (endereço /privacidade, última atualização em 19/12/2026, com a ficha de saúde, a lista de espera e a sessão para 2 pessoas) explica quais dados o site coleta, para que, por quanto tempo e como o paciente exerce seus direitos. O formulário só é enviado com o aceite dela, e a data do aceite fica registrada.
 
 > [!WARNING]
 > **Termos de Uso: não existe no sistema**
