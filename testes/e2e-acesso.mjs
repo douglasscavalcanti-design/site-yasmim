@@ -40,6 +40,7 @@ let c2=await ctx({width:1280,height:900});await c2.route(/wa\.me/,r=>r.fulfill({
 let dlg=[];adm.on('dialog',d=>{dlg.push(d.message());d.accept()});
 await adm.goto(B+'/admin');await adm.waitForSelector('#app:not([hidden])');await adm.click('[data-t=s]');await adm.waitForSelector('.l');
 let card=adm.locator('.l',{hasText:'Visitante Novo Souza'});
+ck('V38.1: pedido de pessoa nova mostra "Paciente novo"',/Paciente novo/.test(await card.innerText()));
 ck('pedido novo mostra o botão "Confirmar e enviar acesso"',await card.getByRole('button',{name:'Confirmar e enviar acesso'}).isVisible());
 await card.screenshot({path:OUT+'/doc-painel-solicitacao.png'});
 await card.getByRole('button',{name:'Confirmar e enviar acesso'}).click();const mdl=adm.locator('.mdl-box');await mdl.waitFor();
@@ -79,7 +80,10 @@ await pedido('Visitante Novo Souza','5581999990011',{servico:'Liberação miofas
 db.raw.prepare("UPDATE leads SET criado=criado-700000 WHERE whatsapp='5581999990011'").run();
 await adm.reload();await adm.waitForSelector('#app:not([hidden])');await adm.click('[data-t=s]');await adm.waitForSelector('.l');
 card=adm.locator('.l',{hasText:'Liberação miofascial'});dlg=[];
-await card.getByRole('button',{name:'Confirmar e enviar acesso'}).click();let m2=adm.locator('.mdl-box');await m2.waitFor();
+ck('V38.1: pedido de quem já tem acesso mostra "Já é paciente e tem acesso"',/Já é paciente e tem acesso/.test(await card.innerText()));
+ck('V38.1: botão vira "Confirmar atendimento" (sem "enviar acesso")',await card.getByRole('button',{name:'Confirmar atendimento'}).isVisible()&&!(await card.getByRole('button',{name:/enviar acesso/i}).count()));
+if(process.argv[2])await card.screenshot({path:process.argv[2]+'/v381-ja-tem-acesso.png'});
+await card.getByRole('button',{name:'Confirmar atendimento'}).click();let m2=adm.locator('.mdl-box');await m2.waitFor();
 await m2.getByRole('button',{name:'Confirmar e abrir o WhatsApp'}).click();await adm.waitForTimeout(300);
 const L2=db.raw.prepare("SELECT * FROM leads WHERE whatsapp='5581999990011'").get();
 ck('sem data/hora: avisa e não muda nada',/data e a hora/.test(await m2.locator('.sol-err').innerText())&&L2.status==='Novo');
@@ -89,6 +93,11 @@ await pop.waitForURL(/wa\.me|whatsapp/,{timeout:10000}).catch(()=>{});wa=decodeU
 ck('paciente com senha: mensagem leva o endereço da área, sem novo convite',/\/paciente(?!\?ativar)/.test(wa)&&!/ativar=/.test(wa)&&/às 08:30/.test(wa),wa);
 ck('não cria segunda ficha (mesmo número com 55)',db.raw.prepare("SELECT COUNT(*) n FROM pacientes WHERE whatsapp LIKE '%999990011'").get().n===1);
 ck('pedido ligado à mesma ficha e confirmado',(()=>{const x=db.raw.prepare('SELECT * FROM leads WHERE id=?').get(L2.id);return x.status==='Agendado'&&x.paciente_id===P1.id})());
+// V38.1: mesmo paciente com o número digitado sem o 9 é reconhecido
+db.raw.prepare("INSERT INTO leads(criado,nome,whatsapp,servico,status,origem) VALUES(?,?,?,?,?,?)").run(Date.now(),'Visitante Sem Nove','8199990011','Massagem relaxante + Ventosaterapia','Novo','site');
+await adm.reload();await adm.waitForSelector('#app:not([hidden])');await adm.click('[data-t=s]');await adm.waitForSelector('.l');
+{const c9=adm.locator('.l',{hasText:'Visitante Sem Nove'});ck('V38.1: número sem o 9 é reconhecido como o mesmo paciente com acesso',/Já é paciente e tem acesso/.test(await c9.innerText())&&await c9.getByRole('button',{name:'Confirmar atendimento'}).isVisible());}
+db.raw.prepare("DELETE FROM leads WHERE nome='Visitante Sem Nove'").run();
 // cancelar pelo menu ⋯ pede confirmação e só então cancela; Início usa números reais
 await adm.reload();await adm.waitForSelector('#app:not([hidden])');
 ck('Início mostra "O que fazer hoje" e o menu diz "Início"',/O que fazer hoje/.test(await adm.locator('#p').innerText())&&(await adm.locator('[data-t=p]').innerText())==='Início');

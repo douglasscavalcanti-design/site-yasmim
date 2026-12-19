@@ -1,7 +1,7 @@
 ---
 titulo: Manual de Uso e Administração da Plataforma
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "38"
+versao: "38.1"
 data: 19/12/2026
 ---
 
@@ -311,6 +311,7 @@ Paciente é quem tem ficha cadastrada. Quem apenas enviou uma solicitação aind
 1. Use **Buscar por nome ou WhatsApp**.
 2. Clique no paciente. Um selo vermelho **Conferir** indica comprovante aguardando conferência.
 3. Use as abas **Resumo**, **Pacotes**, **Financeiro**, **Histórico**, **Ficha de saúde** e **Contato e acesso**.
+5. Desde a versão 38.1, tudo o que se faz em **Solicitações** também se faz na ficha, sem sair dela. Em “Precisa de atenção”, cada pedido aguardando tem **Confirmar** e **Recusar**. Em **Pedidos e atendimentos** aparece o cartão completo de cada pedido em andamento (e do último concluído), com os mesmos botões de Solicitações: confirmar, **Concluir atendimento**, **Pedir avaliação**, WhatsApp, o menu **⋯** (lembrar, não compareceu, cancelar, apagar) e **Editar pedido** (data, deslocamento, anotações).
 4. Na aba **Resumo**, “Precisa de atenção” lista pendências (por exemplo, paciente sem acesso à Área do Paciente, com botão **Convidar**) e “Ações rápidas” oferece **Registrar atendimento**, **Novo pacote** e **Novo lançamento (cobrar)**. O bloco **Pedidos e atendimentos pelo site** mostra os pedidos em andamento desse paciente (aguardando ou confirmados, com a situação do lembrete) e o botão **Ver pedido** leva direto à solicitação. Pedido aguardando confirmação também aparece em “Precisa de atenção”.
 
 **Cuidados importantes**
@@ -702,6 +703,9 @@ Na **Área do Paciente**, o paciente pode pedir novos horários (capítulo 8). E
 *Figura – Solicitação com horário escolhido, aguardando confirmação. Dados de exemplo (pessoa fictícia); a tela é real.*
 
 ### Confirmar e enviar acesso
+
+> [!NOTE]
+> **Desde a versão 38.1** cada pedido mostra se a pessoa já é paciente: **✓ Já é paciente e tem acesso à Área do Paciente**, **Já é paciente · ainda sem acesso à Área do Paciente** ou **Paciente novo · ainda não cadastrado**. O sistema reconhece o cadastro pelo WhatsApp, mesmo se o número veio com ou sem o 55 ou o 9. Para quem já tem acesso, o botão se chama **Confirmar atendimento**: confirma o pedido e abre o WhatsApp com o endereço da Área do Paciente, sem gerar convite novo.
 
 **O que é?** Um botão na solicitação que transforma o pedido em atendimento confirmado e dá ao paciente o acesso à Área do Paciente, num clique só.
 

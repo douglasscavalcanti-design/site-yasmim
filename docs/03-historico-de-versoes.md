@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "38"
+versao: "38.1"
 data: 19/12/2026
 ---
 
@@ -46,7 +46,8 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 35 | 19/12/2026 | Recuperação Integrada avulsa passa de R$ 100 para R$ 120 e pacotes com preços novos (Relaxamento 220/420/600, Alívio 300/590/870, Integrada 460/900/1.320). |
 | 36 | 19/12/2026 | Domínio próprio: yasmimaraujointegrativa.com.br. O endereço antigo e o www levam ao novo. |
 | 37 | 19/12/2026 | Página inicial mais curta, pacotes para deslizar no celular e Aprovar/Recusar comprovante direto no lançamento. |
-| 38 | 19/12/2026 | Cliente fiel: agendar de novo, lista de espera, pacientes sumidos, sessão para 2 pessoas, ficha de saúde (só a Yasmim) e pedido de avaliação automático com link do Google. **Versão documentada.** |
+| 38 | 19/12/2026 | Cliente fiel: agendar de novo, lista de espera, pacientes sumidos, sessão para 2 pessoas, ficha de saúde (só a Yasmim) e pedido de avaliação automático com link do Google. |
+| 38.1 | 19/12/2026 | Solicitações: o painel mostra se quem pediu já é paciente e já tem acesso (botão “Confirmar atendimento”, sem novo convite); pedidos podem ser confirmados ou recusados direto na ficha do paciente. **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -475,7 +476,7 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Campo | Registro |
 |---|---|
 | Data | 19/12/2026 |
-| Objetivo | Facilitar a volta do cliente e pedir avaliações sem esforço. **Versão documentada.** |
+| Objetivo | Facilitar a volta do cliente e pedir avaliações sem esforço. |
 | Adicionado | Área do Paciente: **Agendar de novo** com o último serviço, cartão **Como foi seu atendimento?** depois do atendimento concluído, entrar/sair da **lista de espera**. Site e Área do Paciente: **Somos 2 pessoas na mesma casa** (valor normal × 2, um deslocamento, 2 horas na agenda) e **lista de espera** quando nenhum horário serve. Painel: aba **Ficha de saúde** na ficha do paciente (só a Yasmim preenche e vê, com autorização do paciente), lista de espera no Início com WhatsApp pronto, aviso automático a quem está na lista ao abrir horários, caixa **Avaliações no Google** para colar o link do Google. |
 | Alterado | Cartão **Pacientes sumidos** do Início separa mais de 60 dias e entre 30 e 60 dias e conta também os atendimentos registrados na ficha. **Pedir avaliação** usa o link do Google quando salvo. Aviso de atendimento concluído convida a avaliar na Área do Paciente. Cobrança de sessão para 2 pessoas sai com o valor das duas. Política de Privacidade (ficha de saúde, lista de espera, 2ª pessoa, prazos de guarda). Cópia de segurança inclui fichas de saúde e lista de espera. |
 | Removido (com autorização) | Nada. Por decisão do proprietário, o paciente **não** preenche a ficha de saúde (planejado no início da V38) e não recebe aviso sobre ela. |
@@ -486,7 +487,25 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Manual atualizado? | Sim. |
 | Catálogo atualizado? | Sim (A13, A14, C5, D12, F6, G2, H8). |
 | Testes realizados | testes/v38.mjs novo (60 verificações no servidor: 2 pessoas e horário de 2 horas, ficha só no painel e com autorização, avaliação de atendimento concluído sem repetir, link do Google só do Google, lista de espera e aviso ao abrir horários, cópia de segurança). testes/e2e-v38.mjs novo (25 verificações no navegador: site, Área do Paciente e painel). Todos os testes anteriores passando. |
-| Pendências de validação | Aprovação do proprietário para publicar. Depois: colar o link do Google quando o perfil for verificado; Yasmim testar a ficha de saúde e a lista de espera no celular. |
+| Pendências de validação | Publicada em 19/12/2026. Falta: colar o link do Google quando o perfil for verificado; Yasmim testar a ficha de saúde e a lista de espera no celular. |
+
+## Versão 38.1
+
+| Campo | Registro |
+|---|---|
+| Data | 19/12/2026 |
+| Objetivo | Corrigir a confusão em Solicitações (pedido de paciente que já tem acesso aparecia como “Confirmar e enviar acesso”) e permitir confirmar ou recusar pedidos sem sair da ficha do paciente. **Versão documentada.** |
+| Adicionado | Em cada pedido, a situação do cadastro: “Já é paciente e tem acesso à Área do Paciente”, “Já é paciente · ainda sem acesso” ou “Paciente novo · ainda não cadastrado”. Na janela de confirmação, a linha “O paciente já tem acesso: nenhum convite novo é gerado”. Na ficha do paciente (Resumo): botões **Confirmar** e **Recusar** em “Precisa de atenção” e, em “Pedidos e atendimentos”, o cartão completo de cada pedido em andamento e do último concluído, com todas as ações de Solicitações; depois de agir, a Yasmim continua na ficha. |
+| Alterado | Para quem já tem acesso, o botão passa a se chamar **Confirmar atendimento**. O cadastro é reconhecido pelo WhatsApp mesmo com ou sem 55 e com ou sem o 9 do celular. |
+| Removido (com autorização) | Nada. |
+| Correções | Nome do botão enganoso para pacientes com acesso (o convite já não era gerado de novo, mas o botão dizia “enviar acesso”). Na ficha, o pedido só tinha “Ver pedido”, que saía da ficha e levava para Solicitações. |
+| Mudanças de experiência | A Yasmim vê de cara se a pessoa é nova ou já é paciente. |
+| Mudanças nas instruções | Manual: Confirmar e enviar acesso; Lista de pacientes e ficha. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Sim. |
+| Catálogo atualizado? | Sim (C12). |
+| Testes realizados | testes/e2e-acesso.mjs com 4 verificações novas (pessoa nova, paciente com acesso, botão Confirmar atendimento, número sem o 9). testes/e2e-v381.mjs novo (15 verificações: Ficha do paciente abre a ficha, Confirmar, Recusar e Concluir na ficha com um pacote em uso, menu ⋯, Pedir avaliação, sem convite novo, continua na ficha). Todos os testes passando. |
+| Pendências de validação | Aprovação do proprietário para publicar. |
 
 # Modelo para registrar novas versões
 

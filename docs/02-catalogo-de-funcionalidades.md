@@ -1,7 +1,7 @@
 ---
 titulo: Catálogo de Funcionalidades e Regras de Negócio
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "38"
+versao: "38.1"
 data: 19/12/2026
 ---
 
@@ -400,7 +400,7 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Como funciona | Botão na solicitação: cria a ficha se faltar, confirma o pedido (gera as cobranças), gera o convite da Área do Paciente se ainda não há senha e abre o WhatsApp com a mensagem pronta (confirmação, data/hora, deslocamento, total e link). |
 | Quem utiliza | Yasmim |
 | Dependências | Itens C6, C11 e D6; WhatsApp. |
-| Regras de negócio | Abre a janela “Confirmar pedido”, que mostra o que vai acontecer e pede data/hora (já preenchida com o horário escolhido), deslocamento e anotações. Exige data/hora quando o pedido veio só com turno. Erros aparecem na própria janela. Não duplica ficha (WhatsApp com ou sem 55). Convite de 48 h e uso único; se o paciente já tem senha, manda o endereço da área. Aparece em Aguardando confirmação e Em contato; em Confirmado, só enquanto o paciente não tem senha. |
+| Regras de negócio | Abre a janela “Confirmar pedido”, que mostra o que vai acontecer e pede data/hora (já preenchida com o horário escolhido), deslocamento e anotações. Exige data/hora quando o pedido veio só com turno. Erros aparecem na própria janela. Não duplica ficha (WhatsApp com ou sem 55). Convite de 48 h e uso único; se o paciente já tem senha, manda o endereço da área. Aparece em Aguardando confirmação e Em contato; em Confirmado, só enquanto o paciente não tem senha. Desde a V38.1 o pedido mostra se já é paciente e se tem acesso; com acesso, o botão é “Confirmar atendimento” e não gera convite. |
 | Resultado esperado | Pedido confirmado, cobranças na área do paciente e mensagem pronta no WhatsApp. |
 | Limitações | Não envia sozinho; quem envia é a Yasmim. O pedido do site continua sem entrar na Área do Paciente antes dessa confirmação. |
 | Status | **Implementada e funcional** |

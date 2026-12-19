@@ -75,7 +75,9 @@ function snapL(l){try{var o=JSON.parse(l.pac_snap||"");return o&&o.sessoes?o:nul
 function pkDe(id){return (D.pacotes||[]).filter(function(k){return Number(k.id)===Number(id)})[0]||null}
 function pkLinha(l){var sn=snapL(l),k=l.pacote_id?pkDe(l.pacote_id):null;if(k&&k.status&&Number(k.lead_id)!==Number(l.id)){var ord=(D.leads||[]).filter(function(x){return Number(x.pacote_id)===Number(k.id)&&["Cancelado"].indexOf(x.status)<0&&x.id<=l.id}).length;return "Sessão do pacote ("+ord+"/"+k.total+") · "+k.nome+" · saldo "+k.saldo+(k.vence?" · vale até "+k.vence.split("-").reverse().join("/"):"")}
  if(sn)return "Pacote solicitado: "+sn.nome+" · "+sn.sessoes+" sessões · "+brl(sn.valor)+(k&&k.status?" · "+(D.pacote_status&&D.pacote_status[k.status]||k.status):"");return ""}
-function pacDoLead(l){if(l.paciente_id)return Number(l.paciente_id);var w=String(l.whatsapp||"").replace(/\D/g,""),p=(D.pacientes||[]).filter(function(x){var a=String(x.whatsapp||"").replace(/\D/g,"");return a===w||a==="55"+w||"55"+a===w})[0];return p?Number(p.id):0}
+/* V38.1: número comparado sem o 55 e sem o 9 extra do celular, para achar o cadastro mesmo se foi digitado de outro jeito. */
+function waChave(v){var d=String(v||"").replace(/\D/g,"");if(d.length>=12&&d.indexOf("55")===0)d=d.slice(2);if(d.length===11&&d.charAt(2)==="9")d=d.slice(0,2)+d.slice(3);return d}
+function pacDoLead(l){if(l.paciente_id)return Number(l.paciente_id);var w=waChave(l.whatsapp);if(w.length<10)return 0;var p=(D.pacientes||[]).filter(function(x){return waChave(x.whatsapp)===w})[0];return p?Number(p.id):0}
 function temAcesso(pid){return pid>0&&(D.contas||[]).map(Number).indexOf(pid)>=0}
 function quandoL(l,agv){if(l.hdia)return l.hdia.split("-").reverse().join("/")+" às "+l.hhora;var a=String(agv||l.agendado||"");if(!a)return "";return a.slice(8,10)+"/"+a.slice(5,7)+"/"+a.slice(0,4)+(a.length>10?" às "+a.slice(11,16):"")}
 /* Data e hora do atendimento: a combinada (agendado) ou, se ainda não houver, o horário escolhido pelo paciente na agenda. */
@@ -84,7 +86,7 @@ function quandoTx(l){var a=quandoIso(l);if(!a)return "";return a.slice(8,10)+"/"
 function pergunta(t,txt,ok,perigo,fn){if(window.__ui&&__ui.ask)__ui.ask(t,txt,ok,perigo,fn);else if(confirm(txt))fn()}
 function erroTxt(er){return window.__ui&&__ui.msgErr?__ui.msgErr(er):"Não foi possível concluir. Verifique a conexão e tente de novo."}
 /* Janela de confirmação: mostra o que vai acontecer e pede só o que falta (data, deslocamento). */
-function confirmarModal(l){
+function confirmarModal(l,o){
  var U=window.__ui;if(!U)return;
  var jaConf=l.status==="Agendado",pid0=pacDoLead(l),acesso0=temAcesso(pid0),ag0=quandoIso(l);
  U.modal(jaConf?"Enviar acesso à Área do Paciente":"Confirmar pedido",function(bd,close){
@@ -101,6 +103,7 @@ function confirmarModal(l){
   if(!jaConf)passos.push(sn0?"Gera as cobranças do pacote e do deslocamento da 1ª sessão (um só Pix pode pagar as duas).":"Confirma o pedido e gera a cobrança (Pix) na Área do Paciente.");
   if(!pid0)passos.push("Cria a ficha do paciente com os dados do pedido.");
   if(!acesso0)passos.push("Gera o convite da Área do Paciente (vale 48 horas, uso único).");
+  else passos.push("O paciente já tem acesso à Área do Paciente: nenhum convite novo é gerado. A mensagem leva o endereço da área.");
   passos.push("Abre o WhatsApp com a mensagem pronta. Quem envia é você.");
   bd.appendChild(h("div",{class:"sol-passos"},[h("b",0,"O que vai acontecer"),h("ul",0,passos.map(function(x){return h("li",0,x)}))]));
   var er=h("p",{class:"sol-err",role:"alert"});bd.appendChild(er);
@@ -109,7 +112,7 @@ function confirmarModal(l){
    if(!jaConf&&!ag.value){er.textContent="Escolha a data e a hora do atendimento.";ag.focus();return}
    var c={ag:ag.value,dl:dl.value,nt:nt.value};
    if(!jaConf&&l.hdia&&ag.value&&ag.value!==ag0)c.horario=ag.value.slice(0,16);
-   acessoLead(l,c,ok,close,er)});
+   acessoLead(l,c,ok,close,er,o)});
   var acs=U.actions(bd);acs.append(U.btn("Voltar","t",close));
   if(!jaConf)acs.append(U.btn("Recusar pedido","t",function(){close();recusarLead(l)}));
   acs.append(ok);
@@ -119,7 +122,7 @@ function confirmarModal(l){
 function recusarLead(l){var U=window.__ui;U.modal("Recusar pedido",function(bd,close){bd.appendChild(h("p",{class:"ask"},"Recusar o pedido de "+l.nome+(quandoTx(l)?" para "+quandoTx(l):"")+"? O horário fica livre e nada é cobrado."));
   var mt=h("input",{maxlength:"200",placeholder:"Ex.: não atendo nesse bairro nesse dia"});bd.appendChild(U.fld("Motivo (opcional, o paciente vê)",mt));
   var ok=U.btn("Recusar pedido","r",function(){salvaLead(l,{status:"Cancelado",motivo:mt.value},ok,"Pedido recusado.");close()});U.actions(bd).append(U.btn("Voltar","t",close),ok)})}
-function acessoLead(l,c,bt,close,er){
+function acessoLead(l,c,bt,close,er,o){var naFicha=!!(o&&o.ficha);
  var jaConf=l.status==="Agendado",pid0=pacDoLead(l),acesso0=temAcesso(pid0);
  var win=window.open("about:blank","_blank");try{if(win)win.opener=null}catch(e){}
  bt.disabled=true;var pid=pid0,url="";
@@ -140,8 +143,8 @@ function acessoLead(l,c,bt,close,er){
   var wa="https://wa.me/"+waNum(l.whatsapp)+"?text="+encodeURIComponent(txt);
   if(close)close();
   if(win)win.location.href=wa;else prompt("Copie a mensagem e envie pelo WhatsApp:",txt);
-  if(!jaConf){F.tab="conf";sol();var cd=document.querySelector('.sol[data-id="'+l.id+'"]');if(cd){cd.classList.add("sol-novo");cd.scrollIntoView({block:"center"})}}
-  if(window.__ui)__ui.toast(jaConf?"Acesso gerado. Envie a mensagem no WhatsApp.":"Pedido confirmado e movido para a aba Confirmados. Envie a mensagem no WhatsApp.","ok");
+  if(!jaConf&&!naFicha){F.tab="conf";sol();var cd=document.querySelector('.sol[data-id="'+l.id+'"]');if(cd){cd.classList.add("sol-novo");cd.scrollIntoView({block:"center"})}}
+  if(window.__ui)__ui.toast(jaConf?"Acesso gerado. Envie a mensagem no WhatsApp.":naFicha?"Pedido confirmado. Envie a mensagem no WhatsApp.":"Pedido confirmado e movido para a aba Confirmados. Envie a mensagem no WhatsApp.","ok");
  })
  .catch(function(e2){if(win)win.close();var m=erroTxt(e2)+" Nada foi enviado ao paciente.";if(er)er.textContent=m;else alert(m);load()})
  .then(function(){bt.disabled=false});
@@ -267,14 +270,16 @@ function editarLead(l){
  d.appendChild(h("div",{class:"a"},[sv,h("small",0,"Nada muda até você clicar em Salvar alterações.")]));
  if(l.aceite)d.appendChild(h("small",{class:"sol-ac"},"Aceitou a política de privacidade em "+dt(l.aceite)+"."));
  return d}
-function cartao(l){
+/* V38.1: mostra se quem pediu já é paciente e se já tem acesso à Área do Paciente (pelo cadastro ou pelo WhatsApp). */
+function cadEl(pid,acesso){return h("div",{class:"sol-cad "+(acesso?"ok":pid?"meio":"novo")},acesso?"✓ Já é paciente e tem acesso à Área do Paciente":pid?"Já é paciente · ainda sem acesso à Área do Paciente":"Paciente novo · ainda não cadastrado")}
+function cartao(l,o){var fic=!!(o&&o.ficha),cm=function(){confirmarModal(l,fic?{ficha:true}:null)};
  var ativo=["Novo","Em contato","Agendado"].indexOf(l.status)>-1,pid=pacDoLead(l),acesso=temAcesso(pid),q=quandoTx(l),acoes=[],mais=[];
  var bt=function(t,cls,fn,tit){var b=h("button",{class:cls,type:"button"},t);b.onclick=function(){fn(b)};if(tit)b.title=tit;return b};
- if(l.status==="Novo"||l.status==="Em contato")acoes.push(bt("Confirmar e enviar acesso","s",function(){confirmarModal(l)},"Confirma o pedido, cria a ficha se faltar, gera o acesso à Área do Paciente e abre o WhatsApp com a mensagem pronta."));
- if(l.status==="Agendado"){if(!acesso)acoes.push(bt("Enviar acesso","s",function(){confirmarModal(l)},"Cria a ficha se faltar, gera o convite da Área do Paciente e abre o WhatsApp com a mensagem pronta."));acoes.push(bt("Concluir atendimento",acesso?"s":"t",function(b){mudar(l,"Concluído",b)}))}
+ if(l.status==="Novo"||l.status==="Em contato")acoes.push(acesso?bt("Confirmar atendimento","s",cm,"O paciente já tem acesso à Área do Paciente: confirma o pedido e abre o WhatsApp com a mensagem pronta, sem novo convite."):bt("Confirmar e enviar acesso","s",cm,"Confirma o pedido, cria a ficha se faltar, gera o acesso à Área do Paciente e abre o WhatsApp com a mensagem pronta."));
+ if(l.status==="Agendado"){if(!acesso)acoes.push(bt("Enviar acesso","s",cm,"Cria a ficha se faltar, gera o convite da Área do Paciente e abre o WhatsApp com a mensagem pronta."));acoes.push(bt("Concluir atendimento",acesso?"s":"t",function(b){mudar(l,"Concluído",b)}))}
  if(l.status==="Concluído")acoes.push(h("a",{class:"b",href:fa(l),target:"_blank",rel:"noopener"},"Pedir avaliação"));
  acoes.push(h("a",{class:"b",href:fz(l),target:"_blank",rel:"noopener"},"WhatsApp"));
- if(pid)acoes.push(bt("Ficha do paciente","t",function(){irFicha(pid)},"Abre a ficha: pacotes, cobranças, comprovantes e histórico."));
+ if(pid&&!fic)acoes.push(bt("Ficha do paciente","t",function(){irFicha(pid)},"Abre a ficha: pacotes, cobranças, comprovantes e histórico."));
  if(l.status==="Agendado"&&iniMs(l)>Date.now()){mais.push({t:"Lembrar pelo WhatsApp",f:function(){window.open(wl(l,lembreteTx(l)),"_blank","noopener")}});mais.push({t:"Pôr na minha agenda (Google)",f:function(){window.open(gcal(l),"_blank","noopener")}})}
  if(pid)mais.push({t:"Nova cobrança para este paciente",f:function(){__ui.novoLancModal(pid,{servico:l.servico})}});
  if(l.status==="Novo")mais.push({t:"Marcar como “Em contato”",f:function(){mudar(l,"Em contato")}});
@@ -285,7 +290,7 @@ function cartao(l){
  var reserva=(l.status==="Novo"||l.status==="Em contato")&&l.hdia&&Number(l.reserva_expira)>0?" · reservado até "+dt(l.reserva_expira):"";
  return h("div",{class:"l sol","data-id":l.id},[
   h("div",{class:"h"},[h("div",{class:"sol-t"},[h("b",0,l.nome),h("span",{class:"chip "+(STC[l.status]||"")},lb(l.status))]),h("small",0,"Pedido em "+dt(l.criado))]),
-  h("div",0,fm(l.whatsapp)+" · "+nCom(l.servico)+(l.turno?" · "+l.turno:"")),tecEl(l.servico),Number(l.pessoas)===2?h("div",{class:"sol-2p"},"2 pessoas: "+l.nome.split(" ")[0]+" e "+(l.pessoa2||"2ª pessoa")+" · "+brl(l.valor)+" + 1 deslocamento · cerca de 2 horas"):"",
+  h("div",0,fm(l.whatsapp)+" · "+nCom(l.servico)+(l.turno?" · "+l.turno:"")),tecEl(l.servico),cadEl(pid,acesso),Number(l.pessoas)===2?h("div",{class:"sol-2p"},"2 pessoas: "+l.nome.split(" ")[0]+" e "+(l.pessoa2||"2ª pessoa")+" · "+brl(l.valor)+" + 1 deslocamento · cerca de 2 horas"):"",
   pkLinha(l)?h("div",{class:"sol-pk"},pkLinha(l)):"",
   h("small",{class:"sol-end"},[l.endereco,l.bairro,"Origem: "+(l.origem||"não informada"),l.ref?"Indicação: "+refn(l.ref):""].filter(Boolean).join(" · ")),
   l.obs?h("div",{class:"sol-obs"},"“"+l.obs+"”"):"",

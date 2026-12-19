@@ -212,3 +212,18 @@ button.copia-alerta{border-color:#C9A15A}
 .sol-2p{margin:4px 0;font-weight:600}
 .sub-s{display:block;margin:10px 0 2px;font-weight:600}
 .gcfg{margin-bottom:14px}
+
+/* V38.1: situação do cadastro na solicitação */
+.sol-cad{display:inline-block;align-self:flex-start;width:fit-content;max-width:100%;margin:6px 0 2px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.sol-cad.ok{background:#e6f2ea;color:#1f5e37}
+.sol-cad.meio{background:#fff4dc;color:#7a5200}
+.sol-cad.novo{background:#eef1f5;color:#3b4656}
+html[data-tema=escuro] .sol-cad.ok{background:#1d3a28;color:#bfe6cc}
+html[data-tema=escuro] .sol-cad.meio{background:#3d3115;color:#f3d79b}
+html[data-tema=escuro] .sol-cad.novo{background:#2a313b;color:#d3dbe6}
+.att-acs{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+/* V38.1: cartão do pedido dentro da ficha do paciente (anula o estilo dos números grandes de .k) */
+.k .l.sol b{display:inline;font-family:inherit;font-size:inherit;font-weight:700}
+.k .l.sol .sol-t b{font-size:17px}
+.k .l.sol button{margin-top:0}
+.k .l.sol{margin-top:8px}

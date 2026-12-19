@@ -113,7 +113,7 @@ await adm.locator('.lpac',{hasText:'Paciente Lembrete Silva'}).first().click();a
 ck('nome do paciente no Financeiro abre a ficha',/Paciente Lembrete Silva/.test(await adm.locator('.pt-ficha h2').innerText()));
 await adm.getByRole('button',{name:'Resumo'}).click().catch(()=>{});
 const rs=await adm.locator('.pt-body').innerText();
-ck('ficha mostra os pedidos do site em andamento',/Pedidos e atendimentos pelo site/.test(rs)&&/confirmado/.test(rs),rs.slice(0,500));
+ck('ficha mostra os pedidos do site em andamento',/Pedidos e atendimentos/.test(rs)&&/Concluir atendimento/.test(rs),rs.slice(0,500));
 // confirmar pedido novo leva à aba Confirmados
 db.raw.prepare('INSERT OR IGNORE INTO horarios(dia,hora,criado) VALUES(?,?,?)').run(D5,'15:00',Date.now());
 await api('/api/lead',{nome:'Pessoa Nova Teste',whatsapp:'81999995552',endereco:'Rua B, 1',bairro:'Boa Vista',servico:'Massagem relaxante + Ventosaterapia',turno:'Tarde',consent:true,cf:'tok',horario:D5+'T15:00'});
