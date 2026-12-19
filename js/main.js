@@ -12,7 +12,8 @@ function showField(el,msg){el.setCustomValidity(msg||"");if(msg){el.reportValidi
 function clearFieldOnEdit(el){["input","change"].forEach(function(ev){el.addEventListener(ev,function(){this.setCustomValidity("")})})}
 function responseError(r){return r.json().catch(function(){return{}}).then(function(d){var e=d&&d.erro||"";if(r.status===429)return 1;if(r.status===403)return 3;if(e==="whatsapp")return "whatsapp";if(e==="nome")return "nome";if(e==="endereco")return "endereco";if(e==="bairro")return "bairro";if(e==="turno")return "turno";if(e==="pacote_indisponivel")return "pacote_indisponivel";if(e==="horario_indisponivel"){if(window.YA_AGENDA_RECARREGAR)window.YA_AGENDA_RECARREGAR();return "horario_indisponivel"}if(e==="consentimento")return "consentimento";if(e==="contato")return "contato";if(e==="mensagem")return "mensagem";if(e==="nota")return "nota";return 2})}
 
-$("fc").addEventListener("submit",function(e){e.preventDefault();var f=e.target,btn=f.querySelector("button[type=submit]"),m=$("cmsg");
+/* V37: o formulário "Ficou com dúvida?" virou link do WhatsApp; o código fica para quando voltar */
+if($("fc"))$("fc").addEventListener("submit",function(e){e.preventDefault();var f=e.target,btn=f.querySelector("button[type=submit]"),m=$("cmsg");
   if(!$("cn").value.trim()||$("cn").value.trim().length<2){showField($("cn"),"Informe seu nome.");return}
   if(!$("cc").value.trim()){showField($("cc"),"Informe um WhatsApp ou e-mail para contato.");return}
   var cval=$("cc").value.trim(),cd=digits(cval),isEmail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cval),isPhone=(cd.length===10||cd.length===11||((cd.length===12||cd.length===13)&&cd.indexOf("55")===0));if(!isEmail&&!isPhone){showField($("cc"),"Informe um e-mail válido ou um WhatsApp com DDD.");return}

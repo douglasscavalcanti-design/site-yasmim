@@ -22,8 +22,8 @@ const nova=async o=>{const c=await br.newContext(o);await c.route(/challenges\.c
  ck('celular: seção Sobre e Perguntas frequentes visíveis',await p.locator('#sobre h2').isVisible()&&await p.locator('#duvidas h2').isVisible());
  const h=await p.evaluate(()=>document.body.scrollHeight);ck('celular: página mais curta que a V33 (12.210 px neste teste), mesmo com Sobre e Perguntas frequentes',h<12210,h);
  const d=await p.evaluate(()=>[...document.querySelectorAll('details.dobra')].map(x=>x.open));
- ck('celular: listas longas começam recolhidas (regras dos pacotes, condições, mensagem)',d.length===3&&d.every(x=>!x),JSON.stringify(d));
- await p.locator('#cuidados .dobra summary').click();ck('celular: tocar em "Ver a lista de condições" abre a lista',await p.locator('#cuidados .ck li').first().isVisible());
+ ck('celular: listas longas começam recolhidas (regras dos pacotes e textos dos 3 atendimentos)',d.length===4&&d.every(x=>!x),JSON.stringify(d));
+ await p.locator('#cuidados summary').click();ck('celular: tocar em "Quem não pode fazer?" abre a lista de condições',await p.locator('#cuidados .ck-faq li').first().isVisible());
  const q=p.locator('#duvidas details').first();await q.locator('summary').click();ck('celular: pergunta frequente abre ao tocar',await q.locator('p').isVisible());
  ck('celular: sem rolagem lateral',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  ck('celular: foto decorativa de "O atendimento vai até você" oculta',await p.evaluate(()=>getComputedStyle(document.querySelector('#domiciliar .como-top picture')).display==='none'));
@@ -34,8 +34,8 @@ const nova=async o=>{const c=await br.newContext(o);await c.route(/challenges\.c
 // computador
 {const p=await nova({viewport:{width:1366,height:900}});await p.goto(B);await p.waitForTimeout(600);
  const d=await p.evaluate(()=>[...document.querySelectorAll('details.dobra')].map(x=>x.open));ck('computador: nada recolhido (listas e formulário abertos)',d.every(Boolean),JSON.stringify(d));
- ck('computador: botão "Ver a lista" não aparece',!(await p.locator('#cuidados .dobra summary').isVisible()));
- ck('computador: formulário de mensagem visível',await p.locator('#fc').isVisible());
+ ck('computador: botão "Ver detalhes" não aparece (texto dos atendimentos já aberto)',!(await p.locator('.ds-d summary').first().isVisible())&&await p.locator('.serv .ds').first().isVisible());
+ ck('computador: "Ficou com dúvida?" leva ao WhatsApp',await p.locator('#contato a[href*="wa.me"]').isVisible());
  ck('menu tem Sobre e Dúvidas',await p.locator('.nav-l a[href="#sobre"]').isVisible()&&await p.locator('.nav-l a[href="#duvidas"]').isVisible());
  await p.context().close()}
 // ?servico= abre o pedido com o atendimento escolhido

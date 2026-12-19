@@ -1,7 +1,7 @@
 ---
 titulo: Catálogo de Funcionalidades e Regras de Negócio
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "36"
+versao: "37"
 data: 19/12/2026
 ---
 
@@ -29,7 +29,7 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Item | Descrição |
 |---|---|
 | Objetivo | Apresentar a profissional, os atendimentos e o atendimento domiciliar. |
-| Como funciona | Página única (visual da V29, acabamento da V30), na ordem: topo com título, linha curta, botões Ver horários livres e Conversar pelo WhatsApp, linha de confiança e próximo horário livre; Atendimentos (foto de cada técnica, link Ver pacotes deste atendimento); Pacotes (abas e cartões); O atendimento vai até você; Sobre (“Quem vai até você”, V34); Solicite seu atendimento; Perguntas frequentes (V34); Informações importantes; Avaliações; Ficou com dúvida?; rodapé. Botões de WhatsApp; no celular, barra fixa Agendar horário + WhatsApp; modo claro ou escuro conforme o aparelho; seção “Indique e ganhe” só aparece se ativada no painel. No celular (V34), regras dos pacotes, lista de condições e formulário de mensagem começam recolhidos. |
+| Como funciona | Página única (visual da V29, acabamento da V30), na ordem: topo com título, linha curta, botões Ver horários livres e Conversar pelo WhatsApp, linha de confiança e próximo horário livre; Atendimentos (foto de cada técnica, link Ver pacotes deste atendimento); Pacotes (abas e cartões); O atendimento vai até você; Sobre (“Quem vai até você”, V34); Solicite seu atendimento; Perguntas frequentes (V34; desde a V37 “Quem não pode fazer?” traz a lista de condições); Avaliações (só com 3 aprovadas); Ficou com dúvida? (V37: botão do WhatsApp e e-mail); rodapé. Botões de WhatsApp; no celular, barra fixa Agendar horário + WhatsApp; modo claro ou escuro conforme o aparelho; seção “Indique e ganhe” só aparece se ativada no painel. No celular (V34), regras dos pacotes começam recolhidas; na V37, texto dos atendimentos em Ver detalhes e pacotes lado a lado para deslizar, começando no Equilíbrio. |
 | Quem utiliza | Visitantes |
 | Dependências | Hospedagem Cloudflare Pages. |
 | Regras de negócio | Preço avulso fixo no código (R$ 60, 80 e 120; 60 min; a Integrada passou de R$ 100 para R$ 120 na V35). Preços dos pacotes vêm do catálogo do painel (D8). Avaliações só aparecem com 3 ou mais aprovadas. Fontes e imagens servidas pelo próprio site (AVIF com reserva em WebP). |

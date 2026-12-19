@@ -51,12 +51,31 @@
       var p = el("div", "pk-painel"); p.id = "pkp-" + s[0]; p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", "pka-" + s[0]); p.hidden = !on;
       p.appendChild(el("p", "pk-cab", s[2] + " · sessão avulsa " + brl(s[4])));
       var g = el("div", "pk-g"); itensDe(s[1]).forEach(function (it) { g.appendChild(cartao(it)); }); p.appendChild(g);
+      /* V37: no celular os cartões ficam lado a lado; os pontos mostram qual está na tela */
+      var pts = el("div", "pk-pts"); pts.setAttribute("aria-hidden", "true");
+      [].forEach.call(g.children, function () { pts.appendChild(el("i")); }); p.appendChild(pts);
+      p.appendChild(el("p", "pk-dica", "Deslize para o lado para ver os outros pacotes."));
+      g.addEventListener("scroll", function () { pontos(g); }, { passive: true });
       box.appendChild(p);
     });
+    centra(ativa);
+  }
+  /* V37: no celular, a faixa começa no pacote em destaque (Equilíbrio), com os vizinhos aparecendo nas bordas */
+  function centra(sid) {
+    var p = d.getElementById("pkp-" + sid), g = p && p.querySelector(".pk-g"); if (!g || g.scrollWidth <= g.clientWidth + 2) { if (g) pontos(g); return; }
+    var c = g.querySelector(".pk-c.dest") || g.children[0];
+    if (c) g.scrollLeft = c.offsetLeft - (g.clientWidth - c.offsetWidth) / 2;
+    pontos(g);
+  }
+  function pontos(g) {
+    var pts = g.parentNode.querySelector(".pk-pts"); if (!pts) return;
+    var meio = g.scrollLeft + g.clientWidth / 2, k = 0, best = 1e9;
+    [].forEach.call(g.children, function (c, i) { var dd = Math.abs(c.offsetLeft + c.offsetWidth / 2 - meio); if (dd < best) { best = dd; k = i; } });
+    [].forEach.call(pts.children, function (x, i) { x.className = i === k ? "on" : ""; });
   }
   function mostra(sid, foco) {
     [].forEach.call(tabs.children, function (t) { var on = t.id === "pka-" + sid; t.setAttribute("aria-selected", on ? "true" : "false"); t.tabIndex = on ? 0 : -1; if (on && foco) t.focus(); });
-    [].forEach.call(box.children, function (p) { p.hidden = p.id !== "pkp-" + sid; });
+    [].forEach.call(box.children, function (p) { p.hidden = p.id !== "pkp-" + sid; });    centra(sid);
   }
   if (tabs) tabs.addEventListener("keydown", function (e) {
     var bs = [].slice.call(tabs.children), i = bs.indexOf(d.activeElement); if (i < 0) return;
@@ -95,4 +114,5 @@
   /* chegada pela Área do paciente: /?pacote=s1-equilibrio abre o pedido com o pacote escolhido */
   try { var q = new URLSearchParams(location.search).get("pacote"); if (q && /^s\d-[a-z]+$/.test(q)) window.YA_PACOTE_INICIAL = q; } catch (e) {}
   desenha("s1"); atualiza();
+  window.addEventListener("load", function () { var ab = tabs && tabs.querySelector("[aria-selected=true]"); if (ab) centra(ab.id.slice(4)); });
 })();

@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "36"
+versao: "37"
 data: 19/12/2026
 ---
 
@@ -449,6 +449,24 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Catálogo atualizado? | Sem mudança de funcionalidade. |
 | Testes realizados | testes/seo.mjs com 6 verificações novas (redirecionamento do endereço antigo e do www, domínio novo abre o site, APIs sem redirecionar, prévias sem redirecionar, nenhuma página apontando para pages.dev). Todos os testes passando. |
 | Pendências de validação | Depois de publicar: Search Console (nova propriedade e mudança de endereço), link do site no perfil do Google e no Instagram. |
+
+## Versão 37
+
+| Campo | Registro |
+|---|---|
+| Data | 19/12/2026 |
+| Objetivo | Página inicial mais curta, principalmente no celular (de cerca de 14 para 11,5 telas; no computador, de 12 para 10,6). **Versão documentada.** |
+| Adicionado | No celular: **Ver detalhes** nos atendimentos; pacotes lado a lado para deslizar, começando no Equilíbrio, com pontos indicando o cartão na tela. Lista de condições de saúde dentro da pergunta **Quem não pode fazer?**. Botão **Conversar no WhatsApp** em “Ficou com dúvida?”. |
+| Alterado | No celular, fotos dos atendimentos mais baixas e menos espaço entre as seções. Resposta de “Quem não pode fazer?” nos dados para o Google com a lista completa. |
+| Removido (com autorização) | Seção “Informações importantes” (o conteúdo foi para as Perguntas frequentes) e o formulário de mensagem de “Ficou com dúvida?” (substituído pelo WhatsApp e e-mail). |
+| Correções | A seção Avaliações aparecia vazia (“Ainda não há avaliações”) porque um estilo anulava o esconder; agora só aparece com 3 avaliações aprovadas, como previsto desde a V30. |
+| Mudanças de experiência | Visitante lê menos para chegar ao pedido. Todas as informações continuam no site. Novas mensagens deixam de chegar em Mensagens: as dúvidas vêm pelo WhatsApp. |
+| Mudanças nas instruções | Manual: 9.1 (organização do site) e 3.5 (Mensagens). |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Sim. |
+| Catálogo atualizado? | Sim (A1). |
+| Testes realizados | testes/e2e-v37.mjs novo (27 verificações: altura da página, Ver detalhes, faixa de pacotes centrada no Equilíbrio, troca de aba, botão do pacote, condições no FAQ, dados para o Google, Avaliações escondida e visível com 3, contato pelo WhatsApp, avaliação pelo rodapé). e2e-v34, e2e-local e consentimento ajustados. Todos os testes passando. |
+| Pendências de validação | Publicar depois da V36 (domínio). |
 
 # Modelo para registrar novas versões
 

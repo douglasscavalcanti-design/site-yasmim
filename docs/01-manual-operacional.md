@@ -1,7 +1,7 @@
 ---
 titulo: Manual de Uso e Administração da Plataforma
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "36"
+versao: "37"
 data: 19/12/2026
 ---
 
@@ -153,7 +153,7 @@ O menu lateral é dividido em grupos. Os números vermelhos indicam pendências:
 | Financeiro | Gestão | Cobranças, Pix, comprovantes e recebimentos. | 7 |
 | Pacotes | Gestão | Todos os pacotes (situação, saldo, validade) e o catálogo de preços dos pacotes. | 7.4 |
 | Avaliações | Relacionamento | Aprovar, ocultar ou apagar avaliações. | 3.4 |
-| Mensagens | Relacionamento | Mensagens enviadas pelo formulário de contato. | 3.5 |
+| Mensagens | Relacionamento | Mensagens enviadas pelo formulário de contato (o formulário saiu do site na V37; ficam as mensagens antigas). | 3.5 |
 | Indicações e QR | Relacionamento | Benefício “Indique e ganhe”, códigos de indicação e QR codes. | 3.6 |
 | Ver site / Tema escuro / Sair | Rodapé do menu | Atalhos de uso do painel. | 2 |
 
@@ -229,7 +229,7 @@ Detalhados nos capítulos 4 e 7.
 
 ### Mensagens
 
-**O que é?** Mensagens enviadas pelo formulário **Enviar mensagem** da seção Contato do site (nome, WhatsApp ou e-mail, mensagem).
+**O que é?** Mensagens enviadas pelo formulário **Enviar mensagem** da seção Contato do site (nome, WhatsApp ou e-mail, mensagem). Desde a V37 esse formulário não aparece mais no site: as dúvidas chegam pelo WhatsApp. A tela continua mostrando as mensagens antigas.
 
 **Onde encontrar?** Menu **Mensagens**.
 
@@ -1089,18 +1089,17 @@ Desde a versão 30, a página inicial segue esta ordem (no formulário, o pacien
 | Parte | O que mostra |
 |---|---|
 | Topo | Título “Terapia manual na sua casa, no Recife.”, a linha “Ventosaterapia e liberação miofascial com hora marcada. Sessões de 60 minutos.”, os botões **Ver horários livres** e **Conversar pelo WhatsApp**, a linha de confiança (Atende em todo o Recife · Materiais descartáveis · Horário marcado pelo site) e o **Próximo horário livre** (capítulo 6). |
-| Atendimentos | Os 3 serviços com foto, preço, duração e o botão **Agendar este atendimento**, que abre o formulário com o serviço já escolhido. Abaixo, **Descubra qual combina com você**. |
-| Pacotes | Abas por atendimento (Relaxamento, Alívio, Integrada) com 3 pacotes cada; o Equilíbrio aparece como “Mais escolhido”. Cada cartão mostra o preço avulso riscado, o preço por sessão, quanto se economiza, a validade e o botão **Quero este pacote**, que abre o formulário com o pacote escolhido. Abaixo, as regras em texto curto (7.4). |
+| Atendimentos | Os 3 serviços com foto, preço, duração, o texto explicativo (no celular, dentro de **Ver detalhes**, desde a V37) e o botão **Agendar este atendimento**, que abre o formulário com o serviço já escolhido. Abaixo, **Descubra qual combina com você**. |
+| Pacotes | Abas por atendimento (Relaxamento, Alívio, Integrada) com 3 pacotes cada; o Equilíbrio aparece como “Mais escolhido”. Cada cartão mostra o preço avulso riscado, o preço por sessão, quanto se economiza, a validade e o botão **Quero este pacote**, que abre o formulário com o pacote escolhido. No celular (V37), os 3 cartões ficam lado a lado para deslizar com o dedo, começando no Equilíbrio, com pontos que mostram qual está na tela. Abaixo, as regras em texto curto (7.4). |
 | O atendimento vai até você | Os 3 passos do pedido, as recomendações (roupas leves, região livre) e a base em Macaxeira, Recife - PE. |
 | Sobre (V34) | “Quem vai até você”: apresentação da Yasmim, com texto provisório e as iniciais YA no lugar da foto até chegar uma foto real. |
 | Solicite seu atendimento | O formulário com o calendário (capítulo 6). |
-| Perguntas frequentes (V34) | 10 perguntas abertas por toque (dor, marcas, quantas sessões, quem não pode fazer, deslocamento, horário, pagamento, remarcar, pacotes, preparo). |
-| Informações importantes | O que o paciente deve avisar no agendamento e o aviso sobre as marcas da ventosaterapia. |
-| Avaliações | Aparece só quando há pelo menos 3 avaliações aprovadas. O botão **Avaliar meu atendimento** fica no rodapé. |
-| Ficou com dúvida? | O formulário de mensagem (vai para Mensagens). |
+| Perguntas frequentes (V34) | 10 perguntas abertas por toque (dor, marcas, quantas sessões, quem não pode fazer, deslocamento, horário, pagamento, remarcar, pacotes, preparo). Desde a V37, **Quem não pode fazer?** traz a lista completa de condições que o paciente deve avisar no agendamento (antes ficava em “Informações importantes”, que saiu). |
+| Avaliações | Aparece só quando há pelo menos 3 avaliações aprovadas (na V37 foi corrigido um detalhe que fazia a seção aparecer vazia). O botão **Avaliar meu atendimento** fica no rodapé. |
+| Ficou com dúvida? | Desde a V37, o botão **Conversar no WhatsApp** e o e-mail da Yasmim. O formulário de mensagem saiu da página. |
 | Rodapé | Contatos, **Área do paciente**, Pacotes, Solicitar atendimento, **Avaliar meu atendimento** e Política de privacidade. |
 
-Desde a V34, no **celular**, a página ficou mais curta: as regras dos pacotes, a lista de condições de “Informações importantes” e o formulário de mensagem começam recolhidos (um toque abre), os passos ficam mais compactos e a foto decorativa de “O atendimento vai até você” não aparece. No computador tudo continua aberto.
+Desde a V34, no **celular**, a página ficou mais curta: as regras dos pacotes começam recolhidas (um toque abre), os passos ficam mais compactos e a foto decorativa de “O atendimento vai até você” não aparece. Na V37 ela encurtou mais (de cerca de 14 para 11,5 telas): texto dos atendimentos em **Ver detalhes**, pacotes lado a lado, condições dentro das Perguntas frequentes e “Ficou com dúvida?” direto no WhatsApp. No computador os textos continuam abertos.
 
 Também há 3 páginas próprias para o Google, ligadas pelo link “Conheça as técnicas” e pelo rodapé: **/ventosaterapia-recife**, **/liberacao-miofascial-recife** e **/dry-needling-recife**. Cada uma explica a técnica, como é a sessão em casa, em quais atendimentos ela está (com preço) e tem perguntas frequentes e o botão **Agendar horário**, que abre o pedido na página inicial já com o atendimento certo. Mudar o texto dessas páginas exige alteração técnica.
 
