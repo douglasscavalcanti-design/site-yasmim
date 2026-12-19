@@ -860,11 +860,14 @@ Desde a versão 30, o paciente pode pedir um pacote direto pelo site ou pela Ár
 
 | Atendimento | Avulso | Essencial (4 sessões, 45 dias) | Equilíbrio (8 sessões, 90 dias) | Completo (12 sessões, 120 dias) |
 |---|---|---|---|---|
-| Relaxamento Terapêutico | R$ 60 | R$ 228 | R$ 440 | R$ 630 |
-| Alívio e Recuperação | R$ 80 | R$ 300 | R$ 570 | R$ 820 |
-| Recuperação Integrada | R$ 120 | R$ 380 | R$ 720 | R$ 1.020 |
+| Relaxamento Terapêutico | R$ 60 | R$ 220 | R$ 420 | R$ 600 |
+| Alívio e Recuperação | R$ 80 | R$ 300 | R$ 590 | R$ 870 |
+| Recuperação Integrada | R$ 120 | R$ 460 | R$ 900 | R$ 1.320 |
 
-Desde a versão 35, a Recuperação Integrada avulsa custa R$ 120 (antes R$ 100); os preços dos pacotes não mudaram. Pacotes comprados antes guardam o preço avulso da época (R$ 100) para o cálculo de devolução.
+Desde a versão 35, a Recuperação Integrada avulsa custa R$ 120 (antes R$ 100) e os pacotes têm preços novos, pensados para a Yasmim receber por sessão entre R$ 50 e R$ 55 no Relaxamento, cerca de R$ 75 no Alívio e entre R$ 110 e R$ 115 na Integrada. Pedidos e pacotes feitos antes guardam o preço da época.
+
+> [!WARNING]
+> Se algum preço de pacote já tiver sido mudado no painel (Catálogo de pacotes), o valor do painel continua valendo. Confira o catálogo no painel e, se preciso, digite os valores desta tabela.
 
 Regras mostradas ao paciente: deslocamento à parte; pagamento integral por Pix antes da 1ª sessão; cancelamento com menos de 12h conta como sessão usada; o pacote é pessoal e de um só atendimento; na desistência, devolve-se o valor pago menos as sessões usadas pelo preço avulso.
 
@@ -873,7 +876,7 @@ Regras mostradas ao paciente: deslocamento à parte; pagamento integral por Pix 
 
 ### Confirmar uma solicitação de pacote
 
-**O que é?** A solicitação mostra “Pacote solicitado: Equilíbrio · 8 sessões · R$ 570”. Ao confirmar, o sistema cria o pacote, a cobrança do pacote, a cobrança do deslocamento da 1ª sessão e reserva essa sessão.
+**O que é?** A solicitação mostra “Pacote solicitado: Equilíbrio · 8 sessões · R$ 590”. Ao confirmar, o sistema cria o pacote, a cobrança do pacote, a cobrança do deslocamento da 1ª sessão e reserva essa sessão.
 
 **Como utilizar?**
 

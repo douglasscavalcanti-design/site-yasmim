@@ -50,7 +50,7 @@ const ATIVO="('Novo','Em contato','Agendado')";
 const PRECOS={"Massagem relaxante + Ventosaterapia":60,"Liberação miofascial + Ventosaterapia":80,"Ventosa + Liberação + Dry needling":120};
 const NOMES={"Massagem relaxante + Ventosaterapia":"Relaxamento Terapêutico","Liberação miofascial + Ventosaterapia":"Alívio e Recuperação","Ventosa + Liberação + Dry needling":"Recuperação Integrada"};
 const PLANOS=[["essencial","Essencial",4,45],["equilibrio","Equilíbrio",8,90],["completo","Completo",12,120]];
-const CATPAD={"Massagem relaxante + Ventosaterapia":[228,440,630],"Liberação miofascial + Ventosaterapia":[300,570,820],"Ventosa + Liberação + Dry needling":[380,720,1020]};
+const CATPAD={"Massagem relaxante + Ventosaterapia":[220,420,600],"Liberação miofascial + Ventosaterapia":[300,590,870],"Ventosa + Liberação + Dry needling":[460,900,1320]};
 const SQL=[
 "CREATE TABLE IF NOT EXISTS push_inscricoes(id INTEGER PRIMARY KEY AUTOINCREMENT,paciente_id INTEGER NOT NULL,endpoint TEXT NOT NULL UNIQUE,criado INTEGER,ultimo INTEGER)",
 "CREATE TABLE IF NOT EXISTS portal_avisos(id INTEGER PRIMARY KEY AUTOINCREMENT,paciente_id INTEGER NOT NULL,lead_id INTEGER,texto TEXT NOT NULL,criado INTEGER NOT NULL,entregue INTEGER DEFAULT 0)",

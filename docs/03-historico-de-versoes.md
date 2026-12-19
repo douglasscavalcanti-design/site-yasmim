@@ -43,7 +43,7 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 32 | 18/12/2026 | Planilhas no painel: Pacientes (botão Planilha na lista) e Financeiro por mês (botão Planilha no Financeiro), que abrem no Excel e no Google Planilhas. |
 | 33 | 18/12/2026 | Pix com o valor certo na Área do paciente: botão Copiar código Pix (copia e cola) e QR code em cada pagamento em aberto. |
 | 34 | 18/12/2026 | Site: seção Sobre (“Quem vai até você”), Perguntas frequentes visíveis, 3 páginas de técnicas para o Google e página mais curta no celular. |
-| 35 | 19/12/2026 | Recuperação Integrada avulsa passa de R$ 100 para R$ 120 (site, páginas das técnicas, painel, Área do paciente e servidor). Pacotes sem mudança. **Versão documentada.** |
+| 35 | 19/12/2026 | Recuperação Integrada avulsa passa de R$ 100 para R$ 120 e pacotes com preços novos (Relaxamento 220/420/600, Alívio 300/590/870, Integrada 460/900/1.320). **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -418,18 +418,18 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Campo | Registro |
 |---|---|
 | Data | 19/12/2026 |
-| Objetivo | Atualizar o preço da Recuperação Integrada avulsa, como decidiu a Yasmim. **Versão documentada.** |
+| Objetivo | Atualizar o preço da Recuperação Integrada avulsa e os pacotes, como decidiu a Yasmim: avulsas 60/80/120 e pacotes num meio-termo em que ela recebe por sessão R$ 50–55 (Relaxamento), cerca de R$ 75 (Alívio) e R$ 110–115 (Integrada). **Versão documentada.** |
 | Adicionado | Nada. |
-| Alterado | Recuperação Integrada avulsa: de R$ 100 para R$ 120 na página inicial (cartão, formulário, resumo e dados para o Google), nas 3 páginas das técnicas, no painel (Novo lançamento), na Área do paciente e no preço que o servidor usa para cobrar. Relaxamento (R$ 60), Alívio (R$ 80) e todos os pacotes continuam iguais; a economia mostrada nos pacotes da Integrada passa a ser calculada sobre R$ 120. |
+| Alterado | Recuperação Integrada avulsa: de R$ 100 para R$ 120 na página inicial (cartão, formulário, resumo e dados para o Google), nas 3 páginas das técnicas, no painel (Novo lançamento), na Área do paciente e no preço que o servidor usa para cobrar. Relaxamento (R$ 60) e Alívio (R$ 80) continuam iguais. Pacotes (4 / 8 / 12 sessões): Relaxamento R$ 228/440/630 → R$ 220/420/600; Alívio R$ 300/570/820 → R$ 300/590/870; Integrada R$ 380/720/1.020 → R$ 460/900/1.320. Validades iguais (45/90/120 dias). |
 | Removido (com autorização) | Nada. |
 | Correções | Catálogo citava ainda R$ 50 no Novo lançamento; corrigido para R$ 60. |
-| Mudanças de experiência | Pedidos e pacotes feitos antes guardam o valor da época (R$ 100); só os novos usam R$ 120. |
+| Mudanças de experiência | Pedidos e pacotes feitos antes guardam o valor da época; só os novos usam os preços novos. Se a Yasmim já tiver alterado algum preço no Catálogo de pacotes do painel, o valor dela continua valendo. |
 | Mudanças nas instruções | Manual 7.4 e tabela de serviços. |
 | Treinamento necessário | Não. |
 | Manual atualizado? | Sim. |
 | Catálogo atualizado? | Sim (A1, E6). |
-| Testes realizados | testes/seo.mjs com 3 verificações novas (nenhum R$ 100 nas páginas públicas, R$ 120 em todos os pontos da página inicial, preço do servidor 120); pacotes.mjs e e2e-v285.mjs ajustados ao novo preço. Todos os testes passando. |
-| Pendências de validação | Pagamento pelo site (PagBank) e preço diferente para cartão: aguardando decisão. |
+| Testes realizados | testes/seo.mjs com 3 verificações novas (nenhum R$ 100 nas páginas públicas, R$ 120 em todos os pontos da página inicial, preço do servidor 120); pacotes.mjs, e2e-pacotes.mjs e e2e-v285.mjs ajustados aos novos preços. Todos os testes passando. |
+| Pendências de validação | Conferir o Catálogo de pacotes no painel depois de publicar. Pagamento pelo site (PagBank) com preço no Pix igual ao atual e preço maior no cartão em até 3x sem juros: próxima etapa. |
 
 # Modelo para registrar novas versões
 

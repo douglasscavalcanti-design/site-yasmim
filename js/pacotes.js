@@ -8,7 +8,7 @@
     ["s2", "Liberação miofascial + Ventosaterapia", "Alívio e Recuperação", "Alívio", 80],
     ["s3", "Ventosa + Liberação + Dry needling", "Recuperação Integrada", "Integrada", 120]
   ];
-  var PAD = [[228, 440, 630], [300, 570, 820], [380, 720, 1020]], PL = [["essencial", "Essencial", 4, 45], ["equilibrio", "Equilíbrio", 8, 90], ["completo", "Completo", 12, 120]];
+  var PAD = [[220, 420, 600], [300, 590, 870], [460, 900, 1320]], PL = [["essencial", "Essencial", 4, 45], ["equilibrio", "Equilíbrio", 8, 90], ["completo", "Completo", 12, 120]];
   var CAT = [];
   SV.forEach(function (s, i) { PL.forEach(function (p, j) { CAT.push({ id: s[0] + "-" + p[0], servico: s[1], atendimento: s[2], plano: p[0], nome: p[1], sessoes: p[2], valor: PAD[i][j], validade: p[3], ativo: 1, destaque: p[0] === "equilibrio" ? 1 : 0, avulso: s[4] }); }); });
 
