@@ -1,7 +1,7 @@
 # V34: gera as páginas de técnicas (SEO). Rodar: python3 ferramentas/gerar-paginas-tecnicas.py
 # Não usar as palavras "fisioterapia", "fisioterapeuta" ou "clínica" (regra do site).
 import json, html, os, urllib.parse
-DOM = "https://yasmim-araujo.pages.dev"
+DOM = "https://yasmimaraujointegrativa.com.br"
 WA = "https://wa.me/5581985498280"
 ATD = {
  "s1": ("Relaxamento Terapêutico", 60, "Massagem relaxante e ventosaterapia. Para relaxar e aliviar as tensões do dia a dia."),

@@ -19,7 +19,7 @@ jobs:
       - name: Enviar lembretes no prazo
         run: |
           for i in 1 2 3; do
-            if curl -fsS --max-time 30 https://yasmim-araujo.pages.dev/api/lembretes; then echo; exit 0; fi
+            if curl -fsS --max-time 30 https://yasmimaraujointegrativa.com.br/api/lembretes; then echo; exit 0; fi
             sleep 20
           done
           exit 1

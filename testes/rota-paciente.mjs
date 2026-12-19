@@ -12,7 +12,7 @@ const ASSETS={fetch:async(req)=>{const u=new URL(req.url);let p=u.pathname;
  if(files.has(p.slice(1)))return new Response('<arquivo '+p+'>');
  return new Response('nf',{status:404})}};
 const env={ASSETS};
-async function navegar(path){let url='https://yasmim-araujo.pages.dev'+path,hops=0;
+async function navegar(path){let url='https://yasmimaraujointegrativa.com.br'+path,hops=0;
  while(hops<=10){const r=await worker.fetch(new Request(url),env,{waitUntil(){}});
   if([301,302,303,307,308].includes(r.status)){url=new URL(r.headers.get('location'),url).href;hops++;continue}
   return {status:r.status,body:await r.text(),hops,url}}

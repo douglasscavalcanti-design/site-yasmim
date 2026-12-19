@@ -3,7 +3,7 @@ import fs from 'node:fs';
 const ROOT=new URL('../',import.meta.url).pathname,TMP=fs.mkdtempSync('/tmp/yasmim-docs-');fs.copyFileSync(ROOT+'_worker.js',TMP+'/worker.mjs');const worker=(await import(TMP+'/worker.mjs')).default;
 let fails=0;const ck=(n,c,x='')=>{console.log((c?'OK   ':'FALHA')+' '+n+(c?'':'  '+x));if(!c)fails++};
 const env={ASSETS:{fetch:async()=>new Response('conteudo',{status:200})},DB:{}};
-const get=async p=>worker.fetch(new Request('https://yasmim-araujo.pages.dev'+p),env,{waitUntil(){}});
+const get=async p=>worker.fetch(new Request('https://yasmimaraujointegrativa.com.br'+p),env,{waitUntil(){}});
 console.log('— Bloqueio público de /docs');
 for(const p of ['/docs','/docs/','/docs/README.md','/docs/pdf/01-manual-operacional.pdf','/docs/docx/01-manual-operacional.docx','/DOCS/README.md','/%64ocs/README.md','//docs/README.md','/docs/_gerar/lib.js','/docs.zip','/Docs/img/a01_login.png']){
   const r=await get(p);ck('404 em '+p,r.status===404,'status '+r.status)}

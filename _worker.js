@@ -95,6 +95,8 @@ export default{
 async fetch(req,env,ctx){
   try {
   const url=new URL(req.url),p=url.pathname,m=req.method;
+  /* V36: domínio próprio. O endereço antigo (pages.dev) e o www levam ao domínio principal; as APIs continuam respondendo nos dois. */
+  if((url.hostname==="yasmim-araujo.pages.dev"||url.hostname==="www.yasmimaraujointegrativa.com.br")&&(m==="GET"||m==="HEAD")&&!p.startsWith("/api/")&&!privado(p))return new Response(null,{status:301,headers:{"Location":"https://yasmimaraujointegrativa.com.br"+p+url.search,"Cache-Control":"public, max-age=3600"}});
   if(!p.startsWith("/api/")){
     if(privado(p))return NF();
     const r=await env.ASSETS.fetch(req),admin=p==="/admin.html"||p==="/admin"||p==="/admin.js"||p==="/admin-ui.js"||p==="/admin-ui.css"||p==="/paciente.html"||p==="/paciente"||p==="/paciente/";

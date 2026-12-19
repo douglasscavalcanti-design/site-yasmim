@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "35"
+versao: "36"
 data: 19/12/2026
 ---
 
@@ -43,7 +43,8 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 32 | 18/12/2026 | Planilhas no painel: Pacientes (botão Planilha na lista) e Financeiro por mês (botão Planilha no Financeiro), que abrem no Excel e no Google Planilhas. |
 | 33 | 18/12/2026 | Pix com o valor certo na Área do paciente: botão Copiar código Pix (copia e cola) e QR code em cada pagamento em aberto. |
 | 34 | 18/12/2026 | Site: seção Sobre (“Quem vai até você”), Perguntas frequentes visíveis, 3 páginas de técnicas para o Google e página mais curta no celular. |
-| 35 | 19/12/2026 | Recuperação Integrada avulsa passa de R$ 100 para R$ 120 e pacotes com preços novos (Relaxamento 220/420/600, Alívio 300/590/870, Integrada 460/900/1.320). **Versão documentada.** |
+| 35 | 19/12/2026 | Recuperação Integrada avulsa passa de R$ 100 para R$ 120 e pacotes com preços novos (Relaxamento 220/420/600, Alívio 300/590/870, Integrada 460/900/1.320). |
+| 36 | 19/12/2026 | Domínio próprio: yasmimaraujointegrativa.com.br. O endereço antigo e o www levam ao novo. **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -430,6 +431,24 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Catálogo atualizado? | Sim (A1, E6). |
 | Testes realizados | testes/seo.mjs com 3 verificações novas (nenhum R$ 100 nas páginas públicas, R$ 120 em todos os pontos da página inicial, preço do servidor 120); pacotes.mjs, e2e-pacotes.mjs e e2e-v285.mjs ajustados aos novos preços. Todos os testes passando. |
 | Pendências de validação | Conferir o Catálogo de pacotes no painel depois de publicar. Pagamento pelo site (PagBank) com preço no Pix igual ao atual e preço maior no cartão em até 3x sem juros: próxima etapa. |
+
+## Versão 36
+
+| Campo | Registro |
+|---|---|
+| Data | 19/12/2026 |
+| Objetivo | Usar o domínio próprio yasmimaraujointegrativa.com.br, para o Google mostrar o nome do site em vez de "Cloudflare". **Versão documentada.** |
+| Adicionado | Redirecionamento automático (301) do endereço antigo (yasmim-araujo.pages.dev) e do www para o domínio novo, mantendo o caminho da página. |
+| Alterado | Endereço do site em todas as páginas públicas (canonical, dados para o Google, Open Graph), sitemap, robots.txt, política de privacidade, cabeçalho das fontes e lembretes automáticos. |
+| Removido (com autorização) | Nada. |
+| Correções | Nenhuma. |
+| Mudanças de experiência | Quem tiver o link antigo cai no site novo. Painel e Área do paciente passam a ser usados pelo endereço novo: pode ser preciso entrar de novo uma vez, e os avisos no celular precisam ser ativados de novo. As APIs continuam respondendo no endereço antigo durante a transição. Áreas bloqueadas (documentos, testes) continuam bloqueadas nos dois endereços. |
+| Mudanças nas instruções | Manual: endereço do site e do painel. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Sim. |
+| Catálogo atualizado? | Sem mudança de funcionalidade. |
+| Testes realizados | testes/seo.mjs com 6 verificações novas (redirecionamento do endereço antigo e do www, domínio novo abre o site, APIs sem redirecionar, prévias sem redirecionar, nenhuma página apontando para pages.dev). Todos os testes passando. |
+| Pendências de validação | Depois de publicar: Search Console (nova propriedade e mudança de endereço), link do site no perfil do Google e no Instagram. |
 
 # Modelo para registrar novas versões
 

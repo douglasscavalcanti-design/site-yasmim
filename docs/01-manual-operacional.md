@@ -1,7 +1,7 @@
 ---
 titulo: Manual de Uso e Administração da Plataforma
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "35"
+versao: "36"
 data: 19/12/2026
 ---
 
@@ -22,7 +22,7 @@ Os nomes de menus e botões aparecem **em negrito**, exatamente como estão na t
 >
 > Este manual descreve a **versão 26.6**: o código testado da 26.5 acrescido da pasta **docs/** (esta documentação) e do bloqueio de /docs no site público. Se você usa em produção outro pacote também chamado “V26.6”, envie-o para conferência.
 >
-> Todos os testes foram feitos em ambiente de simulação. A conferência final no endereço real (https://yasmim-araujo.pages.dev) ainda deve ser feita por você, com a lista do capítulo 14.
+> Todos os testes foram feitos em ambiente de simulação. A conferência final no endereço real (https://yasmimaraujointegrativa.com.br) ainda deve ser feita por você, com a lista do capítulo 14.
 
 ## Onde fica esta documentação
 
@@ -45,7 +45,7 @@ A plataforma é o site de **Yasmim Araújo – Práticas Integrativas**, um aten
 | **Painel administrativo** | /admin | Somente a Yasmim | Gerir solicitações, pacientes, pacotes, financeiro, avaliações, mensagens, indicações e QR codes. |
 | **Área do Paciente** | /paciente | Pacientes cadastrados por ela | O paciente vê pacotes, histórico e pagamentos, pede agendamentos e envia comprovantes. |
 
-O endereço completo hoje é **https://yasmim-araujo.pages.dev**. Quando houver domínio próprio, os endereços acima continuam os mesmos, apenas com o novo domínio na frente.
+O endereço do site é **https://yasmimaraujointegrativa.com.br** (desde a versão 36). O endereço antigo, https://yasmim-araujo.pages.dev, e o endereço com www levam automaticamente ao novo.
 
 ## 1.2 O que a plataforma faz e o que NÃO faz
 
@@ -79,7 +79,7 @@ O endereço completo hoje é **https://yasmim-araujo.pages.dev**. Quando houver 
 
 **O que é?** A porta de entrada da área administrativa. Só a Yasmim deve entrar.
 
-**Onde encontrar?** Digite o endereço do site seguido de **/admin** (exemplo: https://yasmim-araujo.pages.dev/admin). O botão “Ver site” dentro do painel volta para o site.
+**Onde encontrar?** Digite o endereço do site seguido de **/admin** (exemplo: https://yasmimaraujointegrativa.com.br/admin). O botão “Ver site” dentro do painel volta para o site.
 
 **Como utilizar?**
 

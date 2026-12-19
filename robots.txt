@@ -6,4 +6,4 @@ Disallow: /paciente
 Disallow: /paciente.html
 Disallow: /api/
 
-Sitemap: https://yasmim-araujo.pages.dev/sitemap.xml
+Sitemap: https://yasmimaraujointegrativa.com.br/sitemap.xml

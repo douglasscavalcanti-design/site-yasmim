@@ -7,7 +7,7 @@ const rd=f=>fs.readFileSync(ROOT+f,'utf8');
 const idx=rd('index.html'),priv=rd('privacidade.html'),pac=rd('paciente.html'),adm=rd('admin.html');
 const meta=(h,re)=>(h.match(re)||[])[1]||'';
 const title=meta(idx,/<title>([^<]*)<\/title>/),desc=meta(idx,/<meta name="description" content="([^"]*)"/);
-const DOM='https://yasmim-araujo.pages.dev';
+const DOM='https://yasmimaraujointegrativa.com.br';
 console.log('— Página inicial');
 ck('título entre 20 e 65 caracteres ('+title.length+')',title.length>=20&&title.length<=65);
 ck('meta description entre 70 e 170 caracteres ('+desc.length+')',desc.length>=70&&desc.length<=170);
@@ -105,4 +105,12 @@ const rp=await get('/paciente');ck('/paciente segue protegido (sem cache públic
 ck('V35: nenhum "R$ 100" de sessão sobrou nas páginas públicas',!/R\$ ?100(,00)?\b/.test(pub));
 ck('V35: Recuperação Integrada a R$ 120 na página inicial, no formulário e no resumo',/<p class="preco">R\$ 120<small>/.test(idx)&&/Recuperação Integrada · R\$ 120</.test(idx)&&/<b>R\$ 120,00<\/b>/.test(idx));
 const W=fs.readFileSync(new URL('../_worker.js',import.meta.url),'utf8');ck('V35: preço do servidor da Recuperação Integrada é 120',/"Ventosa \+ Liberação \+ Dry needling":120\}/.test(W));}
+// V36: domínio próprio
+{const go=async(u,o={})=>worker.fetch(new Request(u,o),{ASSETS},{waitUntil(){}});
+let r=await go('https://yasmim-araujo.pages.dev/ventosaterapia-recife?x=1');ck('V36: endereço antigo leva ao domínio novo (301, mesmo caminho)',r.status===301&&r.headers.get('location')==='https://yasmimaraujointegrativa.com.br/ventosaterapia-recife?x=1',r.status+' '+r.headers.get('location'));
+r=await go('https://www.yasmimaraujointegrativa.com.br/');ck('V36: www leva ao domínio sem www',r.status===301&&r.headers.get('location')==='https://yasmimaraujointegrativa.com.br/');
+r=await go('https://yasmimaraujointegrativa.com.br/');ck('V36: domínio novo abre o site (200)',r.status===200,r.status);
+r=await go('https://yasmim-araujo.pages.dev/api/public');ck('V36: APIs continuam respondendo no endereço antigo (sem redirecionar)',r.status!==301,r.status);
+r=await go('https://preview.yasmim-araujo.pages.dev/');ck('V36: versões de teste (prévias) não são redirecionadas',r.status!==301,r.status);
+ck('V36: nenhuma página pública aponta mais para pages.dev',!/yasmim-araujo\.pages\.dev/.test(idx)&&!/pages\.dev/.test(fs.readFileSync(new URL('../sitemap.xml',import.meta.url),'utf8')+fs.readFileSync(new URL('../robots.txt',import.meta.url),'utf8')));}
 console.log(fails?`\n${fails} falhas`:'\nSEO: todas as verificações passaram');process.exit(fails?1:0);
