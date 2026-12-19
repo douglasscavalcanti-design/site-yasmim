@@ -93,7 +93,7 @@ ck('Nova cobrança já vem com o paciente e o serviço do pedido (R$ 80)',(await
 await mdl.getByRole('button',{name:/Relaxamento/}).click();
 ck('trocar para Relaxamento preenche R$ 60 e a descrição',(await mdl.locator('input[type=number]').last().inputValue())==='60'&&(await mdl.locator('input[type=text]').first().inputValue())==='Sessão – Relaxamento Terapêutico');
 await mdl.locator('input[type=number]').last().fill('45');await mdl.getByRole('button',{name:/Integrada/}).click();
-ck('escolher outra opção atualiza descrição e valor sugeridos',(await mdl.locator('input[type=number]').last().inputValue())==='100');
+ck('escolher outra opção atualiza descrição e valor sugeridos',(await mdl.locator('input[type=number]').last().inputValue())==='120');
 await mdl.getByRole('button',{name:/Pacote de sessões/}).click();
 const pqt=mdl.locator('.opc-pk input[type=number]');await pqt.fill('4');await mdl.locator('.opc-pk select').selectOption('Liberação miofascial + Ventosaterapia');
 ck('pacote calcula 4 × R$ 80 = R$ 320',(await mdl.locator('input[type=number]').last().inputValue())==='320'&&/Pacote 4 sessões – Alívio e Recuperação/.test(await mdl.locator('input[type=text]').first().inputValue()));

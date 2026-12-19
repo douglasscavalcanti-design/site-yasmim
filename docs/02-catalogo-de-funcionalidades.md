@@ -1,8 +1,8 @@
 ---
 titulo: Catálogo de Funcionalidades e Regras de Negócio
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "34"
-data: 18/12/2026
+versao: "35"
+data: 19/12/2026
 ---
 
 # Como ler o catálogo
@@ -32,7 +32,7 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Como funciona | Página única (visual da V29, acabamento da V30), na ordem: topo com título, linha curta, botões Ver horários livres e Conversar pelo WhatsApp, linha de confiança e próximo horário livre; Atendimentos (foto de cada técnica, link Ver pacotes deste atendimento); Pacotes (abas e cartões); O atendimento vai até você; Sobre (“Quem vai até você”, V34); Solicite seu atendimento; Perguntas frequentes (V34); Informações importantes; Avaliações; Ficou com dúvida?; rodapé. Botões de WhatsApp; no celular, barra fixa Agendar horário + WhatsApp; modo claro ou escuro conforme o aparelho; seção “Indique e ganhe” só aparece se ativada no painel. No celular (V34), regras dos pacotes, lista de condições e formulário de mensagem começam recolhidos. |
 | Quem utiliza | Visitantes |
 | Dependências | Hospedagem Cloudflare Pages. |
-| Regras de negócio | Preço avulso fixo no código (R$ 60, 80 e 100; 60 min). Preços dos pacotes vêm do catálogo do painel (D8). Avaliações só aparecem com 3 ou mais aprovadas. Fontes e imagens servidas pelo próprio site (AVIF com reserva em WebP). |
+| Regras de negócio | Preço avulso fixo no código (R$ 60, 80 e 120; 60 min; a Integrada passou de R$ 100 para R$ 120 na V35). Preços dos pacotes vêm do catálogo do painel (D8). Avaliações só aparecem com 3 ou mais aprovadas. Fontes e imagens servidas pelo próprio site (AVIF com reserva em WebP). |
 | Resultado esperado | Visitante entende os serviços e consegue pedir atendimento. |
 | Limitações | Serviços e preço avulso não editáveis no painel. Fotos provisórias de banco de imagens (Unsplash/Pexels, licença gratuita); trocar por fotos reais exige alteração técnica. |
 | Status | **Implementada e funcional** |
@@ -622,7 +622,7 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Item | Descrição |
 |---|---|
 | Objetivo | Lançar e corrigir. |
-| Como funciona | Novo lançamento com “O que você está cobrando?”: os 3 serviços do site (descrição e valor preenchidos: R$ 50, R$ 80, R$ 100), Pacote de sessões (quantidade × preço do serviço, cria o pacote na ficha), Deslocamento (a combinar: valor vazio, digitado pela Yasmim) e Outro valor; descrição e valor editáveis. Abre também pela ficha (Novo lançamento (cobrar)) e pelo ⋯ da solicitação (Nova cobrança para este paciente, já com o serviço do pedido). ⋯ do lançamento com detalhes, anexar, abrir ficha, marcar pendente, cancelar, apagar; nome do paciente no Financeiro abre a ficha; detalhes do lançamento com Abrir ficha e Ver pedido de origem. |
+| Como funciona | Novo lançamento com “O que você está cobrando?”: os 3 serviços do site (descrição e valor preenchidos: R$ 60, R$ 80, R$ 120), Pacote de sessões (quantidade × preço do serviço, cria o pacote na ficha), Deslocamento (a combinar: valor vazio, digitado pela Yasmim) e Outro valor; descrição e valor editáveis. Abre também pela ficha (Novo lançamento (cobrar)) e pelo ⋯ da solicitação (Nova cobrança para este paciente, já com o serviço do pedido). ⋯ do lançamento com detalhes, anexar, abrir ficha, marcar pendente, cancelar, apagar; nome do paciente no Financeiro abre a ficha; detalhes do lançamento com Abrir ficha e Ver pedido de origem. |
 | Quem utiliza | Yasmim |
 | Dependências | — |
 | Regras de negócio | Não apaga lançamento automático “no pacote” nem de pacote ativo; confirmação extra para pago. |

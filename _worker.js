@@ -47,7 +47,7 @@ const tsOk=async(env,token,req,host)=>{if(!tsOn(env)||typeof token!=="string"||!
 const ST=["Novo","Em contato","Agendado","Concluído","Cancelado","Não compareceu"];
 const ATIVO="('Novo','Em contato','Agendado')";
 /* V30: preços avulsos e catálogo padrão de pacotes (a Yasmim pode editar no painel: menu Pacotes). */
-const PRECOS={"Massagem relaxante + Ventosaterapia":60,"Liberação miofascial + Ventosaterapia":80,"Ventosa + Liberação + Dry needling":100};
+const PRECOS={"Massagem relaxante + Ventosaterapia":60,"Liberação miofascial + Ventosaterapia":80,"Ventosa + Liberação + Dry needling":120};
 const NOMES={"Massagem relaxante + Ventosaterapia":"Relaxamento Terapêutico","Liberação miofascial + Ventosaterapia":"Alívio e Recuperação","Ventosa + Liberação + Dry needling":"Recuperação Integrada"};
 const PLANOS=[["essencial","Essencial",4,45],["equilibrio","Equilíbrio",8,90],["completo","Completo",12,120]];
 const CATPAD={"Massagem relaxante + Ventosaterapia":[228,440,630],"Liberação miofascial + Ventosaterapia":[300,570,820],"Ventosa + Liberação + Dry needling":[380,720,1020]};

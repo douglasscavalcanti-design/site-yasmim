@@ -6,7 +6,7 @@
   var SV = [
     ["s1", "Massagem relaxante + Ventosaterapia", "Relaxamento Terapêutico", "Relaxamento", 60],
     ["s2", "Liberação miofascial + Ventosaterapia", "Alívio e Recuperação", "Alívio", 80],
-    ["s3", "Ventosa + Liberação + Dry needling", "Recuperação Integrada", "Integrada", 100]
+    ["s3", "Ventosa + Liberação + Dry needling", "Recuperação Integrada", "Integrada", 120]
   ];
   var PAD = [[228, 440, 630], [300, 570, 820], [380, 720, 1020]], PL = [["essencial", "Essencial", 4, 45], ["equilibrio", "Equilíbrio", 8, 90], ["completo", "Completo", 12, 120]];
   var CAT = [];

@@ -54,7 +54,7 @@ await call('GET', '/api/public');
 
 sec('1. Preços e catálogo');
 let pub = (await call('GET', '/api/public')).json;
-ck('preço avulso do Relaxamento agora é R$ 60 (Alívio 80, Integrada 100)', pub.precos[RELAX] === 60 && pub.precos[ALIVIO] === 80 && pub.precos[INTEG] === 100, pub.precos);
+ck('preço avulso do Relaxamento agora é R$ 60 (Alívio 80, Integrada 120)', pub.precos[RELAX] === 60 && pub.precos[ALIVIO] === 80 && pub.precos[INTEG] === 120, pub.precos);
 ck('catálogo padrão tem 9 pacotes (3 atendimentos × Essencial/Equilíbrio/Completo)', pub.catalogo.length === 9);
 const tabela = { [RELAX]: [228, 440, 630], [ALIVIO]: [300, 570, 820], [INTEG]: [380, 720, 1020] };
 ck('valores da tabela batem com o pedido', Object.entries(tabela).every(([s, v]) => ['essencial', 'equilibrio', 'completo'].every((p, j) => pub.catalogo.find(x => x.servico === s && x.plano === p).valor === v[j])));

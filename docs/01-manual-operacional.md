@@ -1,8 +1,8 @@
 ---
 titulo: Manual de Uso e Administração da Plataforma
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "34"
-data: 18/12/2026
+versao: "35"
+data: 19/12/2026
 ---
 
 # Como usar este manual
@@ -740,7 +740,7 @@ Na **Área do Paciente**, o paciente pode pedir novos horários (capítulo 8). E
 
 1. Escolha o **Paciente**.
 2. Em **O que você está cobrando?**, toque numa opção:
-   - **Relaxamento Terapêutico (R$ 60)**, **Alívio e Recuperação (R$ 80)** ou **Recuperação Integrada (R$ 100)**: uma sessão; descrição e valor do site já preenchidos.
+   - **Relaxamento Terapêutico (R$ 60)**, **Alívio e Recuperação (R$ 80)** ou **Recuperação Integrada (R$ 120)**: uma sessão; descrição e valor do site já preenchidos.
    - **Pacote de sessões**: informe a **Quantidade de sessões** e o **Serviço do pacote**. O valor é calculado (ex.: 4 × R$ 80 = R$ 320). Se der desconto, é só mudar o valor. Para pacotes pedidos pelo site, a cobrança já é criada ao confirmar a solicitação (7.4).
    - **Deslocamento**: é a combinar, então o valor vem vazio; digite o que combinou com o paciente.
    - **Outro valor**: cobrança avulsa; escreva a descrição e o valor.
@@ -862,7 +862,9 @@ Desde a versão 30, o paciente pode pedir um pacote direto pelo site ou pela Ár
 |---|---|---|---|---|
 | Relaxamento Terapêutico | R$ 60 | R$ 228 | R$ 440 | R$ 630 |
 | Alívio e Recuperação | R$ 80 | R$ 300 | R$ 570 | R$ 820 |
-| Recuperação Integrada | R$ 100 | R$ 380 | R$ 720 | R$ 1.020 |
+| Recuperação Integrada | R$ 120 | R$ 380 | R$ 720 | R$ 1.020 |
+
+Desde a versão 35, a Recuperação Integrada avulsa custa R$ 120 (antes R$ 100); os preços dos pacotes não mudaram. Pacotes comprados antes guardam o preço avulso da época (R$ 100) para o cálculo de devolução.
 
 Regras mostradas ao paciente: deslocamento à parte; pagamento integral por Pix antes da 1ª sessão; cancelamento com menos de 12h conta como sessão usada; o pacote é pessoal e de um só atendimento; na desistência, devolve-se o valor pago menos as sessões usadas pelo preço avulso.
 
@@ -1061,7 +1063,7 @@ Os serviços e preços são exibidos no site e usados no formulário e na Área 
 |---|---|---|
 | Relaxamento Terapêutico (Massagem relaxante + Ventosaterapia) | 60 min | R$ 60 |
 | Alívio e Recuperação (Liberação miofascial + Ventosaterapia) | 60 min | R$ 80 |
-| Recuperação Integrada (Ventosa + Liberação + Dry needling; inclui avaliação individual) | 60 min | R$ 100 |
+| Recuperação Integrada (Ventosa + Liberação + Dry needling; inclui avaliação individual) | 60 min | R$ 120 |
 
 > [!WARNING]
 > **Como alterar serviços e preços**

@@ -1,8 +1,8 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "34"
-data: 18/12/2026
+versao: "35"
+data: 19/12/2026
 ---
 
 # Como ler este histórico
@@ -42,7 +42,8 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 31 | 18/12/2026 | Cópia de segurança pelo painel (dados e comprovantes do mês) e comprovantes no armazenamento de arquivos do Cloudflare, com mudança dos antigos pelo painel. |
 | 32 | 18/12/2026 | Planilhas no painel: Pacientes (botão Planilha na lista) e Financeiro por mês (botão Planilha no Financeiro), que abrem no Excel e no Google Planilhas. |
 | 33 | 18/12/2026 | Pix com o valor certo na Área do paciente: botão Copiar código Pix (copia e cola) e QR code em cada pagamento em aberto. |
-| 34 | 18/12/2026 | Site: seção Sobre (“Quem vai até você”), Perguntas frequentes visíveis, 3 páginas de técnicas para o Google e página mais curta no celular. **Versão documentada.** |
+| 34 | 18/12/2026 | Site: seção Sobre (“Quem vai até você”), Perguntas frequentes visíveis, 3 páginas de técnicas para o Google e página mais curta no celular. |
+| 35 | 19/12/2026 | Recuperação Integrada avulsa passa de R$ 100 para R$ 120 (site, páginas das técnicas, painel, Área do paciente e servidor). Pacotes sem mudança. **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -411,6 +412,24 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Catálogo atualizado? | Sim (A1, novo A12). |
 | Testes realizados | Novo testes/e2e-v34.mjs (28 verificações no navegador: seções visíveis, listas recolhidas só no celular e abrindo ao toque, página mais curta que a V33, foto com resolução suficiente, um pedido de agenda por mês, /?servico= abre o pedido certo, as 3 páginas abrem sem erros e levam ao pedido). testes/seo.mjs ampliado (títulos, descrições, canonical, dados estruturados, preços, sitemap, gerador não público, sem termos proibidos). Todos os testes anteriores continuam passando. |
 | Pendências de validação | Foto real e texto da seção Sobre (formação, cursos, tempo de experiência) a confirmar com a Yasmim. Depois de publicar: enviar o sitemap no Google Search Console e pedir a indexação das 3 páginas novas. |
+
+## Versão 35
+
+| Campo | Registro |
+|---|---|
+| Data | 19/12/2026 |
+| Objetivo | Atualizar o preço da Recuperação Integrada avulsa, como decidiu a Yasmim. **Versão documentada.** |
+| Adicionado | Nada. |
+| Alterado | Recuperação Integrada avulsa: de R$ 100 para R$ 120 na página inicial (cartão, formulário, resumo e dados para o Google), nas 3 páginas das técnicas, no painel (Novo lançamento), na Área do paciente e no preço que o servidor usa para cobrar. Relaxamento (R$ 60), Alívio (R$ 80) e todos os pacotes continuam iguais; a economia mostrada nos pacotes da Integrada passa a ser calculada sobre R$ 120. |
+| Removido (com autorização) | Nada. |
+| Correções | Catálogo citava ainda R$ 50 no Novo lançamento; corrigido para R$ 60. |
+| Mudanças de experiência | Pedidos e pacotes feitos antes guardam o valor da época (R$ 100); só os novos usam R$ 120. |
+| Mudanças nas instruções | Manual 7.4 e tabela de serviços. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Sim. |
+| Catálogo atualizado? | Sim (A1, E6). |
+| Testes realizados | testes/seo.mjs com 3 verificações novas (nenhum R$ 100 nas páginas públicas, R$ 120 em todos os pontos da página inicial, preço do servidor 120); pacotes.mjs e e2e-v285.mjs ajustados ao novo preço. Todos os testes passando. |
+| Pendências de validação | Pagamento pelo site (PagBank) e preço diferente para cartão: aguardando decisão. |
 
 # Modelo para registrar novas versões
 

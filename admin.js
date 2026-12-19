@@ -42,7 +42,7 @@ document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function
 function wl(l,t){var d=l.whatsapp;if(d.indexOf("55")!==0||d.length<12)d="55"+d;return "https://wa.me/"+d+"?text="+encodeURIComponent(t)}
 function fa(l){var p=l.servico&&!/informa/i.test(l.servico)?" o atendimento de "+nCom(l.servico):" o seu atendimento";return wl(l,"Olá, "+l.nome.split(" ")[0]+"! Tudo bem? Aqui é a Yasmim. Foi um prazer realizar"+p+". Sua opinião é muito importante para mim: se puder, deixe sua avaliação neste link: "+location.origin+"/#avaliacoes . Agradeço desde já!")}
 function msi(o){var d=Math.floor((Date.now()-o.u)/864e5),p=o.s&&!/informa/i.test(o.s)?" o atendimento de "+o.s:" um atendimento";return "Olá, "+o.n.split(" ")[0]+"! Tudo bem? Aqui é a Yasmim. Há "+d+" dias você realizou"+p+" comigo. Gostaria de saber como você tem se sentido e se tem interesse em agendar uma nova sessão. Fico à disposição!"}
-var PS=0,SVC=[["Massagem relaxante + Ventosaterapia",60],["Liberação miofascial + Ventosaterapia",80],["Ventosa + Liberação + Dry needling",100]];
+var PS=0,SVC=[["Massagem relaxante + Ventosaterapia",60],["Liberação miofascial + Ventosaterapia",80],["Ventosa + Liberação + Dry needling",120]];
 function brl(v){return "R$ "+(+v||0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})}
 function crc(s){var c=65535;for(var i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(var j=0;j<8;j++)c=c&32768?((c<<1)^4129)&65535:(c<<1)&65535}return("000"+c.toString(16).toUpperCase()).slice(-4)}
 function tl(id,v){v=String(v);return id+("0"+v.length).slice(-2)+v}

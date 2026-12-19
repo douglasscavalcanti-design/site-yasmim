@@ -8,7 +8,7 @@ Regras que valem para todos os passos:
 - Datas e horários seguem o fuso de Recife (America/Recife).
 - A validade começa a contar quando a Yasmim confirma o pagamento.
 - O pacote é de uma pessoa e de um só atendimento. O deslocamento é cobrado à parte, a cada visita.
-- O atendimento avulso continua como antes: R$ 60, R$ 80 ou R$ 100 por sessão.
+- O atendimento avulso continua como antes: R$ 60, R$ 80 ou R$ 120 por sessão (a Recuperação Integrada passou de R$ 100 para R$ 120 na V35).
 
 ## 1. Fluxo P1 a P11
 
