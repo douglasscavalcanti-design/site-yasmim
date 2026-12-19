@@ -455,17 +455,17 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Campo | Registro |
 |---|---|
 | Data | 19/12/2026 |
-| Objetivo | Página inicial mais curta, principalmente no celular (de cerca de 14 para 11,5 telas; no computador, de 12 para 10,6). **Versão documentada.** |
-| Adicionado | No celular: **Ver detalhes** nos atendimentos; pacotes lado a lado para deslizar, começando no Equilíbrio, com pontos indicando o cartão na tela. Lista de condições de saúde dentro da pergunta **Quem não pode fazer?**. Botão **Conversar no WhatsApp** em “Ficou com dúvida?”. |
-| Alterado | No celular, fotos dos atendimentos mais baixas e menos espaço entre as seções. Resposta de “Quem não pode fazer?” nos dados para o Google com a lista completa. |
+| Objetivo | Página inicial mais curta, principalmente no celular (de cerca de 14 para 11,5 telas; no computador, de 12 para 10,6), e conferência de comprovantes mais direta no painel. **Versão documentada.** |
+| Adicionado | No celular: **Ver detalhes** nos atendimentos; pacotes lado a lado para deslizar, começando no Equilíbrio, com aviso “Arraste para o lado e compare os 3 pacotes”, setas animadas, pontos que levam a cada cartão ao tocar e um balanço curto da faixa na primeira vez que ela aparece (desligado para quem pede menos movimento). Painel: botões **Aprovar pagamento** e **Recusar comprovante** direto na janela do lançamento e no menu ⋯. Lista de condições de saúde dentro da pergunta **Quem não pode fazer?**. Botão **Conversar no WhatsApp** em “Ficou com dúvida?”. |
+| Alterado | Área do paciente, Agendar: “Como você quer agendar?” com Só esta sessão (sessão avulsa), Usar um pacote que já tenho (quantas sessões restam) e Comprar pacote novo (sessões e preço). No celular, fotos dos atendimentos mais baixas e menos espaço entre as seções. Resposta de “Quem não pode fazer?” nos dados para o Google com a lista completa. |
 | Removido (com autorização) | Seção “Informações importantes” (o conteúdo foi para as Perguntas frequentes) e o formulário de mensagem de “Ficou com dúvida?” (substituído pelo WhatsApp e e-mail). |
-| Correções | A seção Avaliações aparecia vazia (“Ainda não há avaliações”) porque um estilo anulava o esconder; agora só aparece com 3 avaliações aprovadas, como previsto desde a V30. |
+| Correções | Painel: “Conferir comprovante” (ficha › Pacotes) e “Aprovar ou recusar comprovante” (janela do lançamento) não abriam nada por um erro interno; agora funcionam a partir do Financeiro geral e da ficha (Financeiro e Pacotes). A seção Avaliações aparecia vazia (“Ainda não há avaliações”) porque um estilo anulava o esconder; agora só aparece com 3 avaliações aprovadas, como previsto desde a V30. |
 | Mudanças de experiência | Visitante lê menos para chegar ao pedido. Todas as informações continuam no site. Novas mensagens deixam de chegar em Mensagens: as dúvidas vêm pelo WhatsApp. |
-| Mudanças nas instruções | Manual: 9.1 (organização do site) e 3.5 (Mensagens). |
+| Mudanças nas instruções | Manual: 9.1 (organização do site), 3.5 (Mensagens) e Conferir comprovante. |
 | Treinamento necessário | Não. |
 | Manual atualizado? | Sim. |
-| Catálogo atualizado? | Sim (A1). |
-| Testes realizados | testes/e2e-v37.mjs novo (27 verificações: altura da página, Ver detalhes, faixa de pacotes centrada no Equilíbrio, troca de aba, botão do pacote, condições no FAQ, dados para o Google, Avaliações escondida e visível com 3, contato pelo WhatsApp, avaliação pelo rodapé). e2e-v34, e2e-local e consentimento ajustados. Todos os testes passando. |
+| Catálogo atualizado? | Sim (A1, Confirmar recebimento, Agendar na Área do paciente). |
+| Testes realizados | testes/e2e-v37.mjs novo (27 verificações: altura da página, Ver detalhes, faixa de pacotes centrada no Equilíbrio, troca de aba, botão do pacote, condições no FAQ, dados para o Google, Avaliações escondida e visível com 3, contato pelo WhatsApp, avaliação pelo rodapé, aviso e pontos dos pacotes, balanço da faixa). testes/e2e-v37-painel.mjs novo (36 verificações: conferir pela ficha › Pacotes e › Financeiro, recusar com motivo, paciente reenviar, aprovar, tudo atualizado no Financeiro geral, na ficha e na Área do paciente, e os novos nomes no Agendar). e2e-v34, e2e-local e consentimento ajustados. Todos os testes passando. |
 | Pendências de validação | Publicar depois da V36 (domínio). |
 
 # Modelo para registrar novas versões

@@ -151,7 +151,7 @@ function lancMenu(x, o) {
   var s = x.status, items = [{ t: "Detalhes e comprovantes", f: function () { lancModal(x.id); } }];
   if (Number(x.valor) > 0 && s !== "cancelado") items.push({ t: "Anexar comprovante / recibo", f: function () { anexar(x.id); } });
   if (o && o.pac) items.push({ t: "Abrir ficha do paciente", f: function () { UI.pt = "financeiro"; PS = Number(x.paciente_id); abrirAba("c"); } });
-  if (dePaciente(x)) items.push({ t: "Recusar comprovante (com motivo)", f: function () { recusarModal(x.id); } });
+  if (dePaciente(x)) items.push({ t: "Aprovar pagamento", f: function () { aprovarModal(x.id); } }, { t: "Recusar comprovante (com motivo)", f: function () { recusarModal(x.id); } });
   if (s === "pago" || s === "comprovante_enviado") items.push({ t: "Marcar como pendente", f: function () { run(null, api("/api/admin/lancamento", { id: x.id, status: "pendente" }), "Lançamento marcado como pendente."); } });
   if (s === "pendente" || s === "comprovante_enviado" || s === "sem_status") items.push({ t: "Cancelar lançamento", f: function () { ask("Cancelar lançamento", "O lançamento “" + descTxt(x.descricao) + "” ficará como cancelado e sairá dos valores a receber.", "Cancelar lançamento", true, function () { run(null, api("/api/admin/lancamento", { id: x.id, status: "cancelado" }), "Lançamento cancelado."); }); } });
   if (s !== "incluido_no_pacote") items.push({ t: "Excluir registro", danger: true, f: function () { excluirLanc(x); } });
@@ -187,7 +187,12 @@ function lancModal(id) {
     var pr = proofsOf(x.id), cb = el("div", "proofbox"); cb.appendChild(el("h4", "", "Comprovantes"));
     if (!pr.length) cb.appendChild(el("p", "muted", "Nenhum comprovante anexado.")); pr.forEach(function (z) { cb.appendChild(proofItem(z)); }); bd.appendChild(cb);
     var ac = actions(bd), s = x.status;
-    if (dePaciente(x)) ac.appendChild(btn("Aprovar ou recusar comprovante", "s", function () { close(); aprovarModal(x.id); }));
+    if (dePaciente(x)) {
+      /* V37: aprovar e recusar direto aqui (antes um botão só abria outra janela) */
+      var lt = loteDe(x), tot = lt.reduce(function (a, l) { return a + (Number(l.valor) || 0); }, 0);
+      if (lt.length > 1) { var ul = el("ul", "lote"); lt.forEach(function (l) { ul.appendChild(el("li", "", descTxt(l.descricao) + " — " + brl(l.valor))); }); bd.insertBefore(fld("Este comprovante paga " + lt.length + " cobranças (total " + brl(tot) + ")", ul), ac); }
+      ac.append(btn("Aprovar pagamento", "s", function () { aprovar(x, lt, this).then(function (r) { if (r) close(); }); }), btn("Recusar comprovante", "r", function () { close(); recusarModal(x.id); }));
+    }
     else if (s !== "pago" && s !== "cancelado" && s !== "incluido_no_pacote" && s !== "estornado") ac.appendChild(btn("Confirmar pagamento", "s", function () { close(); receberModal(x.id); }));
     if (Number(x.valor) > 0 && s !== "cancelado") ac.appendChild(btn("Anexar comprovante", "t", function () { close(); anexar(x.id); }));
     if (s === "pago" || s === "comprovante_enviado") ac.appendChild(btn("Marcar pendente", "t", function () { close(); run(null, api("/api/admin/lancamento", { id: x.id, status: "pendente" }), "Lançamento marcado como pendente."); }));
@@ -199,7 +204,8 @@ function lancModal(id) {
   }, true);
 }
 /* V30: comprovante enviado pelo paciente — aprovar (quita todo o lote) ou recusar com motivo */
-function loteDe(x) { var z = proofsOf(x.id).filter(function (p) { return p.enviado_por === "paciente"; })[0]; if (!z || !z.lote) return [x]; var ids = (D.comprovantes || []).filter(function (p) { return p.lote === z.lote; }).map(function (p) { return Number(p.lancamento_id); }); return U.lancs().filter(function (l) { return ids.indexOf(Number(l.id)) > -1; }); }
+function loteDe(x) { var z = proofsOf(x.id).filter(function (p) { return p.enviado_por === "paciente"; })[0]; if (!z || !z.lote) return [x]; var ids = (D.comprovantes || []).filter(function (p) { return p.lote === z.lote; }).map(function (p) { return Number(p.lancamento_id); }); return lancs().filter(function (l) { return ids.indexOf(Number(l.id)) > -1; }); }
+function aprovar(x, lt, b) { return run(b, api("/api/admin/lancamento", { id: x.id, acao: "aprovar" }), "Pagamento aprovado" + (lt.length > 1 ? " (" + lt.length + " cobranças)" : "") + ". O paciente foi avisado."); }
 function dePaciente(x) { return x.status === "comprovante_enviado" && proofsOf(x.id).some(function (p) { return p.enviado_por === "paciente"; }); }
 function aprovarModal(id) {
   var x = lancById(id); if (!x) return; var lt = loteDe(x), tot = lt.reduce(function (a, l) { return a + (Number(l.valor) || 0); }, 0);
@@ -207,7 +213,7 @@ function aprovarModal(id) {
     bd.appendChild(el("p", "ask", pnome(x.paciente_id) + " enviou um comprovante de Pix."));
     var ul = el("ul", "lote"); lt.forEach(function (l) { ul.appendChild(el("li", "", descTxt(l.descricao) + " — " + brl(l.valor))); }); bd.appendChild(fld(lt.length > 1 ? "Este comprovante paga " + lt.length + " cobranças (total " + brl(tot) + ")" : "Cobrança", ul));
     var pr = proofsOf(x.id); if (pr.length) { var cb = el("div", "proofbox"); pr.forEach(function (z) { cb.appendChild(proofItem(z)); }); bd.appendChild(cb); }
-    var ac = actions(bd); ac.append(btn("Voltar", "t", close), btn("Recusar comprovante", "t", function () { close(); recusarModal(id); }), btn("Aprovar pagamento", "s", function () { var b = this; run(b, api("/api/admin/lancamento", { id: x.id, acao: "aprovar" }), "Pagamento aprovado" + (lt.length > 1 ? " (" + lt.length + " cobranças)" : "") + ". O paciente foi avisado.").then(close); }));
+    var ac = actions(bd); ac.append(btn("Voltar", "t", close), btn("Recusar comprovante", "t", function () { close(); recusarModal(id); }), btn("Aprovar pagamento", "s", function () { aprovar(x, lt, this).then(function (r) { if (r) close(); }); }));
   }, true);
 }
 function recusarModal(id) {

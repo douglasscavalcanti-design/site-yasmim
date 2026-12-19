@@ -596,7 +596,7 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Item | Descrição |
 |---|---|
 | Objetivo | Dar baixa no recebimento. |
-| Como funciona | Modal “Confirmar recebimento” pede forma de pagamento. |
+| Como funciona | Modal “Confirmar recebimento” pede forma de pagamento. Comprovante do paciente (V37): botões **Aprovar pagamento** e **Recusar comprovante** direto na janela do lançamento, a partir do Financeiro geral ou da ficha do paciente (Financeiro e Pacotes). |
 | Quem utiliza | Yasmim |
 | Dependências | — |
 | Regras de negócio | **Sempre manual.** Comprovante não é prova de pagamento. Aprovar ou recusar vale para todas as cobranças pagas pelo mesmo comprovante; a recusa leva motivo, que o paciente vê. Aprovar o pacote o torna Ativo. |
@@ -810,7 +810,7 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Item | Descrição |
 |---|---|
 | Objetivo | Pedir atendimento. |
-| Como funciona | Escolhe Usar meu pacote, Contratar pacote novo ou avulso e o serviço; os horários livres do calendário aparecem primeiro como botões por dia (Prefiro informar data e turno é a alternativa); observação; vê valor previsto; envia; pode Solicitar cancelamento (Novo/Agendado), com aviso quando faltam menos de 12h. |
+| Como funciona | Pergunta “Como você quer agendar?” (V37): Só esta sessão (sessão avulsa), Usar um pacote que já tenho (com quantas sessões restam) ou Comprar pacote novo (sessões e preço); depois o atendimento; os horários livres do calendário aparecem primeiro como botões por dia (Prefiro informar data e turno é a alternativa); observação; vê valor previsto; envia; pode Solicitar cancelamento (Novo/Agendado), com aviso quando faltam menos de 12h. |
 | Quem utiliza | Paciente |
 | Dependências | Yasmim confirma. |
 | Regras de negócio | Data não pode ser no passado nem depois da validade; pacote precisa estar ativo, pago e com saldo; o saldo é reservado de forma atômica (duas abas não usam a mesma sessão); limite 5/hora. |

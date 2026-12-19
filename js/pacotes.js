@@ -52,9 +52,10 @@
       p.appendChild(el("p", "pk-cab", s[2] + " · sessão avulsa " + brl(s[4])));
       var g = el("div", "pk-g"); itensDe(s[1]).forEach(function (it) { g.appendChild(cartao(it)); }); p.appendChild(g);
       /* V37: no celular os cartões ficam lado a lado; os pontos mostram qual está na tela */
-      var pts = el("div", "pk-pts"); pts.setAttribute("aria-hidden", "true");
-      [].forEach.call(g.children, function () { pts.appendChild(el("i")); }); p.appendChild(pts);
-      p.appendChild(el("p", "pk-dica", "Deslize para o lado para ver os outros pacotes."));
+      var pts = el("div", "pk-pts");
+      [].forEach.call(g.children, function (cc, i) { var bt = el("button"); bt.type = "button"; bt.setAttribute("aria-label", "Ver o pacote " + cc.querySelector("h3").textContent); bt.onclick = function () { g.scrollTo({ left: cc.offsetLeft - (g.clientWidth - cc.offsetWidth) / 2, behavior: "smooth" }); }; pts.appendChild(bt); }); p.appendChild(pts);
+      var dc = el("p", "pk-dica"); dc.setAttribute("aria-hidden", "true"); dc.append(el("span", "pk-seta pk-seta-e", "‹"), el("span", "", "Arraste para o lado e compare os 3 pacotes"), el("span", "pk-seta pk-seta-d", "›")); p.insertBefore(dc, g);
+      g.addEventListener("scroll", function () { if (Math.abs(g.scrollLeft - (g._ini || 0)) > 20) p.classList.add("pk-mexeu"); }, { passive: true });
       g.addEventListener("scroll", function () { pontos(g); }, { passive: true });
       box.appendChild(p);
     });
@@ -64,14 +65,14 @@
   function centra(sid) {
     var p = d.getElementById("pkp-" + sid), g = p && p.querySelector(".pk-g"); if (!g || g.scrollWidth <= g.clientWidth + 2) { if (g) pontos(g); return; }
     var c = g.querySelector(".pk-c.dest") || g.children[0];
-    if (c) g.scrollLeft = c.offsetLeft - (g.clientWidth - c.offsetWidth) / 2;
+    if (c) g.scrollLeft = g._ini = c.offsetLeft - (g.clientWidth - c.offsetWidth) / 2;
     pontos(g);
   }
   function pontos(g) {
     var pts = g.parentNode.querySelector(".pk-pts"); if (!pts) return;
     var meio = g.scrollLeft + g.clientWidth / 2, k = 0, best = 1e9;
     [].forEach.call(g.children, function (c, i) { var dd = Math.abs(c.offsetLeft + c.offsetWidth / 2 - meio); if (dd < best) { best = dd; k = i; } });
-    [].forEach.call(pts.children, function (x, i) { x.className = i === k ? "on" : ""; });
+    [].forEach.call(pts.children, function (x, i) { x.className = i === k ? "on" : ""; x.setAttribute("aria-current", i === k ? "true" : "false"); });
   }
   function mostra(sid, foco) {
     [].forEach.call(tabs.children, function (t) { var on = t.id === "pka-" + sid; t.setAttribute("aria-selected", on ? "true" : "false"); t.tabIndex = on ? 0 : -1; if (on && foco) t.focus(); });
@@ -114,5 +115,15 @@
   /* chegada pela Área do paciente: /?pacote=s1-equilibrio abre o pedido com o pacote escolhido */
   try { var q = new URLSearchParams(location.search).get("pacote"); if (q && /^s\d-[a-z]+$/.test(q)) window.YA_PACOTE_INICIAL = q; } catch (e) {}
   desenha("s1"); atualiza();
+  /* V37: na primeira vez que a faixa aparece no celular, ela "balança" para o lado e volta, mostrando que dá para arrastar */
+  var balancou = false;
+  function balanca() {
+    if (balancou || !(window.matchMedia && matchMedia("(max-width:899px)").matches) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var ab = tabs && tabs.querySelector("[aria-selected=true]"), p = ab && d.getElementById("pkp-" + ab.id.slice(4)), g = p && p.querySelector(".pk-g");
+    if (!g || g.scrollWidth <= g.clientWidth + 2) return; balancou = true;
+    var ini = g.scrollLeft; g._ini = ini + 70; g.style.scrollSnapType = "none"; g.scrollTo({ left: ini + 70, behavior: "smooth" });
+    setTimeout(function () { g.scrollTo({ left: ini, behavior: "smooth" }); setTimeout(function () { g.style.scrollSnapType = ""; g._ini = ini; }, 600); }, 650);
+  }
+  if ("IntersectionObserver" in window && box) new IntersectionObserver(function (es, ob) { es.forEach(function (e) { if (e.isIntersecting) { setTimeout(balanca, 350); ob.disconnect(); } }); }, { threshold: 0.6 }).observe(box);
   window.addEventListener("load", function () { var ab = tabs && tabs.querySelector("[aria-selected=true]"); if (ab) centra(ab.id.slice(4)); });
 })();

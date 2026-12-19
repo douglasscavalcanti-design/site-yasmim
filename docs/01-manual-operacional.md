@@ -801,16 +801,17 @@ Na **Área do Paciente**, o paciente pode pedir novos horários (capítulo 8). E
 
 **O que é?** O momento em que você decide se o pagamento foi realmente recebido.
 
-**Onde encontrar?** Financeiro, linhas com situação **Conferir** (botão **Conferir**); ou lançamentos **A receber** (botão **Receber**).
+**Onde encontrar?** Financeiro, linhas com situação **Conferir** (botão **Conferir**); na ficha do paciente, aba **Financeiro** (mesmo botão) ou aba **Pacotes** (botão **Conferir comprovante**); ou lançamentos **A receber** (botão **Receber**).
 
 **Como utilizar?**
 
 1. Clique em **Conferir**. Abra o comprovante com **Abrir** (ou **Baixar**).
-2. Compare **valor, data e nome** com o extrato do seu banco.
-3. Se estiver certo, informe a **Forma de pagamento** e clique em **Confirmar pagamento**.
-4. Se não receber, não confirme: entre em contato com o paciente.
+2. Compare **valor, data e nome** com o extrato do seu banco. Se o comprovante pagar mais de uma cobrança (por exemplo, pacote + deslocamento), a janela mostra a lista e o total.
+3. Comprovante enviado pelo paciente: se estiver certo, clique em **Aprovar pagamento** (fica aprovado na hora). Se não estiver, clique em **Recusar comprovante** e escreva o motivo, que o paciente vê (fica recusado e volta a receber). Desde a V37 os dois botões ficam direto na janela do lançamento.
+4. Comprovante anexado por você ou pagamento sem comprovante: informe a **Forma de pagamento** e clique em **Confirmar pagamento**.
+5. Se não receber, não confirme: entre em contato com o paciente.
 
-**O que acontece depois?** O lançamento fica **Pago**, o Início atualiza “Recebido” e, se for pacote, o pacote passa a poder ser usado pelo paciente.
+**O que acontece depois?** O lançamento fica **Pago**, o Início atualiza “Recebido” e, se for pacote, o pacote passa a poder ser usado pelo paciente. Tudo se atualiza junto: Financeiro geral, ficha do paciente (Financeiro e Pacotes) e a Área do paciente.
 
 **Cuidados importantes**
 

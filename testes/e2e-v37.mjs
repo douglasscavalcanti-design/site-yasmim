@@ -27,10 +27,13 @@ const nova=async o=>{const c=await br.newContext(o);await c.route(/challenges\.c
  await s1.locator('.ds-d summary').click();ck('celular: "Ver detalhes" abre o texto do atendimento',await s1.locator('.ds').isVisible());
  ck('celular: preço e botões do atendimento continuam visíveis',await s1.locator('.preco').isVisible()&&await s1.locator('.ag').isVisible());
  const g=p.locator('#pkp-s1 .pk-g');await g.scrollIntoViewIfNeeded();await p.waitForTimeout(300);
- const pk=await g.evaluate(x=>{const c=x.querySelector('.pk-c.dest').getBoundingClientRect(),b=x.getBoundingClientRect();return {rol:x.scrollWidth>x.clientWidth,meio:Math.abs((c.left+c.right)/2-(b.left+b.right)/2),pt:[...x.parentNode.querySelectorAll('.pk-pts i')].map(i=>i.className)}});
+ const pk=await g.evaluate(x=>{const c=x.querySelector('.pk-c.dest').getBoundingClientRect(),b=x.getBoundingClientRect();return {rol:x.scrollWidth>x.clientWidth,meio:Math.abs((c.left+c.right)/2-(b.left+b.right)/2),pt:[...x.parentNode.querySelectorAll('.pk-pts button')].map(i=>i.className)}});
  ck('celular: pacotes lado a lado, com rolagem para o lado',pk.rol,JSON.stringify(pk));
  ck('celular: a faixa começa no Equilíbrio, no meio da tela',pk.meio<6,JSON.stringify(pk));
  ck('celular: os pontos marcam o pacote do meio',JSON.stringify(pk.pt)==='["","on",""]',JSON.stringify(pk.pt));
+ ck('celular: aviso com setas "Arraste para o lado e compare os 3 pacotes"',await p.locator('#pkp-s1 .pk-dica').isVisible()&&/Arraste para o lado/.test(await p.locator('#pkp-s1 .pk-dica').innerText()));
+ await p.locator('#pkp-s1 .pk-pts button').nth(2).click();await p.waitForTimeout(700);
+ ck('celular: tocar no 3º ponto leva ao Completo (o 3º ponto fica marcado e o cartão inteiro na tela)',await g.evaluate(x=>{const c=x.querySelectorAll('.pk-c')[2].getBoundingClientRect(),b=x.getBoundingClientRect(),pt=[...x.parentNode.querySelectorAll('.pk-pts button')].map(i=>i.className);return c.left>=b.left&&c.right<=b.right+1&&pt[2]==='on'}));
  await p.locator('#pka-s3').click();await p.waitForTimeout(200);
  const m3=await p.locator('#pkp-s3 .pk-g').evaluate(x=>{const c=x.querySelector('.pk-c.dest').getBoundingClientRect(),b=x.getBoundingClientRect();return Math.abs((c.left+c.right)/2-(b.left+b.right)/2)});
  ck('celular: ao trocar de aba, a faixa também começa no Equilíbrio',m3<6,m3);
@@ -39,6 +42,11 @@ const nova=async o=>{const c=await br.newContext(o);await c.route(/challenges\.c
  await p.locator('#pkp-s1 .pk-c').first().locator('a.btn').click();await p.waitForTimeout(300);
  ck('celular: "Quero este pacote" do Essencial continua funcionando',await p.locator('#lmp').isChecked()&&await p.locator('#lpk').inputValue()==='s1-essencial');
  ck('celular: sem erros de JavaScript',!p.er.length,p.er.join(' | '));
+ await p.context().close()}
+{const p=await nova({viewport:{width:390,height:844},isMobile:true,hasTouch:true});await p.goto(B);await p.waitForTimeout(600);
+ const g=p.locator('#pkp-s1 .pk-g');const ini=await g.evaluate(x=>x.scrollLeft);const vals=[];
+ await p.locator('#pacotes .pk-paineis').scrollIntoViewIfNeeded();for(let i=0;i<14;i++){await p.waitForTimeout(120);vals.push(await g.evaluate(x=>Math.round(x.scrollLeft)))}
+ ck('celular: ao aparecer, a faixa de pacotes balança para o lado e volta ao Equilíbrio',Math.max(...vals)>ini+30&&Math.abs(vals[vals.length-1]-ini)<4,JSON.stringify({ini,vals}));
  await p.context().close()}
 // computador
 {const p=await nova({viewport:{width:1440,height:900},reducedMotion:'reduce'});await p.goto(B);await p.waitForTimeout(700);
