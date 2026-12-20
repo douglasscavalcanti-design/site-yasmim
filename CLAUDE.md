@@ -36,6 +36,7 @@ Arquivo privado (o Worker bloqueia `.md`). Leia inteiro antes de mexer em qualqu
 
 ## Estado atual (20/12/2026)
 - **No ar: V40** (publicada em 20/12/2026 com aprovação do usuário).
+  - **V41 (branch `v41-fundo-interativo`, aguardando aprovação em 20/12/2026):** topo com a foto das ventosas em profundidade (mouse no computador, rolagem no celular, respeita "reduzir movimento"); avaliações aparecem a partir de 1 aprovada, com resumo abaixo do topo. Teste `testes/e2e-v41.mjs`.
   - **V40:** revisão geral — cobranças acompanham remarcação, "pago" na ficha quita a cobrança do pedido, pacote concluído reabre ao excluir atendimento, contagens iguais em menu/Início/Solicitações/Área do Paciente, "Pacientes sumidos" pela data do Recife. Teste novo `testes/v40.mjs`.
   - V36 domínio próprio · V37 página mais curta e conferir comprovante · V38 cliente fiel (ficha de saúde só no painel, lista de espera, 2 pessoas, agendar de novo, pacientes sumidos, avaliação automática + link do Google) · V38.1 painel reconhece quem já tem acesso e tudo é feito dentro da ficha do paciente · V39 página `/massagem-relaxante-recife` e "Massagem" no título do site.
 - **Banco de produção zerado em 19/12/2026** a pedido do usuário (pacientes, pedidos, financeiro, visitas etc.). Ficaram: config (Pix, agenda), 27 horários, login do painel.

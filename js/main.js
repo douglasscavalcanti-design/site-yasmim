@@ -37,8 +37,8 @@ $("fa").addEventListener("submit",function(e){e.preventDefault();if(!ok())return
   .catch(function(x){$("ah").textContent=x===1?"Aguarde um minuto para enviar outra avaliação.":x===3?"Falha na verificação de segurança. Atualize a página e tente de novo.":x==="nota"?"Escolha uma nota de 1 a 5 estrelas.":x==="consentimento"?"Marque a autorização de publicação para enviar.":"Não foi possível enviar sua avaliação. Tente novamente mais tarde."})
   .then(function(){btn.disabled=false;tsReset("fa")})});
 fetch("/api/reviews").then(function(r){return r.ok?r.json():[]}).then(function(a){
-  /* V30: a seção só aparece a partir de 3 avaliações aprovadas; o botão "Avaliar" fica no rodapé */
-  if(!a||a.length<3)return;$("avaliacoes").hidden=false;[].forEach.call(document.querySelectorAll("[data-aval-link]"),function(x){x.hidden=false});$("vz").hidden=true;var rs=$("rs"),sm=a.reduce(function(t,r){return t+r.nota},0)/a.length;rs.hidden=false;rs.textContent=sm.toFixed(1).replace(".",",")+" ★ · "+a.length+(a.length===1?" avaliação":" avaliações");var box=$("deps");box.hidden=false;
+  /* V41: a seção aparece a partir de 1 avaliação aprovada; um resumo com as mais recentes aparece logo abaixo do topo */
+  if(!a||!a.length)return;avalMini(a);$("avaliacoes").hidden=false;[].forEach.call(document.querySelectorAll("[data-aval-link]"),function(x){x.hidden=false});$("vz").hidden=true;var rs=$("rs"),sm=a.reduce(function(t,r){return t+r.nota},0)/a.length;rs.hidden=false;rs.textContent=sm.toFixed(1).replace(".",",")+" ★ · "+a.length+(a.length===1?" avaliação":" avaliações");var box=$("deps");box.hidden=false;
   a.slice(0,12).forEach(function(r){var d=document.createElement("div");d.className="dep";var s="";for(var i=0;i<r.nota;i++)s+="★";
     var t=document.createElement("b");t.textContent=s;var p=document.createElement("p");p.textContent=r.comentario?"“"+r.comentario+"”":"";var n=document.createElement("small");n.textContent=r.nome+(r.atendimento?" · "+r.atendimento:"");
     d.appendChild(t);if(r.comentario)d.appendChild(p);d.appendChild(n);box.appendChild(d)})}).catch(function(){});
@@ -67,7 +67,7 @@ $("fl").addEventListener("submit",function(e){e.preventDefault();var f=e.target,
   .then(function(){btn.disabled=false;tsReset("fl")})});
 fetch("/api/public").then(function(r){return r.ok?r.json():null}).then(function(d){if(!d)return;if(d.google)window.YA_GOOGLE=d.google;if(d.catalogo&&window.YA_CATALOGO)window.YA_CATALOGO(d.catalogo);if(d.ts)tsInit(d.ts);if(d.beneficio){document.getElementById("bn").textContent=d.beneficio;document.getElementById("indicacao").hidden=false}var t=[];
   if(d.concluidos>=10)t.push("+"+Math.floor(d.concluidos/10)*10+" atendimentos realizados");
-  if(d.avaliacoes>=3&&d.media)t.push("★ "+d.media.toFixed(1).replace(".",",")+" · "+d.avaliacoes+" avaliações");
+  if(d.avaliacoes>=1&&d.media)t.push("★ "+d.media.toFixed(1).replace(".",",")+" · "+d.avaliacoes+(d.avaliacoes===1?" avaliação":" avaliações"));
   if(t.length){var b=$("bdg");b.textContent=t.join("  ·  ");b.hidden=false}}).catch(function(){});
 
 /* V38: sessão para 2 pessoas na mesma casa (preço normal x2, um deslocamento, só avulsa) */
@@ -84,3 +84,13 @@ if($("lesp"))$("lesp").addEventListener("click",function(){var b=this,m=$("lespm
   .then(function(r){if(!r.ok)return responseError(r).then(function(x){throw x});m.textContent="Pronto! Você está na lista de espera. Quando abrir um horário, a Yasmim te chama no WhatsApp."})
   .catch(function(x){m.textContent=x===1?"Aguarde um minuto e tente de novo.":x===3?"Falha na verificação de segurança. Atualize a página e tente de novo.":"Não foi possível entrar na lista agora. Chame a Yasmim no WhatsApp."})
   .then(function(){b.disabled=false;tsReset("fl")})});
+
+/* V41: resumo das avaliações abaixo do topo: nota média e até 3 comentários recentes (texto, nunca HTML) */
+function avalMini(a){var box=document.getElementById("aval-mini");if(!box)return;
+  var md=a.reduce(function(t,r){return t+Number(r.nota||0)},0)/a.length;
+  document.getElementById("am-nota").textContent=md.toFixed(1).replace(".",",");
+  document.getElementById("am-qtd").textContent=a.length+(a.length===1?" avaliação de paciente":" avaliações de pacientes");
+  var L=document.getElementById("am-lista"),c=a.filter(function(r){return r.comentario}).slice(0,3);
+  c.forEach(function(r){var f=document.createElement("figure");f.className="am-dep";var p=document.createElement("p"),t=String(r.comentario);p.textContent="“"+(t.length>160?t.slice(0,157).replace(/\s+\S*$/,"")+"…":t)+"”";
+    var n=document.createElement("small"),st=document.createElement("i"),k="";for(var i=0;i<Number(r.nota||0);i++)k+="★";st.textContent=k;n.appendChild(st);n.appendChild(document.createTextNode(String(r.nome||"Paciente")));f.appendChild(p);f.appendChild(n);L.appendChild(f)});
+  L.hidden=!c.length;box.hidden=false}

@@ -1,7 +1,7 @@
 ---
 titulo: Catálogo de Funcionalidades e Regras de Negócio
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "40"
+versao: "41"
 data: 20/12/2026
 ---
 
@@ -49,6 +49,19 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Resultado esperado | Solicitação gravada com status Novo, aparece em Solicitações. |
 | Limitações | Sem notificação automática para a Yasmim (por decisão do cliente). |
 | Status | **Implementada, depende de configuração** |
+
+### A2b Topo com fundo em profundidade e avaliações em destaque (V41)
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Topo mais marcante e mostrar logo de cara o que as pacientes acham. |
+| Como funciona | O topo da página inicial usa a foto das ventosas de fundo. No computador, a imagem gira e desliza de leve acompanhando o mouse, com uma luz suave que segue o ponteiro. No celular, a imagem se move mais devagar que a página ao rolar. Abaixo do topo, um resumo das avaliações aprovadas (nota média, quantidade e até 3 comentários recentes). |
+| Quem utiliza | Visitantes do site |
+| Dependências | Avaliações aprovadas no painel. |
+| Regras de negócio | Resumo e seção de avaliações aparecem a partir de 1 avaliação aprovada; nunca há avaliação inventada. Comentários aparecem só como texto. Quem ativou “reduzir movimento” no aparelho vê a imagem parada. |
+| Resultado esperado | Mais confiança para quem chega pelo Google. |
+| Limitações | A imagem enviada tem 984 px de largura; em telas muito grandes fica um pouco suave. |
+| Status | **Implementada e funcional** |
 
 ### A3 Formulário de avaliação
 

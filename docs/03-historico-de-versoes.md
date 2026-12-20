@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "40"
+versao: "41"
 data: 20/12/2026
 ---
 
@@ -543,6 +543,24 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Catálogo atualizado? | Sim (G3). |
 | Testes realizados | Bateria inteira passando, incluindo o novo v40.mjs e o e2e-v38 (que falhava conforme a hora do dia). |
 | Pendências de validação | Depois de publicar: abrir o painel e a Área do Paciente no celular e conferir. |
+
+## Versão 41
+
+| Campo | Registro |
+|---|---|
+| Data | 20/12/2026 |
+| Objetivo | Topo da página inicial com a foto das ventosas em profundidade e avaliações visíveis logo no começo da página. **Versão documentada.** |
+| Adicionado | Fundo do topo interativo (acompanha o mouse no computador e a rolagem no celular), resumo de avaliações abaixo do topo, teste e2e-v41.mjs. |
+| Alterado | Seção de avaliações e selo do topo aparecem a partir de 1 avaliação aprovada (antes, 3). |
+| Removido (com autorização) | A foto à direita do título (terapeuta com óleo), substituída pelo fundo. Os arquivos continuam na pasta img. |
+| Correções | Nenhuma. |
+| Mudanças de experiência | Visual do topo e avaliações mais visíveis. Painel sem mudança. |
+| Mudanças nas instruções | Para as avaliações aparecerem, aprová-las no painel. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Sim (regra das avaliações). |
+| Catálogo atualizado? | Sim (A2b). |
+| Testes realizados | Bateria inteira passando, mais e2e-v41.mjs (imagem, movimento, “reduzir movimento”, avaliações aprovadas e não aprovadas, comentário com HTML exibido como texto, largura no celular). |
+| Pendências de validação | Conferir o topo no celular e no computador depois de publicar. |
 
 # Modelo para registrar novas versões
 

@@ -1,7 +1,7 @@
 ---
 titulo: Manual de Uso e Administração da Plataforma
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "40"
+versao: "41"
 data: 20/12/2026
 ---
 
@@ -1183,7 +1183,7 @@ Desde a versão 30, a página inicial segue esta ordem (no formulário, o pacien
 | Sobre (V34) | “Quem vai até você”: apresentação da Yasmim, com texto provisório e as iniciais YA no lugar da foto até chegar uma foto real. |
 | Solicite seu atendimento | O formulário com o calendário (capítulo 6). |
 | Perguntas frequentes (V34) | 10 perguntas abertas por toque (dor, marcas, quantas sessões, quem não pode fazer, deslocamento, horário, pagamento, remarcar, pacotes, preparo). Desde a V37, **Quem não pode fazer?** traz a lista completa de condições que o paciente deve avisar no agendamento (antes ficava em “Informações importantes”, que saiu). |
-| Avaliações | Aparece só quando há pelo menos 3 avaliações aprovadas (na V37 foi corrigido um detalhe que fazia a seção aparecer vazia). O botão **Avaliar meu atendimento** fica no rodapé. |
+| Avaliações | Desde a V41, aparece a partir de **1 avaliação aprovada**: um resumo (nota média, quantidade e até 3 comentários recentes) logo abaixo do topo e a seção completa perto do rodapé, com o botão **Avaliar meu atendimento**. Sem avaliação aprovada, nada aparece. Para aparecer, aprove as avaliações no painel em **Avaliações**. |
 | Ficou com dúvida? | Desde a V37, o botão **Conversar no WhatsApp** e o e-mail da Yasmim. O formulário de mensagem saiu da página. |
 | Rodapé | Contatos, **Área do paciente**, Pacotes, Solicitar atendimento, **Avaliar meu atendimento** e Política de privacidade. |
 
