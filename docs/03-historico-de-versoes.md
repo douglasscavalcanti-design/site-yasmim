@@ -1,8 +1,8 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "39"
-data: 19/12/2026
+versao: "40"
+data: 20/12/2026
 ---
 
 # Como ler este histórico
@@ -525,6 +525,24 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Catálogo atualizado? | Sim (A12). |
 | Testes realizados | seo.mjs, e2e-v34 e e2e-v37 passam a conferir também a página de massagem (título, descrição, canonical, dados para o Google, preços, termos proibidos, links). Todos os testes passando. |
 | Pendências de validação | Depois de publicar: no Search Console, inspecionar e solicitar indexação de /massagem-relaxante-recife. |
+
+## Versão 40
+
+| Campo | Registro |
+|---|---|
+| Data | 20/12/2026 |
+| Objetivo | Revisão geral do sistema: deixar iguais as informações da ficha, do Financeiro, do Início e da Área do Paciente, e corrigir erros encontrados. **Versão documentada.** |
+| Adicionado | Teste testes/v40.mjs (remarcar, concluir, pagar na ficha, excluir atendimento de pacote). |
+| Alterado | Menu, Início e Solicitações contam do mesmo jeito os pedidos que precisam de resposta (novos e “em contato”). Na Área do Paciente, o quadro “Solicitações pendentes” virou “Pedidos em andamento” (inclui atendimentos confirmados). No Financeiro, deslocamento aparece como “Deslocamento” e não como “Sessão avulsa”. |
+| Removido (com autorização) | Nada. |
+| Correções | 1) Remarcar um atendimento confirmado deixava a data antiga nas cobranças. 2) “Marcar como pago” na ficha não atualizava a cobrança do pedido (Financeiro e Área do Paciente continuavam “a pagar”). 3) Aprovar comprovante de atendimento registrado na ficha não marcava o atendimento como pago. 4) Excluir um atendimento de pacote concluído devolvia a sessão, mas o pacote continuava “concluído”. 5) “Pacientes sumidos” podia mostrar um dia a menos, dependendo da hora. 6) Concluir sem data usa a data do pedido, não a data do dia. Configuração do Cloudflare (com autorização, 20/12/2026): “Always Use HTTPS” ligado e versão mínima de TLS 1.2. |
+| Mudanças de experiência | Números iguais em todas as telas. |
+| Mudanças nas instruções | Nenhuma. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Sem mudança de uso. |
+| Catálogo atualizado? | Sim (G3). |
+| Testes realizados | Bateria inteira passando, incluindo o novo v40.mjs e o e2e-v38 (que falhava conforme a hora do dia). |
+| Pendências de validação | Depois de publicar: abrir o painel e a Área do Paciente no celular e conferir. |
 
 # Modelo para registrar novas versões
 

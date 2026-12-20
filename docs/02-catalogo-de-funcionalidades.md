@@ -1,8 +1,8 @@
 ---
 titulo: Catálogo de Funcionalidades e Regras de Negócio
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "39"
-data: 19/12/2026
+versao: "40"
+data: 20/12/2026
 ---
 
 # Como ler o catálogo
@@ -840,6 +840,19 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Regras de negócio | Quem tem pedido em andamento não aparece. |
 | Resultado esperado | Contato rápido com quem sumiu. |
 | Limitações | Mensagem é enviada pela Yasmim no WhatsApp. |
+| Status | **Implementada e funcional** |
+
+### G3 Mesmas informações na ficha, no Financeiro e na Área do Paciente (V40)
+
+| Item | Descrição |
+|---|---|
+| Objetivo | O que a Yasmim marca num lugar aparece igual nos outros. |
+| Como funciona | Remarcar um atendimento confirmado troca a data também nas cobranças (atendimento e deslocamento). “Marcar como pago” no histórico da ficha também dá a cobrança do pedido como paga no Financeiro e na Área do Paciente, que recebe o aviso de pagamento confirmado. Aprovar comprovante de um atendimento registrado na ficha marca esse atendimento como pago. Excluir um atendimento de pacote já concluído devolve a sessão e reabre o pacote (ativo, ou vencido se a validade já passou). |
+| Quem utiliza | Yasmim e paciente |
+| Dependências | Pedidos, ficha do paciente, Financeiro, pacotes. |
+| Regras de negócio | Contagem de “precisam de resposta” (menu, Início e Solicitações) inclui pedidos novos e “em contato”. Dias de “Pacientes sumidos” contados pela data do Recife. No Financeiro, o deslocamento aparece como “Deslocamento”. Na Área do Paciente, o quadro “Pedidos em andamento” soma pedidos aguardando confirmação e atendimentos confirmados. |
+| Resultado esperado | Nenhuma diferença entre ficha, Financeiro e Área do Paciente. |
+| Limitações | Pacotes livres antigos (sem catálogo) não têm situação “concluído”, então não precisam ser reabertos. |
 | Status | **Implementada e funcional** |
 
 # H. Área do Paciente

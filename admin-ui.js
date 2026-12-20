@@ -100,7 +100,7 @@ function moreBtn(items) { var b = el("button", "more", "⋯"); b.type = "button"
 /* ---------- financeiro: modelos ---------- */
 var FS = { pendente: ["A receber", "wait"], comprovante_enviado: ["Conferir", "attn"], pago: ["Pago", "ok"], incluido_no_pacote: ["No pacote", "muted"], sem_status: ["Sem registro", "muted"], cancelado: ["Cancelado", "cancel"], estornado: ["Devolvido", "muted"] };
 function fStat(x) { return FS[x.status] || FS.pendente; }
-function tipoLabel(x) { return x.tipo === "pacote" ? "Pacote" : x.tipo === "avulso" ? "Sessão avulsa" : x.tipo === "pacote_sessao" ? "Uso de pacote" : "Outro"; }
+function tipoLabel(x) { return x.tipo === "pacote" ? "Pacote" : x.servico === "Deslocamento" ? "Deslocamento" : x.tipo === "avulso" ? "Sessão avulsa" : x.tipo === "pacote_sessao" ? "Uso de pacote" : "Outro"; }
 function lancs() { return D.lancamentos || []; }
 function lancById(id) { return lancs().filter(function (l) { return Number(l.id) === Number(id); })[0]; }
 function proofsOf(id) { return (D.comprovantes || []).filter(function (z) { return Number(z.lancamento_id) === Number(id); }); }
@@ -857,8 +857,8 @@ function tipoDonut() {
 /* ---------- avisos do dia ---------- */
 function goFin(chip) { UI.chip = chip; U.abrirAba("f"); finAll(); }
 function atencao() {
-  var itens = [], nv = (D.leads || []).filter(function (l) { return l.status === "Novo"; }), novos = nv.length, velhos = nv.filter(function (l) { return Date.now() - l.criado > 864e5; }).length, conf = U.lancs().filter(function (x) { return x.status === "comprovante_enviado"; }), pend = U.lancs().filter(function (x) { return x.status === "pendente"; }), msgs = (D.mensagens || []).filter(function (m) { return !m.lida; }).length;
-  if (novos) itens.push([velhos ? "attn" : "info", novos + (novos === 1 ? " solicitação nova" : " solicitações novas") + " para responder" + (velhos ? " (" + velhos + " há mais de 24 horas)" : ""), "Abrir", function () { if (window.F) F.tab = "resp"; U.abrirAba("s"); if (window.lista) lista(); }]);
+  var itens = [], nv = (D.leads || []).filter(function (l) { return l.status === "Novo" || l.status === "Em contato"; }), novos = nv.length, velhos = nv.filter(function (l) { return Date.now() - l.criado > 864e5; }).length, conf = U.lancs().filter(function (x) { return x.status === "comprovante_enviado"; }), pend = U.lancs().filter(function (x) { return x.status === "pendente"; }), msgs = (D.mensagens || []).filter(function (m) { return !m.lida; }).length;
+  if (novos) itens.push([velhos ? "attn" : "info", novos + (novos === 1 ? " solicitação" : " solicitações") + " para responder" + (velhos ? " (" + velhos + " há mais de 24 horas)" : ""), "Abrir", function () { if (window.F) F.tab = "resp"; U.abrirAba("s"); if (window.lista) lista(); }]);
   if (conf.length) itens.push(["attn", conf.length + (conf.length === 1 ? " comprovante para conferir" : " comprovantes para conferir") + " (" + brl(U.sum(conf)) + ")", "Conferir", function () { goFin("comprovante_enviado"); }]);
   var hoje = dayKey(Date.now()), amanha = dayKey(Date.now() + 864e5);
   (D.leads || []).filter(function (l) { return l.status === "Agendado" && l.agendado && [hoje, amanha].indexOf(String(l.agendado).slice(0, 10)) > -1; }).sort(function (a, b) { return String(a.agendado).localeCompare(String(b.agendado)); }).slice(0, 4).forEach(function (l) {
@@ -913,7 +913,7 @@ window.painel = function () {
 
 /* ---------- selos no menu ---------- */
 window.badges = function () {
-  var map = { s: (D.leads || []).filter(function (l) { return l.status === "Novo"; }).length, f: U.lancs().filter(function (x) { return x.status === "comprovante_enviado"; }).length, m: (D.mensagens || []).filter(function (x) { return !x.lida; }).length };
+  var map = { s: (D.leads || []).filter(function (l) { return l.status === "Novo" || l.status === "Em contato"; }).length, f: U.lancs().filter(function (x) { return x.status === "comprovante_enviado"; }).length, m: (D.mensagens || []).filter(function (x) { return !x.lida; }).length };
   [].forEach.call(document.querySelectorAll(".tabs button"), function (b) { var o = b.querySelector(".bdg"); if (o) o.remove(); var n = map[b.dataset.t]; if (n) b.appendChild(el("span", "bdg", n)); });
 };
 })();
