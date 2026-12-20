@@ -1,0 +1,49 @@
+# Site Yasmim Araújo – Práticas Integrativas — notas para continuar o trabalho
+
+Arquivo privado (o Worker bloqueia `.md`). Leia inteiro antes de mexer em qualquer coisa.
+Última atualização: 20/12/2026, depois da V39.
+
+## Quem é quem
+- O usuário (dono do repositório) escreve em português do Brasil e **não é programador**: respostas curtas, passo a passo, sem jargão.
+- A Yasmim é a dona do negócio e quem usa o painel. Atende **em domicílio no Recife**: massagem relaxante, ventosaterapia, liberação miofascial, dry needling e TENS ("choquinho", na sessão de R$ 120).
+- Nunca repetir CPF, endereço ou data de nascimento da Yasmim.
+
+## Regras que continuam valendo (pedidas pelo usuário)
+- **Não publicar** (não mexer na `main`) sem aprovação explícita do usuário. Cada versão: branch nova → testes → push só da branch → pedir aprovação → fast-forward da `main`.
+- **Não usar o D1 de produção em testes ou prévias.** No banco real: só contagens/estrutura, nunca criar dados falsos. Apagar algo no banco real só com confirmação do usuário e cópia de segurança antes.
+- Manter toda a segurança: CSRF, limites de requisição, IDOR, CSP, bloqueio de `docs/` e `testes/` e de arquivos internos.
+- Não alterar variáveis/segredos do Cloudflare. Nenhuma mudança de configuração do Cloudflare sem aprovação. Nunca pedir que colem token/chave na conversa.
+- Migrações de banco só aditivas.
+- Nunca escrever "fisioterapia", "fisioterapeuta" ou "clínica" no site (ela ainda não tem CREFITO).
+- Manter a meta tag do Google Search Console.
+- Documentação sempre em MD + PDF + DOCX, versão atualizada a cada entrega.
+- Sem identificador de modelo em commits.
+
+## Infraestrutura
+- Repositório privado `douglasscavalcanti-design/site-yasmim`. Cloudflare Pages, projeto `yasmim-araujo`, com `_worker.js` + D1 (binding `DB`, banco `yasmim-db`).
+- Push na `main` publica sozinho pelo GitHub Actions "Publicar no Cloudflare" (roda `testes/*.mjs` antes).
+- Domínio: **yasmimaraujointegrativa.com.br** (e www), ativo desde 19/12/2026. `yasmim-araujo.pages.dev` redireciona (301) para o domínio novo; as APIs continuam respondendo no pages.dev.
+- Turnstile "Site Yasmim" com os 3 hosts. DNS no Cloudflare: CNAME `@` e `www` → pages.dev; MX ".", SPF -all, DMARC reject e o TXT de verificação do Google (não apagar).
+
+## Como trabalhar
+- Commits: `git -c user.name=douglasscavalcanti-design -c user.email=douglasscavalcanti-design@users.noreply.github.com commit`, com as linhas de coautoria pedidas pelo sistema.
+- Push: `git -c push.negotiate=true push -u origin <branch>`. Publicar (só com aprovação): `git push origin <branch>:main` e acompanhar com `gh run watch`.
+- Antes de comparar com a main: `git fetch origin "+refs/heads/*:refs/remotes/origin/*"` (a referência local já ficou desatualizada antes).
+- Testes: `node testes/<arquivo>.mjs`. Os e2e usam Playwright + `testes/d1shim.mjs` (banco simulado). Rodar a bateria inteira antes de pedir para publicar.
+- Documentação: editar `docs/01-manual-operacional.md`, `02-catalogo-de-funcionalidades.md`, `03-historico-de-versoes.md` (frontmatter `versao`), depois `node docs/_gerar/gerar_docs.js` (precisa dos pacotes de geração de PDF/DOCX instalados) e `node testes/docs.mjs`.
+- Mostrar telas ao usuário com prints (dados fictícios).
+
+## Estado atual (20/12/2026)
+- **No ar: V39** (main = `ce0490d`).
+  - V36 domínio próprio · V37 página mais curta e conferir comprovante · V38 cliente fiel (ficha de saúde só no painel, lista de espera, 2 pessoas, agendar de novo, pacientes sumidos, avaliação automática + link do Google) · V38.1 painel reconhece quem já tem acesso e tudo é feito dentro da ficha do paciente · V39 página `/massagem-relaxante-recife` e "Massagem" no título do site.
+- **Banco de produção zerado em 19/12/2026** a pedido do usuário (pacientes, pedidos, financeiro, visitas etc.). Ficaram: config (Pix, agenda), 27 horários, login do painel.
+- **Google Search Console (feito em 19–20/12):** propriedade Domínio verificada pelo Cloudflare; sitemap processado com 6 páginas; indexação solicitada (início, massagem, 3 técnicas); **mudança de endereço** pages.dev → domínio novo confirmada em 20/12/2026. O resultado antigo ("Cloudflare", "a partir de R$ 50") é cópia antiga do Google: esperar de dias a 2–3 semanas. **Não usar a ferramenta de Remoções.**
+
+## Pendências
+1. Yasmim fazer a verificação do Perfil da Empresa no Google (vídeo: rua, materiais, comprovante da empresa). As edições do perfil só aparecem depois disso.
+2. No Perfil da Empresa: site com `https://yasmimaraujointegrativa.com.br`, link de serviços `…/#atendimentos`, link de agendamento `…/#solicitar`.
+3. Instagram: link do site na bio.
+4. Depois do perfil verificado: colar o link de avaliação do Google no painel (Avaliações → Colar link do Google).
+5. Cadastrar as pacientes reais no painel e enviar convite (as contas antigas foram apagadas).
+6. Por volta de 25/12/2026: conferir `site:yasmimaraujointegrativa.com.br` no Google; se após ~3 semanas ainda aparecer "Cloudflare", investigar.
+7. Ideias para depois: pagamento PagBank/Pix automático, foto real na seção Sobre, vale-presente, conteúdo de fisioterapia só quando ela tiver CREFITO.
