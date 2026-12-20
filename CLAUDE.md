@@ -1,7 +1,7 @@
 # Site Yasmim Araújo – Práticas Integrativas — notas para continuar o trabalho
 
 Arquivo privado (o Worker bloqueia `.md`). Leia inteiro antes de mexer em qualquer coisa.
-Última atualização: 20/12/2026, V40 em revisão.
+Última atualização: 20/12/2026, depois da V40.
 
 ## Quem é quem
 - O usuário (dono do repositório) escreve em português do Brasil e **não é programador**: respostas curtas, passo a passo, sem jargão.
@@ -35,8 +35,8 @@ Arquivo privado (o Worker bloqueia `.md`). Leia inteiro antes de mexer em qualqu
 - Mostrar telas ao usuário com prints (dados fictícios).
 
 ## Estado atual (20/12/2026)
-- **No ar: V39** (main = `ce0490d`).
-  - **V40 (branch `v40-revisao`, aguardando aprovação em 20/12/2026):** revisão geral — cobranças acompanham remarcação, "pago" na ficha quita a cobrança do pedido, pacote concluído reabre ao excluir atendimento, contagens iguais em menu/Início/Solicitações/Área do Paciente, "Pacientes sumidos" pela data do Recife. Teste novo `testes/v40.mjs`.
+- **No ar: V40** (publicada em 20/12/2026 com aprovação do usuário).
+  - **V40:** revisão geral — cobranças acompanham remarcação, "pago" na ficha quita a cobrança do pedido, pacote concluído reabre ao excluir atendimento, contagens iguais em menu/Início/Solicitações/Área do Paciente, "Pacientes sumidos" pela data do Recife. Teste novo `testes/v40.mjs`.
   - V36 domínio próprio · V37 página mais curta e conferir comprovante · V38 cliente fiel (ficha de saúde só no painel, lista de espera, 2 pessoas, agendar de novo, pacientes sumidos, avaliação automática + link do Google) · V38.1 painel reconhece quem já tem acesso e tudo é feito dentro da ficha do paciente · V39 página `/massagem-relaxante-recife` e "Massagem" no título do site.
 - **Banco de produção zerado em 19/12/2026** a pedido do usuário (pacientes, pedidos, financeiro, visitas etc.). Ficaram: config (Pix, agenda), 27 horários, login do painel.
 - **Google Search Console (feito em 19–20/12):** propriedade Domínio verificada pelo Cloudflare; sitemap processado com 6 páginas; indexação solicitada (início, massagem, 3 técnicas); **mudança de endereço** pages.dev → domínio novo confirmada em 20/12/2026. O resultado antigo ("Cloudflare", "a partir de R$ 50") é cópia antiga do Google: esperar de dias a 2–3 semanas. **Não usar a ferramenta de Remoções.**
