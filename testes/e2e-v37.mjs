@@ -6,7 +6,7 @@ const require=createRequire(import.meta.url);const {chromium}=require('playwrigh
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..')+'/';
 const M={'.html':'text/html','.js':'text/javascript','.css':'text/css','.woff2':'font/woff2','.avif':'image/avif','.webp':'image/webp','.svg':'image/svg+xml','.png':'image/png','.ico':'image/x-icon','.webmanifest':'application/json'};
 let ok=0,bad=0;const ck=(n,c,d)=>{if(c){ok++;console.log('OK    '+n)}else{bad++;console.log('FALHA '+n+(d?'  '+d:''))}};
-let REV=[];const TEC=['ventosaterapia-recife','liberacao-miofascial-recife','dry-needling-recife'];
+let REV=[];const TEC=['massagem-relaxante-recife','ventosaterapia-recife','liberacao-miofascial-recife','dry-needling-recife'];
 const ag={};
 const srv=http.createServer((q,r)=>{const u=new URL(q.url,'http://x');let p=u.pathname;if(p==='/')p='/index.html';
  if(p==='/api/agenda'){const k=u.searchParams.get('mes');ag[k]=(ag[k]||0)+1;r.writeHead(200,{'content-type':'application/json'});return r.end(JSON.stringify({dias:{}}))}

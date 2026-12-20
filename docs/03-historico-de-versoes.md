@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "38.1"
+versao: "39"
 data: 19/12/2026
 ---
 
@@ -47,7 +47,8 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 36 | 19/12/2026 | Domínio próprio: yasmimaraujointegrativa.com.br. O endereço antigo e o www levam ao novo. |
 | 37 | 19/12/2026 | Página inicial mais curta, pacotes para deslizar no celular e Aprovar/Recusar comprovante direto no lançamento. |
 | 38 | 19/12/2026 | Cliente fiel: agendar de novo, lista de espera, pacientes sumidos, sessão para 2 pessoas, ficha de saúde (só a Yasmim) e pedido de avaliação automático com link do Google. |
-| 38.1 | 19/12/2026 | Solicitações: o painel mostra se quem pediu já é paciente e já tem acesso (botão “Confirmar atendimento”, sem novo convite); pedidos podem ser confirmados ou recusados direto na ficha do paciente. **Versão documentada.** |
+| 38.1 | 19/12/2026 | Solicitações: o painel mostra se quem pediu já é paciente e já tem acesso (botão “Confirmar atendimento”, sem novo convite); pedidos podem ser confirmados ou recusados direto na ficha do paciente. |
+| 39 | 20/12/2026 | Página nova “Massagem relaxante em domicílio no Recife” e a palavra massagem no título e na descrição do site para o Google. **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -494,7 +495,7 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Campo | Registro |
 |---|---|
 | Data | 19/12/2026 |
-| Objetivo | Corrigir a confusão em Solicitações (pedido de paciente que já tem acesso aparecia como “Confirmar e enviar acesso”) e permitir confirmar ou recusar pedidos sem sair da ficha do paciente. **Versão documentada.** |
+| Objetivo | Corrigir a confusão em Solicitações (pedido de paciente que já tem acesso aparecia como “Confirmar e enviar acesso”) e permitir confirmar ou recusar pedidos sem sair da ficha do paciente. |
 | Adicionado | Em cada pedido, a situação do cadastro: “Já é paciente e tem acesso à Área do Paciente”, “Já é paciente · ainda sem acesso” ou “Paciente novo · ainda não cadastrado”. Na janela de confirmação, a linha “O paciente já tem acesso: nenhum convite novo é gerado”. Na ficha do paciente (Resumo): botões **Confirmar** e **Recusar** em “Precisa de atenção” e, em “Pedidos e atendimentos”, o cartão completo de cada pedido em andamento e do último concluído, com todas as ações de Solicitações; depois de agir, a Yasmim continua na ficha. |
 | Alterado | Para quem já tem acesso, o botão passa a se chamar **Confirmar atendimento**. O cadastro é reconhecido pelo WhatsApp mesmo com ou sem 55 e com ou sem o 9 do celular. |
 | Removido (com autorização) | Nada. |
@@ -505,7 +506,25 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Manual atualizado? | Sim. |
 | Catálogo atualizado? | Sim (C12). |
 | Testes realizados | testes/e2e-acesso.mjs com 4 verificações novas (pessoa nova, paciente com acesso, botão Confirmar atendimento, número sem o 9). testes/e2e-v381.mjs novo (15 verificações: Ficha do paciente abre a ficha, Confirmar, Recusar e Concluir na ficha com um pacote em uso, menu ⋯, Pedir avaliação, sem convite novo, continua na ficha). Todos os testes passando. |
-| Pendências de validação | Aprovação do proprietário para publicar. |
+| Pendências de validação | Publicada em 19/12/2026. |
+
+## Versão 39
+
+| Campo | Registro |
+|---|---|
+| Data | 20/12/2026 |
+| Objetivo | Aparecer no Google também para quem busca massagem em domicílio no Recife. **Versão documentada.** |
+| Adicionado | Página /massagem-relaxante-recife (o que é, como é a sessão, cuidados, Relaxamento Terapêutico por R$ 60, perguntas frequentes e dados para o Google), com links no site, no rodapé e nas outras páginas de técnicas, e no sitemap. |
+| Alterado | Título do site: “Yasmim Araújo \| Massagem e práticas integrativas em domicílio”. Descrição para o Google e dados do negócio citam a massagem relaxante; o Relaxamento Terapêutico aparece como “Massagem relaxante + Ventosaterapia” nos dados para o Google. |
+| Removido (com autorização) | Nada. |
+| Correções | Nos dados para o Google, o Relaxamento Terapêutico aparecia só como “Ventosaterapia”. |
+| Mudanças de experiência | Nenhuma no painel. |
+| Mudanças nas instruções | Nenhuma. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Sem mudança de uso. |
+| Catálogo atualizado? | Sim (A12). |
+| Testes realizados | seo.mjs, e2e-v34 e e2e-v37 passam a conferir também a página de massagem (título, descrição, canonical, dados para o Google, preços, termos proibidos, links). Todos os testes passando. |
+| Pendências de validação | Depois de publicar: no Search Console, inspecionar e solicitar indexação de /massagem-relaxante-recife. |
 
 # Modelo para registrar novas versões
 

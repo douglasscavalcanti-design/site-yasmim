@@ -1,7 +1,7 @@
 ---
 titulo: Catálogo de Funcionalidades e Regras de Negócio
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "38.1"
+versao: "39"
 data: 19/12/2026
 ---
 
@@ -172,7 +172,7 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Item | Descrição |
 |---|---|
 | Objetivo | Aparecer no Google em buscas como “ventosaterapia Recife”, “liberação miofascial Recife” e “dry needling Recife”. |
-| Como funciona | Três páginas: /ventosaterapia-recife, /liberacao-miofascial-recife e /dry-needling-recife. Cada uma tem: o que é, como é a sessão em casa, aviso de saúde, em quais atendimentos está (com preço), perguntas frequentes e botões Agendar horário e WhatsApp. O Agendar abre o pedido na página inicial com o atendimento escolhido (/?servico=s1, s2 ou s3). Estão no sitemap, com dados estruturados (serviço, trilha e perguntas). |
+| Como funciona | Três páginas: /ventosaterapia-recife, /liberacao-miofascial-recife e /dry-needling-recife. Cada uma tem: o que é, como é a sessão em casa, aviso de saúde, em quais atendimentos está (com preço), perguntas frequentes e botões Agendar horário e WhatsApp. O Agendar abre o pedido na página inicial com o atendimento escolhido (/?servico=s1, s2 ou s3). Estão no sitemap, com dados estruturados (serviço, trilha e perguntas). Desde a V39 há também a página de massagem relaxante (/massagem-relaxante-recife). |
 | Quem utiliza | Visitantes / Google |
 | Dependências | Página inicial (A1, A2); sitemap (A9). |
 | Regras de negócio | Sem as palavras fisioterapia, fisioterapeuta ou clínica. Preços iguais aos da página inicial. O texto é gerado por ferramentas/gerar-paginas-tecnicas.py (não público). |

@@ -51,7 +51,7 @@ ck('robots libera o site e bloqueia admin, paciente e api',/Allow: \//.test(rb)&
 ck('robots aponta para o sitemap',rb.includes('Sitemap: '+DOM+'/sitemap.xml'));
 const sm=rd('sitemap.xml'),locs=[...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
 ck('sitemap é XML bem formado com urlset',/^<\?xml/.test(sm)&&sm.includes('<urlset')&&sm.trim().endsWith('</urlset>')&&(sm.match(/<url>/g)||[]).length===(sm.match(/<\/url>/g)||[]).length);
-const TEC=['ventosaterapia-recife','liberacao-miofascial-recife','dry-needling-recife'];
+const TEC=['massagem-relaxante-recife','ventosaterapia-recife','liberacao-miofascial-recife','dry-needling-recife'];
 ck('sitemap lista só páginas públicas existentes (V34: + 3 páginas de técnicas)',locs.join()===[DOM+'/',...TEC.map(t=>DOM+'/'+t),DOM+'/privacidade'].join()&&['privacidade',...TEC].every(f=>fs.existsSync(ROOT+f+'.html')));
 ck('sitemap não contém admin/paciente/api',!/admin|paciente|\/api/.test(sm));
 console.log('— V34: páginas de técnicas, Sobre e Perguntas frequentes');
@@ -101,7 +101,7 @@ const rf=await get('/ferramentas/gerar-paginas-tecnicas.py');ck('gerador das pá
 const ra=await get('/admin');ck('/admin segue com noindex',/noindex/.test(ra.headers.get('x-robots-tag')||''),ra.headers.get('x-robots-tag'));
 const rp=await get('/paciente');ck('/paciente segue protegido (sem cache público)',!/public/.test(rp.headers.get('cache-control')||''),rp.headers.get('cache-control'));
 // V35: Recuperação Integrada passa a R$ 120 em todo o site público e no servidor
-{const fs=await import('node:fs');const pub=['index.html','ventosaterapia-recife.html','liberacao-miofascial-recife.html','dry-needling-recife.html','js/servicos.js','js/pacotes.js'].map(f=>fs.readFileSync(new URL('../'+f,import.meta.url),'utf8')).join('\n');
+{const fs=await import('node:fs');const pub=['index.html','massagem-relaxante-recife.html','ventosaterapia-recife.html','liberacao-miofascial-recife.html','dry-needling-recife.html','js/servicos.js','js/pacotes.js'].map(f=>fs.readFileSync(new URL('../'+f,import.meta.url),'utf8')).join('\n');
 ck('V35: nenhum "R$ 100" de sessão sobrou nas páginas públicas',!/R\$ ?100(,00)?\b/.test(pub));
 ck('V35: Recuperação Integrada a R$ 120 na página inicial, no formulário e no resumo',/<p class="preco">R\$ 120<small>/.test(idx)&&/Recuperação Integrada · R\$ 120</.test(idx)&&/<b>R\$ 120,00<\/b>/.test(idx));
 const W=fs.readFileSync(new URL('../_worker.js',import.meta.url),'utf8');ck('V35: preço do servidor da Recuperação Integrada é 120',/"Ventosa \+ Liberação \+ Dry needling":120\}/.test(W));}
