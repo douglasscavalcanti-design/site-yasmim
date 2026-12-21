@@ -1,8 +1,12 @@
 # Só o código do site é formatado. Páginas, estilos, documentação e testes ficam como estão.
 *
 !*.js
+!*.mjs
 !js/
 !js/*.js
+!src/
+!src/**/*.js
+_worker.js
 qrcode.js
 node_modules/
 dist/

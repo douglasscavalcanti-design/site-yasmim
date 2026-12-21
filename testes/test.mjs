@@ -53,7 +53,7 @@ const q = (sql, ...a) => db.raw.prepare(sql).get(...a);
 const qa = (sql, ...a) => db.raw.prepare(sql).all(...a);
 
 // ---------- 0. ambiente
-check("PBKDF2 em 100.000 iterações (limite do Workers)", /iterations:\s*100000/.test(SRC) && !/iterations:\s*210000/.test(SRC));
+check("PBKDF2 em 100.000 iterações (limite do Workers)", /iterations:\s*(100000|1e5)\b/.test(SRC) && !/iterations:\s*(210000|21e4)\b/.test(SRC));
 
 // ---------- 1. cenário base: paciente com conta ativa
 const p1 = await call("POST", "/api/admin/paciente", { admin: true, body: { nome: "Maria Teste", whatsapp: "5581999990001", endereco: "Rua A, 10", bairro: "Boa Viagem", obs: "NOTA INTERNA SECRETA" } });

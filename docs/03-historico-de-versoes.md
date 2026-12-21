@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "46"
+versao: "47"
 data: 21/12/2026
 ---
 
@@ -55,7 +55,8 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 43 | 21/12/2026 | Fotos, letras e arquivos saem direto do Cloudflare: cada visita gasta cerca de 7 dos 100 mil acessos grátis por dia, e não mais 24 a 27. Sem mudança visual. |
 | 44 | 21/12/2026 | Janelas de confirmação nas ações delicadas (como confirmar pagamento), avisos rápidos no canto e esqueletos de carregamento. |
 | 45 | 21/12/2026 | Pacote mostra quantas sessões faltam e em quantos dias vence, para a paciente e para a Yasmim. |
-| 46 | 21/12/2026 | Etapa 1 da revisão de engenharia: código legível, todos os testes (inclusive de navegador) rodando no GitHub antes de publicar, pasta principal arrumada. Sem mudança visível. **Versão documentada.** |
+| 46 | 21/12/2026 | Etapa 1 da revisão de engenharia: código legível, todos os testes (inclusive de navegador) rodando no GitHub antes de publicar, pasta principal arrumada. Sem mudança visível. |
+| 47 | 21/12/2026 | Etapa 1, parte 2: o “cérebro” do site (servidor) foi dividido em 12 partes com nome claro; prova automática de que as respostas e o banco continuam iguais. Sem mudança visível. **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -646,7 +647,7 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Campo | Registro |
 |---|---|
 | Data | 21/12/2026 |
-| Objetivo | Etapa 1 da revisão de engenharia (o site deve durar muitos anos): deixar o código legível e impedir que uma versão com erro chegue ao ar. **Versão documentada.** |
+| Objetivo | Etapa 1 da revisão de engenharia (o site deve durar muitos anos): deixar o código legível e impedir que uma versão com erro chegue ao ar. |
 | Adicionado | package.json com as ferramentas de desenvolvimento (Prettier, Playwright, Acorn), formato padrão do código, `testes/rodar.mjs` (roda todos os testes e mostra um resumo), `ferramentas/mesmo-codigo.mjs` (prova que a reformatação não mudou o programa), robô “Testes” no GitHub para cada branch. |
 | Alterado | Os 18 arquivos de código do site foram reformatados (linhas de até 5.540 caracteres passaram a ter no máximo ~430); comparação da estrutura do código antes e depois: idêntica. A publicação agora roda também os testes de navegador e confere o formato. Para o Cloudflare só vão os arquivos do site. Os 24 arquivos LEIA-ME antigos foram para docs/historico. Três testes passaram a ignorar espaços ao ler o código. Um teste de navegador que esperava tempo fixo passou a esperar a janela fechar; teste de navegador que falha ganha 1 nova tentativa, avisada no resumo. |
 | Removido (com autorização) | Nada (arquivos só mudaram de lugar). |
@@ -658,6 +659,24 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Catálogo atualizado? | Sim (I10). |
 | Testes realizados | Bateria inteira (38 arquivos) local e no GitHub; equivalência do código nos 18 arquivos. |
 | Pendências de validação | Próximas versões da Etapa 1: dividir o código em partes menores e registro numerado de mudanças do banco. |
+
+## Versão 47
+
+| Campo | Registro |
+|---|---|
+| Data | 21/12/2026 |
+| Objetivo | Etapa 1, parte 2: dividir o servidor (um arquivo de 4.590 linhas) em partes menores, sem mudar o que ele faz. **Versão documentada.** |
+| Adicionado | Pasta src/ com 12 partes: base (respostas, criptografia, sessão, rede, arquivos, regras), banco, contexto do pedido e rotas (públicas, Área do Paciente, painel). `ferramentas/montar-worker.mjs` monta o _worker.js (esbuild). Conferência de nomes (ESLint). Teste `contrato.mjs`: 101 pedidos com relógio e sorteios fixos; compara situação, cabeçalhos e conteúdo de cada resposta e as 26 tabelas do banco no fim. |
+| Alterado | O _worker.js passou a ser gerado (não se edita mais à mão). Os robôs do GitHub conferem os nomes e se o _worker.js está em dia com src/. Endereços da pasta src/ e ferramentas/ bloqueados no site (antes não existiam). |
+| Removido (com autorização) | Nada. |
+| Correções | Nenhuma. |
+| Mudanças de experiência | Nenhuma. |
+| Mudanças nas instruções | Mexer no servidor só em src/ e depois rodar `node ferramentas/montar-worker.mjs`; `npm run conferir` antes de enviar. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Não precisou. |
+| Catálogo atualizado? | Sim (I10). |
+| Testes realizados | Contrato: antes e depois da divisão, 96 pedidos e 26 tabelas idênticos; o bloqueio de src/ mudou só as 3 respostas esperadas. Bateria inteira (39 arquivos). Simulador oficial do Cloudflare (wrangler pages dev) com banco local: páginas e APIs respondendo. |
+| Pendências de validação | Etapa 1, próximas partes: registro numerado de mudanças do banco; dividir o código do painel e da Área do Paciente. |
 
 # Modelo para registrar novas versões
 

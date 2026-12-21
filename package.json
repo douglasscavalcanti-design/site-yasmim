@@ -6,10 +6,15 @@
   "scripts": {
     "formatar": "prettier --write .",
     "conferir-formato": "prettier --check .",
-    "testes": "node testes/rodar.mjs"
+    "testes": "node testes/rodar.mjs",
+    "montar": "node ferramentas/montar-worker.mjs",
+    "conferir": "eslint src && node ferramentas/montar-worker.mjs --conferir && prettier --check ."
   },
   "devDependencies": {
     "acorn": "8.18.0",
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
     "playwright": "1.63.0",
     "prettier": "3.8.1"
   }

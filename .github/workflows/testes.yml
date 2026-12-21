@@ -31,5 +31,11 @@ jobs:
       - name: Conferir a formatação do código
         run: npx prettier --check .
 
+      # O _worker.js é montado a partir de src/. Confere nomes inexistentes e se o _worker.js está em dia.
+      - name: Conferir o código do servidor
+        run: |
+          npx eslint src
+          node ferramentas/montar-worker.mjs --conferir
+
       - name: Rodar todos os testes
         run: node testes/rodar.mjs

@@ -1,0 +1,5899 @@
+{
+ "pedidos": [
+  {
+   "pedido": "GET /api/public",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"concluidos\":0,\"avaliacoes\":0,\"media\":null,\"beneficio\":\"\",\"google\":\"\",\"ts\":\"y\",\"t2\":0,\"precos\":{\"Massagem relaxante + Ventosaterapia\":60,\"Liberação miofascial + Ventosaterapia\":80,\"Ventosa + Liberação + Dry needling\":120},\"catalogo\":[{\"id\":\"s1-essencial\",\"servico\":\"Massagem relaxante + Ventosaterapia\",\"atendimento\":\"Relaxamento Terapêutico\",\"plano\":\"essencial\",\"nome\":\"Essencial\",\"sessoes\":4,\"valor\":220,\"validade\":45,\"ativo\":1,\"destaque\":0,\"avulso\":60},{\"id\":\"s1-equilibrio\",\"servico\":\"Massagem relaxante + Ventosaterapia\",\"atendimento\":\"Relaxamento Terapêutico\",\"plano\":\"equilibrio\",\"nome\":\"Equilíbrio\",\"sessoes\":8,\"valor\":420,\"validade\":90,\"ativo\":1,\"destaque\":1,\"avulso\":60},{\"id\":\"s1-completo\",\"servico\":\"Massagem relaxante + Ventosaterapia\",\"atendimento\":\"Relaxamento Terapêutico\",\"plano\":\"completo\",\"nome\":\"Completo\",\"sessoes\":12,\"valor\":600,\"validade\":120,\"ativo\":1,\"destaque\":0,\"avulso\":60},{\"id\":\"s2-essencial\",\"servico\":\"Liberação miofascial + Ventosaterapia\",\"atendimento\":\"Alívio e Recuperação\",\"plano\":\"essencial\",\"nome\":\"Essencial\",\"sessoes\":4,\"valor\":300,\"validade\":45,\"ativo\":1,\"destaque\":0,\"avulso\":80},{\"id\":\"s2-equilibrio\",\"servico\":\"Liberação miofascial + Ventosaterapia\",\"atendimento\":\"Alívio e Recuperação\",\"plano\":\"equilibrio\",\"nome\":\"Equilíbrio\",\"sessoes\":8,\"valor\":590,\"validade\":90,\"ativo\":1,\"destaque\":1,\"avulso\":80},{\"id\":\"s2-completo\",\"servico\":\"Liberação miofascial + Ventosaterapia\",\"atendimento\":\"Alívio e Recuperação\",\"plano\":\"completo\",\"nome\":\"Completo\",\"sessoes\":12,\"valor\":870,\"validade\":120,\"ativo\":1,\"destaque\":0,\"avulso\":80},{\"id\":\"s3-essencial\",\"servico\":\"Ventosa + Liberação + Dry needling\",\"atendimento\":\"Recuperação Integrada\",\"plano\":\"essencial\",\"nome\":\"Essencial\",\"sessoes\":4,\"valor\":460,\"validade\":45,\"ativo\":1,\"destaque\":0,\"avulso\":120},{\"id\":\"s3-equilibrio\",\"servico\":\"Ventosa + Liberação + Dry needling\",\"atendimento\":\"Recuperação Integrada\",\"plano\":\"equilibrio\",\"nome\":\"Equilíbrio\",\"sessoes\":8,\"valor\":900,\"validade\":90,\"ativo\":1,\"destaque\":1,\"avulso\":120},{\"id\":\"s3-completo\",\"servico\":\"Ventosa + Liberação + Dry needling\",\"atendimento\":\"Recuperação Integrada\",\"plano\":\"completo\",\"nome\":\"Completo\",\"sessoes\":12,\"valor\":1320,\"validade\":120,\"ativo\":1,\"destaque\":0,\"avulso\":120}]}"
+  },
+  {
+   "pedido": "GET /",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "text/plain"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ]
+   ],
+   "corpo": "arquivo /index.html"
+  },
+  {
+   "pedido": "GET /admin",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "text/plain"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "arquivo /admin.html"
+  },
+  {
+   "pedido": "GET /paciente",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "text/plain"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "arquivo /paciente.html"
+  },
+  {
+   "pedido": "GET /massagem-relaxante-recife",
+   "situacao": 404,
+   "cabecalhos": [
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "text/plain;charset=UTF-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ]
+   ],
+   "corpo": "nf"
+  },
+  {
+   "pedido": "GET /robots.txt",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "text/plain; charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ]
+   ],
+   "corpo": "arquivo /robots.txt"
+  },
+  {
+   "pedido": "GET /sitemap.xml",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/xml; charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ]
+   ],
+   "corpo": "sha256:ed19c7451b9731f51c32856f1b47419cf2a17c555cf75ba29f78a642b0401d85"
+  },
+  {
+   "pedido": "GET /favicon.ico",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "image/x-icon"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ]
+   ],
+   "corpo": "sha256:11bcfeee1eaa59a813e1b065417b71c1a926ca365e882c8483f117c9e8f511de"
+  },
+  {
+   "pedido": "GET /CLAUDE.md",
+   "situacao": 404,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-type",
+     "text/plain; charset=utf-8"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow"
+    ]
+   ],
+   "corpo": "Não encontrado"
+  },
+  {
+   "pedido": "GET /docs/README.md",
+   "situacao": 404,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-type",
+     "text/plain; charset=utf-8"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow"
+    ]
+   ],
+   "corpo": "Não encontrado"
+  },
+  {
+   "pedido": "GET /testes/test.mjs",
+   "situacao": 404,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-type",
+     "text/plain; charset=utf-8"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow"
+    ]
+   ],
+   "corpo": "Não encontrado"
+  },
+  {
+   "pedido": "GET /package.json",
+   "situacao": 404,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-type",
+     "text/plain; charset=utf-8"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow"
+    ]
+   ],
+   "corpo": "Não encontrado"
+  },
+  {
+   "pedido": "GET /.git/config",
+   "situacao": 404,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-type",
+     "text/plain; charset=utf-8"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow"
+    ]
+   ],
+   "corpo": "Não encontrado"
+  },
+  {
+   "pedido": "GET /%2e%2e/_worker.js",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "text/plain"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ]
+   ],
+   "corpo": "arquivo /_worker.js"
+  },
+  {
+   "pedido": "GET /LEIA-ME-V30-PACOTES.txt",
+   "situacao": 404,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-type",
+     "text/plain; charset=utf-8"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow"
+    ]
+   ],
+   "corpo": "Não encontrado"
+  },
+  {
+   "pedido": "GET /nao-existe",
+   "situacao": 404,
+   "cabecalhos": [
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "text/plain;charset=UTF-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ]
+   ],
+   "corpo": "nf"
+  },
+  {
+   "pedido": "GET /admin",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "text/plain"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "arquivo /admin.html"
+  },
+  {
+   "pedido": "GET /api/public",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"concluidos\":0,\"avaliacoes\":0,\"media\":null,\"beneficio\":\"\",\"google\":\"\",\"ts\":\"y\",\"t2\":0,\"precos\":{\"Massagem relaxante + Ventosaterapia\":60,\"Liberação miofascial + Ventosaterapia\":80,\"Ventosa + Liberação + Dry needling\":120},\"catalogo\":[{\"id\":\"s1-essencial\",\"servico\":\"Massagem relaxante + Ventosaterapia\",\"atendimento\":\"Relaxamento Terapêutico\",\"plano\":\"essencial\",\"nome\":\"Essencial\",\"sessoes\":4,\"valor\":220,\"validade\":45,\"ativo\":1,\"destaque\":0,\"avulso\":60},{\"id\":\"s1-equilibrio\",\"servico\":\"Massagem relaxante + Ventosaterapia\",\"atendimento\":\"Relaxamento Terapêutico\",\"plano\":\"equilibrio\",\"nome\":\"Equilíbrio\",\"sessoes\":8,\"valor\":420,\"validade\":90,\"ativo\":1,\"destaque\":1,\"avulso\":60},{\"id\":\"s1-completo\",\"servico\":\"Massagem relaxante + Ventosaterapia\",\"atendimento\":\"Relaxamento Terapêutico\",\"plano\":\"completo\",\"nome\":\"Completo\",\"sessoes\":12,\"valor\":600,\"validade\":120,\"ativo\":1,\"destaque\":0,\"avulso\":60},{\"id\":\"s2-essencial\",\"servico\":\"Liberação miofascial + Ventosaterapia\",\"atendimento\":\"Alívio e Recuperação\",\"plano\":\"essencial\",\"nome\":\"Essencial\",\"sessoes\":4,\"valor\":300,\"validade\":45,\"ativo\":1,\"destaque\":0,\"avulso\":80},{\"id\":\"s2-equilibrio\",\"servico\":\"Liberação miofascial + Ventosaterapia\",\"atendimento\":\"Alívio e Recuperação\",\"plano\":\"equilibrio\",\"nome\":\"Equilíbrio\",\"sessoes\":8,\"valor\":590,\"validade\":90,\"ativo\":1,\"destaque\":1,\"avulso\":80},{\"id\":\"s2-completo\",\"servico\":\"Liberação miofascial + Ventosaterapia\",\"atendimento\":\"Alívio e Recuperação\",\"plano\":\"completo\",\"nome\":\"Completo\",\"sessoes\":12,\"valor\":870,\"validade\":120,\"ativo\":1,\"destaque\":0,\"avulso\":80},{\"id\":\"s3-essencial\",\"servico\":\"Ventosa + Liberação + Dry needling\",\"atendimento\":\"Recuperação Integrada\",\"plano\":\"essencial\",\"nome\":\"Essencial\",\"sessoes\":4,\"valor\":460,\"validade\":45,\"ativo\":1,\"destaque\":0,\"avulso\":120},{\"id\":\"s3-equilibrio\",\"servico\":\"Ventosa + Liberação + Dry needling\",\"atendimento\":\"Recuperação Integrada\",\"plano\":\"equilibrio\",\"nome\":\"Equilíbrio\",\"sessoes\":8,\"valor\":900,\"validade\":90,\"ativo\":1,\"destaque\":1,\"avulso\":120},{\"id\":\"s3-completo\",\"servico\":\"Ventosa + Liberação + Dry needling\",\"atendimento\":\"Recuperação Integrada\",\"plano\":\"completo\",\"nome\":\"Completo\",\"sessoes\":12,\"valor\":1320,\"validade\":120,\"ativo\":1,\"destaque\":0,\"avulso\":120}]}"
+  },
+  {
+   "pedido": "GET /api/agenda?mes=2026-12",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"mes\":\"2026-12\",\"dias\":{\"2026-12-23\":[\"09:00\",\"14:00\",\"16:30\"],\"2026-12-24\":[\"09:00\",\"14:00\",\"16:30\"],\"2026-12-25\":[\"09:00\",\"14:00\",\"16:30\"],\"2026-12-26\":[\"09:00\",\"14:00\",\"16:30\"],\"2026-12-27\":[\"09:00\",\"14:00\",\"16:30\"],\"2026-12-28\":[\"09:00\",\"14:00\",\"16:30\"],\"2026-12-29\":[\"09:00\",\"14:00\",\"16:30\"]},\"duracao\":60,\"fuso\":\"America/Recife\"}"
+  },
+  {
+   "pedido": "GET /api/agenda?mes=2027-01",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"mes\":\"2027-01\",\"dias\":{},\"duracao\":60,\"fuso\":\"America/Recife\"}"
+  },
+  {
+   "pedido": "GET /api/agenda?mes=2026-12&pessoas=2",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"mes\":\"2026-12\",\"dias\":{\"2026-12-23\":[\"09:00\",\"14:00\",\"16:30\"],\"2026-12-24\":[\"09:00\",\"14:00\",\"16:30\"],\"2026-12-25\":[\"09:00\",\"14:00\",\"16:30\"],\"2026-12-26\":[\"09:00\",\"14:00\",\"16:30\"],\"2026-12-27\":[\"09:00\",\"14:00\",\"16:30\"],\"2026-12-28\":[\"09:00\",\"14:00\",\"16:30\"],\"2026-12-29\":[\"09:00\",\"14:00\",\"16:30\"]},\"duracao\":60,\"fuso\":\"America/Recife\"}"
+  },
+  {
+   "pedido": "GET /api/agenda?mes=lixo",
+   "situacao": 400,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"erro\":\"mes\"}"
+  },
+  {
+   "pedido": "POST /api/track",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"ok\":1}"
+  },
+  {
+   "pedido": "GET /api/reviews",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "[]"
+  },
+  {
+   "pedido": "POST /api/reviews",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"ok\":1}"
+  },
+  {
+   "pedido": "POST /api/reviews",
+   "situacao": 400,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"erro\":\"consentimento\"}"
+  },
+  {
+   "pedido": "POST /api/lead",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"ok\":1,\"horario\":\"2026-12-24T14:00\",\"prazo_h\":12}"
+  },
+  {
+   "pedido": "POST /api/lead",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"ok\":1,\"horario\":\"2026-12-24T14:00\",\"prazo_h\":12}"
+  },
+  {
+   "pedido": "POST /api/lead",
+   "situacao": 409,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"erro\":\"horario_indisponivel\"}"
+  },
+  {
+   "pedido": "POST /api/lead",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"ok\":1}"
+  },
+  {
+   "pedido": "POST /api/lead",
+   "situacao": 400,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"erro\":\"pacote_indisponivel\"}"
+  },
+  {
+   "pedido": "POST /api/lead",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"ok\":1,\"horario\":\"2026-12-26T09:00\",\"prazo_h\":12}"
+  },
+  {
+   "pedido": "POST /api/lead",
+   "situacao": 400,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"erro\":\"nome\"}"
+  },
+  {
+   "pedido": "POST /api/lead",
+   "situacao": 400,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"erro\":\"dados invalidos\"}"
+  },
+  {
+   "pedido": "POST /api/espera",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"ok\":1}"
+  },
+  {
+   "pedido": "POST /api/contato",
+   "situacao": 400,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"erro\":\"contato\"}"
+  },
+  {
+   "pedido": "GET /api/lembretes",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"ok\":1,\"enviados\":0}"
+  },
+  {
+   "pedido": "POST /api/lembretes",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"ok\":1,\"enviados\":0}"
+  },
+  {
+   "pedido": "PUT /api/public",
+   "situacao": 405,
+   "cabecalhos": [
+    [
+     "allow",
+     "GET"
+    ],
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"erro\":\"metodo nao permitido\"}"
+  },
+  {
+   "pedido": "GET /api/nada",
+   "situacao": 401,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"erro\":\"nao autorizado\"}"
+  },
+  {
+   "pedido": "POST /api/admin/login",
+   "situacao": 401,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"erro\":\"invalido\"}"
+  },
+  {
+   "pedido": "POST /api/admin/login",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "set-cookie",
+     "__Host-ya=1797865242000.1797894042000.e41c58185476d2246133b0210d73c0b237982c7557139db24e47f0a1de5f862f; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=28800"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"ok\":1}"
+  },
+  {
+   "pedido": "GET /api/admin/dados",
+   "situacao": 401,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"erro\":\"nao autorizado\"}"
+  },
+  {
+   "pedido": "POST /api/admin/paciente",
+   "situacao": 403,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"erro\":\"requisicao invalida\"}"
+  },
+  {
+   "pedido": "POST /api/admin/paciente",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"id\":1}"
+  },
+  {
+   "pedido": "POST /api/admin/paciente",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"id\":2}"
+  },
+  {
+   "pedido": "GET /api/admin/dados",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"horarios\":[{\"dia\":\"2026-12-23\",\"hora\":\"09:00\"},{\"dia\":\"2026-12-23\",\"hora\":\"14:00\"},{\"dia\":\"2026-12-23\",\"hora\":\"16:30\"},{\"dia\":\"2026-12-24\",\"hora\":\"09:00\"},{\"dia\":\"2026-12-24\",\"hora\":\"14:00\"},{\"dia\":\"2026-12-24\",\"hora\":\"16:30\"},{\"dia\":\"2026-12-25\",\"hora\":\"09:00\"},{\"dia\":\"2026-12-25\",\"hora\":\"14:00\"},{\"dia\":\"2026-12-25\",\"hora\":\"16:30\"},{\"dia\":\"2026-12-26\",\"hora\":\"09:00\"},{\"dia\":\"2026-12-26\",\"hora\":\"14:00\"},{\"dia\":\"2026-12-26\",\"hora\":\"16:30\"},{\"dia\":\"2026-12-27\",\"hora\":\"09:00\"},{\"dia\":\"2026-12-27\",\"hora\":\"14:00\"},{\"dia\":\"2026-12-27\",\"hora\":\"16:30\"},{\"dia\":\"2026-12-28\",\"hora\":\"09:00\"},{\"dia\":\"2026-12-28\",\"hora\":\"14:00\"},{\"dia\":\"2026-12-28\",\"hora\":\"16:30\"},{\"dia\":\"2026-12-29\",\"hora\":\"09:00\"},{\"dia\":\"2026-12-29\",\"hora\":\"14:00\"},{\"dia\":\"2026-12-29\",\"hora\":\"16:30\"}],\"agenda_cfg\":{\"intervalo\":30,\"antecedencia_h\":12,\"prazo_h\":12},\"agenda_hist\":[{\"id\":2,\"lead_id\":3,\"quem\":\"paciente\",\"acao\":\"reservou\",\"detalhe\":\"2026-12-26 09:00\",\"ts\":1797865232000,\"nome\":\"Duas Pessoas\"},{\"id\":1,\"lead_id\":1,\"quem\":\"paciente\",\"acao\":\"reservou\",\"detalhe\":\"2026-12-24 14:00\",\"ts\":1797865227000,\"nome\":\"Paula Teste\"}],\"agora_recife\":{\"dia\":\"2026-12-21\",\"hora\":\"12:00\"},\"leads\":[{\"id\":3,\"criado\":1797865232000,\"nome\":\"Duas Pessoas\",\"whatsapp\":\"81990007777\",\"endereco\":\"Rua Fictícia, 1\",\"bairro\":\"Bairro Teste\",\"servico\":\"Massagem relaxante + Ventosaterapia\",\"turno\":\"Manhã\",\"obs\":\"\",\"status\":\"Novo\",\"agendado\":\"\",\"notas\":\"\",\"pacote_id\":null,\"valor\":120,\"origem\":\"\",\"aceite\":1797865232000,\"ref\":\"\",\"paciente_id\":null,\"hdia\":\"2026-12-26\",\"hhora\":\"09:00\",\"deslocamento\":0,\"reserva_expira\":1797908432000,\"lembrete\":0,\"pac_item\":\"\",\"pac_snap\":\"\",\"consome\":0,\"motivo\":\"\",\"pessoas\":2,\"pessoa2\":\"Acompanhante\"},{\"id\":2,\"criado\":1797865230000,\"nome\":\"Pessoa Turno\",\"whatsapp\":\"81990005555\",\"endereco\":\"Rua Fictícia, 1\",\"bairro\":\"Bairro Teste\",\"servico\":\"Massagem relaxante + Ventosaterapia\",\"turno\":\"Tarde\",\"obs\":\"\",\"status\":\"Novo\",\"agendado\":\"\",\"notas\":\"\",\"pacote_id\":null,\"valor\":60,\"origem\":\"\",\"aceite\":1797865230000,\"ref\":\"\",\"paciente_id\":null,\"hdia\":\"\",\"hhora\":\"\",\"deslocamento\":0,\"reserva_expira\":0,\"lembrete\":0,\"pac_item\":\"\",\"pac_snap\":\"\",\"consome\":0,\"motivo\":\"\",\"pessoas\":1,\"pessoa2\":\"\"},{\"id\":1,\"criado\":1797865227000,\"nome\":\"Paula Teste\",\"whatsapp\":\"81990001111\",\"endereco\":\"Rua Fictícia, 1\",\"bairro\":\"Bairro Teste\",\"servico\":\"Massagem relaxante + Ventosaterapia\",\"turno\":\"Tarde\",\"obs\":\"\",\"status\":\"Novo\",\"agendado\":\"\",\"notas\":\"\",\"pacote_id\":null,\"valor\":60,\"origem\":\"\",\"aceite\":1797865227000,\"ref\":\"\",\"paciente_id\":null,\"hdia\":\"2026-12-24\",\"hhora\":\"14:00\",\"deslocamento\":0,\"reserva_expira\":1797908427000,\"lembrete\":0,\"pac_item\":\"\",\"pac_snap\":\"\",\"consome\":0,\"motivo\":\"\",\"pessoas\":1,\"pessoa2\":\"\"}],\"reviews\":[{\"id\":1,\"criado\":1797865225000,\"nota\":5,\"nome\":\"Renata Teste\",\"atendimento\":\"Massagem relaxante + Ventosaterapia\",\"comentario\":\"Comentário fictício\",\"aprovada\":0,\"lead_id\":null,\"paciente_id\":null}],\"vis\":[],\"tot\":{\"unicos\":0,\"views\":0,\"wa\":0},\"mensagens\":[],\"hoje\":\"2026-12-21\",\"contas\":[],\"pacientes\":[{\"id\":2,\"criado\":1797865246000,\"nome\":\"=HYPERLINK(\\\"x\\\")\",\"whatsapp\":\"5581955550002\",\"endereco\":\"\",\"bairro\":\"Casa Forte\",\"obs\":\"\"},{\"id\":1,\"criado\":1797865245000,\"nome\":\"Ana Exemplo\",\"whatsapp\":\"5581990002222\",\"endereco\":\"Rua Fictícia, 2\",\"bairro\":\"Bairro Teste\",\"obs\":\"\"}],\"pacotes\":[],\"sessoes\":[],\"lancamentos\":[],\"comprovantes\":[],\"origens\":[],\"pix\":{\"chave\":\"\",\"nome\":\"\"},\"agenda_link\":\"\",\"indicacoes\":[],\"beneficio\":{\"ativo\":0,\"texto\":\"\"},\"catalogo\":[{\"id\":\"s1-essencial\",\"servico\":\"Massagem relaxante + Ventosaterapia\",\"atendimento\":\"Relaxamento Terapêutico\",\"plano\":\"essencial\",\"nome\":\"Essencial\",\"sessoes\":4,\"valor\":220,\"validade\":45,\"ativo\":1,\"destaque\":0,\"avulso\":60},{\"id\":\"s1-equilibrio\",\"servico\":\"Massagem relaxante + Ventosaterapia\",\"atendimento\":\"Relaxamento Terapêutico\",\"plano\":\"equilibrio\",\"nome\":\"Equilíbrio\",\"sessoes\":8,\"valor\":420,\"validade\":90,\"ativo\":1,\"destaque\":1,\"avulso\":60},{\"id\":\"s1-completo\",\"servico\":\"Massagem relaxante + Ventosaterapia\",\"atendimento\":\"Relaxamento Terapêutico\",\"plano\":\"completo\",\"nome\":\"Completo\",\"sessoes\":12,\"valor\":600,\"validade\":120,\"ativo\":1,\"destaque\":0,\"avulso\":60},{\"id\":\"s2-essencial\",\"servico\":\"Liberação miofascial + Ventosaterapia\",\"atendimento\":\"Alívio e Recuperação\",\"plano\":\"essencial\",\"nome\":\"Essencial\",\"sessoes\":4,\"valor\":300,\"validade\":45,\"ativo\":1,\"destaque\":0,\"avulso\":80},{\"id\":\"s2-equilibrio\",\"servico\":\"Liberação miofascial + Ventosaterapia\",\"atendimento\":\"Alívio e Recuperação\",\"plano\":\"equilibrio\",\"nome\":\"Equilíbrio\",\"sessoes\":8,\"valor\":590,\"validade\":90,\"ativo\":1,\"destaque\":1,\"avulso\":80},{\"id\":\"s2-completo\",\"servico\":\"Liberação miofascial + Ventosaterapia\",\"atendimento\":\"Alívio e Recuperação\",\"plano\":\"completo\",\"nome\":\"Completo\",\"sessoes\":12,\"valor\":870,\"validade\":120,\"ativo\":1,\"destaque\":0,\"avulso\":80},{\"id\":\"s3-essencial\",\"servico\":\"Ventosa + Liberação + Dry needling\",\"atendimento\":\"Recuperação Integrada\",\"plano\":\"essencial\",\"nome\":\"Essencial\",\"sessoes\":4,\"valor\":460,\"validade\":45,\"ativo\":1,\"destaque\":0,\"avulso\":120},{\"id\":\"s3-equilibrio\",\"servico\":\"Ventosa + Liberação + Dry needling\",\"atendimento\":\"Recuperação Integrada\",\"plano\":\"equilibrio\",\"nome\":\"Equilíbrio\",\"sessoes\":8,\"valor\":900,\"validade\":90,\"ativo\":1,\"destaque\":1,\"avulso\":120},{\"id\":\"s3-completo\",\"servico\":\"Ventosa + Liberação + Dry needling\",\"atendimento\":\"Recuperação Integrada\",\"plano\":\"completo\",\"nome\":\"Completo\",\"sessoes\":12,\"valor\":1320,\"validade\":120,\"ativo\":1,\"destaque\":0,\"avulso\":120}],\"precos\":{\"Massagem relaxante + Ventosaterapia\":60,\"Liberação miofascial + Ventosaterapia\":80,\"Ventosa + Liberação + Dry needling\":120},\"pacote_historico\":[],\"pacote_status\":{\"aguardando_pagamento\":\"Aguardando pagamento\",\"em_conferencia\":\"Em conferência\",\"ativo\":\"Ativo\",\"concluido\":\"Concluído\",\"vencido\":\"Vencido\",\"cancelado\":\"Cancelado\",\"encerrado_devolucao\":\"Encerrado com devolução\"},\"copia_ultima\":0,\"armazenamento\":false,\"fichas\":[],\"espera\":[{\"id\":1,\"criado\":1797865235000,\"nome\":\"Espera Teste\",\"whatsapp\":\"81990008888\",\"servico\":\"Massagem relaxante + Ventosaterapia\",\"turno\":\"Manhã\",\"bairro\":\"\",\"obs\":\"\",\"paciente_id\":null,\"status\":\"aguardando\",\"avisado\":0,\"atualizado\":1797865235000}],\"google_avaliar\":\"\"}"
+  },
+  {
+   "pedido": "POST /api/admin/lead",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"ok\":1}"
+  },
+  {
+   "pedido": "POST /api/admin/lancamento",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"ok\":1,\"id\":1}"
+  },
+  {
+   "pedido": "POST /api/admin/lancamento",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"ok\":1,\"id\":2}"
+  },
+  {
+   "pedido": "POST /api/admin/pacote",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"ok\":1,\"id\":1}"
+  },
+  {
+   "pedido": "GET /api/admin/dados",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"horarios\":[{\"dia\":\"2026-12-23\",\"hora\":\"09:00\"},{\"dia\":\"2026-12-23\",\"hora\":\"14:00\"},{\"dia\":\"2026-12-23\",\"hora\":\"16:30\"},{\"dia\":\"2026-12-24\",\"hora\":\"09:00\"},{\"dia\":\"2026-12-24\",\"hora\":\"14:00\"},{\"dia\":\"2026-12-24\",\"hora\":\"16:30\"},{\"dia\":\"2026-12-25\",\"hora\":\"09:00\"},{\"dia\":\"2026-12-25\",\"hora\":\"14:00\"},{\"dia\":\"2026-12-25\",\"hora\":\"16:30\"},{\"dia\":\"2026-12-26\",\"hora\":\"09:00\"},{\"dia\":\"2026-12-26\",\"hora\":\"14:00\"},{\"dia\":\"2026-12-26\",\"hora\":\"16:30\"},{\"dia\":\"2026-12-27\",\"hora\":\"09:00\"},{\"dia\":\"2026-12-27\",\"hora\":\"14:00\"},{\"dia\":\"2026-12-27\",\"hora\":\"16:30\"},{\"dia\":\"2026-12-28\",\"hora\":\"09:00\"},{\"dia\":\"2026-12-28\",\"hora\":\"14:00\"},{\"dia\":\"2026-12-28\",\"hora\":\"16:30\"},{\"dia\":\"2026-12-29\",\"hora\":\"09:00\"},{\"dia\":\"2026-12-29\",\"hora\":\"14:00\"},{\"dia\":\"2026-12-29\",\"hora\":\"16:30\"}],\"agenda_cfg\":{\"intervalo\":30,\"antecedencia_h\":12,\"prazo_h\":12},\"agenda_hist\":[{\"id\":3,\"lead_id\":1,\"quem\":\"admin\",\"acao\":\"status\",\"detalhe\":\"Novo → Agendado (deslocamento R$ 15.00)\",\"ts\":1797865248000,\"nome\":\"Paula Teste\"},{\"id\":2,\"lead_id\":3,\"quem\":\"paciente\",\"acao\":\"reservou\",\"detalhe\":\"2026-12-26 09:00\",\"ts\":1797865232000,\"nome\":\"Duas Pessoas\"},{\"id\":1,\"lead_id\":1,\"quem\":\"paciente\",\"acao\":\"reservou\",\"detalhe\":\"2026-12-24 14:00\",\"ts\":1797865227000,\"nome\":\"Paula Teste\"}],\"agora_recife\":{\"dia\":\"2026-12-21\",\"hora\":\"12:00\"},\"leads\":[{\"id\":3,\"criado\":1797865232000,\"nome\":\"Duas Pessoas\",\"whatsapp\":\"81990007777\",\"endereco\":\"Rua Fictícia, 1\",\"bairro\":\"Bairro Teste\",\"servico\":\"Massagem relaxante + Ventosaterapia\",\"turno\":\"Manhã\",\"obs\":\"\",\"status\":\"Novo\",\"agendado\":\"\",\"notas\":\"\",\"pacote_id\":null,\"valor\":120,\"origem\":\"\",\"aceite\":1797865232000,\"ref\":\"\",\"paciente_id\":null,\"hdia\":\"2026-12-26\",\"hhora\":\"09:00\",\"deslocamento\":0,\"reserva_expira\":1797908432000,\"lembrete\":0,\"pac_item\":\"\",\"pac_snap\":\"\",\"consome\":0,\"motivo\":\"\",\"pessoas\":2,\"pessoa2\":\"Acompanhante\"},{\"id\":2,\"criado\":1797865230000,\"nome\":\"Pessoa Turno\",\"whatsapp\":\"81990005555\",\"endereco\":\"Rua Fictícia, 1\",\"bairro\":\"Bairro Teste\",\"servico\":\"Massagem relaxante + Ventosaterapia\",\"turno\":\"Tarde\",\"obs\":\"\",\"status\":\"Novo\",\"agendado\":\"\",\"notas\":\"\",\"pacote_id\":null,\"valor\":60,\"origem\":\"\",\"aceite\":1797865230000,\"ref\":\"\",\"paciente_id\":null,\"hdia\":\"\",\"hhora\":\"\",\"deslocamento\":0,\"reserva_expira\":0,\"lembrete\":0,\"pac_item\":\"\",\"pac_snap\":\"\",\"consome\":0,\"motivo\":\"\",\"pessoas\":1,\"pessoa2\":\"\"},{\"id\":1,\"criado\":1797865227000,\"nome\":\"Paula Teste\",\"whatsapp\":\"81990001111\",\"endereco\":\"Rua Fictícia, 1\",\"bairro\":\"Bairro Teste\",\"servico\":\"Massagem relaxante + Ventosaterapia\",\"turno\":\"Tarde\",\"obs\":\"\",\"status\":\"Agendado\",\"agendado\":\"2026-12-24T14:00\",\"notas\":\"\",\"pacote_id\":null,\"valor\":60,\"origem\":\"\",\"aceite\":1797865227000,\"ref\":\"\",\"paciente_id\":null,\"hdia\":\"2026-12-24\",\"hhora\":\"14:00\",\"deslocamento\":15,\"reserva_expira\":0,\"lembrete\":0,\"pac_item\":\"\",\"pac_snap\":\"\",\"consome\":0,\"motivo\":\"\",\"pessoas\":1,\"pessoa2\":\"\"}],\"reviews\":[{\"id\":1,\"criado\":1797865225000,\"nota\":5,\"nome\":\"Renata Teste\",\"atendimento\":\"Massagem relaxante + Ventosaterapia\",\"comentario\":\"Comentário fictício\",\"aprovada\":0,\"lead_id\":null,\"paciente_id\":null}],\"vis\":[],\"tot\":{\"unicos\":0,\"views\":0,\"wa\":0},\"mensagens\":[],\"hoje\":\"2026-12-21\",\"contas\":[],\"pacientes\":[{\"id\":2,\"criado\":1797865246000,\"nome\":\"=HYPERLINK(\\\"x\\\")\",\"whatsapp\":\"5581955550002\",\"endereco\":\"\",\"bairro\":\"Casa Forte\",\"obs\":\"\"},{\"id\":1,\"criado\":1797865245000,\"nome\":\"Ana Exemplo\",\"whatsapp\":\"5581990002222\",\"endereco\":\"Rua Fictícia, 2\",\"bairro\":\"Bairro Teste\",\"obs\":\"\"}],\"pacotes\":[{\"id\":1,\"paciente_id\":1,\"criado\":1797865251000,\"nome\":\"Equilíbrio\",\"total\":8,\"valor\":440,\"ativo\":1,\"servico\":\"Massagem relaxante + Ventosaterapia\",\"status\":\"\",\"validade\":0,\"vence\":\"\",\"prorrogado\":0,\"lead_id\":null,\"avulso\":60,\"plano\":\"\",\"pago_em\":0,\"devolucao\":0,\"aviso_venc\":0,\"aviso_renov\":0,\"ref\":\"\",\"consumidas\":0,\"reservadas\":0,\"saldo\":8,\"situacao\":\"legado\",\"situacao_txt\":\"Ativo\"}],\"sessoes\":[],\"lancamentos\":[{\"id\":3,\"paciente_id\":1,\"criado\":1797865251000,\"descricao\":\"Pacote: Equilíbrio — 8 sessões · Relaxamento Terapêutico\",\"tipo\":\"pacote\",\"valor\":440,\"status\":\"pendente\",\"pacote_id\":1,\"servico\":\"Equilíbrio\",\"sessoes\":8,\"origem\":\"administracao\",\"forma_pagamento\":\"\",\"atualizado\":1797865251000,\"referencia\":\"pacote:1\",\"motivo\":\"\"},{\"id\":2,\"paciente_id\":1,\"criado\":1797865250000,\"descricao\":\"Deslocamento\",\"tipo\":\"avulso\",\"valor\":15.5,\"status\":\"pendente\",\"pacote_id\":null,\"servico\":\"\",\"sessoes\":0,\"origem\":\"administracao\",\"forma_pagamento\":\"\",\"atualizado\":1797865250000,\"referencia\":\"manual:a1ed593600aecf0c98b3ef0990e696d776424384b84e18db6fe425032fc16dbb\",\"motivo\":\"\"},{\"id\":1,\"paciente_id\":1,\"criado\":1797865249000,\"descricao\":\"Relaxamento Terapêutico\",\"tipo\":\"avulso\",\"valor\":60,\"status\":\"pendente\",\"pacote_id\":null,\"servico\":\"Massagem relaxante + Ventosaterapia\",\"sessoes\":1,\"origem\":\"administracao\",\"forma_pagamento\":\"\",\"atualizado\":1797865249000,\"referencia\":\"manual:fa4e7bd1825812c4ffd375f2e3f8a03f794ec5dda5c7c9a773125334c0194710\",\"motivo\":\"\"}],\"comprovantes\":[],\"origens\":[],\"pix\":{\"chave\":\"\",\"nome\":\"\"},\"agenda_link\":\"\",\"indicacoes\":[],\"beneficio\":{\"ativo\":0,\"texto\":\"\"},\"catalogo\":[{\"id\":\"s1-essencial\",\"servico\":\"Massagem relaxante + Ventosaterapia\",\"atendimento\":\"Relaxamento Terapêutico\",\"plano\":\"essencial\",\"nome\":\"Essencial\",\"sessoes\":4,\"valor\":220,\"validade\":45,\"ativo\":1,\"destaque\":0,\"avulso\":60},{\"id\":\"s1-equilibrio\",\"servico\":\"Massagem relaxante + Ventosaterapia\",\"atendimento\":\"Relaxamento Terapêutico\",\"plano\":\"equilibrio\",\"nome\":\"Equilíbrio\",\"sessoes\":8,\"valor\":420,\"validade\":90,\"ativo\":1,\"destaque\":1,\"avulso\":60},{\"id\":\"s1-completo\",\"servico\":\"Massagem relaxante + Ventosaterapia\",\"atendimento\":\"Relaxamento Terapêutico\",\"plano\":\"completo\",\"nome\":\"Completo\",\"sessoes\":12,\"valor\":600,\"validade\":120,\"ativo\":1,\"destaque\":0,\"avulso\":60},{\"id\":\"s2-essencial\",\"servico\":\"Liberação miofascial + Ventosaterapia\",\"atendimento\":\"Alívio e Recuperação\",\"plano\":\"essencial\",\"nome\":\"Essencial\",\"sessoes\":4,\"valor\":300,\"validade\":45,\"ativo\":1,\"destaque\":0,\"avulso\":80},{\"id\":\"s2-equilibrio\",\"servico\":\"Liberação miofascial + Ventosaterapia\",\"atendimento\":\"Alívio e Recuperação\",\"plano\":\"equilibrio\",\"nome\":\"Equilíbrio\",\"sessoes\":8,\"valor\":590,\"validade\":90,\"ativo\":1,\"destaque\":1,\"avulso\":80},{\"id\":\"s2-completo\",\"servico\":\"Liberação miofascial + Ventosaterapia\",\"atendimento\":\"Alívio e Recuperação\",\"plano\":\"completo\",\"nome\":\"Completo\",\"sessoes\":12,\"valor\":870,\"validade\":120,\"ativo\":1,\"destaque\":0,\"avulso\":80},{\"id\":\"s3-essencial\",\"servico\":\"Ventosa + Liberação + Dry needling\",\"atendimento\":\"Recuperação Integrada\",\"plano\":\"essencial\",\"nome\":\"Essencial\",\"sessoes\":4,\"valor\":460,\"validade\":45,\"ativo\":1,\"destaque\":0,\"avulso\":120},{\"id\":\"s3-equilibrio\",\"servico\":\"Ventosa + Liberação + Dry needling\",\"atendimento\":\"Recuperação Integrada\",\"plano\":\"equilibrio\",\"nome\":\"Equilíbrio\",\"sessoes\":8,\"valor\":900,\"validade\":90,\"ativo\":1,\"destaque\":1,\"avulso\":120},{\"id\":\"s3-completo\",\"servico\":\"Ventosa + Liberação + Dry needling\",\"atendimento\":\"Recuperação Integrada\",\"plano\":\"completo\",\"nome\":\"Completo\",\"sessoes\":12,\"valor\":1320,\"validade\":120,\"ativo\":1,\"destaque\":0,\"avulso\":120}],\"precos\":{\"Massagem relaxante + Ventosaterapia\":60,\"Liberação miofascial + Ventosaterapia\":80,\"Ventosa + Liberação + Dry needling\":120},\"pacote_historico\":[{\"id\":1,\"pacote_id\":1,\"quem\":\"admin\",\"acao\":\"criado\",\"detalhe\":\"Criado na ficha · Equilíbrio · 8 sessões · R$ 440,00\",\"ts\":1797865251000}],\"pacote_status\":{\"aguardando_pagamento\":\"Aguardando pagamento\",\"em_conferencia\":\"Em conferência\",\"ativo\":\"Ativo\",\"concluido\":\"Concluído\",\"vencido\":\"Vencido\",\"cancelado\":\"Cancelado\",\"encerrado_devolucao\":\"Encerrado com devolução\"},\"copia_ultima\":0,\"armazenamento\":false,\"fichas\":[],\"espera\":[{\"id\":1,\"criado\":1797865235000,\"nome\":\"Espera Teste\",\"whatsapp\":\"81990008888\",\"servico\":\"Massagem relaxante + Ventosaterapia\",\"turno\":\"Manhã\",\"bairro\":\"\",\"obs\":\"\",\"paciente_id\":null,\"status\":\"aguardando\",\"avisado\":0,\"atualizado\":1797865235000}],\"google_avaliar\":\"\"}"
+  },
+  {
+   "pedido": "POST /api/admin/sessao",
+   "situacao": 409,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"erro\":\"pacote_pendente_pagamento\"}"
+  },
+  {
+   "pedido": "POST /api/admin/lancamento",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"ok\":1}"
+  },
+  {
+   "pedido": "POST /api/admin/lancamento",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"ok\":1}"
+  },
+  {
+   "pedido": "POST /api/admin/lancamento",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"ok\":1}"
+  },
+  {
+   "pedido": "POST /api/admin/sessao",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"ok\":1,\"id\":1}"
+  },
+  {
+   "pedido": "POST /api/admin/lead",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"ok\":1}"
+  },
+  {
+   "pedido": "POST /api/admin/lancamento",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"ok\":1}"
+  },
+  {
+   "pedido": "POST /api/admin/pix",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"ok\":1}"
+  },
+  {
+   "pedido": "POST /api/admin/pix",
+   "situacao": 400,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"erro\":\"chave_ou_nome\"}"
+  },
+  {
+   "pedido": "POST /api/admin/google",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"ok\":1}"
+  },
+  {
+   "pedido": "POST /api/admin/agenda-celular",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"ok\":1,\"link\":\"https://yasmimaraujointegrativa.com.br/api/agenda-celular/6e145dfaf9c44c009627802ad3ea3bc44bc3f429def28a0392b4a89af2cff9e1.ics\"}"
+  },
+  {
+   "pedido": "POST /api/admin/catalogo",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"ok\":1,\"catalogo\":[{\"id\":\"s1-essencial\",\"servico\":\"Massagem relaxante + Ventosaterapia\",\"atendimento\":\"Relaxamento Terapêutico\",\"plano\":\"essencial\",\"nome\":\"Essencial\",\"sessoes\":4,\"valor\":220,\"validade\":45,\"ativo\":1,\"destaque\":0,\"avulso\":60},{\"id\":\"s1-equilibrio\",\"servico\":\"Massagem relaxante + Ventosaterapia\",\"atendimento\":\"Relaxamento Terapêutico\",\"plano\":\"equilibrio\",\"nome\":\"Equilíbrio\",\"sessoes\":8,\"valor\":420,\"validade\":90,\"ativo\":1,\"destaque\":1,\"avulso\":60},{\"id\":\"s1-completo\",\"servico\":\"Massagem relaxante + Ventosaterapia\",\"atendimento\":\"Relaxamento Terapêutico\",\"plano\":\"completo\",\"nome\":\"Completo\",\"sessoes\":12,\"valor\":600,\"validade\":120,\"ativo\":1,\"destaque\":0,\"avulso\":60},{\"id\":\"s2-essencial\",\"servico\":\"Liberação miofascial + Ventosaterapia\",\"atendimento\":\"Alívio e Recuperação\",\"plano\":\"essencial\",\"nome\":\"Essencial\",\"sessoes\":4,\"valor\":300,\"validade\":45,\"ativo\":1,\"destaque\":0,\"avulso\":80},{\"id\":\"s2-equilibrio\",\"servico\":\"Liberação miofascial + Ventosaterapia\",\"atendimento\":\"Alívio e Recuperação\",\"plano\":\"equilibrio\",\"nome\":\"Equilíbrio\",\"sessoes\":8,\"valor\":590,\"validade\":90,\"ativo\":1,\"destaque\":1,\"avulso\":80},{\"id\":\"s2-completo\",\"servico\":\"Liberação miofascial + Ventosaterapia\",\"atendimento\":\"Alívio e Recuperação\",\"plano\":\"completo\",\"nome\":\"Completo\",\"sessoes\":12,\"valor\":870,\"validade\":120,\"ativo\":1,\"destaque\":0,\"avulso\":80},{\"id\":\"s3-essencial\",\"servico\":\"Ventosa + Liberação + Dry needling\",\"atendimento\":\"Recuperação Integrada\",\"plano\":\"essencial\",\"nome\":\"Essencial\",\"sessoes\":4,\"valor\":460,\"validade\":45,\"ativo\":1,\"destaque\":0,\"avulso\":120},{\"id\":\"s3-equilibrio\",\"servico\":\"Ventosa + Liberação + Dry needling\",\"atendimento\":\"Recuperação Integrada\",\"plano\":\"equilibrio\",\"nome\":\"Equilíbrio\",\"sessoes\":8,\"valor\":900,\"validade\":90,\"ativo\":1,\"destaque\":1,\"avulso\":120},{\"id\":\"s3-completo\",\"servico\":\"Ventosa + Liberação + Dry needling\",\"atendimento\":\"Recuperação Integrada\",\"plano\":\"completo\",\"nome\":\"Completo\",\"sessoes\":12,\"valor\":1320,\"validade\":120,\"ativo\":1,\"destaque\":0,\"avulso\":120}]}"
+  },
+  {
+   "pedido": "POST /api/admin/horarios",
+   "situacao": 400,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"erro\":\"acao\"}"
+  },
+  {
+   "pedido": "POST /api/admin/ficha",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"ficha\":null}"
+  },
+  {
+   "pedido": "POST /api/admin/indicacao",
+   "situacao": 400,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"erro\":\"nome\"}"
+  },
+  {
+   "pedido": "POST /api/admin/beneficio",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"ok\":1}"
+  },
+  {
+   "pedido": "POST /api/admin/msg",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"ok\":1}"
+  },
+  {
+   "pedido": "POST /api/admin/espera",
+   "situacao": 400,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"erro\":\"acao_invalida\"}"
+  },
+  {
+   "pedido": "POST /api/admin/review",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"ok\":1}"
+  },
+  {
+   "pedido": "POST /api/admin/redefinir-senha",
+   "situacao": 400,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"erro\":\"paciente\"}"
+  },
+  {
+   "pedido": "POST /api/admin/copia",
+   "situacao": 400,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"erro\":\"parte_invalida\"}"
+  },
+  {
+   "pedido": "POST /api/admin/arquivos",
+   "situacao": 400,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"erro\":\"acao_invalida\"}"
+  },
+  {
+   "pedido": "POST /api/admin/comprovante",
+   "situacao": 503,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"erro\":\"servico temporariamente indisponivel\"}"
+  },
+  {
+   "pedido": "GET /api/admin/dados",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"horarios\":[{\"dia\":\"2026-12-23\",\"hora\":\"09:00\"},{\"dia\":\"2026-12-23\",\"hora\":\"14:00\"},{\"dia\":\"2026-12-23\",\"hora\":\"16:30\"},{\"dia\":\"2026-12-24\",\"hora\":\"09:00\"},{\"dia\":\"2026-12-24\",\"hora\":\"14:00\"},{\"dia\":\"2026-12-24\",\"hora\":\"16:30\"},{\"dia\":\"2026-12-25\",\"hora\":\"09:00\"},{\"dia\":\"2026-12-25\",\"hora\":\"14:00\"},{\"dia\":\"2026-12-25\",\"hora\":\"16:30\"},{\"dia\":\"2026-12-26\",\"hora\":\"09:00\"},{\"dia\":\"2026-12-26\",\"hora\":\"14:00\"},{\"dia\":\"2026-12-26\",\"hora\":\"16:30\"},{\"dia\":\"2026-12-27\",\"hora\":\"09:00\"},{\"dia\":\"2026-12-27\",\"hora\":\"14:00\"},{\"dia\":\"2026-12-27\",\"hora\":\"16:30\"},{\"dia\":\"2026-12-28\",\"hora\":\"09:00\"},{\"dia\":\"2026-12-28\",\"hora\":\"14:00\"},{\"dia\":\"2026-12-28\",\"hora\":\"16:30\"},{\"dia\":\"2026-12-29\",\"hora\":\"09:00\"},{\"dia\":\"2026-12-29\",\"hora\":\"14:00\"},{\"dia\":\"2026-12-29\",\"hora\":\"16:30\"}],\"agenda_cfg\":{\"intervalo\":30,\"antecedencia_h\":12,\"prazo_h\":12},\"agenda_hist\":[{\"id\":4,\"lead_id\":1,\"quem\":\"admin\",\"acao\":\"status\",\"detalhe\":\"Agendado → Concluído\",\"ts\":1797865258000,\"nome\":\"Paula Teste\"},{\"id\":3,\"lead_id\":1,\"quem\":\"admin\",\"acao\":\"status\",\"detalhe\":\"Novo → Agendado (deslocamento R$ 15.00)\",\"ts\":1797865248000,\"nome\":\"Paula Teste\"},{\"id\":2,\"lead_id\":3,\"quem\":\"paciente\",\"acao\":\"reservou\",\"detalhe\":\"2026-12-26 09:00\",\"ts\":1797865232000,\"nome\":\"Duas Pessoas\"},{\"id\":1,\"lead_id\":1,\"quem\":\"paciente\",\"acao\":\"reservou\",\"detalhe\":\"2026-12-24 14:00\",\"ts\":1797865227000,\"nome\":\"Paula Teste\"}],\"agora_recife\":{\"dia\":\"2026-12-21\",\"hora\":\"12:01\"},\"leads\":[{\"id\":3,\"criado\":1797865232000,\"nome\":\"Duas Pessoas\",\"whatsapp\":\"81990007777\",\"endereco\":\"Rua Fictícia, 1\",\"bairro\":\"Bairro Teste\",\"servico\":\"Massagem relaxante + Ventosaterapia\",\"turno\":\"Manhã\",\"obs\":\"\",\"status\":\"Novo\",\"agendado\":\"\",\"notas\":\"\",\"pacote_id\":null,\"valor\":120,\"origem\":\"\",\"aceite\":1797865232000,\"ref\":\"\",\"paciente_id\":null,\"hdia\":\"2026-12-26\",\"hhora\":\"09:00\",\"deslocamento\":0,\"reserva_expira\":1797908432000,\"lembrete\":0,\"pac_item\":\"\",\"pac_snap\":\"\",\"consome\":0,\"motivo\":\"\",\"pessoas\":2,\"pessoa2\":\"Acompanhante\"},{\"id\":2,\"criado\":1797865230000,\"nome\":\"Pessoa Turno\",\"whatsapp\":\"81990005555\",\"endereco\":\"Rua Fictícia, 1\",\"bairro\":\"Bairro Teste\",\"servico\":\"Massagem relaxante + Ventosaterapia\",\"turno\":\"Tarde\",\"obs\":\"\",\"status\":\"Novo\",\"agendado\":\"\",\"notas\":\"\",\"pacote_id\":null,\"valor\":60,\"origem\":\"\",\"aceite\":1797865230000,\"ref\":\"\",\"paciente_id\":null,\"hdia\":\"\",\"hhora\":\"\",\"deslocamento\":0,\"reserva_expira\":0,\"lembrete\":0,\"pac_item\":\"\",\"pac_snap\":\"\",\"consome\":0,\"motivo\":\"\",\"pessoas\":1,\"pessoa2\":\"\"},{\"id\":1,\"criado\":1797865227000,\"nome\":\"Paula Teste\",\"whatsapp\":\"81990001111\",\"endereco\":\"Rua Fictícia, 1\",\"bairro\":\"Bairro Teste\",\"servico\":\"Massagem relaxante + Ventosaterapia\",\"turno\":\"Tarde\",\"obs\":\"\",\"status\":\"Concluído\",\"agendado\":\"\",\"notas\":\"\",\"pacote_id\":null,\"valor\":60,\"origem\":\"\",\"aceite\":1797865227000,\"ref\":\"\",\"paciente_id\":null,\"hdia\":\"2026-12-24\",\"hhora\":\"14:00\",\"deslocamento\":15,\"reserva_expira\":0,\"lembrete\":0,\"pac_item\":\"\",\"pac_snap\":\"\",\"consome\":0,\"motivo\":\"\",\"pessoas\":1,\"pessoa2\":\"\"}],\"reviews\":[{\"id\":1,\"criado\":1797865225000,\"nota\":5,\"nome\":\"Renata Teste\",\"atendimento\":\"Massagem relaxante + Ventosaterapia\",\"comentario\":\"Comentário fictício\",\"aprovada\":0,\"lead_id\":null,\"paciente_id\":null}],\"vis\":[],\"tot\":{\"unicos\":0,\"views\":0,\"wa\":0},\"mensagens\":[],\"hoje\":\"2026-12-21\",\"contas\":[],\"pacientes\":[{\"id\":2,\"criado\":1797865246000,\"nome\":\"=HYPERLINK(\\\"x\\\")\",\"whatsapp\":\"5581955550002\",\"endereco\":\"\",\"bairro\":\"Casa Forte\",\"obs\":\"\"},{\"id\":1,\"criado\":1797865245000,\"nome\":\"Ana Exemplo\",\"whatsapp\":\"5581990002222\",\"endereco\":\"Rua Fictícia, 2\",\"bairro\":\"Bairro Teste\",\"obs\":\"\"}],\"pacotes\":[{\"id\":1,\"paciente_id\":1,\"criado\":1797865251000,\"nome\":\"Equilíbrio\",\"total\":8,\"valor\":440,\"ativo\":1,\"servico\":\"Massagem relaxante + Ventosaterapia\",\"status\":\"\",\"validade\":0,\"vence\":\"\",\"prorrogado\":0,\"lead_id\":null,\"avulso\":60,\"plano\":\"\",\"pago_em\":0,\"devolucao\":0,\"aviso_venc\":0,\"aviso_renov\":0,\"ref\":\"\",\"consumidas\":1,\"reservadas\":0,\"saldo\":7,\"situacao\":\"legado\",\"situacao_txt\":\"Ativo\"}],\"sessoes\":[{\"id\":1,\"paciente_id\":1,\"pacote_id\":1,\"data\":\"2026-12-20\",\"servico\":\"Massagem relaxante + Ventosaterapia\",\"valor\":0,\"pago\":0,\"criado\":1797865257000,\"lead_id\":null}],\"lancamentos\":[{\"id\":3,\"paciente_id\":1,\"criado\":1797865251000,\"descricao\":\"Pacote: Equilíbrio — 8 sessões · Relaxamento Terapêutico\",\"tipo\":\"pacote\",\"valor\":440,\"status\":\"pendente\",\"pacote_id\":1,\"servico\":\"Equilíbrio\",\"sessoes\":8,\"origem\":\"administracao\",\"forma_pagamento\":\"Pix\",\"atualizado\":1797865259000,\"referencia\":\"pacote:1\",\"motivo\":\"\"},{\"id\":2,\"paciente_id\":1,\"criado\":1797865250000,\"descricao\":\"Deslocamento\",\"tipo\":\"avulso\",\"valor\":15.5,\"status\":\"pago\",\"pacote_id\":null,\"servico\":\"\",\"sessoes\":0,\"origem\":\"administracao\",\"forma_pagamento\":\"Pix\",\"atualizado\":1797865255000,\"referencia\":\"manual:a1ed593600aecf0c98b3ef0990e696d776424384b84e18db6fe425032fc16dbb\",\"motivo\":\"\"},{\"id\":1,\"paciente_id\":1,\"criado\":1797865249000,\"descricao\":\"Relaxamento Terapêutico\",\"tipo\":\"avulso\",\"valor\":60,\"status\":\"pago\",\"pacote_id\":null,\"servico\":\"Massagem relaxante + Ventosaterapia\",\"sessoes\":1,\"origem\":\"administracao\",\"forma_pagamento\":\"Pix\",\"atualizado\":1797865256000,\"referencia\":\"manual:fa4e7bd1825812c4ffd375f2e3f8a03f794ec5dda5c7c9a773125334c0194710\",\"motivo\":\"\"}],\"comprovantes\":[],\"origens\":[],\"pix\":{\"chave\":\"+5581999990000\",\"nome\":\"Yasmim Araújo\"},\"agenda_link\":\"https://yasmimaraujointegrativa.com.br/api/agenda-celular/6e145dfaf9c44c009627802ad3ea3bc44bc3f429def28a0392b4a89af2cff9e1.ics\",\"indicacoes\":[],\"beneficio\":{\"ativo\":0,\"texto\":\"\"},\"catalogo\":[{\"id\":\"s1-essencial\",\"servico\":\"Massagem relaxante + Ventosaterapia\",\"atendimento\":\"Relaxamento Terapêutico\",\"plano\":\"essencial\",\"nome\":\"Essencial\",\"sessoes\":4,\"valor\":220,\"validade\":45,\"ativo\":1,\"destaque\":0,\"avulso\":60},{\"id\":\"s1-equilibrio\",\"servico\":\"Massagem relaxante + Ventosaterapia\",\"atendimento\":\"Relaxamento Terapêutico\",\"plano\":\"equilibrio\",\"nome\":\"Equilíbrio\",\"sessoes\":8,\"valor\":420,\"validade\":90,\"ativo\":1,\"destaque\":1,\"avulso\":60},{\"id\":\"s1-completo\",\"servico\":\"Massagem relaxante + Ventosaterapia\",\"atendimento\":\"Relaxamento Terapêutico\",\"plano\":\"completo\",\"nome\":\"Completo\",\"sessoes\":12,\"valor\":600,\"validade\":120,\"ativo\":1,\"destaque\":0,\"avulso\":60},{\"id\":\"s2-essencial\",\"servico\":\"Liberação miofascial + Ventosaterapia\",\"atendimento\":\"Alívio e Recuperação\",\"plano\":\"essencial\",\"nome\":\"Essencial\",\"sessoes\":4,\"valor\":300,\"validade\":45,\"ativo\":1,\"destaque\":0,\"avulso\":80},{\"id\":\"s2-equilibrio\",\"servico\":\"Liberação miofascial + Ventosaterapia\",\"atendimento\":\"Alívio e Recuperação\",\"plano\":\"equilibrio\",\"nome\":\"Equilíbrio\",\"sessoes\":8,\"valor\":590,\"validade\":90,\"ativo\":1,\"destaque\":1,\"avulso\":80},{\"id\":\"s2-completo\",\"servico\":\"Liberação miofascial + Ventosaterapia\",\"atendimento\":\"Alívio e Recuperação\",\"plano\":\"completo\",\"nome\":\"Completo\",\"sessoes\":12,\"valor\":870,\"validade\":120,\"ativo\":1,\"destaque\":0,\"avulso\":80},{\"id\":\"s3-essencial\",\"servico\":\"Ventosa + Liberação + Dry needling\",\"atendimento\":\"Recuperação Integrada\",\"plano\":\"essencial\",\"nome\":\"Essencial\",\"sessoes\":4,\"valor\":460,\"validade\":45,\"ativo\":1,\"destaque\":0,\"avulso\":120},{\"id\":\"s3-equilibrio\",\"servico\":\"Ventosa + Liberação + Dry needling\",\"atendimento\":\"Recuperação Integrada\",\"plano\":\"equilibrio\",\"nome\":\"Equilíbrio\",\"sessoes\":8,\"valor\":900,\"validade\":90,\"ativo\":1,\"destaque\":1,\"avulso\":120},{\"id\":\"s3-completo\",\"servico\":\"Ventosa + Liberação + Dry needling\",\"atendimento\":\"Recuperação Integrada\",\"plano\":\"completo\",\"nome\":\"Completo\",\"sessoes\":12,\"valor\":1320,\"validade\":120,\"ativo\":1,\"destaque\":0,\"avulso\":120}],\"precos\":{\"Massagem relaxante + Ventosaterapia\":60,\"Liberação miofascial + Ventosaterapia\":80,\"Ventosa + Liberação + Dry needling\":120},\"pacote_historico\":[{\"id\":1,\"pacote_id\":1,\"quem\":\"admin\",\"acao\":\"criado\",\"detalhe\":\"Criado na ficha · Equilíbrio · 8 sessões · R$ 440,00\",\"ts\":1797865251000}],\"pacote_status\":{\"aguardando_pagamento\":\"Aguardando pagamento\",\"em_conferencia\":\"Em conferência\",\"ativo\":\"Ativo\",\"concluido\":\"Concluído\",\"vencido\":\"Vencido\",\"cancelado\":\"Cancelado\",\"encerrado_devolucao\":\"Encerrado com devolução\"},\"copia_ultima\":0,\"armazenamento\":false,\"fichas\":[],\"espera\":[{\"id\":1,\"criado\":1797865235000,\"nome\":\"Espera Teste\",\"whatsapp\":\"81990008888\",\"servico\":\"Massagem relaxante + Ventosaterapia\",\"turno\":\"Manhã\",\"bairro\":\"\",\"obs\":\"\",\"paciente_id\":null,\"status\":\"aguardando\",\"avisado\":0,\"atualizado\":1797865235000}],\"google_avaliar\":\"https://g.page/r/EXEMPLO/review\"}"
+  },
+  {
+   "pedido": "POST /api/admin/review",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"ok\":1}"
+  },
+  {
+   "pedido": "GET /api/reviews",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "[]"
+  },
+  {
+   "pedido": "GET /api/admin/comprovante/999",
+   "situacao": 404,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"erro\":\"comprovante_nao_encontrado\"}"
+  },
+  {
+   "pedido": "POST /api/admin/convite",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"ok\":1,\"url\":\"https://yasmimaraujointegrativa.com.br/paciente?ativar=7a663c40fe7429075a486842d055f7d1959f2a08fd05a8f6be5b199b6000a395\",\"expira\":1798038080000}"
+  },
+  {
+   "pedido": "POST /api/paciente/ativar",
+   "situacao": 400,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"erro\":\"convite_ou_senha_invalida\"}"
+  },
+  {
+   "pedido": "POST /api/paciente/ativar",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "set-cookie",
+     "__Host-yp=9aac3895f92e73ab5f20b5ecc1e1cd9922c02c2a8f0ba746f1faf269cba06025; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=28800"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"ok\":1}"
+  },
+  {
+   "pedido": "GET /api/paciente/dados",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"espera\":null,\"avaliar\":[],\"google\":\"https://g.page/r/EXEMPLO/review\",\"paciente\":{\"id\":1,\"nome\":\"Ana Exemplo\",\"whatsapp\":\"5581990002222\",\"endereco\":\"Rua Fictícia, 2\",\"bairro\":\"Bairro Teste\"},\"pacotes\":[{\"id\":1,\"nome\":\"Equilíbrio\",\"total\":8,\"valor\":440,\"criado\":1797865251000,\"ativo\":1,\"servico\":\"Massagem relaxante + Ventosaterapia\",\"status\":\"\",\"validade\":0,\"vence\":\"\",\"prorrogado\":0,\"avulso\":60,\"plano\":\"\",\"lead_id\":null,\"pago_em\":0,\"devolucao\":0,\"consumidas\":1,\"reservadas\":0,\"pagamento_status\":\"pendente\",\"pagamento_motivo\":\"\",\"saldo\":7,\"situacao\":\"legado\",\"situacao_txt\":\"Ativo\"}],\"sessoes\":[{\"id\":1,\"pacote_id\":1,\"data\":\"2026-12-20\",\"servico\":\"Massagem relaxante + Ventosaterapia\",\"valor\":0,\"pago\":0}],\"solicitacoes\":[],\"agenda_historico\":[],\"avisos\":[{\"id\":3,\"texto\":\"Pagamento de R$ 60,00 confirmado pela Yasmim (Relaxamento Terapêutico). Obrigada!\",\"criado\":1797865256000},{\"id\":2,\"texto\":\"Pagamento de R$ 15,50 confirmado pela Yasmim (Deslocamento). Obrigada!\",\"criado\":1797865255000},{\"id\":1,\"texto\":\"Pagamento de R$ 440,00 confirmado pela Yasmim (Pacote: Equilíbrio — 8 sessões · Relaxamento Terapêutico). Obrigada!\",\"criado\":1797865254000}],\"lancamentos\":[{\"id\":3,\"criado\":1797865251000,\"descricao\":\"Pacote: Equilíbrio — 8 sessões · Relaxamento Terapêutico\",\"tipo\":\"pacote\",\"valor\":440,\"status\":\"pendente\",\"pacote_id\":1,\"servico\":\"Equilíbrio\",\"sessoes\":8,\"origem\":\"administracao\",\"forma_pagamento\":\"Pix\",\"atualizado\":1797865259000,\"referencia\":\"pacote:1\",\"motivo\":\"\"},{\"id\":2,\"criado\":1797865250000,\"descricao\":\"Deslocamento\",\"tipo\":\"avulso\",\"valor\":15.5,\"status\":\"pago\",\"pacote_id\":null,\"servico\":\"\",\"sessoes\":0,\"origem\":\"administracao\",\"forma_pagamento\":\"Pix\",\"atualizado\":1797865255000,\"referencia\":\"manual:a1ed593600aecf0c98b3ef0990e696d776424384b84e18db6fe425032fc16dbb\",\"motivo\":\"\"},{\"id\":1,\"criado\":1797865249000,\"descricao\":\"Relaxamento Terapêutico\",\"tipo\":\"avulso\",\"valor\":60,\"status\":\"pago\",\"pacote_id\":null,\"servico\":\"Massagem relaxante + Ventosaterapia\",\"sessoes\":1,\"origem\":\"administracao\",\"forma_pagamento\":\"Pix\",\"atualizado\":1797865256000,\"referencia\":\"manual:fa4e7bd1825812c4ffd375f2e3f8a03f794ec5dda5c7c9a773125334c0194710\",\"motivo\":\"\"}],\"comprovantes\":[],\"pix\":{\"chave\":\"+5581999990000\",\"nome\":\"Yasmim Araújo\"},\"precos\":{\"Massagem relaxante + Ventosaterapia\":60,\"Liberação miofascial + Ventosaterapia\":80,\"Ventosa + Liberação + Dry needling\":120},\"catalogo\":[{\"id\":\"s1-essencial\",\"servico\":\"Massagem relaxante + Ventosaterapia\",\"atendimento\":\"Relaxamento Terapêutico\",\"plano\":\"essencial\",\"nome\":\"Essencial\",\"sessoes\":4,\"valor\":220,\"validade\":45,\"ativo\":1,\"destaque\":0,\"avulso\":60},{\"id\":\"s1-equilibrio\",\"servico\":\"Massagem relaxante + Ventosaterapia\",\"atendimento\":\"Relaxamento Terapêutico\",\"plano\":\"equilibrio\",\"nome\":\"Equilíbrio\",\"sessoes\":8,\"valor\":420,\"validade\":90,\"ativo\":1,\"destaque\":1,\"avulso\":60},{\"id\":\"s1-completo\",\"servico\":\"Massagem relaxante + Ventosaterapia\",\"atendimento\":\"Relaxamento Terapêutico\",\"plano\":\"completo\",\"nome\":\"Completo\",\"sessoes\":12,\"valor\":600,\"validade\":120,\"ativo\":1,\"destaque\":0,\"avulso\":60},{\"id\":\"s2-essencial\",\"servico\":\"Liberação miofascial + Ventosaterapia\",\"atendimento\":\"Alívio e Recuperação\",\"plano\":\"essencial\",\"nome\":\"Essencial\",\"sessoes\":4,\"valor\":300,\"validade\":45,\"ativo\":1,\"destaque\":0,\"avulso\":80},{\"id\":\"s2-equilibrio\",\"servico\":\"Liberação miofascial + Ventosaterapia\",\"atendimento\":\"Alívio e Recuperação\",\"plano\":\"equilibrio\",\"nome\":\"Equilíbrio\",\"sessoes\":8,\"valor\":590,\"validade\":90,\"ativo\":1,\"destaque\":1,\"avulso\":80},{\"id\":\"s2-completo\",\"servico\":\"Liberação miofascial + Ventosaterapia\",\"atendimento\":\"Alívio e Recuperação\",\"plano\":\"completo\",\"nome\":\"Completo\",\"sessoes\":12,\"valor\":870,\"validade\":120,\"ativo\":1,\"destaque\":0,\"avulso\":80},{\"id\":\"s3-essencial\",\"servico\":\"Ventosa + Liberação + Dry needling\",\"atendimento\":\"Recuperação Integrada\",\"plano\":\"essencial\",\"nome\":\"Essencial\",\"sessoes\":4,\"valor\":460,\"validade\":45,\"ativo\":1,\"destaque\":0,\"avulso\":120},{\"id\":\"s3-equilibrio\",\"servico\":\"Ventosa + Liberação + Dry needling\",\"atendimento\":\"Recuperação Integrada\",\"plano\":\"equilibrio\",\"nome\":\"Equilíbrio\",\"sessoes\":8,\"valor\":900,\"validade\":90,\"ativo\":1,\"destaque\":1,\"avulso\":120},{\"id\":\"s3-completo\",\"servico\":\"Ventosa + Liberação + Dry needling\",\"atendimento\":\"Recuperação Integrada\",\"plano\":\"completo\",\"nome\":\"Completo\",\"sessoes\":12,\"valor\":1320,\"validade\":120,\"ativo\":1,\"destaque\":0,\"avulso\":120}],\"hoje\":\"2026-12-21\"}"
+  },
+  {
+   "pedido": "GET /api/paciente/avisos",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"novos\":[{\"id\":3,\"texto\":\"Pagamento de R$ 60,00 confirmado pela Yasmim (Relaxamento Terapêutico). Obrigada!\",\"criado\":1797865256000},{\"id\":2,\"texto\":\"Pagamento de R$ 15,50 confirmado pela Yasmim (Deslocamento). Obrigada!\",\"criado\":1797865255000},{\"id\":1,\"texto\":\"Pagamento de R$ 440,00 confirmado pela Yasmim (Pacote: Equilíbrio — 8 sessões · Relaxamento Terapêutico). Obrigada!\",\"criado\":1797865254000}]}"
+  },
+  {
+   "pedido": "POST /api/paciente/perfil",
+   "situacao": 400,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"erro\":\"nome_invalido\"}"
+  },
+  {
+   "pedido": "POST /api/paciente/agendar",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"ok\":1,\"solicitacao_id\":4,\"valor\":60,\"pacote_id\":null,\"horario\":\"2026-12-27T16:30\"}"
+  },
+  {
+   "pedido": "POST /api/paciente/espera",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"ok\":1}"
+  },
+  {
+   "pedido": "POST /api/paciente/avaliacao",
+   "situacao": 400,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"erro\":\"atendimento_invalido\"}"
+  },
+  {
+   "pedido": "POST /api/paciente/comprovante",
+   "situacao": 503,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"erro\":\"servico temporariamente indisponivel\"}"
+  },
+  {
+   "pedido": "POST /api/paciente/pacote",
+   "situacao": 409,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"erro\":\"transicao_invalida\"}"
+  },
+  {
+   "pedido": "POST /api/paciente/senha",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"ok\":1}"
+  },
+  {
+   "pedido": "POST /api/paciente/sair",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "set-cookie",
+     "__Host-yp=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"ok\":1}"
+  },
+  {
+   "pedido": "POST /api/paciente/login",
+   "situacao": 401,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"erro\":\"credenciais_invalidas\"}"
+  },
+  {
+   "pedido": "POST /api/paciente/login",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "set-cookie",
+     "__Host-yp=700abd051b79c9c5ac356235c8ab1ad97490a5a179dcdbadc7554239811b36c0; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=28800"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"ok\":1}"
+  },
+  {
+   "pedido": "GET /api/paciente/dados",
+   "situacao": 401,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "set-cookie",
+     "__Host-yp=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"erro\":\"nao_autorizado\"}"
+  },
+  {
+   "pedido": "POST /api/admin/logout",
+   "situacao": 200,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    ],
+    [
+     "content-type",
+     "application/json;charset=utf-8"
+    ],
+    [
+     "cross-origin-opener-policy",
+     "same-origin"
+    ],
+    [
+     "cross-origin-resource-policy",
+     "same-origin"
+    ],
+    [
+     "permissions-policy",
+     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    ],
+    [
+     "referrer-policy",
+     "strict-origin-when-cross-origin"
+    ],
+    [
+     "set-cookie",
+     "__Host-ya=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-frame-options",
+     "DENY"
+    ],
+    [
+     "x-permitted-cross-domain-policies",
+     "none"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow, noarchive"
+    ]
+   ],
+   "corpo": "{\"ok\":1}"
+  },
+  {
+   "pedido": "GET /src/index.js",
+   "situacao": 404,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-type",
+     "text/plain; charset=utf-8"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow"
+    ]
+   ],
+   "corpo": "Não encontrado"
+  },
+  {
+   "pedido": "GET /src/base/sessao.js",
+   "situacao": 404,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-type",
+     "text/plain; charset=utf-8"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow"
+    ]
+   ],
+   "corpo": "Não encontrado"
+  },
+  {
+   "pedido": "GET /ferramentas/montar-worker.mjs",
+   "situacao": 404,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-type",
+     "text/plain; charset=utf-8"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow"
+    ]
+   ],
+   "corpo": "Não encontrado"
+  },
+  {
+   "pedido": "GET /eslint.config.mjs",
+   "situacao": 404,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-type",
+     "text/plain; charset=utf-8"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow"
+    ]
+   ],
+   "corpo": "Não encontrado"
+  },
+  {
+   "pedido": "GET /SRC/index.js",
+   "situacao": 404,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-type",
+     "text/plain; charset=utf-8"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow"
+    ]
+   ],
+   "corpo": "Não encontrado"
+  }
+ ],
+ "banco": {
+  "agenda_historico": [
+   {
+    "id": 1,
+    "lead_id": 1,
+    "quem": "paciente",
+    "acao": "reservou",
+    "detalhe": "2026-12-24 14:00",
+    "ts": 1797865227000
+   },
+   {
+    "id": 2,
+    "lead_id": 3,
+    "quem": "paciente",
+    "acao": "reservou",
+    "detalhe": "2026-12-26 09:00",
+    "ts": 1797865232000
+   },
+   {
+    "id": 3,
+    "lead_id": 1,
+    "quem": "admin",
+    "acao": "status",
+    "detalhe": "Novo → Agendado (deslocamento R$ 15.00)",
+    "ts": 1797865248000
+   },
+   {
+    "id": 4,
+    "lead_id": 1,
+    "quem": "admin",
+    "acao": "status",
+    "detalhe": "Agendado → Concluído",
+    "ts": 1797865258000
+   },
+   {
+    "id": 5,
+    "lead_id": 4,
+    "quem": "paciente",
+    "acao": "reservou",
+    "detalhe": "2026-12-27 16:30",
+    "ts": 1797865286000
+   }
+  ],
+  "comprovantes": [],
+  "config": [
+   {
+    "k": "v30_precos",
+    "v": "1"
+   },
+   {
+    "k": "lembretes_ultimo",
+    "v": "1797865227000"
+   },
+   {
+    "k": "pix",
+    "v": "{\"chave\":\"+5581999990000\",\"nome\":\"Yasmim Araújo\"}"
+   },
+   {
+    "k": "google_avaliar",
+    "v": "\"https://g.page/r/EXEMPLO/review\""
+   },
+   {
+    "k": "agenda_ics",
+    "v": "{\"t\":\"6e145dfaf9c44c009627802ad3ea3bc44bc3f429def28a0392b4a89af2cff9e1\"}"
+   },
+   {
+    "k": "pacotes_catalogo",
+    "v": "[]"
+   },
+   {
+    "k": "beneficio",
+    "v": "{\"ativo\":0,\"texto\":\"\"}"
+   },
+   {
+    "k": "sessions_revoked_before",
+    "v": "1797865296000"
+   }
+  ],
+  "fichas_saude": [],
+  "horarios": [
+   {
+    "dia": "2026-12-23",
+    "hora": "09:00",
+    "criado": 1797865201000
+   },
+   {
+    "dia": "2026-12-23",
+    "hora": "14:00",
+    "criado": 1797865201000
+   },
+   {
+    "dia": "2026-12-23",
+    "hora": "16:30",
+    "criado": 1797865201000
+   },
+   {
+    "dia": "2026-12-24",
+    "hora": "09:00",
+    "criado": 1797865201000
+   },
+   {
+    "dia": "2026-12-24",
+    "hora": "14:00",
+    "criado": 1797865201000
+   },
+   {
+    "dia": "2026-12-24",
+    "hora": "16:30",
+    "criado": 1797865201000
+   },
+   {
+    "dia": "2026-12-25",
+    "hora": "09:00",
+    "criado": 1797865201000
+   },
+   {
+    "dia": "2026-12-25",
+    "hora": "14:00",
+    "criado": 1797865201000
+   },
+   {
+    "dia": "2026-12-25",
+    "hora": "16:30",
+    "criado": 1797865201000
+   },
+   {
+    "dia": "2026-12-26",
+    "hora": "09:00",
+    "criado": 1797865201000
+   },
+   {
+    "dia": "2026-12-26",
+    "hora": "14:00",
+    "criado": 1797865201000
+   },
+   {
+    "dia": "2026-12-26",
+    "hora": "16:30",
+    "criado": 1797865201000
+   },
+   {
+    "dia": "2026-12-27",
+    "hora": "09:00",
+    "criado": 1797865201000
+   },
+   {
+    "dia": "2026-12-27",
+    "hora": "14:00",
+    "criado": 1797865201000
+   },
+   {
+    "dia": "2026-12-27",
+    "hora": "16:30",
+    "criado": 1797865201000
+   },
+   {
+    "dia": "2026-12-28",
+    "hora": "09:00",
+    "criado": 1797865201000
+   },
+   {
+    "dia": "2026-12-28",
+    "hora": "14:00",
+    "criado": 1797865201000
+   },
+   {
+    "dia": "2026-12-28",
+    "hora": "16:30",
+    "criado": 1797865201000
+   },
+   {
+    "dia": "2026-12-29",
+    "hora": "09:00",
+    "criado": 1797865201000
+   },
+   {
+    "dia": "2026-12-29",
+    "hora": "14:00",
+    "criado": 1797865201000
+   },
+   {
+    "dia": "2026-12-29",
+    "hora": "16:30",
+    "criado": 1797865201000
+   }
+  ],
+  "indicacoes": [],
+  "lancamentos": [
+   {
+    "id": 1,
+    "paciente_id": 1,
+    "criado": 1797865249000,
+    "descricao": "Relaxamento Terapêutico",
+    "tipo": "avulso",
+    "valor": 60,
+    "status": "pago",
+    "pacote_id": null,
+    "servico": "Massagem relaxante + Ventosaterapia",
+    "sessoes": 1,
+    "referencia": "manual:fa4e7bd1825812c4ffd375f2e3f8a03f794ec5dda5c7c9a773125334c0194710",
+    "origem": "administracao",
+    "forma_pagamento": "Pix",
+    "atualizado": 1797865256000,
+    "motivo": ""
+   },
+   {
+    "id": 2,
+    "paciente_id": 1,
+    "criado": 1797865250000,
+    "descricao": "Deslocamento",
+    "tipo": "avulso",
+    "valor": 15.5,
+    "status": "pago",
+    "pacote_id": null,
+    "servico": "",
+    "sessoes": 0,
+    "referencia": "manual:a1ed593600aecf0c98b3ef0990e696d776424384b84e18db6fe425032fc16dbb",
+    "origem": "administracao",
+    "forma_pagamento": "Pix",
+    "atualizado": 1797865255000,
+    "motivo": ""
+   },
+   {
+    "id": 3,
+    "paciente_id": 1,
+    "criado": 1797865251000,
+    "descricao": "Pacote: Equilíbrio — 8 sessões · Relaxamento Terapêutico",
+    "tipo": "pacote",
+    "valor": 440,
+    "status": "pendente",
+    "pacote_id": 1,
+    "servico": "Equilíbrio",
+    "sessoes": 8,
+    "referencia": "pacote:1",
+    "origem": "administracao",
+    "forma_pagamento": "Pix",
+    "atualizado": 1797865259000,
+    "motivo": ""
+   },
+   {
+    "id": 4,
+    "paciente_id": 1,
+    "criado": 1797865286000,
+    "descricao": "Massagem relaxante + Ventosaterapia",
+    "tipo": "avulso",
+    "valor": 60,
+    "status": "pendente",
+    "pacote_id": null,
+    "servico": "Massagem relaxante + Ventosaterapia",
+    "sessoes": 1,
+    "referencia": "lead:4",
+    "origem": "paciente",
+    "forma_pagamento": "",
+    "atualizado": 1797865286000,
+    "motivo": ""
+   }
+  ],
+  "leads": [
+   {
+    "id": 1,
+    "criado": 1797865227000,
+    "nome": "Paula Teste",
+    "whatsapp": "81990001111",
+    "endereco": "Rua Fictícia, 1",
+    "bairro": "Bairro Teste",
+    "servico": "Massagem relaxante + Ventosaterapia",
+    "turno": "Tarde",
+    "obs": "",
+    "status": "Concluído",
+    "agendado": "",
+    "notas": "",
+    "pacote_id": null,
+    "valor": 60,
+    "origem": "",
+    "aceite": 1797865227000,
+    "ref": "",
+    "paciente_id": null,
+    "hdia": "2026-12-24",
+    "hhora": "14:00",
+    "deslocamento": 15,
+    "reserva_expira": 0,
+    "lembrete": 0,
+    "pac_item": "",
+    "pac_snap": "",
+    "consome": 0,
+    "motivo": "",
+    "pessoas": 1,
+    "pessoa2": ""
+   },
+   {
+    "id": 2,
+    "criado": 1797865230000,
+    "nome": "Pessoa Turno",
+    "whatsapp": "81990005555",
+    "endereco": "Rua Fictícia, 1",
+    "bairro": "Bairro Teste",
+    "servico": "Massagem relaxante + Ventosaterapia",
+    "turno": "Tarde",
+    "obs": "",
+    "status": "Novo",
+    "agendado": "",
+    "notas": "",
+    "pacote_id": null,
+    "valor": 60,
+    "origem": "",
+    "aceite": 1797865230000,
+    "ref": "",
+    "paciente_id": null,
+    "hdia": "",
+    "hhora": "",
+    "deslocamento": 0,
+    "reserva_expira": 0,
+    "lembrete": 0,
+    "pac_item": "",
+    "pac_snap": "",
+    "consome": 0,
+    "motivo": "",
+    "pessoas": 1,
+    "pessoa2": ""
+   },
+   {
+    "id": 3,
+    "criado": 1797865232000,
+    "nome": "Duas Pessoas",
+    "whatsapp": "81990007777",
+    "endereco": "Rua Fictícia, 1",
+    "bairro": "Bairro Teste",
+    "servico": "Massagem relaxante + Ventosaterapia",
+    "turno": "Manhã",
+    "obs": "",
+    "status": "Novo",
+    "agendado": "",
+    "notas": "",
+    "pacote_id": null,
+    "valor": 120,
+    "origem": "",
+    "aceite": 1797865232000,
+    "ref": "",
+    "paciente_id": null,
+    "hdia": "2026-12-26",
+    "hhora": "09:00",
+    "deslocamento": 0,
+    "reserva_expira": 1797908432000,
+    "lembrete": 0,
+    "pac_item": "",
+    "pac_snap": "",
+    "consome": 0,
+    "motivo": "",
+    "pessoas": 2,
+    "pessoa2": "Acompanhante"
+   },
+   {
+    "id": 4,
+    "criado": 1797865286000,
+    "nome": "Ana Exemplo",
+    "whatsapp": "5581990002222",
+    "endereco": "Rua Fictícia, 2",
+    "bairro": "Bairro Teste",
+    "servico": "Massagem relaxante + Ventosaterapia",
+    "turno": "2026-12-27 · Tarde",
+    "obs": "",
+    "status": "Novo",
+    "agendado": "",
+    "notas": "",
+    "pacote_id": null,
+    "valor": 60,
+    "origem": "Área do paciente",
+    "aceite": 1797865286000,
+    "ref": "",
+    "paciente_id": 1,
+    "hdia": "2026-12-27",
+    "hhora": "16:30",
+    "deslocamento": 0,
+    "reserva_expira": 1797908486000,
+    "lembrete": 0,
+    "pac_item": "",
+    "pac_snap": "",
+    "consome": 0,
+    "motivo": "",
+    "pessoas": 1,
+    "pessoa2": ""
+   }
+  ],
+  "lista_espera": [
+   {
+    "id": 1,
+    "criado": 1797865235000,
+    "nome": "Espera Teste",
+    "whatsapp": "81990008888",
+    "servico": "Massagem relaxante + Ventosaterapia",
+    "turno": "Manhã",
+    "bairro": "",
+    "obs": "",
+    "paciente_id": null,
+    "status": "aguardando",
+    "avisado": 0,
+    "atualizado": 1797865235000
+   },
+   {
+    "id": 2,
+    "criado": 1797865287000,
+    "nome": "Ana Exemplo",
+    "whatsapp": "81990002222",
+    "servico": "Massagem relaxante + Ventosaterapia",
+    "turno": "Noite",
+    "bairro": "Bairro Teste",
+    "obs": "",
+    "paciente_id": 1,
+    "status": "aguardando",
+    "avisado": 0,
+    "atualizado": 1797865287000
+   }
+  ],
+  "mensagens": [],
+  "pacientes": [
+   {
+    "id": 1,
+    "criado": 1797865245000,
+    "nome": "Ana Exemplo",
+    "whatsapp": "5581990002222",
+    "endereco": "Rua Fictícia, 2",
+    "bairro": "Bairro Teste",
+    "obs": ""
+   },
+   {
+    "id": 2,
+    "criado": 1797865246000,
+    "nome": "=HYPERLINK(\"x\")",
+    "whatsapp": "5581955550002",
+    "endereco": "",
+    "bairro": "Casa Forte",
+    "obs": ""
+   }
+  ],
+  "pacote_historico": [
+   {
+    "id": 1,
+    "pacote_id": 1,
+    "quem": "admin",
+    "acao": "criado",
+    "detalhe": "Criado na ficha · Equilíbrio · 8 sessões · R$ 440,00",
+    "ts": 1797865251000
+   }
+  ],
+  "pacotes": [
+   {
+    "id": 1,
+    "paciente_id": 1,
+    "criado": 1797865251000,
+    "nome": "Equilíbrio",
+    "total": 8,
+    "valor": 440,
+    "ativo": 1,
+    "servico": "Massagem relaxante + Ventosaterapia",
+    "status": "",
+    "validade": 0,
+    "vence": "",
+    "prorrogado": 0,
+    "lead_id": null,
+    "avulso": 60,
+    "plano": "",
+    "pago_em": 0,
+    "devolucao": 0,
+    "aviso_venc": 0,
+    "aviso_renov": 0,
+    "ref": ""
+   }
+  ],
+  "portal_avisos": [
+   {
+    "id": 1,
+    "paciente_id": 1,
+    "lead_id": null,
+    "texto": "Pagamento de R$ 440,00 confirmado pela Yasmim (Pacote: Equilíbrio — 8 sessões · Relaxamento Terapêutico). Obrigada!",
+    "criado": 1797865254000,
+    "entregue": 1
+   },
+   {
+    "id": 2,
+    "paciente_id": 1,
+    "lead_id": null,
+    "texto": "Pagamento de R$ 15,50 confirmado pela Yasmim (Deslocamento). Obrigada!",
+    "criado": 1797865255000,
+    "entregue": 1
+   },
+   {
+    "id": 3,
+    "paciente_id": 1,
+    "lead_id": null,
+    "texto": "Pagamento de R$ 60,00 confirmado pela Yasmim (Relaxamento Terapêutico). Obrigada!",
+    "criado": 1797865256000,
+    "entregue": 1
+   },
+   {
+    "id": 4,
+    "paciente_id": 1,
+    "lead_id": 4,
+    "texto": "Agendamento solicitado para 27/12 às 16:30. Aguardando a confirmação da Yasmim.",
+    "criado": 1797865286000,
+    "entregue": 0
+   }
+  ],
+  "portal_contas": [
+   {
+    "paciente_id": 1,
+    "salt": "24ba26126f8c03aa5c94b781bc064621",
+    "senha_hash": "7538a78fc42cd68ab2e4681613000f1e785f5ed19a7d7b85bb45adf5be0748e2",
+    "criado": 1797865282000,
+    "alterado": 1797865291000
+   }
+  ],
+  "portal_convites": [
+   {
+    "id": 1,
+    "paciente_id": 1,
+    "token_hash": "e702db530a87129dffeeaa0e542a7d010fb6d5cfb97b1dfb7017d7fdb48379a4",
+    "expira": 1798038080000,
+    "usado": 1,
+    "criado": 1797865280000
+   }
+  ],
+  "portal_eventos": [
+   {
+    "id": 1,
+    "paciente_id": 1,
+    "acao": "senha_alterada",
+    "criado": 1797865291000
+   }
+  ],
+  "portal_rate": [],
+  "portal_sessoes": [
+   {
+    "id": 2,
+    "paciente_id": 1,
+    "token_hash": "a16359bf2baf0f0fc73b5a26919622fba240f7cb9fb733775e2434153759238f",
+    "expira": 1797894094000,
+    "criado": 1797865294000
+   }
+  ],
+  "push_inscricoes": [],
+  "rate_events": [
+   {
+    "ip": "f3945b5821418e3129483d4ba856c54b0c14bb84f90dc5a193c7a98c90d12ebc",
+    "scope": "track",
+    "ts": 1797865223000
+   },
+   {
+    "ip": "7d9189480a4e83097b2a9d0c8118d5b90ac81175f91e0ccb8be6709e7158a244",
+    "scope": "reviews",
+    "ts": 1797865225000
+   },
+   {
+    "ip": "fe0ac21b3ea39eeb89d52d967b16edeadf80be30c40069bf13377ee13ffa1323",
+    "scope": "reviews",
+    "ts": 1797865226000
+   },
+   {
+    "ip": "7916b2daf0866378d4099935a3c93180c4671879f6d226d8737e4f8a45056569",
+    "scope": "lead",
+    "ts": 1797865227000
+   },
+   {
+    "ip": "c010dcf7f6b66a03f9f9c55419a5478fa5197ab3f42ce5c800f88b4a35d569d8",
+    "scope": "lead",
+    "ts": 1797865228000
+   },
+   {
+    "ip": "1dddca292bf9af043230750fba9f8562fa904ebf8763f5963e0569294fa57d50",
+    "scope": "lead",
+    "ts": 1797865229000
+   },
+   {
+    "ip": "d620c05b05060a766bce50de43939191a8da06bd480cc7510a2a78d7881d60c7",
+    "scope": "lead",
+    "ts": 1797865230000
+   },
+   {
+    "ip": "60f0c9a8c9a224278a6f0131e2cb5fd7b6c062ed6f4e14ca9afd7628c36f12c4",
+    "scope": "lead",
+    "ts": 1797865231000
+   },
+   {
+    "ip": "3e6e80ab3044eedb4d25eeb36fccb9dce24f692f79e1e3170aec122313251845",
+    "scope": "lead",
+    "ts": 1797865232000
+   },
+   {
+    "ip": "dbcc4c4dd6e346a32561618bdc77708f3680a6a0f0b730fe368e609c2e3c4124",
+    "scope": "lead",
+    "ts": 1797865233000
+   },
+   {
+    "ip": "dc54a536c7b9d5f473bb6f6e78e5a94f8e13ab8d0894db6e999fdd1c4fc533aa",
+    "scope": "lead",
+    "ts": 1797865234000
+   },
+   {
+    "ip": "6832411c825659ca9cf55bcbb568d20ab98d5ea895aa4c7a77b317b0da40a59a",
+    "scope": "espera",
+    "ts": 1797865235000
+   },
+   {
+    "ip": "59ae1a45363c22a32f3deb79625070c446f6efda75ce164881a69343dcd8156a",
+    "scope": "contato",
+    "ts": 1797865236000
+   },
+   {
+    "ip": "12f26ea2f97dd664307631672ad0723f6c1ecc65f36803e0f2aa1a488aeaa1db",
+    "scope": "lembretes",
+    "ts": 1797865237000
+   },
+   {
+    "ip": "942f62022dc4e36197484bc29f7bca9a78aff51e4de95fb4ee07b794f3dbd19d",
+    "scope": "lembretes",
+    "ts": 1797865238000
+   },
+   {
+    "ip": "fc1cdb7022f0a3deb730b1c9c1f6870f8d8c1487291cd9f346ea1d5c6b973f30",
+    "scope": "admin_login",
+    "ts": 1797865241000
+   },
+   {
+    "ip": "d2d27e0d371046ac95b7ee2e61d22197c422b8bdc8e6625d80aab8a223bead50",
+    "scope": "admin_login",
+    "ts": 1797865242000
+   },
+   {
+    "ip": "1e503e72943158218ec3622f17383368184e01e0ae21cf9bdc77085752387061",
+    "scope": "portal_activate",
+    "ts": 1797865281000
+   },
+   {
+    "ip": "8d7fef3ebfb56ace8fb94887b67a42dfa4f83ca558dae9784fd607adc72c4808",
+    "scope": "portal_activate",
+    "ts": 1797865282000
+   },
+   {
+    "ip": "016e5af3bbae1b391c9068c496fb70c2f2ffb329d32f2817ab383e3b96fe7589",
+    "scope": "portal_booking",
+    "ts": 1797865286000
+   },
+   {
+    "ip": "4c937b49f544ae35932d8fc36e02a680f49a15c13d95b94b105bb15ee9522e08",
+    "scope": "portal_espera",
+    "ts": 1797865287000
+   },
+   {
+    "ip": "f1a3fad7ab9d27821f7072aba83c7ad217e1c19f2a06cf0b044a1a16259e2fbf",
+    "scope": "portal_avaliacao",
+    "ts": 1797865288000
+   },
+   {
+    "ip": "7f92bc306bc27f778602033a19261a0fdcad83bc1d9b7cfc0b29b81a67fb76c0",
+    "scope": "portal_upload",
+    "ts": 1797865289000
+   },
+   {
+    "ip": "302726636d3c93b2d423bd16444625b648a03d86d98b84b74f69ec4592f95bf9",
+    "scope": "portal_senha",
+    "ts": 1797865291000
+   },
+   {
+    "ip": "93bbe41c31d19b66ed7b6b07d9772d8668a75ad28ecd3e52e2c5dc3afe26c2bb",
+    "scope": "portal_login",
+    "ts": 1797865293000
+   },
+   {
+    "ip": "eb95c2d1495ce700ea721ae716c0595b5972aec946a98471464b65d2fc943377",
+    "scope": "portal_login",
+    "ts": 1797865294000
+   }
+  ],
+  "reviews": [
+   {
+    "id": 1,
+    "criado": 1797865225000,
+    "nota": 5,
+    "nome": "Renata Teste",
+    "atendimento": "Massagem relaxante + Ventosaterapia",
+    "comentario": "Comentário fictício",
+    "aprovada": 0,
+    "lead_id": null,
+    "paciente_id": null
+   }
+  ],
+  "sessoes": [
+   {
+    "id": 1,
+    "paciente_id": 1,
+    "pacote_id": 1,
+    "data": "2026-12-20",
+    "servico": "Massagem relaxante + Ventosaterapia",
+    "valor": 0,
+    "pago": 0,
+    "criado": 1797865257000,
+    "lead_id": null
+   }
+  ],
+  "sqlite_sequence": [
+   {
+    "name": "lancamentos",
+    "seq": 4
+   },
+   {
+    "name": "reviews",
+    "seq": 1
+   },
+   {
+    "name": "leads",
+    "seq": 4
+   },
+   {
+    "name": "agenda_historico",
+    "seq": 5
+   },
+   {
+    "name": "lista_espera",
+    "seq": 2
+   },
+   {
+    "name": "pacientes",
+    "seq": 2
+   },
+   {
+    "name": "pacotes",
+    "seq": 1
+   },
+   {
+    "name": "pacote_historico",
+    "seq": 1
+   },
+   {
+    "name": "portal_avisos",
+    "seq": 4
+   },
+   {
+    "name": "sessoes",
+    "seq": 1
+   },
+   {
+    "name": "portal_convites",
+    "seq": 1
+   },
+   {
+    "name": "portal_sessoes",
+    "seq": 2
+   },
+   {
+    "name": "portal_eventos",
+    "seq": 1
+   }
+  ],
+  "tentativas": [
+   {
+    "ip": "fc1cdb7022f0a3deb730b1c9c1f6870f8d8c1487291cd9f346ea1d5c6b973f30",
+    "ts": 1797865241000
+   }
+  ],
+  "visitas": []
+ }
+}
