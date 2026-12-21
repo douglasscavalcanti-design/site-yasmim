@@ -104,7 +104,7 @@ const rp=await get('/paciente');ck('/paciente segue protegido (sem cache públic
 {const fs=await import('node:fs');const pub=['index.html','massagem-relaxante-recife.html','ventosaterapia-recife.html','liberacao-miofascial-recife.html','dry-needling-recife.html','js/servicos.js','js/pacotes.js'].map(f=>fs.readFileSync(new URL('../'+f,import.meta.url),'utf8')).join('\n');
 ck('V35: nenhum "R$ 100" de sessão sobrou nas páginas públicas',!/R\$ ?100(,00)?\b/.test(pub));
 ck('V35: Recuperação Integrada a R$ 120 na página inicial, no formulário e no resumo',/<p class="preco">R\$ 120<small>/.test(idx)&&/Recuperação Integrada · R\$ 120</.test(idx)&&/<b>R\$ 120,00<\/b>/.test(idx));
-const W=fs.readFileSync(new URL('../_worker.js',import.meta.url),'utf8');ck('V35: preço do servidor da Recuperação Integrada é 120',/"Ventosa \+ Liberação \+ Dry needling":120\}/.test(W));}
+const W=fs.readFileSync(new URL('../_worker.js',import.meta.url),'utf8');ck('V35: preço do servidor da Recuperação Integrada é 120',/"Ventosa \+ Liberação \+ Dry needling":\s*120\s*\}/.test(W));}
 // V36: domínio próprio
 {const go=async(u,o={})=>worker.fetch(new Request(u,o),{ASSETS},{waitUntil(){}});
 let r=await go('https://yasmim-araujo.pages.dev/ventosaterapia-recife?x=1');ck('V36: endereço antigo leva ao domínio novo (301, mesmo caminho)',r.status===301&&r.headers.get('location')==='https://yasmimaraujointegrativa.com.br/ventosaterapia-recife?x=1',r.status+' '+r.headers.get('location'));

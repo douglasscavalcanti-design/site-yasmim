@@ -1,7 +1,7 @@
 ---
 titulo: Catálogo de Funcionalidades e Regras de Negócio
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "45"
+versao: "46"
 data: 21/12/2026
 ---
 
@@ -1092,6 +1092,19 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Limitações | O GitHub pode atrasar tarefas agendadas em alguns minutos; repositório sem atividade por 60 dias pausa a tarefa (basta reativar em Actions). |
 | Status | **Implementada, depende de configuração** |
 
+### I10 Base de engenharia (código legível e testes automáticos)
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Manter o site fácil de manter por muitos anos, por qualquer programador. |
+| Como funciona | O código do site segue um formato padrão (Prettier), conferido a cada envio. Um comando roda todos os testes (`node testes/rodar.mjs`). No GitHub, todo envio para uma branch roda todos os testes, inclusive os de navegador; a publicação só acontece se todos passarem. Para o Cloudflare só vão os arquivos do site (testes, documentação e ferramentas ficam de fora). |
+| Quem utiliza | Quem mantém o site |
+| Dependências | GitHub Actions; ferramentas de desenvolvimento em package.json (não vão para o site). |
+| Regras de negócio | Reformatar o código não pode mudar o programa: `ferramentas/mesmo-codigo.mjs` compara a estrutura do código antes e depois. |
+| Resultado esperado | Nenhuma versão com erro chega ao ar. |
+| Limitações | Etapa 1 em andamento: o código ainda será dividido em partes menores (próximas versões). |
+| Status | **Implementada e funcional** |
+
 ### I3 Domínio próprio
 
 | Item | Descrição |
@@ -1122,12 +1135,12 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 
 | Status | Quantidade |
 |---|---|
-| Implementada e funcional | 60 |
+| Implementada e funcional | 61 |
 | Implementada, depende de configuração | 7 |
 | Parcialmente implementada | 3 |
 | Apenas visual | 0 |
 | Não implementada | 5 |
-| **Total** | 75 |
+| **Total** | 76 |
 
 **Itens que dependem de configuração ou validação:** login e 2FA (variáveis do Cloudflare), formulários públicos (Turnstile), SEO/Search Console, hospedagem e banco D1, integração opcional com planilha, agendador de lembretes (GitHub).
 

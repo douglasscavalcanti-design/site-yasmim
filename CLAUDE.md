@@ -1,7 +1,7 @@
 # Site Yasmim Araújo – Práticas Integrativas — notas para continuar o trabalho
 
 Arquivo privado (o Worker bloqueia `.md`). Leia inteiro antes de mexer em qualquer coisa.
-Última atualização: 21/12/2026, V45 publicada.
+Última atualização: 21/12/2026, V46 (Etapa 1, parte 1) na branch `v46-base` (aguardando aprovação).
 
 ## Quem é quem
 - O usuário (dono do repositório) escreve em português do Brasil e **não é programador**: respostas curtas, passo a passo, sem jargão.
@@ -30,12 +30,14 @@ Arquivo privado (o Worker bloqueia `.md`). Leia inteiro antes de mexer em qualqu
 - Commits: `git -c user.name=douglasscavalcanti-design -c user.email=douglasscavalcanti-design@users.noreply.github.com commit`, com as linhas de coautoria pedidas pelo sistema.
 - Push: `git -c push.negotiate=true push -u origin <branch>`. Publicar (só com aprovação): `git push origin <branch>:main` e acompanhar com `gh run watch`.
 - Antes de comparar com a main: `git fetch origin "+refs/heads/*:refs/remotes/origin/*"` (a referência local já ficou desatualizada antes).
-- Testes: `node testes/<arquivo>.mjs`. Os e2e usam Playwright + `testes/d1shim.mjs` (banco simulado). Rodar a bateria inteira antes de pedir para publicar.
+- Testes: `node testes/rodar.mjs` (todos; `--sem-navegador` para os rápidos) ou `node testes/<arquivo>.mjs`. Os e2e usam Playwright + `testes/d1shim.mjs` (banco simulado). Desde a V46 o GitHub roda TODOS (inclusive e2e) a cada push de branch (robô "Testes") e antes de publicar. Testes que leem o código-fonte devem usar `\s*` (o código é formatado).
+- Formato: `npm ci` uma vez; antes de commitar código `npx prettier --write .` (o CI confere com `--check`). Reformatar não pode mudar o programa: conferir com `node ferramentas/mesmo-codigo.mjs antigo.js novo.js [module|script]`.
 - Documentação: editar `docs/01-manual-operacional.md`, `02-catalogo-de-funcionalidades.md`, `03-historico-de-versoes.md` (frontmatter `versao`), depois `node docs/_gerar/gerar_docs.js` (precisa dos pacotes de geração de PDF/DOCX instalados) e `node testes/docs.mjs`.
 - Mostrar telas ao usuário com prints (dados fictícios).
 
 ## Estado atual (21/12/2026)
 - **No ar: V45** (publicada em 21/12/2026 com aprovação do usuário; V43 + V44 foram juntas antes).
+  - **V46 (branch `v46-base`, não publicada) — Etapa 1 da revisão de engenharia, parte 1:** package.json (só ferramentas, fora do site), Prettier (printWidth 120, quoteProps preserve), 18 arquivos reformatados com AST idêntica, `testes/rodar.mjs`, robô `testes.yml`, `publicar.yml` roda e2e + formato e não envia testes/docs/ferramentas/node_modules ao Cloudflare, LEIA-ME antigos em `docs/historico`. Próximo (Etapa 1): teste de "contrato" (respostas da API iguais antes/depois), dividir `_worker.js` em módulos (Pages aceita pasta `_worker.js/`), registro numerado de migrações do banco (hoje 39 ALTERs rodam a cada início), dividir admin-ui.js/paciente-inline.js. Etapa 2: TypeScript/checkJs, migrar Pages→Workers, alerta de erros, cópia automática (estas pedem aprovação de config). Etapa 3: passkeys, speculation rules/view transitions, Pix automático.
   - **V45 (publicada em 21/12/2026):** pacote mostra "Faltam X sessões" (total − consumidas, com as já agendadas) e "Vence em X dias" (data do Recife; amarelo ≤7 dias, vermelho vencido). Helpers `pkFaltam/pkPrazo/pkResumo` em `paciente-inline.js` (quadro "Meu pacote" na Visão geral e em Meus pacotes) e `__ui.faltamPk/prazoPk` em `admin-ui.js` (ficha, aba Pacotes, aviso do Início). "Sessões disponíveis" virou "Sessões para agendar". Teste `testes/e2e-v45.mjs` (16).
   - **V44 (publicada em 21/12/2026):** `js/ui-kit.js` + `css/ui-kit.css` (`window.YAUI`: `toast`, `confirmar` → Promise, `mostrarTexto`, `esqueleto`). No painel, `__ui.confirma(o)` e `ask(...)` usam essa janela; confirmação em pagamento (Pix e "Confirmar pagamento", foco em Voltar), voltar para pendente, sessão paga, avaliação publicar/ocultar, lista de espera, fechar horário/semana, planilhas; na Área do Paciente, cancelar atendimento/pacote. Sem `alert/confirm/prompt` nativos (só como reserva). Esqueletos: `#boot` do painel (`.bk`), da Área do Paciente (`.pk-esq`) e calendário do site ao trocar de mês (`.ag-sk`; na 1ª carga o quadro fica escondido de propósito). Teste `testes/e2e-v44.mjs` (30). Testes que clicam em ações delicadas precisam clicar em `.yc .yc-sim`.
   - **V43 (publicada junto com a V44):** `_routes.json` tira img/fonts/js/css/ícones do Worker (cota grátis de 100 mil/dia: visita passa de 24–27 para 7 acessos), cache no `_headers`, `docs/CREDITOS-FOTOS.txt` (saiu de img), teste `testes/rotas.mjs` (só arquivo público nessas pastas). Teste de carga k6 numa cópia local: 1000 pessoas sem erro; 300 agendamentos simultâneos sem horário duplo. Nunca fazer teste de carga no site real (cota grátis).

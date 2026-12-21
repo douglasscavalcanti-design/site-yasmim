@@ -10,7 +10,7 @@ r=await post('/api/contato',{...msg,consent:true},'1.1.1.2');t('mensagem com con
 r=await post('/api/reviews',av,'1.1.1.3');t('avaliação sem autorização → 400',r.status===400&&(await r.json()).erro==='consentimento');
 r=await post('/api/reviews',{...av,consent:true},'1.1.1.4');t('avaliação com autorização passa desta etapa',r.status===403);
 const h=fs.readFileSync(ROOT+'index.html','utf8'),m=fs.readFileSync(ROOT+'js/main.js','utf8');
-t('V37: formulário de mensagem saiu da página (dúvidas vão ao WhatsApp); se voltar, o código ainda envia o consentimento',!/id="fc"/.test(h)&&/consent:\$\("cco"\)\.checked/.test(m));
-t('formulário de avaliação tem a caixa obrigatória',/id="aco" required/.test(h)&&/consent:\$\("aco"\)\.checked/.test(m));
+t('V37: formulário de mensagem saiu da página (dúvidas vão ao WhatsApp); se voltar, o código ainda envia o consentimento',!/id="fc"/.test(h)&&/consent:\s*\$\("cco"\)\.checked/.test(m));
+t('formulário de avaliação tem a caixa obrigatória',/id="aco" required/.test(h)&&/consent:\s*\$\("aco"\)\.checked/.test(m));
 t('rodapé com "Todos os direitos reservados" no site e na política',/Todos os direitos reservados/.test(h)&&/Todos os direitos reservados/.test(fs.readFileSync(ROOT+'privacidade.html','utf8')));
 console.log(falhas?'\n'+falhas+' falha(s)':'\nTudo certo');process.exitCode=falhas?1:0;

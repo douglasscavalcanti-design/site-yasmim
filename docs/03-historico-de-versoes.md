@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "45"
+versao: "46"
 data: 21/12/2026
 ---
 
@@ -54,7 +54,8 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 42 | 21/12/2026 | Revisão de uso (UX/UI): sem quadro por cima do topo, botões com o mesmo nome, avaliações sem repetir, página mais curta no celular e Área do Paciente mais limpa. |
 | 43 | 21/12/2026 | Fotos, letras e arquivos saem direto do Cloudflare: cada visita gasta cerca de 7 dos 100 mil acessos grátis por dia, e não mais 24 a 27. Sem mudança visual. |
 | 44 | 21/12/2026 | Janelas de confirmação nas ações delicadas (como confirmar pagamento), avisos rápidos no canto e esqueletos de carregamento. |
-| 45 | 21/12/2026 | Pacote mostra quantas sessões faltam e em quantos dias vence, para a paciente e para a Yasmim. **Versão documentada.** |
+| 45 | 21/12/2026 | Pacote mostra quantas sessões faltam e em quantos dias vence, para a paciente e para a Yasmim. |
+| 46 | 21/12/2026 | Etapa 1 da revisão de engenharia: código legível, todos os testes (inclusive de navegador) rodando no GitHub antes de publicar, pasta principal arrumada. Sem mudança visível. **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -627,7 +628,7 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Campo | Registro |
 |---|---|
 | Data | 21/12/2026 |
-| Objetivo | A paciente precisa saber quantas sessões faltam e quantos dias faltam para o pacote vencer; a Yasmim também. **Versão documentada.** |
+| Objetivo | A paciente precisa saber quantas sessões faltam e quantos dias faltam para o pacote vencer; a Yasmim também. |
 | Adicionado | Quadros “Faltam X sessões” e “Vence em X dias” (com a data) na Área do Paciente (novo quadro **Meu pacote** na Visão geral, e em Meus pacotes) e no painel (ficha da paciente e aba Pacotes). Amarelo a 7 dias ou menos, vermelho quando venceu. Teste e2e-v45.mjs. |
 | Alterado | Aviso do Início do painel: “vence em X dias, ainda faltam N sessões”. Na Área do Paciente, “Sessões disponíveis” passou a se chamar “Sessões para agendar”. No formulário do site, o texto do pacote avisa que a paciente acompanha sessões e validade na Área do Paciente. |
 | Removido (com autorização) | Nada. |
@@ -639,6 +640,24 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Catálogo atualizado? | Sim (D9). |
 | Testes realizados | Bateria inteira, mais e2e-v45.mjs (16 verificações: contas de sessões e dias, destaque de vencimento próximo, vencido, tema escuro, celular). |
 | Pendências de validação | Conferir no celular depois de publicar. |
+
+## Versão 46
+
+| Campo | Registro |
+|---|---|
+| Data | 21/12/2026 |
+| Objetivo | Etapa 1 da revisão de engenharia (o site deve durar muitos anos): deixar o código legível e impedir que uma versão com erro chegue ao ar. **Versão documentada.** |
+| Adicionado | package.json com as ferramentas de desenvolvimento (Prettier, Playwright, Acorn), formato padrão do código, `testes/rodar.mjs` (roda todos os testes e mostra um resumo), `ferramentas/mesmo-codigo.mjs` (prova que a reformatação não mudou o programa), robô “Testes” no GitHub para cada branch. |
+| Alterado | Os 18 arquivos de código do site foram reformatados (linhas de até 5.540 caracteres passaram a ter no máximo ~430); comparação da estrutura do código antes e depois: idêntica. A publicação agora roda também os testes de navegador e confere o formato. Para o Cloudflare só vão os arquivos do site. Os 24 arquivos LEIA-ME antigos foram para docs/historico. Três testes passaram a ignorar espaços ao ler o código. |
+| Removido (com autorização) | Nada (arquivos só mudaram de lugar). |
+| Correções | Nenhuma. |
+| Mudanças de experiência | Nenhuma. |
+| Mudanças nas instruções | Testes: `node testes/rodar.mjs`. Antes de enviar código: `npx prettier --write .`. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Não precisou. |
+| Catálogo atualizado? | Sim (I10). |
+| Testes realizados | Bateria inteira (38 arquivos) local e no GitHub; equivalência do código nos 18 arquivos. |
+| Pendências de validação | Próximas versões da Etapa 1: dividir o código em partes menores e registro numerado de mudanças do banco. |
 
 # Modelo para registrar novas versões
 

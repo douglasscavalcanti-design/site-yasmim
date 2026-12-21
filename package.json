@@ -1,0 +1,16 @@
+{
+  "name": "site-yasmim",
+  "private": true,
+  "description": "Ferramentas de desenvolvimento (formatação e testes no navegador). Nada daqui vai para o site.",
+  "type": "commonjs",
+  "scripts": {
+    "formatar": "prettier --write .",
+    "conferir-formato": "prettier --check .",
+    "testes": "node testes/rodar.mjs"
+  },
+  "devDependencies": {
+    "acorn": "8.18.0",
+    "playwright": "1.63.0",
+    "prettier": "3.8.1"
+  }
+}

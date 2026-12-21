@@ -38,23 +38,29 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
 
-      - name: Rodar os testes (se falhar, não publica)
+      - name: Instalar as ferramentas de teste
         run: |
-          set -e
-          for f in testes/*.mjs; do
-            case "$f" in
-              *e2e-*.mjs|*d1shim.mjs) continue ;;  # testes e2e precisam de navegador (rodam antes, localmente); d1shim é auxiliar
-            esac
-            echo "::group::$f"
-            node "$f"
-            echo "::endgroup::"
-          done
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Conferir a formatação do código
+        run: npx prettier --check .
+
+      # Todos os testes, inclusive os de navegador (e2e). Se algum falhar, NADA é publicado.
+      - name: Rodar os testes (se falhar, não publica)
+        run: node testes/rodar.mjs
 
       - name: Montar a pasta que vai para o Cloudflare
         run: |
           mkdir -p dist
-          rsync -a --exclude='.git' --exclude='.github' --exclude='.gitignore' --exclude='dist' ./ dist/
+          # Só vai para o Cloudflare o que o site usa. Ferramentas, testes, documentação e anotações ficam de fora
+          # (além disso, o _worker.js continua bloqueando esses caminhos).
+          rsync -a --exclude='.git' --exclude='.github' --exclude='.gitignore' --exclude='dist' \
+            --exclude='node_modules' --exclude='package.json' --exclude='package-lock.json' \
+            --exclude='.prettierrc.json' --exclude='.prettierignore' \
+            --exclude='testes' --exclude='docs' --exclude='ferramentas' --exclude='CLAUDE.md' ./ dist/
           ls dist
 
       - name: Conferir se a chave do Cloudflare foi cadastrada

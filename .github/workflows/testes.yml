@@ -1,0 +1,35 @@
+# Roda TODOS os testes (inclusive os de navegador) a cada envio para uma branch que não seja a main.
+# Não publica nada: serve para conferir uma versão antes de pedir aprovação.
+name: Testes
+
+on:
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Baixar os arquivos do repositório
+        uses: actions/checkout@v4
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar as ferramentas de teste
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Conferir a formatação do código
+        run: npx prettier --check .
+
+      - name: Rodar todos os testes
+        run: node testes/rodar.mjs

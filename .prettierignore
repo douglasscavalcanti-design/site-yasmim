@@ -1,0 +1,11 @@
+# Só o código do site é formatado. Páginas, estilos, documentação e testes ficam como estão.
+*
+!*.js
+!js/
+!js/*.js
+qrcode.js
+node_modules/
+dist/
+docs/
+testes/
+ferramentas/
