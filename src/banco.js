@@ -31,10 +31,17 @@ const SQL = [
 ];
 let initPromise = null;
 
-/* Cria as tabelas e aplica os ajustes do banco, uma vez por isolate (antes estava dentro do fetch). */
-const preparar = async (db) => {
-  if (!initPromise) {
-    initPromise = (async () => {
+/* ===== Registro numerado de mudanças do banco (V48) =====
+   Cada mudança roda UMA vez e fica anotada na tabela "migracoes". Antes da V48, tudo isto rodava a cada
+   início do servidor (mais de 70 comandos). Regras:
+   - Só ACRESCENTAR (tabela, coluna, índice). Nunca apagar ou renomear o que já existe.
+   - Nunca mudar uma migração que já foi publicada: crie a próxima (id seguinte).
+   - Toda migração precisa poder rodar de novo sem estragar nada (IF NOT EXISTS, OR IGNORE...). */
+const MIGRACOES = [
+  {
+    id: 1,
+    nome: "Estrutura até a V47: tabelas, colunas, índices e ajustes antigos",
+    rodar: async (db) => {
       await db.batch(SQL.map((s) => db.prepare(s)));
       for (const q of [
         "ALTER TABLE comprovantes ADD COLUMN arquivo_b64 TEXT DEFAULT ''",
@@ -90,7 +97,7 @@ const preparar = async (db) => {
         .run();
       await db
         .prepare(
-          "INSERT OR IGNORE INTO lancamentos(paciente_id,criado,descricao,tipo,valor,status,pacote_id,servico,sessoes,referencia,origem,atualizado) SELECT paciente_id,criado,'Sessão avulsa — '||servico,'avulso',COALESCE(valor,0),CASE WHEN pago=1 THEN 'pago' ELSE 'pendente' END,NULL,servico,1,'sessao:'||id,'migracao',criado FROM sessoes WHERE pacote_id IS NULL"
+          "INSERT OR IGNORE INTO lancamentos(paciente_id,criado,descricao,tipo,valor,status,pacote_id,servico,sessoes,referencia,origem,atualizado) SELECT paciente_id,criado,'Sessão avulsa — '||servico,'avulso',COALESCE(valor,0),CASE WHEN pago=1 THEN 'pago' ELSE 'pendente' END,NULL,servico,1,'sessao:'||id,'migracao',criado FROM sessoes WHERE pacote_id IS NULL AND lead_id IS NULL"
         )
         .run();
       await db
@@ -134,6 +141,27 @@ const preparar = async (db) => {
           db.prepare("INSERT OR IGNORE INTO config(k,v) VALUES('v30_precos','1')")
         ]);
       }
+    }
+  }
+];
+
+const preparar = async (db) => {
+  if (!initPromise) {
+    initPromise = (async () => {
+      await db
+        .prepare("CREATE TABLE IF NOT EXISTS migracoes(id INTEGER PRIMARY KEY, nome TEXT, aplicada INTEGER)")
+        .run();
+      const feitas = new Set(
+        ((await db.prepare("SELECT id FROM migracoes").all()).results || []).map((r) => Number(r.id))
+      );
+      for (const mg of MIGRACOES) {
+        if (feitas.has(mg.id)) continue;
+        await mg.rodar(db);
+        await db
+          .prepare("INSERT OR IGNORE INTO migracoes(id,nome,aplicada) VALUES(?,?,?)")
+          .bind(mg.id, mg.nome, Date.now())
+          .run();
+      }
     })().catch((e) => {
       initPromise = null;
       throw e;
@@ -142,4 +170,4 @@ const preparar = async (db) => {
   await initPromise;
 };
 
-export { SQL, preparar };
+export { SQL, MIGRACOES, preparar };

@@ -192,9 +192,11 @@ var SQL = [
   "CREATE TABLE IF NOT EXISTS pacote_historico(id INTEGER PRIMARY KEY AUTOINCREMENT,pacote_id INTEGER NOT NULL,quem TEXT,acao TEXT,detalhe TEXT,ts INTEGER)"
 ];
 var initPromise = null;
-var preparar = async (db) => {
-  if (!initPromise) {
-    initPromise = (async () => {
+var MIGRACOES = [
+  {
+    id: 1,
+    nome: "Estrutura até a V47: tabelas, colunas, índices e ajustes antigos",
+    rodar: async (db) => {
       await db.batch(SQL.map((s) => db.prepare(s)));
       for (const q of [
         "ALTER TABLE comprovantes ADD COLUMN arquivo_b64 TEXT DEFAULT ''",
@@ -247,7 +249,7 @@ var preparar = async (db) => {
         "CREATE UNIQUE INDEX IF NOT EXISTS ux_leads_horario ON leads(hdia,hhora) WHERE hdia<>'' AND status IN ('Novo','Em contato','Agendado')"
       ).run();
       await db.prepare(
-        "INSERT OR IGNORE INTO lancamentos(paciente_id,criado,descricao,tipo,valor,status,pacote_id,servico,sessoes,referencia,origem,atualizado) SELECT paciente_id,criado,'Sessão avulsa — '||servico,'avulso',COALESCE(valor,0),CASE WHEN pago=1 THEN 'pago' ELSE 'pendente' END,NULL,servico,1,'sessao:'||id,'migracao',criado FROM sessoes WHERE pacote_id IS NULL"
+        "INSERT OR IGNORE INTO lancamentos(paciente_id,criado,descricao,tipo,valor,status,pacote_id,servico,sessoes,referencia,origem,atualizado) SELECT paciente_id,criado,'Sessão avulsa — '||servico,'avulso',COALESCE(valor,0),CASE WHEN pago=1 THEN 'pago' ELSE 'pendente' END,NULL,servico,1,'sessao:'||id,'migracao',criado FROM sessoes WHERE pacote_id IS NULL AND lead_id IS NULL"
       ).run();
       await db.prepare(
         "INSERT OR IGNORE INTO lancamentos(paciente_id,criado,descricao,tipo,valor,status,pacote_id,servico,sessoes,referencia,origem,atualizado) SELECT paciente_id,criado,'Pacote: '||nome||' — '||total||' sessões'||CASE WHEN COALESCE(servico,'')<>'' THEN ' · '||servico ELSE '' END,'pacote',COALESCE(valor,0),'sem_status',id,COALESCE(servico,''),total,'pacote:'||id,'migracao',criado FROM pacotes"
@@ -285,6 +287,21 @@ var preparar = async (db) => {
           ),
           db.prepare("INSERT OR IGNORE INTO config(k,v) VALUES('v30_precos','1')")
         ]);
+      }
+    }
+  }
+];
+var preparar = async (db) => {
+  if (!initPromise) {
+    initPromise = (async () => {
+      await db.prepare("CREATE TABLE IF NOT EXISTS migracoes(id INTEGER PRIMARY KEY, nome TEXT, aplicada INTEGER)").run();
+      const feitas = new Set(
+        ((await db.prepare("SELECT id FROM migracoes").all()).results || []).map((r) => Number(r.id))
+      );
+      for (const mg of MIGRACOES) {
+        if (feitas.has(mg.id)) continue;
+        await mg.rodar(db);
+        await db.prepare("INSERT OR IGNORE INTO migracoes(id,nome,aplicada) VALUES(?,?,?)").bind(mg.id, mg.nome, Date.now()).run();
       }
     })().catch((e) => {
       initPromise = null;

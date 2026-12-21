@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "47"
+versao: "48"
 data: 21/12/2026
 ---
 
@@ -56,7 +56,8 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 44 | 21/12/2026 | Janelas de confirmação nas ações delicadas (como confirmar pagamento), avisos rápidos no canto e esqueletos de carregamento. |
 | 45 | 21/12/2026 | Pacote mostra quantas sessões faltam e em quantos dias vence, para a paciente e para a Yasmim. |
 | 46 | 21/12/2026 | Etapa 1 da revisão de engenharia: código legível, todos os testes (inclusive de navegador) rodando no GitHub antes de publicar, pasta principal arrumada. Sem mudança visível. |
-| 47 | 21/12/2026 | Etapa 1, parte 2: o “cérebro” do site (servidor) foi dividido em 12 partes com nome claro; prova automática de que as respostas e o banco continuam iguais. Sem mudança visível. **Versão documentada.** |
+| 47 | 21/12/2026 | Etapa 1, parte 2: o “cérebro” do site (servidor) foi dividido em 12 partes com nome claro; prova automática de que as respostas e o banco continuam iguais. Sem mudança visível. |
+| 48 | 21/12/2026 | Etapa 1, parte 3: registro numerado de mudanças do banco (o site acorda mais rápido) e correção de uma cobrança duplicada que apareceria depois de concluir um atendimento avulso. **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -665,7 +666,7 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Campo | Registro |
 |---|---|
 | Data | 21/12/2026 |
-| Objetivo | Etapa 1, parte 2: dividir o servidor (um arquivo de 4.590 linhas) em partes menores, sem mudar o que ele faz. **Versão documentada.** |
+| Objetivo | Etapa 1, parte 2: dividir o servidor (um arquivo de 4.590 linhas) em partes menores, sem mudar o que ele faz. |
 | Adicionado | Pasta src/ com 12 partes: base (respostas, criptografia, sessão, rede, arquivos, regras), banco, contexto do pedido e rotas (públicas, Área do Paciente, painel). `ferramentas/montar-worker.mjs` monta o _worker.js (esbuild). Conferência de nomes (ESLint). Teste `contrato.mjs`: 101 pedidos com relógio e sorteios fixos; compara situação, cabeçalhos e conteúdo de cada resposta e as 26 tabelas do banco no fim. |
 | Alterado | O _worker.js passou a ser gerado (não se edita mais à mão). Os robôs do GitHub conferem os nomes e se o _worker.js está em dia com src/. Endereços da pasta src/ e ferramentas/ bloqueados no site (antes não existiam). |
 | Removido (com autorização) | Nada. |
@@ -677,6 +678,24 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Catálogo atualizado? | Sim (I10). |
 | Testes realizados | Contrato: antes e depois da divisão, 96 pedidos e 26 tabelas idênticos; o bloqueio de src/ mudou só as 3 respostas esperadas. Bateria inteira (39 arquivos). Simulador oficial do Cloudflare (wrangler pages dev) com banco local: páginas e APIs respondendo. |
 | Pendências de validação | Etapa 1, próximas partes: registro numerado de mudanças do banco; dividir o código do painel e da Área do Paciente. |
+
+## Versão 48
+
+| Campo | Registro |
+|---|---|
+| Data | 21/12/2026 |
+| Objetivo | Etapa 1, parte 3: as mudanças do banco passam a rodar uma vez só, com registro. Na revisão, apareceu e foi corrigido um erro antigo de cobrança duplicada. **Versão documentada.** |
+| Adicionado | Tabela `migracoes` (número, nome e data de cada mudança do banco). Lista numerada em src/banco.js; a 1ª reúne tudo que existia até a V47. Teste `banco-migracoes.mjs` (banco novo, banco antigo sem registro, reinício, cobrança duplicada, regras). |
+| Alterado | A cada início do servidor, em vez de mais de 70 comandos no banco, só 2 (conferir o registro). |
+| Removido (com autorização) | Nada. |
+| Correções | **Cobrança duplicada:** ao marcar um atendimento avulso como “Concluído”, o próximo início do servidor criava uma cobrança extra “Sessão avulsa” (R$ 60, pendente), além da cobrança do pedido. Agora só sessões antigas sem pedido são levadas ao financeiro. No banco real não havia nenhum caso (conferido só por contagem em 21/12/2026). |
+| Mudanças de experiência | Nenhuma visível. O site responde um pouco mais rápido quando “acorda”. |
+| Mudanças nas instruções | Nova mudança no banco = nova migração no fim da lista (número seguinte), só acrescentando; nunca alterar uma migração publicada. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Não precisou. |
+| Catálogo atualizado? | Sim (I10). |
+| Testes realizados | Bateria inteira (40 arquivos), banco-migracoes.mjs (15; com o erro antigo de volta, 2 falham), contrato (só a tabela nova muda), simulador oficial do Cloudflare iniciado 2 vezes: 27 tabelas e a migração 1 anotada uma vez. |
+| Pendências de validação | Antes de publicar: ponto de restauração do banco real (com aprovação). Depois: conferir que a tabela migracoes tem 1 linha. |
 
 # Modelo para registrar novas versões
 

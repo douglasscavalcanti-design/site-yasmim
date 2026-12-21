@@ -5550,6 +5550,13 @@
    }
   ],
   "mensagens": [],
+  "migracoes": [
+   {
+    "id": 1,
+    "nome": "Estrutura até a V47: tabelas, colunas, índices e ajustes antigos",
+    "aplicada": 1797865201000
+   }
+  ],
   "pacientes": [
    {
     "id": 1,
