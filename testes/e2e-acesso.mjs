@@ -84,7 +84,7 @@ ck('V38.1: pedido de quem já tem acesso mostra "Já é paciente e tem acesso"',
 ck('V38.1: botão vira "Confirmar atendimento" (sem "enviar acesso")',await card.getByRole('button',{name:'Confirmar atendimento'}).isVisible()&&!(await card.getByRole('button',{name:/enviar acesso/i}).count()));
 if(process.argv[2])await card.screenshot({path:process.argv[2]+'/v381-ja-tem-acesso.png'});
 await card.getByRole('button',{name:'Confirmar atendimento'}).click();let m2=adm.locator('.mdl-box');await m2.waitFor();
-await m2.getByRole('button',{name:'Confirmar e abrir o WhatsApp'}).click();await adm.waitForTimeout(300);
+await m2.getByRole('button',{name:'Confirmar e abrir o WhatsApp'}).click();await m2.locator('.sol-err').waitFor({timeout:10000}).catch(()=>{});
 const L2=db.raw.prepare("SELECT * FROM leads WHERE whatsapp='5581999990011'").get();
 ck('sem data/hora: avisa e não muda nada',/data e a hora/.test(await m2.locator('.sol-err').innerText())&&L2.status==='Novo');
 await m2.locator('input[type=datetime-local]').fill(D6+'T08:30');
@@ -105,7 +105,7 @@ ck('Início não usa mais o "Financeiro estimado" (preços fixos)',!/Financeiro 
 await adm.click('[data-t=s]');await adm.getByRole('tab',{name:/Confirmados/}).click();card=adm.locator('.l',{hasText:'Liberação miofascial'});
 await card.getByRole('button',{name:'Mais ações'}).click();await adm.locator('.mnu button',{hasText:'Cancelar atendimento'}).click();
 const cx=adm.locator('.yc');await cx.waitFor();ck('cancelar pede confirmação antes',/cobranças ainda não pagas/.test(await cx.innerText())&&db.raw.prepare('SELECT status FROM leads WHERE id=?').get(L2.id).status==='Agendado');
-await cx.getByRole('button',{name:'Cancelar pedido'}).click();await adm.waitForTimeout(900);
+await cx.getByRole('button',{name:'Cancelar pedido'}).click();for(let i=0;i<50&&db.raw.prepare('SELECT status FROM leads WHERE id=?').get(L2.id).status!=='Cancelado';i++)await adm.waitForTimeout(200);await adm.waitForTimeout(300);
 ck('depois de confirmar, o pedido é cancelado e as cobranças dele também',db.raw.prepare('SELECT status FROM leads WHERE id=?').get(L2.id).status==='Cancelado'&&db.raw.prepare("SELECT COUNT(*) n FROM lancamentos WHERE referencia IN (?,?) AND status='pendente'").get('lead:'+L2.id,'desl:'+L2.id).n===0);
 ck('nenhum erro de JavaScript no painel',!aerr.length,aerr.join(' | '));
 await br.close();srv.close();
