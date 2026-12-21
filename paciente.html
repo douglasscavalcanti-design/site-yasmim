@@ -55,6 +55,14 @@
 #bootretry{position:absolute;left:50%;bottom:70px;transform:translateX(-50%)}
 @media(max-width:520px){.pk-esq{padding:18px 14px}.pk-nav{height:110px}.pk-hero{height:170px}}
 @media(prefers-reduced-motion:reduce){.pk-b{animation:none}}
+.pk-resumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0 8px}
+.pk-num{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--cream)}
+.pk-num b{display:block;font:600 20px "Newsreader",Georgia,serif;color:var(--forest);line-height:1.2}
+.pk-num small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.pk-num.warn{border-color:#D9B56A;background:#F6EBCF}.pk-num.warn b{color:var(--warn)}
+.pk-num.err{border-color:#DDB0A8;background:#F6E2DE}.pk-num.err b{color:var(--danger)}
+.pk-home{padding:10px 0;border-top:1px solid var(--line)}.pk-home:first-of-type{border-top:0}
+.pk-home>b{display:block;margin-bottom:2px}
 </style>
 <link rel="manifest" href="/paciente.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#202B1B">
 <link rel="stylesheet" href="/css/ui-kit.css?v=44">
@@ -77,5 +85,5 @@
 </main>
 <script src="/js/ui-kit.js?v=44" defer></script>
 <script src="/qrcode.js?v=33" defer></script>
-<script src="/paciente-inline.js?v=44" defer></script>
+<script src="/paciente-inline.js?v=45" defer></script>
 </body></html>

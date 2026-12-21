@@ -1,7 +1,7 @@
 ---
 titulo: Manual de Uso e Administração da Plataforma
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "44"
+versao: "45"
 data: 21/12/2026
 ---
 
@@ -983,7 +983,7 @@ Regras mostradas ao paciente: deslocamento à parte; pagamento integral por Pix 
 ![Pacote na ficha do paciente](img/v30-ficha-pacote.png "maxW=480 maxH=300")
 *Figura: pacote ativo na ficha do paciente, com saldo e validade.*
 
-Cada pacote mostra a situação, a barra de sessões usadas, o saldo e a validade. No menu **⋯** do pacote:
+Cada pacote mostra a situação, a barra de sessões usadas, o saldo e a validade. Desde a V45, dois quadros grandes dizem **quantas sessões faltam** (contando as já agendadas) e **em quantos dias o pacote vence** (amarelo quando faltam 7 dias ou menos, vermelho quando venceu). A aba **Pacotes** mostra o mesmo em cada linha, e o **Início** avisa os pacotes que vencem em até 7 dias. No menu **⋯** do pacote:
 
 - **Prorrogar +15 dias**: só uma vez por pacote, ativo ou vencido. Fica no histórico.
 - **Encerrar com devolução**: mostra o cálculo antes de confirmar (valor pago − sessões usadas × preço avulso, nunca menos que R$ 0), registra a devolução e libera os horários reservados. O Pix da devolução é feito por você, fora do sistema.
@@ -1007,7 +1007,7 @@ O passo a passo P1 a P11 e as situações do pacote, da solicitação, da cobran
 
 ### O que o paciente vê
 
-Na Área do paciente, em **Meus pacotes**, o paciente vê a situação, as sessões usadas e agendadas, o saldo e a validade. Enquanto o pacote espera pagamento, aparece “Total a pagar agora” e o botão **Pagar com Pix e enviar comprovante**. No Financeiro, o pacote e o deslocamento da 1ª sessão formam um cartão só, “Total a pagar: R$ X (pacote + deslocamento)”, com um único botão de comprovante; enquanto a Yasmim confere, o cartão não oferece um segundo envio. **Cancelar pacote** fica no menu **⋯** do cartão (só antes do pagamento, com confirmação). Com o pacote ativo, ele usa **Agendar próxima sessão**; perto do fim, **Renovar pacote** já abre o pedido do mesmo pacote.
+Na Área do paciente, em **Meus pacotes**, o paciente vê a situação, as sessões usadas e agendadas, o saldo e a validade. Enquanto o pacote espera pagamento, aparece “Total a pagar agora” e o botão **Pagar com Pix e enviar comprovante**. No Financeiro, o pacote e o deslocamento da 1ª sessão formam um cartão só, “Total a pagar: R$ X (pacote + deslocamento)”, com um único botão de comprovante; enquanto a Yasmim confere, o cartão não oferece um segundo envio. **Cancelar pacote** fica no menu **⋯** do cartão (só antes do pagamento, com confirmação). Com o pacote ativo, ele usa **Agendar próxima sessão**; perto do fim, **Renovar pacote** já abre o pedido do mesmo pacote. Desde a V45, a paciente vê no começo da Área do Paciente (quadro **Meu pacote**) e em **Meus pacotes**: “Faltam X sessões” e “Vence em X dias”, com a data, e um botão para agendar a próxima sessão.
 
 ![Meus pacotes na Área do paciente](img/v30-paciente-pacotes.png "maxW=220 maxH=560")
 *Figura: Meus pacotes no celular, com pacote aguardando pagamento.*

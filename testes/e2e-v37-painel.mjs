@@ -71,7 +71,7 @@ await c.close();
 // ===== P2/P3: Área do paciente (celular) =====
 c=await ctxV({width:390,height:844},true);const q=await c.newPage();vigia(q);await q.goto(B+'/paciente');await q.waitForSelector('[data-page=packages]');await pausa(800);
 await q.click('[data-page=packages]');await pausa(800);let tx=await q.locator('#page-packages').innerText();
-ck('P2 paciente vê "Aguardando pagamento", saldo 7 (1 agendada) e total R$ 440 (pacote + deslocamento)',/Aguardando pagamento/.test(tx)&&/1 agendada/.test(tx)&&/saldo: 7/.test(tx)&&/R\$ 440,00/.test(tx)&&/validade de 90 dias, contada a partir da confirmação do pagamento/i.test(tx),tx.slice(0,400));
+ck('P2 paciente vê "Aguardando pagamento", saldo 7 (1 agendada) e total R$ 440 (pacote + deslocamento)',/Aguardando pagamento/.test(tx)&&/1 agendada/.test(tx)&&/saldo: 7/.test(tx)&&/R\$ 440,00/.test(tx)&&/Validade de 90 dias/.test(tx)&&/começa a contar quando o pagamento for confirmado/.test(tx)&&/Faltam 8 sessões/.test(tx),tx.slice(0,400));
 {const pkc=q.locator('#page-packages');
 ck('Área do paciente: nome comercial com as técnicas numa linha menor',/Relaxamento Terapêutico/.test(await pkc.innerText())&&(await pkc.locator('.tec',{hasText:'Massagem relaxante + Ventosaterapia'}).count())>0);
 ck('Cancelar pacote fica no menu ⋯ (escondido até abrir o menu)',!(await q.getByRole('button',{name:'Cancelar pacote'}).isVisible())&&(await pkc.locator('details.pk-mais summary').count())===1);
@@ -123,7 +123,7 @@ ck('ficha › Financeiro atualiza sozinha: sem "Conferir" e com "Pago"',!(await 
 await ad.click('[data-t=f]');await pausa(800);const fg=await ad.locator('#f').innerText();
 ck('Financeiro geral: nada para conferir deste paciente',!/Conferir/.test(fg.split('\n').filter(l=>/Joana/.test(l)).join(' ')));
 await q.reload();await q.waitForSelector('[data-page=packages]');await q.click('[data-page=packages]');await pausa(600);
-ck('Área do paciente: pacote "Ativo" com "Válido até"',/Ativo/.test(await q.locator('#page-packages').innerText())&&/Válido até/.test(await q.locator('#page-packages').innerText()));
+ck('Área do paciente: pacote "Ativo" com "Válido até"',/Ativo/.test(await q.locator('#page-packages').innerText())&&/Vence em \d+ dias/.test(await q.locator("#page-packages").innerText()));
 // nomes mais claros na hora de agendar
 await q.click('[data-page=booking]');await pausa(600);
 const ops=await q.locator('#page-booking select').first().evaluate(s=>({o:[...s.options].map(o=>o.textContent),g:[...s.querySelectorAll('optgroup')].map(g=>g.label)}));

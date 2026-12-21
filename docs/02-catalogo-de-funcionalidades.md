@@ -1,7 +1,7 @@
 ---
 titulo: Catálogo de Funcionalidades e Regras de Negócio
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "44"
+versao: "45"
 data: 21/12/2026
 ---
 
@@ -528,7 +528,7 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Item | Descrição |
 |---|---|
 | Objetivo | Controlar o pacote do pedido ao fim, sem erros de saldo. |
-| Como funciona | Situações: Aguardando pagamento, Em conferência, Ativo, Concluído, Vencido, Cancelado, Encerrado com devolução. Ações no menu ⋯: Prorrogar +15 dias, Encerrar com devolução (mostra o cálculo antes), Cancelar pacote (antes do pagamento). Fluxo completo em docs/fluxo-pacotes.md. |
+| Como funciona | Situações: Aguardando pagamento, Em conferência, Ativo, Concluído, Vencido, Cancelado, Encerrado com devolução. Ações no menu ⋯: Prorrogar +15 dias, Encerrar com devolução (mostra o cálculo antes), Cancelar pacote (antes do pagamento). Fluxo completo em docs/fluxo-pacotes.md. Desde a V45, quadros “Faltam X sessões” (de N, com as já agendadas) e “Vence em X dias” (com a data; amarelo a 7 dias ou menos, vermelho se venceu) na ficha, na aba Pacotes, no aviso do Início e na Área do Paciente (Visão geral e Meus pacotes). |
 | Quem utiliza | Yasmim; paciente (cancelar antes do pagamento) |
 | Dependências | Financeiro (E); solicitações (C). |
 | Regras de negócio | Toda mudança é conferida no servidor (erro 409 se não permitida). Confirmar a solicitação cria pacote e cobranças uma só vez. Validade conta da confirmação do pagamento. Saldo = total − consumidas − reservadas. Prorrogar só uma vez. Devolução = pago − usadas × avulso, mínimo R$ 0. Vencido pode ser encerrado com devolução. Cancelamento pela Yasmim sempre devolve a sessão. Varredura automática marca Concluído/Vencido e avisa 7 dias antes de vencer. |

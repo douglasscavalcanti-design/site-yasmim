@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "44"
+versao: "45"
 data: 21/12/2026
 ---
 
@@ -53,7 +53,8 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 41 | 20/12/2026 | Topo com a foto das ventosas em profundidade e avaliações logo no começo da página. |
 | 42 | 21/12/2026 | Revisão de uso (UX/UI): sem quadro por cima do topo, botões com o mesmo nome, avaliações sem repetir, página mais curta no celular e Área do Paciente mais limpa. |
 | 43 | 21/12/2026 | Fotos, letras e arquivos saem direto do Cloudflare: cada visita gasta cerca de 7 dos 100 mil acessos grátis por dia, e não mais 24 a 27. Sem mudança visual. |
-| 44 | 21/12/2026 | Janelas de confirmação nas ações delicadas (como confirmar pagamento), avisos rápidos no canto e esqueletos de carregamento. **Versão documentada.** |
+| 44 | 21/12/2026 | Janelas de confirmação nas ações delicadas (como confirmar pagamento), avisos rápidos no canto e esqueletos de carregamento. |
+| 45 | 21/12/2026 | Pacote mostra quantas sessões faltam e em quantos dias vence, para a paciente e para a Yasmim. **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -608,7 +609,7 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Campo | Registro |
 |---|---|
 | Data | 21/12/2026 |
-| Objetivo | Pedir confirmação nas ações delicadas (por exemplo, aceitar um pagamento), mostrar avisos rápidos depois de cada ação e mostrar esqueletos enquanto as telas carregam. **Versão documentada.** |
+| Objetivo | Pedir confirmação nas ações delicadas (por exemplo, aceitar um pagamento), mostrar avisos rápidos depois de cada ação e mostrar esqueletos enquanto as telas carregam. |
 | Adicionado | js/ui-kit.js e css/ui-kit.css (janela de confirmação, avisos rápidos, esqueletos). Confirmação em: recebimento de Pix, “Confirmar pagamento”, voltar para pendente, marcar sessão como paga, publicar/ocultar avaliação, tirar da lista de espera, fechar horário com pedido, fechar a semana, baixar planilhas; na Área do Paciente, cancelar atendimento e pacote. Esqueletos no painel, na Área do Paciente e no calendário do site (ao trocar de mês). Teste e2e-v44.mjs. |
 | Alterado | Avisos de erro que usavam a caixa do navegador agora aparecem como aviso vermelho no canto. Testes antigos ajustados para a nova janela. |
 | Removido (com autorização) | Nada. |
@@ -619,6 +620,24 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Manual atualizado? | Sim (capítulos 2 e 3). |
 | Catálogo atualizado? | Sim (B3 e B5 novo). |
 | Testes realizados | Bateria inteira, mais e2e-v44.mjs (30 verificações: foco em Voltar, Esc, Tab preso na janela, nada muda sem confirmar, celular, “reduzir movimento”, nenhuma caixa do navegador). |
+| Pendências de validação | Conferir no celular depois de publicar. |
+
+## Versão 45
+
+| Campo | Registro |
+|---|---|
+| Data | 21/12/2026 |
+| Objetivo | A paciente precisa saber quantas sessões faltam e quantos dias faltam para o pacote vencer; a Yasmim também. **Versão documentada.** |
+| Adicionado | Quadros “Faltam X sessões” e “Vence em X dias” (com a data) na Área do Paciente (novo quadro **Meu pacote** na Visão geral, e em Meus pacotes) e no painel (ficha da paciente e aba Pacotes). Amarelo a 7 dias ou menos, vermelho quando venceu. Teste e2e-v45.mjs. |
+| Alterado | Aviso do Início do painel: “vence em X dias, ainda faltam N sessões”. Na Área do Paciente, “Sessões disponíveis” passou a se chamar “Sessões para agendar”. No formulário do site, o texto do pacote avisa que a paciente acompanha sessões e validade na Área do Paciente. |
+| Removido (com autorização) | Nada. |
+| Correções | “1 de 4 sessão usada” passou a “1 de 4 sessões usadas”. |
+| Mudanças de experiência | Sessões e prazo do pacote ficam visíveis logo na entrada da Área do Paciente. |
+| Mudanças nas instruções | Manual 7.4. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Sim (7.4). |
+| Catálogo atualizado? | Sim (D9). |
+| Testes realizados | Bateria inteira, mais e2e-v45.mjs (16 verificações: contas de sessões e dias, destaque de vencimento próximo, vencido, tema escuro, celular). |
 | Pendências de validação | Conferir no celular depois de publicar. |
 
 # Modelo para registrar novas versões

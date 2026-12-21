@@ -65,9 +65,12 @@ function lista(box) {
       var a = el("div", "pk-a"); a.appendChild(el("strong", "", U.pnome(k.paciente_id))); a.appendChild(el("span", "", (k.nome || "Pacote") + (k.servico ? " · " + nCom(k.servico) : "")));
       var tot = Number(k.total) || 0, us = Number(k.consumidas != null ? k.consumidas : 0), pc = tot ? Math.min(100, Math.round(us / tot * 100)) : 0;
       var m = el("div", "pk-m"); var bar2 = el("div", "pkprog"); var fill = el("i"); fill.style.width = pc + "%"; bar2.appendChild(fill); m.appendChild(bar2);
+      var fk = U.faltamPk(k); if (k.status && ["ativo", "vencido"].indexOf(k.status) > -1) m.appendChild(el("b", "pk-falta", fk === 0 ? "Nenhuma sessão restante" : fk === 1 ? "Falta 1 sessão" : "Faltam " + fk + " sessões"));
       m.appendChild(el("small", "", k.status ? (us + " de " + tot + " " + (us === 1 ? "usada" : "usadas") + " · saldo " + (k.saldo != null ? k.saldo : tot - us) + (Number(k.reservadas) ? " · " + plural(k.reservadas, "agendada", "agendadas") : "")) : (tot + " sessões")));
       var z = el("div", "pk-z"); z.appendChild(el("span", "chip " + (TOM[k.status] || "muted"), stTxt(k)));
-      z.appendChild(el("small", "", k.vence ? "Vence " + dbr(k.vence) + (Number(k.prorrogado) ? " (prorrogado)" : "") : (k.status === "aguardando_pagamento" || k.status === "em_conferencia" ? "Validade começa após o pagamento" : "")));
+      var pz = k.status ? U.prazoPk(k) : null, zs = el("small", pz && pz.tom ? "pk-pz " + pz.tom : "pk-pz", pz ? pz.t : (k.vence ? "Venceu/terminou · " + dbr(k.vence) : ""));
+      if (!pz && k.status && ["concluido", "cancelado", "encerrado_devolucao"].indexOf(k.status) > -1) zs.textContent = "";
+      z.appendChild(zs);
       r.append(a, m, z); ul.appendChild(r);
     });
   }

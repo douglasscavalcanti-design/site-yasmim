@@ -227,3 +227,17 @@ html[data-tema=escuro] .sol-cad.novo{background:#2a313b;color:#d3dbe6}
 .k .l.sol .sol-t b{font-size:17px}
 .k .l.sol button{margin-top:0}
 .k .l.sol{margin-top:8px}
+
+/* V45: faltam sessões e dias para vencer */
+.pk-resumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin:10px 0 6px}
+.pk-num{border:1px solid var(--ln);border-radius:12px;padding:9px 12px;background:rgba(184,160,106,.08)}
+.pk-num b{display:block;font-size:17px;line-height:1.25}
+.pk-num small{display:block;color:var(--mu);font-size:12.5px;margin-top:2px}
+.pk-num.warn{border-color:#D9B56A;background:#F3E6C4}.pk-num.warn b{color:#6E4F0C}
+.pk-num.err{border-color:#D9A79E;background:#F6DFDA}.pk-num.err b{color:#8F3328}
+.pk-falta{display:block;font-size:14px;margin-top:5px}
+.pk-z .pk-pz.warn{color:#7A5A12;font-weight:600}.pk-z .pk-pz.err{color:#8F3328;font-weight:600}
+html[data-tema=escuro] .pk-num{background:rgba(184,160,106,.10)}
+html[data-tema=escuro] .pk-num.warn{background:#463A17;border-color:#7A6326}html[data-tema=escuro] .pk-num.warn b{color:#EFD58A}
+html[data-tema=escuro] .pk-num.err{background:#4A2723;border-color:#7A3E36}html[data-tema=escuro] .pk-num.err b{color:#F2B8AE}
+html[data-tema=escuro] .pk-z .pk-pz.warn{color:#EFD58A}html[data-tema=escuro] .pk-z .pk-pz.err{color:#F2B8AE}

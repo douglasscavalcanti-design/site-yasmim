@@ -1,7 +1,7 @@
 # Site Yasmim Araújo – Práticas Integrativas — notas para continuar o trabalho
 
 Arquivo privado (o Worker bloqueia `.md`). Leia inteiro antes de mexer em qualquer coisa.
-Última atualização: 21/12/2026, V44 publicada (com a V43).
+Última atualização: 21/12/2026, V45 pronta na branch `v45-pacote-saldo` (aguardando aprovação).
 
 ## Quem é quem
 - O usuário (dono do repositório) escreve em português do Brasil e **não é programador**: respostas curtas, passo a passo, sem jargão.
@@ -36,6 +36,7 @@ Arquivo privado (o Worker bloqueia `.md`). Leia inteiro antes de mexer em qualqu
 
 ## Estado atual (21/12/2026)
 - **No ar: V44** (V43 + V44 publicadas juntas em 21/12/2026 com aprovação do usuário).
+  - **V45 (branch `v45-pacote-saldo`, ainda não publicada):** pacote mostra "Faltam X sessões" (total − consumidas, com as já agendadas) e "Vence em X dias" (data do Recife; amarelo ≤7 dias, vermelho vencido). Helpers `pkFaltam/pkPrazo/pkResumo` em `paciente-inline.js` (quadro "Meu pacote" na Visão geral e em Meus pacotes) e `__ui.faltamPk/prazoPk` em `admin-ui.js` (ficha, aba Pacotes, aviso do Início). "Sessões disponíveis" virou "Sessões para agendar". Teste `testes/e2e-v45.mjs` (16).
   - **V44 (publicada em 21/12/2026):** `js/ui-kit.js` + `css/ui-kit.css` (`window.YAUI`: `toast`, `confirmar` → Promise, `mostrarTexto`, `esqueleto`). No painel, `__ui.confirma(o)` e `ask(...)` usam essa janela; confirmação em pagamento (Pix e "Confirmar pagamento", foco em Voltar), voltar para pendente, sessão paga, avaliação publicar/ocultar, lista de espera, fechar horário/semana, planilhas; na Área do Paciente, cancelar atendimento/pacote. Sem `alert/confirm/prompt` nativos (só como reserva). Esqueletos: `#boot` do painel (`.bk`), da Área do Paciente (`.pk-esq`) e calendário do site ao trocar de mês (`.ag-sk`; na 1ª carga o quadro fica escondido de propósito). Teste `testes/e2e-v44.mjs` (30). Testes que clicam em ações delicadas precisam clicar em `.yc .yc-sim`.
   - **V43 (publicada junto com a V44):** `_routes.json` tira img/fonts/js/css/ícones do Worker (cota grátis de 100 mil/dia: visita passa de 24–27 para 7 acessos), cache no `_headers`, `docs/CREDITOS-FOTOS.txt` (saiu de img), teste `testes/rotas.mjs` (só arquivo público nessas pastas). Teste de carga k6 numa cópia local: 1000 pessoas sem erro; 300 agendamentos simultâneos sem horário duplo. Nunca fazer teste de carga no site real (cota grátis).
   - **V42:** revisão de UX/UI — saiu o quadro "Como você conheceu" que cobria o topo (pergunta só no formulário), botões com os mesmos nomes ("Agendar horário", "Agendar este atendimento/pacote", "Conversar no WhatsApp"), avaliações do fim não repetem o resumo, celular sem `.fatos` e sem "YA" no Sobre, Área do Paciente com as letras do site, "Sair" pequeno, abas em 2 linhas, sem quadrinhos com zero e sem linhas "Situação:". Teste `testes/e2e-v42.mjs`. Depende do usuário: foto real da Yasmim e imagem do topo maior.

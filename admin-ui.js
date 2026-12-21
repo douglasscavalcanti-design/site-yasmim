@@ -444,6 +444,17 @@ function finAll() {
 window.finAll = finAll;
 window.__ui = { el: el, modal: modal, ask: ask, confirma: confirma, actions: actions, btn: btn, inp: inp, sel: sel, fld: fld, run: run, toast: toast, menu: menu, moreBtn: moreBtn, lancRow: lancRow, novoLancModal: novoLancModal, receberModal: receberModal, lancModal: lancModal, pixModal: pixModal, pnome: pnome, dstr: dstr, sum: sum, proofsOf: proofsOf, lancs: lancs, abrirAba: abrirAba, kpi: kpi, msgErr: msgErr, fStat: fStat, FORMAS: FORMAS, nomeSvc: nomeSvc, precoSvc: precoSvc, aprovarModal: aprovarModal, recusarModal: recusarModal };
 })();
+/* V45: quanto falta do pacote — sessões e dias até vencer (data do Recife) */
+window.__ui.faltamPk = function (k) { return Math.max(0, (Number(k.total) || 0) - (Number(k.consumidas) || 0)); };
+window.__ui.prazoPk = function (k) {
+  var st = k.status, v = Number(k.validade) || 0;
+  if (st === "aguardando_pagamento" || st === "em_conferencia") return v ? { t: "Validade de " + v + (v === 1 ? " dia" : " dias") + " após o pagamento", tom: "" } : null;
+  if (!k.vence || ["concluido", "cancelado", "encerrado_devolucao"].indexOf(st) > -1) return null;
+  var hoje = new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 10), d = Math.round((Date.parse(k.vence) - Date.parse(hoje)) / 864e5), dt = String(k.vence).split("-").reverse().join("/");
+  if (d < 0) return { t: "Venceu em " + dt, tom: "err", d: d };
+  return { t: (d === 0 ? "Vence hoje" : d === 1 ? "Vence amanhã" : "Vence em " + d + " dias") + " (" + dt + ")" + (Number(k.prorrogado) ? " · prorrogado" : ""), tom: d <= 7 ? "warn" : "", d: d };
+};
+
 /* Aba Pacientes: lista + ficha com abas (Resumo, Pacotes, Financeiro, Histórico, Contato e acesso). */
 (function () {
 "use strict";
@@ -613,6 +624,12 @@ function pkCard(P, k) {
   nm.append(el("b", "", k.nome + " · " + plural(k.total, "sessão", "sessões")), el("small", "", nomeSvc(k.servico) + " · " + brl(k.valor) + (k.vence ? " · vale até " + dbr(k.vence) + (Number(k.prorrogado) ? " (prorrogado)" : "") : k.status === "aguardando_pagamento" || k.status === "em_conferencia" ? " · validade de " + k.validade + " dias após o pagamento" : "")));
   chips.appendChild(el("span", "chip " + (PKC[k.status] || "muted"), (D.pacote_status && D.pacote_status[k.status]) || k.status)); top.append(nm, chips); c.appendChild(top);
   var pg = el("div", "prog"); pg.appendChild(el("i")); pg.firstChild.style.width = Math.min(100, Math.round(k.consumidas / Math.max(1, k.total) * 100)) + "%"; c.appendChild(pg);
+  var fk = U.faltamPk(k), pz = U.prazoPk(k), rs = el("div", "pk-resumo");
+  if (["ativo", "vencido", "aguardando_pagamento", "em_conferencia"].indexOf(k.status) > -1) {
+    var b1 = el("div", "pk-num"); b1.append(el("b", "", fk === 0 ? "Nenhuma sessão" : (fk === 1 ? "Falta 1 sessão" : "Faltam " + fk + " sessões")), el("small", "", "de " + plural(k.total, "sessão", "sessões") + (Number(k.reservadas) ? " · " + plural(k.reservadas, "já agendada", "já agendadas") : ""))); rs.appendChild(b1);
+    if (pz) { var b2 = el("div", "pk-num" + (pz.tom ? " " + pz.tom : "")); b2.append(el("b", "", pz.t.split(" (")[0]), el("small", "", pz.d != null && pz.d >= 0 ? "válido até " + dbr(k.vence) + (Number(k.prorrogado) ? " (prorrogado)" : "") : pz.d != null ? "o saldo não pode mais ser usado" : "a contagem começa quando você confirmar o pagamento")); rs.appendChild(b2); }
+    c.appendChild(rs);
+  }
   c.appendChild(el("small", "pk-n", plural(k.consumidas, "usada", "usadas") + " · " + plural(k.reservadas, "agendada", "agendadas") + " · saldo " + pkSaldo(k) + " de " + k.total));
   var ac = el("div", "pk-ac"), lc = pkLanc(k), mais = [];
   if (k.status === "em_conferencia" && lc) ac.appendChild(btn("Conferir comprovante", "s sm", function () { aprovarModal(lc.id); }));
@@ -885,7 +902,7 @@ function atencao() {
     var l = (D.leads || []).filter(function (x) { return Number(x.id) === Number(k.lead_id) && x.status === "Agendado"; })[0], t = l && window.iniMs ? iniMs(l) : 0;
     if (t && t > Date.now() && t - Date.now() <= 24 * 3600e3) itens.unshift(["attn", "Pagamento pendente para a sessão de " + (dayKey(t) === hoje ? "hoje" : "amanhã") + " — " + l.nome + " · pacote " + k.nome + (k.status === "em_conferencia" ? " (comprovante para conferir)" : ""), "Decidir", function () { if (window.irPedido) irPedido(l); }]);
   });
-  (D.pacotes || []).filter(function (k) { return k.status === "ativo" && k.vence && k.saldo > 0 && k.vence <= dayKey(Date.now() + 7 * 864e5); }).forEach(function (k) { itens.push(["info", "Pacote " + k.nome + " de " + U.pnome(k.paciente_id) + " vence em " + String(k.vence).split("-").reverse().join("/") + " com saldo " + k.saldo, "Ver ficha", function () { if (window.abrirFicha) abrirFicha(k.paciente_id, "pacotes"); }]); });
+  (D.pacotes || []).filter(function (k) { return k.status === "ativo" && k.vence && k.saldo > 0 && k.vence <= dayKey(Date.now() + 7 * 864e5); }).forEach(function (k) { itens.push(["info", "Pacote " + k.nome + " de " + U.pnome(k.paciente_id) + " — " + U.prazoPk(k).t.replace(/^V/, "v") + ", ainda " + (U.faltamPk(k) === 1 ? "falta 1 sessão" : "faltam " + U.faltamPk(k) + " sessões"), "Ver ficha", function () { if (window.abrirFicha) abrirFicha(k.paciente_id, "pacotes"); }]); });
   /* V38: atendimento confirmado nos próximos 3 dias sem ficha de saúde */
   (D.leads || []).filter(function (l) { var t = window.iniMs ? iniMs(l) : 0, pid = window.pacDoLead ? pacDoLead(l) : l.paciente_id; return l.status === "Agendado" && t > Date.now() && t - Date.now() <= 3 * 864e5 && pid && !(window.temFichaSaude && temFichaSaude(pid)); }).slice(0, 4).forEach(function (l) { var pid = window.pacDoLead ? pacDoLead(l) : l.paciente_id; itens.push(["info", "Ficha de saúde de " + l.nome + " ainda não preenchida (atendimento " + (window.quandoCurto ? quandoCurto(l) : "em breve") + ")", "Preencher", function () { if (window.abrirFicha) abrirFicha(pid, "saude"); }]); });
   if ((D.espera || []).length) itens.push(["info", D.espera.length + (D.espera.length === 1 ? " pessoa na lista de espera" : " pessoas na lista de espera"), "Ver lista", esperaModal]);
