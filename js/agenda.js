@@ -12,8 +12,14 @@ window.YA_AG_MES=window.YA_AG_MES||(function(){var c={};return function(k0,novo)
   function fmtDia(d){var p=d.split("-"),dt=new Date(+p[0],+p[1]-1,+p[2]);return DS[dt.getDay()]+", "+(+p[2])+" de "+MESES[+p[1]-1]}
   function define(v){sel=v;window.YA_HORARIO=v;if(tnr)tnr.required=!v;if(res)res.textContent=v?"Horário escolhido: "+fmtDia(v.slice(0,10))+", às "+v.slice(11)+". O horário fica reservado até a Yasmim confirmar.":"";}
   window.YA_AGENDA_LIMPAR=function(){define("");selDia="";desenha();carrega(true)};
+  /* V44: enquanto os horários do mês chegam, o calendário mostra blocos "carregando" no mesmo formato */
+  function esqueleto(){var topo=box.querySelector(".ag-top"),hint=document.getElementById("agh"),i;box.hidden=false;if(topo)topo.hidden=false;cal.hidden=false;tit.textContent=MESES[cur.m]+" de "+cur.a;cal.textContent="";cal.setAttribute("aria-busy","true");
+    DS.forEach(function(d){var s=document.createElement("span");s.className="ag-h";s.textContent=d;cal.appendChild(s)});
+    for(i=0;i<35;i++){var b=document.createElement("span");b.className="ag-sk";b.setAttribute("aria-hidden","true");cal.appendChild(b)}
+    lst.textContent="";if(hint)hint.textContent="Carregando os horários…"}
   function carrega(forcar){var k=chave(cur.a,cur.m);if(dados[k]&&!forcar){desenha();return}
-    window.YA_AG_MES(k,!!forcar).then(function(d){if(!d)return;dados[k]=d.dias||{};if(Object.keys(dados[k]).length)temAlgum=true;desenha()}).catch(function(){})}
+    if(!dados[k])esqueleto();
+    window.YA_AG_MES(k,!!forcar).then(function(d){cal.removeAttribute("aria-busy");if(!d){if(!temAlgum&&!sel)box.hidden=true;else desenha();return}dados[k]=d.dias||{};if(Object.keys(dados[k]).length)temAlgum=true;desenha()}).catch(function(){})}
   function turnoDe(h){var n=+h.slice(0,2);return n<12?"Manhã":n<18?"Tarde":"Noite"}
   function desenha(){
     var topo=box.querySelector(".ag-top"),hint=document.getElementById("agh");

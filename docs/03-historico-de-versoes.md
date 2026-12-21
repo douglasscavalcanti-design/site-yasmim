@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "43"
+versao: "44"
 data: 21/12/2026
 ---
 
@@ -52,7 +52,8 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 40 | 20/12/2026 | Revisão geral: cobranças acompanham remarcação, pagamento marcado na ficha quita a cobrança, contagens iguais em todo o painel. |
 | 41 | 20/12/2026 | Topo com a foto das ventosas em profundidade e avaliações logo no começo da página. |
 | 42 | 21/12/2026 | Revisão de uso (UX/UI): sem quadro por cima do topo, botões com o mesmo nome, avaliações sem repetir, página mais curta no celular e Área do Paciente mais limpa. |
-| 43 | 21/12/2026 | Fotos, letras e arquivos saem direto do Cloudflare: cada visita gasta cerca de 7 dos 100 mil acessos grátis por dia, e não mais 24 a 27. Sem mudança visual. **Versão documentada.** |
+| 43 | 21/12/2026 | Fotos, letras e arquivos saem direto do Cloudflare: cada visita gasta cerca de 7 dos 100 mil acessos grátis por dia, e não mais 24 a 27. Sem mudança visual. |
+| 44 | 21/12/2026 | Janelas de confirmação nas ações delicadas (como confirmar pagamento), avisos rápidos no canto e esqueletos de carregamento. **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -601,6 +602,24 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Catálogo atualizado? | Sim (I1). |
 | Testes realizados | Bateria inteira e rotas.mjs. No simulador oficial do Cloudflare (wrangler pages dev): fotos, scripts e letras com os cabeçalhos de segurança e de cache; docs, testes, CLAUDE.md e arquivos internos continuam bloqueados; uma visita à página inicial passa pelo Worker 7 vezes (antes, 24 a 27). Teste de carga com k6 numa cópia local: 1.000 pessoas ao mesmo tempo sem nenhum erro, e 300 tentativas simultâneas de agendamento sem horário marcado duas vezes. |
 | Pendências de validação | Depois de publicar: conferir no Cloudflare (Workers & Pages → yasmim-araujo → Métricas) que o número de acessos ao Worker caiu. |
+
+## Versão 44
+
+| Campo | Registro |
+|---|---|
+| Data | 21/12/2026 |
+| Objetivo | Pedir confirmação nas ações delicadas (por exemplo, aceitar um pagamento), mostrar avisos rápidos depois de cada ação e mostrar esqueletos enquanto as telas carregam. **Versão documentada.** |
+| Adicionado | js/ui-kit.js e css/ui-kit.css (janela de confirmação, avisos rápidos, esqueletos). Confirmação em: recebimento de Pix, “Confirmar pagamento”, voltar para pendente, marcar sessão como paga, publicar/ocultar avaliação, tirar da lista de espera, fechar horário com pedido, fechar a semana, baixar planilhas; na Área do Paciente, cancelar atendimento e pacote. Esqueletos no painel, na Área do Paciente e no calendário do site (ao trocar de mês). Teste e2e-v44.mjs. |
+| Alterado | Avisos de erro que usavam a caixa do navegador agora aparecem como aviso vermelho no canto. Testes antigos ajustados para a nova janela. |
+| Removido (com autorização) | Nada. |
+| Correções | Nenhuma. |
+| Mudanças de experiência | Um clique a mais nas ações de dinheiro e nas que desfazem algo, com o resumo do que vai acontecer. No celular, a janela abre por baixo com botões grandes. |
+| Mudanças nas instruções | Manual, capítulo 3: janelas de confirmação e avisos. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Sim (capítulos 2 e 3). |
+| Catálogo atualizado? | Sim (B3 e B5 novo). |
+| Testes realizados | Bateria inteira, mais e2e-v44.mjs (30 verificações: foco em Voltar, Esc, Tab preso na janela, nada muda sem confirmar, celular, “reduzir movimento”, nenhuma caixa do navegador). |
+| Pendências de validação | Conferir no celular depois de publicar. |
 
 # Modelo para registrar novas versões
 

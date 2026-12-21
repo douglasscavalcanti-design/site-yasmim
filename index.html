@@ -617,6 +617,11 @@ body.hero-vis .wa{opacity:0;pointer-events:none;transform:scale(.85)}
   #domiciliar .fatos{display:none}
   .sobre-foto{display:none}
 }
+
+/* V44: calendário "carregando" */
+.ag-sk{display:block;aspect-ratio:1/1;max-height:44px;border-radius:10px;background:linear-gradient(90deg,#E9E2D3 0,#F7F2E8 40%,#E9E2D3 80%);background-size:300% 100%;animation:ag-br 1.3s ease-in-out infinite}
+@keyframes ag-br{0%{background-position:100% 0}100%{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){.ag-sk{animation:none}}
 </style>
 </head>
 <body>
@@ -897,7 +902,7 @@ body.hero-vis .wa{opacity:0;pointer-events:none;transform:scale(.85)}
 
 <script src="/js/pacotes.js?v=42"></script>
 <script src="/js/main.js?v=42"></script>
-<script src="/js/agenda.js?v=38"></script>
+<script src="/js/agenda.js?v=44"></script>
 <script src="/js/proximo.js?v=34"></script>
 <script src="/js/ano.js"></script>
 <dialog id="agd" aria-label="Solicitar atendimento"><button type="button" class="x" id="agx" aria-label="Fechar">×</button><div id="agb"></div></dialog>

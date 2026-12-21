@@ -1,7 +1,7 @@
 ---
 titulo: Manual de Uso e Administração da Plataforma
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "43"
+versao: "44"
 data: 21/12/2026
 ---
 
@@ -89,7 +89,7 @@ O endereço do site é **https://yasmimaraujointegrativa.com.br** (desde a vers�
 4. Marque **Manter conectado por até 3 dias** apenas em aparelho seu e de uso pessoal.
 5. Clique em **Entrar**.
 
-**O que acontece depois?** O painel abre no **Início**. Uma tela “Carregando” aparece rapidamente e, se houver falha de conexão, surge o botão **Tentar de novo**.
+**O que acontece depois?** O painel abre no **Início**. Um desenho cinza do painel (com blocos piscando devagar) aparece enquanto os dados carregam e, se houver falha de conexão, surge o botão **Tentar de novo**.
 
 **Cuidados importantes**
 
@@ -156,6 +156,13 @@ O menu lateral é dividido em grupos. Os números vermelhos indicam pendências:
 | Mensagens | Relacionamento | Mensagens enviadas pelo formulário de contato (o formulário saiu do site na V37; ficam as mensagens antigas). | 3.5 |
 | Indicações e QR | Relacionamento | Benefício “Indique e ganhe”, códigos de indicação e QR codes. | 3.6 |
 | Ver site / Tema escuro / Sair | Rodapé do menu | Atalhos de uso do painel. | 2 |
+
+**Janelas de confirmação e avisos (desde a V44).** Ações delicadas pedem confirmação numa janela com o resumo do que vai acontecer (paciente, valor, cobrança). Isso vale para: confirmar o recebimento de um Pix ou de um pagamento, voltar um pagamento para pendente, marcar sessão como paga, publicar ou ocultar avaliação, tirar alguém da lista de espera, fechar horários que têm pedido e baixar planilhas com dados de pacientes.
+
+- O botão **Voltar** já vem selecionado: apertar Enter sem querer não confirma nada.
+- **Esc** ou um toque fora da janela também cancelam.
+- Janela com borda vermelha = ação que desfaz algo (por exemplo, voltar para pendente).
+- Depois de cada ação aparece um aviso pequeno no canto (verde = deu certo, vermelho = erro). Ele some sozinho em alguns segundos; o **×** fecha na hora.
 
 ## 3.1 Início
 

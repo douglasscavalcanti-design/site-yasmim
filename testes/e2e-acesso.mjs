@@ -104,7 +104,7 @@ ck('Início mostra "O que fazer hoje" e o menu diz "Início"',/O que fazer hoje/
 ck('Início não usa mais o "Financeiro estimado" (preços fixos)',!/Financeiro estimado/.test(await adm.locator('#p').innerText()));
 await adm.click('[data-t=s]');await adm.getByRole('tab',{name:/Confirmados/}).click();card=adm.locator('.l',{hasText:'Liberação miofascial'});
 await card.getByRole('button',{name:'Mais ações'}).click();await adm.locator('.mnu button',{hasText:'Cancelar atendimento'}).click();
-const cx=adm.locator('.mdl-box');await cx.waitFor();ck('cancelar pede confirmação antes',/cobranças ainda não pagas/.test(await cx.innerText())&&db.raw.prepare('SELECT status FROM leads WHERE id=?').get(L2.id).status==='Agendado');
+const cx=adm.locator('.yc');await cx.waitFor();ck('cancelar pede confirmação antes',/cobranças ainda não pagas/.test(await cx.innerText())&&db.raw.prepare('SELECT status FROM leads WHERE id=?').get(L2.id).status==='Agendado');
 await cx.getByRole('button',{name:'Cancelar pedido'}).click();await adm.waitForTimeout(900);
 ck('depois de confirmar, o pedido é cancelado e as cobranças dele também',db.raw.prepare('SELECT status FROM leads WHERE id=?').get(L2.id).status==='Cancelado'&&db.raw.prepare("SELECT COUNT(*) n FROM lancamentos WHERE referencia IN (?,?) AND status='pendente'").get('lead:'+L2.id,'desl:'+L2.id).n===0);
 ck('nenhum erro de JavaScript no painel',!aerr.length,aerr.join(' | '));

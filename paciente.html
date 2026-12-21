@@ -41,11 +41,26 @@
 /* V42: mesmas letras do site; no celular, "Sair" pequeno no canto e abas sem corte */
 @media(max-width:520px){.portal-head{flex-direction:row;align-items:center}.portal-head #logout{padding:6px 14px;font-size:13px;min-height:36px}
 .nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;overflow:visible;white-space:normal}.nav button{padding:10px 4px;text-align:center}}
+
+/* V44: esqueleto da Área do Paciente enquanto carrega */
+.boot{display:block;position:relative;background:var(--cream);color:var(--ink);justify-content:initial}
+.pk-esq{max-width:1220px;margin:auto;padding:24px 24px 60px;display:flex;flex-direction:column;gap:20px}
+.pk-top{display:flex;align-items:center;gap:12px}.pk-nome{width:180px;height:20px}.pk-sair{width:70px;height:36px;border-radius:999px;margin-left:auto}
+.pk-nav{display:block;height:58px;border-radius:16px;background:var(--forest)}
+.pk-hero{display:block;height:150px;border-radius:24px;background:linear-gradient(135deg,#25321C,#3A3A22)}
+.pk-st{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.pk-c{height:96px;border-radius:18px}.pk-card{display:block;height:260px;border-radius:22px}
+.pk-b{display:block;border-radius:10px;background:linear-gradient(90deg,#E9E2D3 0,#F7F2E8 40%,#E9E2D3 80%);background-size:300% 100%;animation:pk-br 1.3s ease-in-out infinite}
+@keyframes pk-br{0%{background-position:100% 0}100%{background-position:0 0}}
+#bootmsg{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:var(--forest);color:var(--cream);padding:8px 16px;border-radius:999px;font-size:14px;margin:0;white-space:nowrap}
+#bootretry{position:absolute;left:50%;bottom:70px;transform:translateX(-50%)}
+@media(max-width:520px){.pk-esq{padding:18px 14px}.pk-nav{height:110px}.pk-hero{height:170px}}
+@media(prefers-reduced-motion:reduce){.pk-b{animation:none}}
 </style>
 <link rel="manifest" href="/paciente.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#202B1B">
+<link rel="stylesheet" href="/css/ui-kit.css?v=44">
 </head>
 <body>
-<div id="boot" class="boot"><div class="monogram">YA</div><p id="bootmsg">Carregando sua área…</p><button class="btn ghost hidden" id="bootretry" type="button">Tentar de novo</button></div>
+<div id="boot" class="boot" aria-busy="true"><div class="pk-esq" aria-hidden="true"><div class="pk-top"><div class="monogram">YA</div><i class="pk-b pk-nome"></i><i class="pk-b pk-sair"></i></div><i class="pk-nav"></i><i class="pk-hero"></i><div class="pk-st"><i class="pk-b pk-c"></i><i class="pk-b pk-c"></i></div><i class="pk-b pk-card"></i></div><p id="bootmsg" role="status">Carregando sua área…</p><button class="btn ghost hidden" id="bootretry" type="button">Tentar de novo</button></div>
 <section id="auth" class="auth-shell hidden">
  <div class="auth-art"><div class="brand"><div class="monogram">YA</div><span><b>Yasmim Araújo</b><small>Práticas integrativas</small></span></div><div><h1>Cuidado que vai além do <em>atendimento.</em></h1><p>Um espaço reservado para acompanhar seus cuidados, agendamentos e evolução com tranquilidade.</p></div><div class="motto">Seu bem-estar em boas mãos.</div></div>
  <div class="auth-panel"><div class="auth-card"><div class="brand"><div class="monogram">YA</div><span><b>Yasmim Araújo</b><small>Área do paciente</small></span></div><h2 id="authTitle" style="margin-top:28px">Acesse sua área</h2><p class="muted" id="authDesc">Entre com seu WhatsApp e senha cadastrados.</p>
@@ -60,6 +75,7 @@
  <section id="page-home"></section><section id="page-booking" class="hidden"></section><section id="page-packages" class="hidden"></section><section id="page-history" class="hidden"></section><section id="page-finance" class="hidden"></section><section id="page-profile" class="hidden"></section>
  <p class="footer-note">Yasmim Araújo · Práticas Integrativas · Área reservada e protegida</p>
 </main>
+<script src="/js/ui-kit.js?v=44" defer></script>
 <script src="/qrcode.js?v=33" defer></script>
-<script src="/paciente-inline.js?v=42" defer></script>
+<script src="/paciente-inline.js?v=44" defer></script>
 </body></html>

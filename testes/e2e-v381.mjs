@@ -68,7 +68,7 @@ await fc.getByRole('button',{name:'Mais ações'}).click();const mn=await pg.loc
 ck('menu ⋯ na ficha: lembrar, não compareceu e cancelar',/Lembrar pelo WhatsApp/.test(mn)&&/não compareceu/.test(mn)&&/Cancelar atendimento/.test(mn),mn);
 await pg.keyboard.press('Escape');await pg.mouse.click(5,5);
 await fc.getByRole('button',{name:'Concluir atendimento'}).click();await pg.waitForTimeout(300);
-const mc=pg.locator('.mdl-box');if(await mc.count())await mc.getByRole('button',{name:/Concluir/}).last().click();await pg.waitForTimeout(800);
+const mc=pg.locator('.yc, .mdl-box').last();if(await mc.count())await mc.getByRole('button',{name:/Concluir/}).last().click();await pg.waitForTimeout(800);
 ck('Concluir atendimento direto na ficha',db.raw.prepare('SELECT status FROM leads WHERE id=?').get(L1).status==='Concluído'&&(await pg.locator('[data-t].on').innerText())==='Pacientes');
 ck('ficha mostra o último atendimento concluído com "Pedir avaliação"',/Último atendimento concluído/.test(await fic.innerText())&&await pg.locator('#app .l.sol',{hasText:'Recuperação Integrada'}).getByRole('link',{name:'Pedir avaliação'}).isVisible());
 if(process.argv[2])await pg.screenshot({path:OUT+'/v381-ficha-concluido.png',fullPage:true});

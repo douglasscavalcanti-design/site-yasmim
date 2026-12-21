@@ -40,7 +40,7 @@ for(const [nome,vp,mob] of [['computador',{width:1366,height:900},false],['celul
   const c=await br.newContext({viewport:vp,deviceScaleFactor:1,isMobile:mob,hasTouch:mob,locale:'pt-BR',timezoneId:'America/Recife',acceptDownloads:true});const a=await c.newPage();const errs=[];a.on('pageerror',e=>errs.push(String(e)));const avisos=[];a.on('dialog',d=>{avisos.push(d.message());d.accept()});
   await a.goto(B+'/admin');await a.waitForSelector('#app:not([hidden])');
   await a.click('[data-t=c]');const bp=a.locator('button',{hasText:/^Planilha$/}).first();await bp.waitFor();await a.screenshot({path:OUT+'/1-pacientes-'+nome+'.png'});
-  const [d1]=await Promise.all([a.waitForEvent('download'),bp.click()]);const T=csvLer(fs.readFileSync(await d1.path(),'utf8'));if(!mob)await d1.saveAs(OUT+'/'+d1.suggestedFilename());
+  await bp.click();await a.locator('.yc').waitFor();avisos.push(await a.locator('.yc').innerText());const [d1]=await Promise.all([a.waitForEvent('download'),a.click('.yc .yc-sim')]);const T=csvLer(fs.readFileSync(await d1.path(),'utf8'));if(!mob)await d1.saveAs(OUT+'/'+d1.suggestedFilename());
   ck(nome+': aviso de dados pessoais antes de baixar',/dados pessoais/.test(avisos[0]||''));
   ck(nome+': planilha de pacientes com nome de arquivo e cabeçalho certos',/^pacientes-yasmim-\d{4}-\d\d-\d\d\.csv$/.test(d1.suggestedFilename())&&T[0][0]==='Nome'&&T[0].includes('Sessões disponíveis'),T[0]);
   const ana=T.find(r=>r[0]==='Ana Planilha')||[];const h=T[0];
@@ -51,7 +51,7 @@ for(const [nome,vp,mob] of [['computador',{width:1366,height:900},false],['celul
   await a.click('[data-t=f]');const bf=a.locator('.tbar button',{hasText:/^Planilha$/}).first();await bf.waitFor();await a.screenshot({path:OUT+'/2-financeiro-'+nome+'.png'});
   await bf.click();await a.waitForSelector('.mdl select');await a.screenshot({path:OUT+'/3-planilha-financeiro-'+nome+'.png'});
   ck(nome+': período começa no mês atual',await a.locator('.mdl select').inputValue()===mesAtual);
-  const [d2]=await Promise.all([a.waitForEvent('download'),a.click('.mdl button:has-text("Baixar planilha")')]);const F=csvLer(fs.readFileSync(await d2.path(),'utf8'));if(!mob)await d2.saveAs(OUT+'/'+d2.suggestedFilename());
+  await a.click('.mdl button:has-text("Baixar planilha")');await a.locator('.yc').waitFor();const [d2]=await Promise.all([a.waitForEvent('download'),a.click('.yc .yc-sim')]);const F=csvLer(fs.readFileSync(await d2.path(),'utf8'));if(!mob)await d2.saveAs(OUT+'/'+d2.suggestedFilename());
   ck(nome+': planilha do financeiro do mês',d2.suggestedFilename()==='financeiro-yasmim-'+mesAtual+'.csv'&&F[0][0]==='Data'&&F[0].includes('Situação'),d2.suggestedFilename());
   const fh=F[0],av=F.find(r=>/Liberação|Sessão avulsa/.test(r[fh.indexOf('Descrição')])&&r[fh.indexOf('Valor (R$)')]==='80,00')||[];
   ck(nome+': lançamento com paciente, nome comercial, valor e situação',/HYPERLINK/.test(av[1]||'')&&av[fh.indexOf('Atendimento')]==='Alívio e Recuperação'&&av[fh.indexOf('Situação')]==='Pago'&&av[fh.indexOf('Forma de pagamento')]==='Pix',av);

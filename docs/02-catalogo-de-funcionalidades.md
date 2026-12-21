@@ -1,7 +1,7 @@
 ---
 titulo: Catálogo de Funcionalidades e Regras de Negócio
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "43"
+versao: "44"
 data: 21/12/2026
 ---
 
@@ -264,11 +264,24 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Item | Descrição |
 |---|---|
 | Objetivo | Dar clareza em falha de conexão. |
-| Como funciona | Mostra carregamento; em erro de rede mostra mensagem e Tentar de novo; 401 vai ao login; 500 mostra “erro N”. |
+| Como funciona | Mostra um esqueleto do painel (desenho cinza com blocos piscando devagar, parado para quem pede “reduzir movimento”) enquanto carrega; em erro de rede mostra mensagem e Tentar de novo; 401 vai ao login; 500 mostra “erro N”. |
 | Quem utiliza | Yasmim |
 | Dependências | — |
 | Regras de negócio | — |
 | Resultado esperado | Usuário entende o que houve. |
+| Limitações | — |
+| Status | **Implementada e funcional** |
+
+### B5 Janelas de confirmação, avisos rápidos e esqueletos de carregamento
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Evitar cliques sem querer em ações delicadas e deixar claro o que aconteceu depois de cada ação. |
+| Como funciona | Janela de confirmação com resumo (paciente, valor, cobrança, forma) antes de: confirmar recebimento de Pix ou pagamento, voltar para pendente, marcar sessão como paga, publicar/ocultar avaliação, tirar da lista de espera, fechar horário com pedido, fechar a semana e baixar planilhas. Na Área do Paciente, antes de cancelar atendimento ou pacote. Avisos rápidos (verde/vermelho) no canto depois de cada ação. Esqueletos (desenho cinza) enquanto o painel, a Área do Paciente e o calendário do site carregam. |
+| Quem utiliza | Yasmim e pacientes |
+| Dependências | Arquivos js/ui-kit.js e css/ui-kit.css. |
+| Regras de negócio | O foco começa em “Voltar” nas ações de dinheiro e nas que desfazem algo; Esc cancela; no celular a janela abre por baixo com botões grandes; no máximo 3 avisos ao mesmo tempo; erros ficam mais tempo na tela. Não há mais caixas do navegador (alert/confirm/prompt). |
+| Resultado esperado | Nenhum pagamento confirmado por engano; a Yasmim e a paciente sempre veem o resultado da ação. |
 | Limitações | — |
 | Status | **Implementada e funcional** |
 
@@ -1109,12 +1122,12 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 
 | Status | Quantidade |
 |---|---|
-| Implementada e funcional | 59 |
+| Implementada e funcional | 60 |
 | Implementada, depende de configuração | 7 |
 | Parcialmente implementada | 3 |
 | Apenas visual | 0 |
 | Não implementada | 5 |
-| **Total** | 74 |
+| **Total** | 75 |
 
 **Itens que dependem de configuração ou validação:** login e 2FA (variáveis do Cloudflare), formulários públicos (Turnstile), SEO/Search Console, hospedagem e banco D1, integração opcional com planilha, agendador de lembretes (GitHub).
 

@@ -1,6 +1,9 @@
 /* Meus horários (V28): a Yasmim abre os horários; tudo começa fechado. O site público mostra só o que está aberto. */
 (function () {
 "use strict";
+/* V44: confirmações e avisos com as janelas do painel (sem as caixas do navegador) */
+function pede(t, x, ok, perigo, fn) { if (window.__ui && __ui.ask) __ui.ask(t, x, ok, perigo, fn); else if (window.confirm(x)) fn(); }
+function erro(m) { if (window.__ui && __ui.toast) __ui.toast(m, "err"); else window.alert(m); }
 var DS = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"], MS = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 var HORAS = []; for (var i = 7 * 2; i <= 20 * 2; i++) HORAS.push(("0" + Math.floor(i / 2)).slice(-2) + ":" + (i % 2 ? "30" : "00"));
 var W = null; /* segunda-feira da semana exibida (AAAA-MM-DD) */
@@ -19,9 +22,9 @@ function aviso(t) { var a = document.getElementById("hz-av"); if (a) a.textConte
 function reservaEm(dia, hora) { return (D.leads || []).filter(function (l) { return l.hdia === dia && l.hhora === hora && ["Novo", "Em contato", "Agendado"].indexOf(l.status) > -1; })[0]; }
 function aberto(dia, hora) { return (D.horarios || []).some(function (x) { return x.dia === dia && x.hora === hora; }); }
 function chamar(b) { return api("/api/admin/horarios", b); }
-function alterna(dia, hora) {
+function alterna(dia, hora, ok) {
   var ab = aberto(dia, hora), r = reservaEm(dia, hora);
-  if (ab && r && !confirm("Já existe um pedido de " + r.nome + " neste horário. Fechar o horário NÃO cancela o atendimento; depois, remarque ou cancele em Solicitações. Fechar mesmo assim?")) return;
+  if (ab && r && !ok) { pede("Fechar horário com pedido", "Já existe um pedido de " + r.nome + " neste horário. Fechar o horário NÃO cancela o atendimento; depois, remarque ou cancele em Solicitações.", "Fechar mesmo assim", true, function () { alterna(dia, hora, true); }); return; }
   chamar({ acao: ab ? "fechar" : "abrir", itens: [{ dia: dia, hora: hora }] }).then(function (x) {
     D.horarios = (D.horarios || []).filter(function (y) { return !(y.dia === dia && y.hora === hora); });
     if (!ab) D.horarios.push({ dia: dia, hora: hora });
@@ -29,7 +32,7 @@ function alterna(dia, hora) {
     else if (!ab && x.espera) aviso("Horário aberto. " + (x.espera === 1 ? "1 pessoa está" : x.espera + " pessoas estão") + " na lista de espera" + (x.espera_avisados ? " (" + x.espera_avisados + " já " + (x.espera_avisados === 1 ? "recebeu" : "receberam") + " aviso na Área do Paciente)" : "") + ": veja em Início › Ver lista.");
     else aviso("");
     horarios();
-  }).catch(function () { alert("Não foi possível salvar. Tente de novo."); });
+  }).catch(function () { erro("Não foi possível salvar. Tente de novo."); });
 }
 function nav(txt, fn) { return h("button", { class: "b", type: "button", onclick: fn }, txt); }
 window.horarios = function () {
@@ -44,8 +47,8 @@ window.horarios = function () {
   box.appendChild(h("div", { class: "hz-hd" }, [h("div", 0, [h("h2", 0, "Meus horários"), h("small", 0, "Tudo começa fechado. Toque num horário para abrir ou fechar; o que você abrir aparece no site na hora.")]),
     h("div", { class: "hz-nav" }, [nav("‹", function () { W = soma(W, -7); horarios(); }), h("b", 0, titulo), nav("›", function () { W = soma(W, 7); horarios(); })])]));
   box.appendChild(h("div", { class: "hz-ac" }, [
-    nav("Repetir semana passada", function () { chamar({ acao: "repetir", de: soma(W, -7) }).then(function (x) { aviso(x.copiados ? x.copiados + " horários copiados da semana passada." : "A semana passada não tinha horários abertos, ou os mesmos já estavam abertos."); return load(); }).then(function () { horarios(); }).catch(function () { alert("Não foi possível repetir."); }); }),
-    nav("Fechar a semana", function () { if (!tem) { aviso("Esta semana já está fechada."); return; } if (!confirm("Fechar todos os horários abertos desta semana? Pedidos já feitos não são cancelados.")) return; chamar({ acao: "fechar-semana", de: W }).then(function (x) { aviso(x.reservados && x.reservados.length ? "Semana fechada. " + (x.reservados.length === 1 ? "1 atendimento continua reservado" : x.reservados.length + " atendimentos continuam reservados") + ": remarque ou cancele em Solicitações." : "Semana fechada."); return load(); }).then(function () { horarios(); }).catch(function () { alert("Não foi possível fechar."); }); })]));
+    nav("Repetir semana passada", function () { chamar({ acao: "repetir", de: soma(W, -7) }).then(function (x) { aviso(x.copiados ? x.copiados + " horários copiados da semana passada." : "A semana passada não tinha horários abertos, ou os mesmos já estavam abertos."); return load(); }).then(function () { horarios(); }).catch(function () { erro("Não foi possível repetir."); }); }),
+    nav("Fechar a semana", function () { if (!tem) { aviso("Esta semana já está fechada."); return; } pede("Fechar a semana", "Fechar todos os horários abertos desta semana? Pedidos já feitos não são cancelados.", "Fechar a semana", true, function () { chamar({ acao: "fechar-semana", de: W }).then(function (x) { aviso(x.reservados && x.reservados.length ? "Semana fechada. " + (x.reservados.length === 1 ? "1 atendimento continua reservado" : x.reservados.length + " atendimentos continuam reservados") + ": remarque ou cancele em Solicitações." : "Semana fechada."); return load(); }).then(function () { horarios(); }).catch(function () { erro("Não foi possível fechar."); }); }); })]));
   box.appendChild(h("p", { id: "hz-av", class: "hz-av", role: "status", "aria-live": "polite" }));
   var nab = function (dia) { return (D.horarios || []).filter(function (x) { return x.dia === dia; }).length; };
   if (cel) { /* celular: escolhe o dia e vê só ele */
@@ -75,7 +78,7 @@ window.horarios = function () {
   var cf = h("div", { class: "hz-cf" }, [h("h3", 0, "Ajustes da agenda"),
     h("label", 0, ["Intervalo entre atendimentos (minutos)", iv]), h("label", 0, ["Antecedência mínima para reservar (horas)", an]), h("label", 0, ["Prazo da reserva sem resposta (horas)", pz]),
     h("small", 0, "Cada atendimento dura 60 minutos. Depois do prazo sem resposta, o horário volta a ficar livre no site."),
-    h("button", { class: "s", type: "button", onclick: function () { chamar({ acao: "cfg", intervalo: +iv.value, antecedencia_h: +an.value, prazo_h: +pz.value }).then(function (x) { D.agenda_cfg = x.agenda_cfg; aviso("Ajustes salvos."); }).catch(function () { alert("Confira os números: intervalo 0 a 240, antecedência 0 a 720, prazo 1 a 168."); }); } }, "Salvar ajustes")]);
+    h("button", { class: "s", type: "button", onclick: function () { chamar({ acao: "cfg", intervalo: +iv.value, antecedencia_h: +an.value, prazo_h: +pz.value }).then(function (x) { D.agenda_cfg = x.agenda_cfg; aviso("Ajustes salvos."); }).catch(function () { erro("Confira os números: intervalo 0 a 240, antecedência 0 a 720, prazo 1 a 168."); }); } }, "Salvar ajustes")]);
   box.appendChild(cf);
   var hs = (D.agenda_hist || []).slice(0, 12);
   if (hs.length) { var lt = h("div", { class: "hz-hs" }, [h("h3", 0, "Últimas mudanças")]); hs.forEach(function (x) { lt.appendChild(h("p", 0, dt(x.ts) + " · " + (x.quem === "sistema" ? "Sistema" : x.quem === "paciente" ? "Paciente" : "Yasmim") + " · " + (x.nome || "") + " · " + ({ reservou: "reservou", status: "mudou a situação", remarcou: "remarcou", reserva_expirada: "reserva sem resposta expirou" }[x.acao] || x.acao) + (x.detalhe ? " (" + bonito(x.detalhe) + ")" : ""))); }); box.appendChild(lt); }
