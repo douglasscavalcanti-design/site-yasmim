@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "description": "V43: fotos, letras, scripts públicos e ícones saem direto do Cloudflare (não contam na cota diária). Todo o resto passa pelo _worker.js.",
+  "include": ["/*"],
+  "exclude": ["/img/*", "/fonts/*", "/js/*", "/css/*", "/favicon.svg", "/favicon.ico", "/apple-touch-icon.png", "/og.png"]
+}

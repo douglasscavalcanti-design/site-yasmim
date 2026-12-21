@@ -1,7 +1,7 @@
 ---
 titulo: Manual de Uso e Administração da Plataforma
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "42"
+versao: "43"
 data: 21/12/2026
 ---
 
@@ -1196,7 +1196,7 @@ No celular, uma barra fixa embaixo mostra **Agendar horário** e o botão do Wha
 > [!NOTE]
 > **Fotos do site**
 >
-> As fotos são provisórias, de bancos de imagem com licença gratuita para uso comercial (Unsplash e Pexels). A lista está em **img/CREDITOS-FOTOS.txt**. O ideal é trocá-las por fotos reais da Yasmim atendendo; a troca exige alteração técnica e nova publicação.
+> As fotos são provisórias, de bancos de imagem com licença gratuita para uso comercial (Unsplash e Pexels). A lista está em **docs/CREDITOS-FOTOS.txt**. O ideal é trocá-las por fotos reais da Yasmim atendendo; a troca exige alteração técnica e nova publicação.
 
 # 10. WhatsApp
 

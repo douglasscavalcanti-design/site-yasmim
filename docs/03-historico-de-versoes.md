@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "42"
+versao: "43"
 data: 21/12/2026
 ---
 
@@ -51,7 +51,8 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 39 | 20/12/2026 | Página nova “Massagem relaxante em domicílio no Recife” e a palavra massagem no título e na descrição do site para o Google. |
 | 40 | 20/12/2026 | Revisão geral: cobranças acompanham remarcação, pagamento marcado na ficha quita a cobrança, contagens iguais em todo o painel. |
 | 41 | 20/12/2026 | Topo com a foto das ventosas em profundidade e avaliações logo no começo da página. |
-| 42 | 21/12/2026 | Revisão de uso (UX/UI): sem quadro por cima do topo, botões com o mesmo nome, avaliações sem repetir, página mais curta no celular e Área do Paciente mais limpa. **Versão documentada.** |
+| 42 | 21/12/2026 | Revisão de uso (UX/UI): sem quadro por cima do topo, botões com o mesmo nome, avaliações sem repetir, página mais curta no celular e Área do Paciente mais limpa. |
+| 43 | 21/12/2026 | Fotos, letras e arquivos saem direto do Cloudflare: cada visita gasta cerca de 7 dos 100 mil acessos grátis por dia, e não mais 24 a 27. Sem mudança visual. **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -301,7 +302,7 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 |---|---|
 | Data | 18/12/2026 |
 | Objetivo | Dar à página pública um visual mais profissional, que não pareça feito por IA, como pediu o proprietário: fotos reais, tipografia nova e os cartões verdes e dourados do visual anterior, aprovados em protótipo antes da publicação. |
-| Adicionado | Topo com título “Terapia manual na sua casa, no Recife.”, foto, botão Agendar horário e “Próximo horário livre” (primeiro horário aberto dos próximos 3 meses; ao tocar, abre o pedido com ele escolhido).<br>Seção Pacotes de sessões (3 passos, preço por sessão e botão Quero um pacote pelo WhatsApp), com link no menu e no rodapé.<br>Link Área do Paciente no menu e no rodapé.<br>Barra fixa no celular com Agendar horário e WhatsApp.<br>Bloco “O atendimento vai até você” com os 3 passos do pedido.<br>Fotos reais em cada atendimento (Pexels) e nas demais seções (Unsplash), com créditos em img/CREDITOS-FOTOS.txt. |
+| Adicionado | Topo com título “Terapia manual na sua casa, no Recife.”, foto, botão Agendar horário e “Próximo horário livre” (primeiro horário aberto dos próximos 3 meses; ao tocar, abre o pedido com ele escolhido).<br>Seção Pacotes de sessões (3 passos, preço por sessão e botão Quero um pacote pelo WhatsApp), com link no menu e no rodapé.<br>Link Área do Paciente no menu e no rodapé.<br>Barra fixa no celular com Agendar horário e WhatsApp.<br>Bloco “O atendimento vai até você” com os 3 passos do pedido.<br>Fotos reais em cada atendimento (Pexels) e nas demais seções (Unsplash), com créditos em docs/CREDITOS-FOTOS.txt. |
 | Alterado | Página inteira redesenhada: tipografia Newsreader e Hanken Grotesk, fotos, verde-oliva e dourado; modo claro e escuro conforme o aparelho.<br>Formulário, Informações importantes, Avaliações e Ficou com dúvida? em cartões verdes com títulos dourados; rodapé com o monograma YA e os contatos com ícones.<br>“Seu atendimento com cuidado” e “Informações importantes” viraram uma só seção, com todos os itens das duas.<br>Desenhos das ventosas, do rolo e das agulhas trocados por fotos reais das técnicas. |
 | Removido (com autorização) | Nada. Os desenhos dos atendimentos foram substituídos por fotos, a pedido do proprietário. |
 | Correções | O link “Política de privacidade” aparecia azul no fundo verde; agora segue as cores do site.<br>Depois de fechar a janela de agendamento, o formulário volta para o lugar certo na página. |
@@ -570,7 +571,7 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Campo | Registro |
 |---|---|
 | Data | 21/12/2026 |
-| Objetivo | Revisão de uso (UX/UI) do site e da Área do Paciente, pedida pelo usuário. **Versão documentada.** |
+| Objetivo | Revisão de uso (UX/UI) do site e da Área do Paciente, pedida pelo usuário. |
 | Adicionado | Teste e2e-v42.mjs. A resposta de “Como conheceu a Yasmim?” no formulário fica lembrada no aparelho. |
 | Alterado | Botões com os mesmos nomes em todo o site (“Agendar horário”, “Agendar este atendimento”, “Agendar este pacote”, “Conversar no WhatsApp”). A seção de avaliações do fim não repete os comentários do resumo do começo. Área do Paciente com as mesmas letras do site, “Sair” pequeno no canto e as 6 abas em 2 linhas no celular. |
 | Removido (com autorização) | O quadro “Como você conheceu a Yasmim?” que aparecia por cima do topo depois de 6 segundos (a pergunta continua no formulário). No celular: a faixa repetida de informações em “O atendimento vai até você” e as letras “YA” em “Quem vai até você”. Na Área do Paciente: quadrinhos com zero e as linhas técnicas de “Situação”. |
@@ -582,6 +583,24 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Catálogo atualizado? | Sim (A2c e origem do contato). |
 | Testes realizados | Bateria inteira, mais e2e-v42.mjs (21 verificações). |
 | Pendências de validação | Conferir no celular depois de publicar. Foto real da Yasmim e imagem do topo maior dependem do usuário. |
+
+## Versão 43
+
+| Campo | Registro |
+|---|---|
+| Data | 21/12/2026 |
+| Objetivo | Gastar menos da cota grátis de acessos do Cloudflare. Um teste de carga numa cópia local mostrou que o código aguenta 1.000 pessoas ao mesmo tempo, mas cada visita gastava de 24 a 27 dos 100 mil acessos grátis por dia. **Versão documentada.** |
+| Adicionado | Arquivo _routes.json (fotos, letras, scripts públicos, estilos e ícones saem direto do Cloudflare). Tempo de cache para fotos (7 dias) e scripts e estilos (1 dia) no _headers. Teste rotas.mjs. |
+| Alterado | A lista de créditos das fotos saiu da pasta img e foi para docs/CREDITOS-FOTOS.txt (pasta privada). |
+| Removido (com autorização) | Nada. |
+| Correções | Nenhuma. |
+| Mudanças de experiência | Nenhuma mudança visual ou de uso. Quem volta ao site pode notar que ele abre um pouco mais rápido. |
+| Mudanças nas instruções | Nas pastas img, fonts, js e css só pode haver arquivo público. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Não precisou. |
+| Catálogo atualizado? | Sim (I1). |
+| Testes realizados | Bateria inteira e rotas.mjs. No simulador oficial do Cloudflare (wrangler pages dev): fotos, scripts e letras com os cabeçalhos de segurança e de cache; docs, testes, CLAUDE.md e arquivos internos continuam bloqueados; uma visita à página inicial passa pelo Worker 7 vezes (antes, 24 a 27). Teste de carga com k6 numa cópia local: 1.000 pessoas ao mesmo tempo sem nenhum erro, e 300 tentativas simultâneas de agendamento sem horário marcado duas vezes. |
+| Pendências de validação | Depois de publicar: conferir no Cloudflare (Workers & Pages → yasmim-araujo → Métricas) que o número de acessos ao Worker caiu. |
 
 # Modelo para registrar novas versões
 

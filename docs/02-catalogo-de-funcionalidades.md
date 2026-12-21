@@ -1,7 +1,7 @@
 ---
 titulo: Catálogo de Funcionalidades e Regras de Negócio
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "42"
+versao: "43"
 data: 21/12/2026
 ---
 
@@ -996,7 +996,7 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Como funciona | Código guardado no GitHub (repositório privado). A cada alteração salva, o GitHub roda os testes e, se passarem, publica no Cloudflare Pages (projeto yasmim-araujo). _worker.js atende /api/*; D1 guarda dados. |
 | Quem utiliza | Técnico / Yasmim |
 | Dependências | Conta Cloudflare. |
-| Regras de negócio | Ambiente Preview não deve usar o banco de produção. Não publicar mais arrastando ZIP no painel do Cloudflare: a versão no ar deixaria de ser a do GitHub. A chave CLOUDFLARE_API_TOKEN (só “Cloudflare Pages: Editar”) vence em 17/12/2027. |
+| Regras de negócio | Desde a V43, fotos, letras, scripts públicos (pasta js), estilos e ícones saem direto do Cloudflare, sem passar pelo _worker.js, conforme o arquivo _routes.json. Assim não contam na cota grátis de 100 mil acessos por dia: uma visita à página inicial gasta cerca de 7 acessos, e não mais 24 a 27. Nessas pastas só pode haver arquivo público, e o teste rotas.mjs barra a publicação se aparecer outro tipo de arquivo. Os cabeçalhos de segurança continuam vindo do arquivo _headers. Ambiente Preview não deve usar o banco de produção. Não publicar mais arrastando ZIP no painel do Cloudflare: a versão no ar deixaria de ser a do GitHub. A chave CLOUDFLARE_API_TOKEN (só “Cloudflare Pages: Editar”) vence em 17/12/2027. |
 | Resultado esperado | Site no ar. |
 | Limitações | Todos os testes foram simulados; validar em produção. |
 | Status | **Implementada, depende de configuração** |
