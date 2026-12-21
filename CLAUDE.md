@@ -1,7 +1,7 @@
 # Site Yasmim Araújo – Práticas Integrativas — notas para continuar o trabalho
 
 Arquivo privado (o Worker bloqueia `.md`). Leia inteiro antes de mexer em qualquer coisa.
-Última atualização: 21/12/2026, V42 pronta na branch `v42-ux` (aguardando aprovação).
+Última atualização: 21/12/2026, depois da V42.
 
 ## Quem é quem
 - O usuário (dono do repositório) escreve em português do Brasil e **não é programador**: respostas curtas, passo a passo, sem jargão.
@@ -34,9 +34,9 @@ Arquivo privado (o Worker bloqueia `.md`). Leia inteiro antes de mexer em qualqu
 - Documentação: editar `docs/01-manual-operacional.md`, `02-catalogo-de-funcionalidades.md`, `03-historico-de-versoes.md` (frontmatter `versao`), depois `node docs/_gerar/gerar_docs.js` (precisa dos pacotes de geração de PDF/DOCX instalados) e `node testes/docs.mjs`.
 - Mostrar telas ao usuário com prints (dados fictícios).
 
-## Estado atual (20/12/2026)
-- **No ar: V41** (publicada em 20/12/2026 com aprovação do usuário).
-  - **V42 (branch `v42-ux`, ainda não publicada):** revisão de UX/UI — saiu o quadro "Como você conheceu" que cobria o topo (pergunta só no formulário), botões com os mesmos nomes ("Agendar horário", "Agendar este atendimento/pacote", "Conversar no WhatsApp"), avaliações do fim não repetem o resumo, celular sem `.fatos` e sem "YA" no Sobre, Área do Paciente com as letras do site, "Sair" pequeno, abas em 2 linhas, sem quadrinhos com zero e sem linhas "Situação:". Teste `testes/e2e-v42.mjs`. Depende do usuário: foto real da Yasmim e imagem do topo maior.
+## Estado atual (21/12/2026)
+- **No ar: V42** (publicada em 21/12/2026 com aprovação do usuário).
+  - **V42:** revisão de UX/UI — saiu o quadro "Como você conheceu" que cobria o topo (pergunta só no formulário), botões com os mesmos nomes ("Agendar horário", "Agendar este atendimento/pacote", "Conversar no WhatsApp"), avaliações do fim não repetem o resumo, celular sem `.fatos` e sem "YA" no Sobre, Área do Paciente com as letras do site, "Sair" pequeno, abas em 2 linhas, sem quadrinhos com zero e sem linhas "Situação:". Teste `testes/e2e-v42.mjs`. Depende do usuário: foto real da Yasmim e imagem do topo maior.
   - **V41:** topo com a foto das ventosas em profundidade (mouse no computador, rolagem no celular, respeita "reduzir movimento"); avaliações aparecem a partir de 1 aprovada, com resumo abaixo do topo. Teste `testes/e2e-v41.mjs`.
   - **V40:** revisão geral — cobranças acompanham remarcação, "pago" na ficha quita a cobrança do pedido, pacote concluído reabre ao excluir atendimento, contagens iguais em menu/Início/Solicitações/Área do Paciente, "Pacientes sumidos" pela data do Recife. Teste novo `testes/v40.mjs`.
   - V36 domínio próprio · V37 página mais curta e conferir comprovante · V38 cliente fiel (ficha de saúde só no painel, lista de espera, 2 pessoas, agendar de novo, pacientes sumidos, avaliação automática + link do Google) · V38.1 painel reconhece quem já tem acesso e tudo é feito dentro da ficha do paciente · V39 página `/massagem-relaxante-recife` e "Massagem" no título do site.
@@ -50,4 +50,5 @@ Arquivo privado (o Worker bloqueia `.md`). Leia inteiro antes de mexer em qualqu
 4. Depois do perfil verificado: colar o link de avaliação do Google no painel (Avaliações → Colar link do Google).
 5. Cadastrar as pacientes reais no painel e enviar convite (as contas antigas foram apagadas).
 6. Por volta de 25/12/2026: conferir `site:yasmimaraujointegrativa.com.br` no Google; se após ~3 semanas ainda aparecer "Cloudflare", investigar.
-7. Ideias para depois: pagamento PagBank/Pix automático, foto real na seção Sobre, vale-presente, conteúdo de fisioterapia só quando ela tiver CREFITO.
+7. Pedidos ao usuário (V42): foto real da Yasmim para "Quem vai até você" e a imagem das ventosas em tamanho maior para o topo.
+8. Ideias para depois: pagamento PagBank/Pix automático, foto real na seção Sobre, vale-presente, conteúdo de fisioterapia só quando ela tiver CREFITO.
