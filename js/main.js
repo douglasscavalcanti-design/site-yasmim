@@ -38,8 +38,10 @@ $("fa").addEventListener("submit",function(e){e.preventDefault();if(!ok())return
   .then(function(){btn.disabled=false;tsReset("fa")})});
 fetch("/api/reviews").then(function(r){return r.ok?r.json():[]}).then(function(a){
   /* V41: a seção aparece a partir de 1 avaliação aprovada; um resumo com as mais recentes aparece logo abaixo do topo */
-  if(!a||!a.length)return;avalMini(a);$("avaliacoes").hidden=false;[].forEach.call(document.querySelectorAll("[data-aval-link]"),function(x){x.hidden=false});$("vz").hidden=true;var rs=$("rs"),sm=a.reduce(function(t,r){return t+r.nota},0)/a.length;rs.hidden=false;rs.textContent=sm.toFixed(1).replace(".",",")+" ★ · "+a.length+(a.length===1?" avaliação":" avaliações");var box=$("deps");box.hidden=false;
-  a.slice(0,12).forEach(function(r){var d=document.createElement("div");d.className="dep";var s="";for(var i=0;i<r.nota;i++)s+="★";
+  if(!a||!a.length)return;avalMini(a);$("avaliacoes").hidden=false;[].forEach.call(document.querySelectorAll("[data-aval-link]"),function(x){x.hidden=false});$("vz").hidden=true;var rs=$("rs"),sm=a.reduce(function(t,r){return t+r.nota},0)/a.length;rs.hidden=false;rs.textContent=sm.toFixed(1).replace(".",",")+" ★ · "+a.length+(a.length===1?" avaliação":" avaliações");var box=$("deps");
+  /* V42: a lista de baixo não repete os comentários que já aparecem no resumo do começo da página */
+  var ja=a.filter(function(r){return r.comentario}).slice(0,3),resto=a.filter(function(r){return ja.indexOf(r)<0}).slice(0,12);box.hidden=!resto.length;var lk=document.querySelector("#aval-mini .lnk");if(lk)lk.textContent=resto.length?"Ver todas e avaliar":"Avaliar meu atendimento";
+  resto.forEach(function(r){var d=document.createElement("div");d.className="dep";var s="";for(var i=0;i<r.nota;i++)s+="★";
     var t=document.createElement("b");t.textContent=s;var p=document.createElement("p");p.textContent=r.comentario?"“"+r.comentario+"”":"";var n=document.createElement("small");n.textContent=r.nome+(r.atendimento?" · "+r.atendimento:"");
     d.appendChild(t);if(r.comentario)d.appendChild(p);d.appendChild(n);box.appendChild(d)})}).catch(function(){});
 var UID="";try{UID=localStorage.getItem("ya_uid");if(!UID){UID=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("ya_uid",UID)}}catch(x){UID=Math.random().toString(36).slice(2)}

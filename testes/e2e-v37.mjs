@@ -73,7 +73,7 @@ const nova=async o=>{const c=await br.newContext(o);await c.route(/challenges\.c
  await p.context().close()}
 {REV=[1,2,3].map(i=>({nota:5,nome:'Cliente '+i,comentario:'Muito bom',atendimento:'Massagem relaxante + Ventosaterapia'}));
  const p=await nova({viewport:{width:1440,height:900}});await p.goto(B);await p.waitForTimeout(700);
- ck('com 3 avaliações aprovadas: a seção Avaliações aparece',await p.locator('#avaliacoes').isVisible()&&(await p.locator('#deps .dep').count())===3);
+ ck('com 3 avaliações aprovadas: a seção Avaliações aparece (V42: os 3 comentários ficam no resumo do começo, sem repetir embaixo)',await p.locator('#avaliacoes').isVisible()&&(await p.locator('#am-lista .am-dep').count())===3&&(await p.locator('#deps .dep').count())===0);
  await p.context().close()}
 await br.close();srv.close();
 console.log(`\n${ok} OK, ${bad} falha(s)`);process.exit(bad?1:0);

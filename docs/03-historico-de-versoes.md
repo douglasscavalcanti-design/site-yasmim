@@ -1,8 +1,8 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "41"
-data: 20/12/2026
+versao: "42"
+data: 21/12/2026
 ---
 
 # Como ler este histórico
@@ -48,7 +48,10 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 37 | 19/12/2026 | Página inicial mais curta, pacotes para deslizar no celular e Aprovar/Recusar comprovante direto no lançamento. |
 | 38 | 19/12/2026 | Cliente fiel: agendar de novo, lista de espera, pacientes sumidos, sessão para 2 pessoas, ficha de saúde (só a Yasmim) e pedido de avaliação automático com link do Google. |
 | 38.1 | 19/12/2026 | Solicitações: o painel mostra se quem pediu já é paciente e já tem acesso (botão “Confirmar atendimento”, sem novo convite); pedidos podem ser confirmados ou recusados direto na ficha do paciente. |
-| 39 | 20/12/2026 | Página nova “Massagem relaxante em domicílio no Recife” e a palavra massagem no título e na descrição do site para o Google. **Versão documentada.** |
+| 39 | 20/12/2026 | Página nova “Massagem relaxante em domicílio no Recife” e a palavra massagem no título e na descrição do site para o Google. |
+| 40 | 20/12/2026 | Revisão geral: cobranças acompanham remarcação, pagamento marcado na ficha quita a cobrança, contagens iguais em todo o painel. |
+| 41 | 20/12/2026 | Topo com a foto das ventosas em profundidade e avaliações logo no começo da página. |
+| 42 | 21/12/2026 | Revisão de uso (UX/UI): sem quadro por cima do topo, botões com o mesmo nome, avaliações sem repetir, página mais curta no celular e Área do Paciente mais limpa. **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -298,7 +301,7 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 |---|---|
 | Data | 18/12/2026 |
 | Objetivo | Dar à página pública um visual mais profissional, que não pareça feito por IA, como pediu o proprietário: fotos reais, tipografia nova e os cartões verdes e dourados do visual anterior, aprovados em protótipo antes da publicação. |
-| Adicionado | Topo com título “Terapia manual na sua casa, no Recife.”, foto, botão Ver horários livres e “Próximo horário livre” (primeiro horário aberto dos próximos 3 meses; ao tocar, abre o pedido com ele escolhido).<br>Seção Pacotes de sessões (3 passos, preço por sessão e botão Quero um pacote pelo WhatsApp), com link no menu e no rodapé.<br>Link Área do Paciente no menu e no rodapé.<br>Barra fixa no celular com Agendar horário e WhatsApp.<br>Bloco “O atendimento vai até você” com os 3 passos do pedido.<br>Fotos reais em cada atendimento (Pexels) e nas demais seções (Unsplash), com créditos em img/CREDITOS-FOTOS.txt. |
+| Adicionado | Topo com título “Terapia manual na sua casa, no Recife.”, foto, botão Agendar horário e “Próximo horário livre” (primeiro horário aberto dos próximos 3 meses; ao tocar, abre o pedido com ele escolhido).<br>Seção Pacotes de sessões (3 passos, preço por sessão e botão Quero um pacote pelo WhatsApp), com link no menu e no rodapé.<br>Link Área do Paciente no menu e no rodapé.<br>Barra fixa no celular com Agendar horário e WhatsApp.<br>Bloco “O atendimento vai até você” com os 3 passos do pedido.<br>Fotos reais em cada atendimento (Pexels) e nas demais seções (Unsplash), com créditos em img/CREDITOS-FOTOS.txt. |
 | Alterado | Página inteira redesenhada: tipografia Newsreader e Hanken Grotesk, fotos, verde-oliva e dourado; modo claro e escuro conforme o aparelho.<br>Formulário, Informações importantes, Avaliações e Ficou com dúvida? em cartões verdes com títulos dourados; rodapé com o monograma YA e os contatos com ícones.<br>“Seu atendimento com cuidado” e “Informações importantes” viraram uma só seção, com todos os itens das duas.<br>Desenhos das ventosas, do rolo e das agulhas trocados por fotos reais das técnicas. |
 | Removido (com autorização) | Nada. Os desenhos dos atendimentos foram substituídos por fotos, a pedido do proprietário. |
 | Correções | O link “Política de privacidade” aparecia azul no fundo verde; agora segue as cores do site.<br>Depois de fechar a janela de agendamento, o formulário volta para o lugar certo na página. |
@@ -549,7 +552,7 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Campo | Registro |
 |---|---|
 | Data | 20/12/2026 |
-| Objetivo | Topo da página inicial com a foto das ventosas em profundidade e avaliações visíveis logo no começo da página. **Versão documentada.** |
+| Objetivo | Topo da página inicial com a foto das ventosas em profundidade e avaliações visíveis logo no começo da página. |
 | Adicionado | Fundo do topo interativo (acompanha o mouse no computador e a rolagem no celular), resumo de avaliações abaixo do topo, teste e2e-v41.mjs. |
 | Alterado | Seção de avaliações e selo do topo aparecem a partir de 1 avaliação aprovada (antes, 3). |
 | Removido (com autorização) | A foto à direita do título (terapeuta com óleo), substituída pelo fundo. Os arquivos continuam na pasta img. |
@@ -561,6 +564,24 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Catálogo atualizado? | Sim (A2b). |
 | Testes realizados | Bateria inteira passando, mais e2e-v41.mjs (imagem, movimento, “reduzir movimento”, avaliações aprovadas e não aprovadas, comentário com HTML exibido como texto, largura no celular). |
 | Pendências de validação | Conferir o topo no celular e no computador depois de publicar. |
+
+## Versão 42
+
+| Campo | Registro |
+|---|---|
+| Data | 21/12/2026 |
+| Objetivo | Revisão de uso (UX/UI) do site e da Área do Paciente, pedida pelo usuário. **Versão documentada.** |
+| Adicionado | Teste e2e-v42.mjs. A resposta de “Como conheceu a Yasmim?” no formulário fica lembrada no aparelho. |
+| Alterado | Botões com os mesmos nomes em todo o site (“Agendar horário”, “Agendar este atendimento”, “Agendar este pacote”, “Conversar no WhatsApp”). A seção de avaliações do fim não repete os comentários do resumo do começo. Área do Paciente com as mesmas letras do site, “Sair” pequeno no canto e as 6 abas em 2 linhas no celular. |
+| Removido (com autorização) | O quadro “Como você conheceu a Yasmim?” que aparecia por cima do topo depois de 6 segundos (a pergunta continua no formulário). No celular: a faixa repetida de informações em “O atendimento vai até você” e as letras “YA” em “Quem vai até você”. Na Área do Paciente: quadrinhos com zero e as linhas técnicas de “Situação”. |
+| Correções | Nenhuma. |
+| Mudanças de experiência | Site e Área do Paciente. Painel sem mudança. |
+| Mudanças nas instruções | Nenhuma. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Sim (avaliações). |
+| Catálogo atualizado? | Sim (A2c e origem do contato). |
+| Testes realizados | Bateria inteira, mais e2e-v42.mjs (21 verificações). |
+| Pendências de validação | Conferir no celular depois de publicar. Foto real da Yasmim e imagem do topo maior dependem do usuário. |
 
 # Modelo para registrar novas versões
 

@@ -1,8 +1,8 @@
 ---
 titulo: Catálogo de Funcionalidades e Regras de Negócio
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "41"
-data: 20/12/2026
+versao: "42"
+data: 21/12/2026
 ---
 
 # Como ler o catálogo
@@ -29,7 +29,7 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Item | Descrição |
 |---|---|
 | Objetivo | Apresentar a profissional, os atendimentos e o atendimento domiciliar. |
-| Como funciona | Página única (visual da V29, acabamento da V30), na ordem: topo com título, linha curta, botões Ver horários livres e Conversar pelo WhatsApp, linha de confiança e próximo horário livre; Atendimentos (foto de cada técnica, link Ver pacotes deste atendimento); Pacotes (abas e cartões); O atendimento vai até você; Sobre (“Quem vai até você”, V34); Solicite seu atendimento; Perguntas frequentes (V34; desde a V37 “Quem não pode fazer?” traz a lista de condições); Avaliações (só com 3 aprovadas); Ficou com dúvida? (V37: botão do WhatsApp e e-mail); rodapé. Botões de WhatsApp; no celular, barra fixa Agendar horário + WhatsApp; modo claro ou escuro conforme o aparelho; seção “Indique e ganhe” só aparece se ativada no painel. No celular (V34), regras dos pacotes começam recolhidas; na V37, texto dos atendimentos em Ver detalhes e pacotes lado a lado para deslizar, começando no Equilíbrio. |
+| Como funciona | Página única (visual da V29, acabamento da V30), na ordem: topo com título, linha curta, botões Agendar horário e Conversar no WhatsApp, linha de confiança e próximo horário livre; Atendimentos (foto de cada técnica, link Ver pacotes deste atendimento); Pacotes (abas e cartões); O atendimento vai até você; Sobre (“Quem vai até você”, V34); Solicite seu atendimento; Perguntas frequentes (V34; desde a V37 “Quem não pode fazer?” traz a lista de condições); Avaliações (só com 3 aprovadas); Ficou com dúvida? (V37: botão do WhatsApp e e-mail); rodapé. Botões de WhatsApp; no celular, barra fixa Agendar horário + WhatsApp; modo claro ou escuro conforme o aparelho; seção “Indique e ganhe” só aparece se ativada no painel. No celular (V34), regras dos pacotes começam recolhidas; na V37, texto dos atendimentos em Ver detalhes e pacotes lado a lado para deslizar, começando no Equilíbrio. |
 | Quem utiliza | Visitantes |
 | Dependências | Hospedagem Cloudflare Pages. |
 | Regras de negócio | Preço avulso fixo no código (R$ 60, 80 e 120; 60 min; a Integrada passou de R$ 100 para R$ 120 na V35). Preços dos pacotes vêm do catálogo do painel (D8). Avaliações só aparecem com 3 ou mais aprovadas. Fontes e imagens servidas pelo próprio site (AVIF com reserva em WebP). |
@@ -63,6 +63,18 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Limitações | A imagem enviada tem 984 px de largura; em telas muito grandes fica um pouco suave. |
 | Status | **Implementada e funcional** |
 
+
+### A2c Revisão de uso – UX/UI (V42)
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Deixar o site e a Área do Paciente mais fáceis de usar, sem nada atrapalhando o agendamento. |
+| Como funciona | Saiu o quadro “Como você conheceu a Yasmim?” que cobria o topo. Os botões usam os mesmos nomes em todo o site: “Agendar horário”, “Agendar este atendimento”, “Agendar este pacote” e “Conversar no WhatsApp”. Os comentários do resumo do começo não se repetem na seção de avaliações do fim. No celular, a página ficou mais curta (sem a faixa repetida de informações em “O atendimento vai até você” e sem as letras “YA” em “Quem vai até você”). Na Área do Paciente: mesmas letras do site, “Sair” pequeno no canto, as 6 abas em 2 linhas sem corte, quadrinhos com zero escondidos e sem as linhas técnicas de “Situação”. |
+| Quem utiliza | Visitantes e pacientes |
+| Dependências | — |
+| Regras de negócio | Nenhuma regra de agendamento ou pagamento mudou. |
+| Resultado esperado | Menos distração e mais pedidos de agendamento. |
+| Status | **Implementada** |
 ### A3 Formulário de avaliação
 
 | Item | Descrição |
@@ -94,7 +106,7 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Item | Descrição |
 |---|---|
 | Objetivo | Ajudar a escolher o serviço e medir a origem. |
-| Como funciona | Assistente simples no site e pop-up com opção “Agora não”. |
+| Como funciona | Assistente simples no site. A origem (“Como conheceu a Yasmim?”) é perguntada só no formulário, em “Mais informações (opcional)”; desde a V42 não há mais quadro aparecendo por cima do topo. A resposta fica lembrada no aparelho para a próxima visita. |
 | Quem utiliza | Visitantes |
 | Dependências | — |
 | Regras de negócio | Resposta do pop-up é opcional. |
@@ -172,7 +184,7 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Item | Descrição |
 |---|---|
 | Objetivo | Mostrar os pacotes com preço fechado e levar ao pedido. |
-| Como funciona | Abas por atendimento (Relaxamento, Alívio, Integrada), 3 cartões por aba (Essencial 4 sessões/45 dias, Equilíbrio 8/90 em destaque “Mais escolhido”, Completo 12/120), com preço avulso riscado, preço por sessão, “Você economiza R$ X”, validade, “Recomendado: 1 sessão por semana” e botão Quero este pacote, que abre o formulário com o pacote escolhido. Regras em texto curto abaixo. Funciona com teclado. |
+| Como funciona | Abas por atendimento (Relaxamento, Alívio, Integrada), 3 cartões por aba (Essencial 4 sessões/45 dias, Equilíbrio 8/90 em destaque “Mais escolhido”, Completo 12/120), com preço avulso riscado, preço por sessão, “Você economiza R$ X”, validade, “Recomendado: 1 sessão por semana” e botão Agendar este pacote, que abre o formulário com o pacote escolhido. Regras em texto curto abaixo. Funciona com teclado. |
 | Quem utiliza | Visitantes |
 | Dependências | Catálogo de pacotes (D8); formulário (A2). |
 | Regras de negócio | Deslocamento à parte; Pix integral antes da 1ª sessão; cancelamento com menos de 12h usa a sessão; pacote pessoal e de um só atendimento; desistência devolve pago − usadas × avulso. |

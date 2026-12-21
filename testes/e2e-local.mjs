@@ -81,7 +81,7 @@ await pp.click('[data-page=finance]');await pp.waitForTimeout(300);ck('portal Fi
 // admin confirma com deslocamento (pela API do painel)
 const rr=await realFetch(B+'/api/admin/lead',{method:'POST',headers:{'content-type':'application/json',origin:B},body:JSON.stringify({id:R.id,status:'Agendado',agendado:'',notas:'',deslocamento:15})});ck('admin confirma pelo painel',rr.status===200);
 await pp.reload();await pp.waitForSelector('[data-page=booking]');await pp.click('[data-page=booking]');await pp.waitForSelector('text=Minhas solicitações');const tx=await pp.locator('body').innerText();
-ck('portal: após confirmar mostra Confirmado, deslocamento e a mudança de situação',/Confirmado/.test(tx)&&/Deslocamento combinado: R\$ 15,00/.test(tx)&&/Situação: Aguardando confirmação → Confirmado/.test(tx));
+ck('portal: após confirmar mostra Confirmado e o deslocamento, sem linhas técnicas de situação (V42)',/Confirmado/.test(tx)&&/Deslocamento combinado: R\$ 15,00/.test(tx)&&!/Situação:/.test(tx));
 await pp.screenshot({path:OUT+'/08-paciente-confirmado-desktop.png',fullPage:true});
 ck('portal: etapas mostram "Agendamento confirmado · aguardando pagamento"',/Agendamento confirmado · aguardando pagamento/.test(await pp.locator('#page-booking').innerText())&&(await pp.locator('ol[aria-label="Etapas do agendamento"]').count())>=1);
 await pp.click('[data-page=home]');await pp.waitForSelector('#page-home >> text=Notificações no celular',{timeout:8000}).catch(()=>{});await pp.waitForTimeout(800);const hm=await pp.locator('#page-home').innerText();

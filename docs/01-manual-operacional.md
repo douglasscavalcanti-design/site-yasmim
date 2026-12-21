@@ -1,8 +1,8 @@
 ---
 titulo: Manual de Uso e Administração da Plataforma
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "41"
-data: 20/12/2026
+versao: "42"
+data: 21/12/2026
 ---
 
 # Como usar este manual
@@ -690,7 +690,7 @@ Na **Área do Paciente**, o paciente pode pedir novos horários (capítulo 8). E
 | 3 | Horário com pedido ou atendimento (vinho) |
 | 4 | Horário fechado (claro) |
 
-**Como o paciente escolhe?** No formulário “Solicite seu atendimento” aparece o calendário do mês, em que só os dias com horário aberto podem ser tocados, com os horários de manhã, tarde e noite. Quem não achar horário bom ainda pode informar o **turno**. No topo do site aparece **Próximo horário livre**, com o primeiro horário aberto dos próximos 3 meses; ao tocar nele, o pedido abre com esse horário já escolhido. Se não houver horário aberto, essa linha não aparece. Os botões **Ver horários livres** (topo) e **Agendar horário** (barra de baixo, no celular) abrem o mesmo formulário numa janela. O pedido com horário diz ao paciente que o horário fica **reservado, mas ainda não é uma confirmação**. Se alguém reservar o mesmo horário antes, o site avisa e pede para escolher outro.
+**Como o paciente escolhe?** No formulário “Solicite seu atendimento” aparece o calendário do mês, em que só os dias com horário aberto podem ser tocados, com os horários de manhã, tarde e noite. Quem não achar horário bom ainda pode informar o **turno**. No topo do site aparece **Próximo horário livre**, com o primeiro horário aberto dos próximos 3 meses; ao tocar nele, o pedido abre com esse horário já escolhido. Se não houver horário aberto, essa linha não aparece. Os botões **Agendar horário** (topo) e **Agendar horário** (barra de baixo, no celular) abrem o mesmo formulário numa janela. O pedido com horário diz ao paciente que o horário fica **reservado, mas ainda não é uma confirmação**. Se alguém reservar o mesmo horário antes, o site avisa e pede para escolher outro.
 
 ![Calendário no site](img/doc-site-calendario.png "maxW=420 maxH=420")
 
@@ -1176,14 +1176,14 @@ Desde a versão 30, a página inicial segue esta ordem (no formulário, o pacien
 
 | Parte | O que mostra |
 |---|---|
-| Topo | Título “Terapia manual na sua casa, no Recife.”, a linha “Ventosaterapia e liberação miofascial com hora marcada. Sessões de 60 minutos.”, os botões **Ver horários livres** e **Conversar pelo WhatsApp**, a linha de confiança (Atende em todo o Recife · Materiais descartáveis · Horário marcado pelo site) e o **Próximo horário livre** (capítulo 6). |
+| Topo | Título “Terapia manual na sua casa, no Recife.”, a linha “Ventosaterapia e liberação miofascial com hora marcada. Sessões de 60 minutos.”, os botões **Agendar horário** e **Conversar no WhatsApp**, a linha de confiança (Atende em todo o Recife · Materiais descartáveis · Horário marcado pelo site) e o **Próximo horário livre** (capítulo 6). |
 | Atendimentos | Os 3 serviços com foto, preço, duração, o texto explicativo (no celular, dentro de **Ver detalhes**, desde a V37) e o botão **Agendar este atendimento**, que abre o formulário com o serviço já escolhido. Abaixo, **Descubra qual combina com você**. |
-| Pacotes | Abas por atendimento (Relaxamento, Alívio, Integrada) com 3 pacotes cada; o Equilíbrio aparece como “Mais escolhido”. Cada cartão mostra o preço avulso riscado, o preço por sessão, quanto se economiza, a validade e o botão **Quero este pacote**, que abre o formulário com o pacote escolhido. No celular (V37), os 3 cartões ficam lado a lado para deslizar com o dedo, começando no Equilíbrio, com pontos que mostram qual está na tela. Abaixo, as regras em texto curto (7.4). |
+| Pacotes | Abas por atendimento (Relaxamento, Alívio, Integrada) com 3 pacotes cada; o Equilíbrio aparece como “Mais escolhido”. Cada cartão mostra o preço avulso riscado, o preço por sessão, quanto se economiza, a validade e o botão **Agendar este pacote**, que abre o formulário com o pacote escolhido. No celular (V37), os 3 cartões ficam lado a lado para deslizar com o dedo, começando no Equilíbrio, com pontos que mostram qual está na tela. Abaixo, as regras em texto curto (7.4). |
 | O atendimento vai até você | Os 3 passos do pedido, as recomendações (roupas leves, região livre) e a base em Macaxeira, Recife - PE. |
 | Sobre (V34) | “Quem vai até você”: apresentação da Yasmim, com texto provisório e as iniciais YA no lugar da foto até chegar uma foto real. |
 | Solicite seu atendimento | O formulário com o calendário (capítulo 6). |
 | Perguntas frequentes (V34) | 10 perguntas abertas por toque (dor, marcas, quantas sessões, quem não pode fazer, deslocamento, horário, pagamento, remarcar, pacotes, preparo). Desde a V37, **Quem não pode fazer?** traz a lista completa de condições que o paciente deve avisar no agendamento (antes ficava em “Informações importantes”, que saiu). |
-| Avaliações | Desde a V41, aparece a partir de **1 avaliação aprovada**: um resumo (nota média, quantidade e até 3 comentários recentes) logo abaixo do topo e a seção completa perto do rodapé, com o botão **Avaliar meu atendimento**. Sem avaliação aprovada, nada aparece. Para aparecer, aprove as avaliações no painel em **Avaliações**. |
+| Avaliações | Desde a V41, aparece a partir de **1 avaliação aprovada**: um resumo (nota média, quantidade e até 3 comentários recentes) logo abaixo do topo e a seção completa perto do rodapé, com o botão **Avaliar meu atendimento**. Sem avaliação aprovada, nada aparece. Para aparecer, aprove as avaliações no painel em **Avaliações**. Desde a V42, os comentários do resumo do começo não se repetem na seção do fim. |
 | Ficou com dúvida? | Desde a V37, o botão **Conversar no WhatsApp** e o e-mail da Yasmim. O formulário de mensagem saiu da página. |
 | Rodapé | Contatos, **Área do paciente**, Pacotes, Solicitar atendimento, **Avaliar meu atendimento** e Política de privacidade. |
 

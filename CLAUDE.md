@@ -1,7 +1,7 @@
 # Site Yasmim Araújo – Práticas Integrativas — notas para continuar o trabalho
 
 Arquivo privado (o Worker bloqueia `.md`). Leia inteiro antes de mexer em qualquer coisa.
-Última atualização: 20/12/2026, depois da V41.
+Última atualização: 21/12/2026, V42 pronta na branch `v42-ux` (aguardando aprovação).
 
 ## Quem é quem
 - O usuário (dono do repositório) escreve em português do Brasil e **não é programador**: respostas curtas, passo a passo, sem jargão.
@@ -36,6 +36,7 @@ Arquivo privado (o Worker bloqueia `.md`). Leia inteiro antes de mexer em qualqu
 
 ## Estado atual (20/12/2026)
 - **No ar: V41** (publicada em 20/12/2026 com aprovação do usuário).
+  - **V42 (branch `v42-ux`, ainda não publicada):** revisão de UX/UI — saiu o quadro "Como você conheceu" que cobria o topo (pergunta só no formulário), botões com os mesmos nomes ("Agendar horário", "Agendar este atendimento/pacote", "Conversar no WhatsApp"), avaliações do fim não repetem o resumo, celular sem `.fatos` e sem "YA" no Sobre, Área do Paciente com as letras do site, "Sair" pequeno, abas em 2 linhas, sem quadrinhos com zero e sem linhas "Situação:". Teste `testes/e2e-v42.mjs`. Depende do usuário: foto real da Yasmim e imagem do topo maior.
   - **V41:** topo com a foto das ventosas em profundidade (mouse no computador, rolagem no celular, respeita "reduzir movimento"); avaliações aparecem a partir de 1 aprovada, com resumo abaixo do topo. Teste `testes/e2e-v41.mjs`.
   - **V40:** revisão geral — cobranças acompanham remarcação, "pago" na ficha quita a cobrança do pedido, pacote concluído reabre ao excluir atendimento, contagens iguais em menu/Início/Solicitações/Área do Paciente, "Pacientes sumidos" pela data do Recife. Teste novo `testes/v40.mjs`.
   - V36 domínio próprio · V37 página mais curta e conferir comprovante · V38 cliente fiel (ficha de saúde só no painel, lista de espera, 2 pessoas, agendar de novo, pacientes sumidos, avaliação automática + link do Google) · V38.1 painel reconhece quem já tem acesso e tudo é feito dentro da ficha do paciente · V39 página `/massagem-relaxante-recife` e "Massagem" no título do site.

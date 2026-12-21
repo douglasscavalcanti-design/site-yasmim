@@ -30,7 +30,7 @@
     a.appendChild(el("p", "pk-un", brl(Math.round(it.valor / it.sessoes * 100) / 100) + " por sessão"));
     if (eco > 0) a.appendChild(el("p", "pk-eco", "Você economiza " + brl(eco)));
     a.appendChild(el("p", "pk-rec", "Recomendado: 1 sessão por semana"));
-    var b = el("a", "btn" + (Number(it.destaque) ? "" : " line"), "Quero este pacote");
+    var b = el("a", "btn" + (Number(it.destaque) ? "" : " line"), "Agendar este pacote");
     b.href = "#solicitar"; b.setAttribute("data-svc", it.servico); b.setAttribute("data-pk", it.id);
     b.setAttribute("aria-label", "Quero o pacote " + it.nome + " de " + it.atendimento);
     a.appendChild(b); return a;

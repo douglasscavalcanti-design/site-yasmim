@@ -611,6 +611,12 @@ body.hero-vis .wa{opacity:0;pointer-events:none;transform:scale(.85)}
 .am-dep p{margin:0 0 8px;font:400 18px/1.4 var(--serif);font-style:italic;color:var(--tinta)}
 .am-dep small{color:var(--suave);font-size:14px}
 .am-dep small i{font-style:normal;color:var(--ouro-txt);letter-spacing:1px;margin-right:6px}
+
+/* V42: página mais curta no celular (no computador nada muda) */
+@media(max-width:959px){
+  #domiciliar .fatos{display:none}
+  .sobre-foto{display:none}
+}
 </style>
 </head>
 <body>
@@ -626,7 +632,7 @@ body.hero-vis .wa{opacity:0;pointer-events:none;transform:scale(.85)}
     <div class="topo-txt">
       <h1>Terapia manual na sua casa, no Recife.</h1>
       <p class="topo-sub">Ventosaterapia e liberação miofascial com hora marcada. Sessões de 60&nbsp;minutos.</p>
-      <div class="topo-acoes"><a class="btn ouro" href="#solicitar" data-abrir="1">Ver horários livres</a><a class="btn ouro-l" href="https://wa.me/5581985498280?text=Ol%C3%A1%2C%20Yasmim!%20Gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">Conversar pelo WhatsApp</a></div>
+      <div class="topo-acoes"><a class="btn ouro" href="#solicitar" data-abrir="1">Agendar horário</a><a class="btn ouro-l" href="https://wa.me/5581985498280?text=Ol%C3%A1%2C%20Yasmim!%20Gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">Conversar no WhatsApp</a></div>
       <ul class="conf" aria-label="Como funciona o atendimento"><li>Atende em todo o Recife</li><li>Materiais descartáveis</li><li>Horário marcado pelo site</li></ul>
       <p class="prox" id="prox" hidden><i aria-hidden="true"></i><span>Próximo horário livre: <a class="lnk" id="proxb" href="#solicitar" data-abrir="1"></a></span></p>
       <div class="bdg" id="bdg" hidden></div>
@@ -878,7 +884,7 @@ body.hero-vis .wa{opacity:0;pointer-events:none;transform:scale(.85)}
         <li><a href="/liberacao-miofascial-recife">Liberação miofascial</a></li>
         <li><a href="/dry-needling-recife">Dry needling</a></li>
         <li><button type="button" class="lnk-rod" id="avb2">Avaliar meu atendimento</button></li>
-        <li><a href="#solicitar" data-abrir="1">Solicitar atendimento</a></li>
+        <li><a href="#solicitar" data-abrir="1">Agendar horário</a></li>
         <li><a href="/privacidade">Política de privacidade</a></li>
       </ul>
     </div>
@@ -889,8 +895,8 @@ body.hero-vis .wa{opacity:0;pointer-events:none;transform:scale(.85)}
 <a class="wa" href="https://wa.me/5581985498280?text=Ol%C3%A1%2C%20Yasmim!%20Vim%20pelo%20site." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.040 2a9.900 9.900 0 0 0-8.400 15.100L2 22l5-1.600A9.900 9.900 0 1 0 12.040 2zm5.800 14.100c-.25.700-1.400 1.300-1.950 1.350-.5.050-1.100.070-1.800-.12-.4-.13-.93-.3-1.600-.6-2.800-1.200-4.600-4-4.750-4.200-.14-.2-1.130-1.500-1.130-2.870 0-1.370.72-2.040.97-2.320.25-.28.55-.35.73-.35h.52c.17 0 .4-.06.62.48.25.6.84 2.050.9 2.200.08.15.12.33.03.52-.1.2-.15.32-.3.5-.15.17-.3.38-.45.5-.15.15-.3.3-.13.6.17.3.77 1.270 1.650 2.050 1.130 1 2.080 1.300 2.380 1.450.3.15.47.12.65-.07.17-.2.75-.87.95-1.170.2-.3.4-.25.67-.15.28.1 1.750.83 2.050.98.3.15.5.22.57.35.08.12.08.72-.17 1.400z"/></svg></a>
 <div class="barra"><a class="btn" href="#solicitar" data-abrir="1">Agendar horário</a><a class="barra-wa" href="https://wa.me/5581985498280?text=Ol%C3%A1%2C%20Yasmim!%20Vim%20pelo%20site." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.040 2a9.900 9.900 0 0 0-8.400 15.100L2 22l5-1.600A9.900 9.900 0 1 0 12.040 2zm5.800 14.100c-.25.700-1.400 1.300-1.950 1.350-.5.050-1.100.070-1.800-.12-.4-.13-.93-.3-1.600-.6-2.800-1.200-4.600-4-4.750-4.200-.14-.2-1.130-1.500-1.130-2.870 0-1.370.72-2.040.97-2.320.25-.28.55-.35.73-.35h.52c.17 0 .4-.06.62.48.25.6.84 2.050.9 2.200.08.15.12.33.03.52-.1.2-.15.32-.3.5-.15.17-.3.38-.45.5-.15.15-.3.3-.13.6.17.3.77 1.270 1.650 2.050 1.130 1 2.080 1.300 2.380 1.450.3.15.47.12.65-.07.17-.2.75-.87.95-1.170.2-.3.4-.25.67-.15.28.1 1.750.83 2.050.98.3.15.5.22.57.35.08.12.08.72-.17 1.400z"/></svg></a></div>
 
-<script src="/js/pacotes.js?v=38"></script>
-<script src="/js/main.js?v=41"></script>
+<script src="/js/pacotes.js?v=42"></script>
+<script src="/js/main.js?v=42"></script>
 <script src="/js/agenda.js?v=38"></script>
 <script src="/js/proximo.js?v=34"></script>
 <script src="/js/ano.js"></script>
@@ -908,7 +914,7 @@ body.hero-vis .wa{opacity:0;pointer-events:none;transform:scale(.85)}
 </div>
 <div id="ajr" hidden>
 <p class="sg">Sugestão para você</p><h3 id="rn"></h3><p class="pc" id="rp"></p><p id="rw"></p><p id="rd"></p><p class="du" id="rm"></p>
-<a class="btn sm" id="rb" href="#solicitar" data-svc="">Solicitar este atendimento</a>
+<a class="btn sm" id="rb" href="#solicitar" data-svc="">Agendar este atendimento</a>
 <p class="alt" id="ra"></p>
 </div>
 <p class="aviso">Esta orientação é geral e não substitui uma avaliação profissional. Em caso de dor intensa, formigamento, febre, trauma recente ou outra condição de saúde, procure atendimento médico e informe a Yasmim.</p>
@@ -923,15 +929,10 @@ body.hero-vis .wa{opacity:0;pointer-events:none;transform:scale(.85)}
 <details><summary>Quanto tempo dura cada atendimento?</summary><p>Cada atendimento tem duração de 60 minutos.</p></details>
 <details><summary>Preciso preparar algo?</summary><p>Prefira roupas leves e deixe livre a região que será trabalhada.</p></details>
 <details><summary>Preciso informar minha saúde?</summary><p>Sim. No agendamento, informe condições como hipertensão, diabetes, gestação, cirurgias ou lesões recentes e uso de medicamentos.</p></details>
-<div class="ac"><a class="btn sm" href="#solicitar">Solicitar atendimento</a><a class="btn sm line" href="https://wa.me/5581985498280" target="_blank" rel="noopener">Ir ao WhatsApp</a><button class="btn sm line" type="button" id="ajf">Fechar</button></div>
+<div class="ac"><a class="btn sm" href="#solicitar">Agendar horário</a><a class="btn sm line" href="https://wa.me/5581985498280" target="_blank" rel="noopener">Conversar no WhatsApp</a><button class="btn sm line" type="button" id="ajf">Fechar</button></div>
 </div></dialog>
 <script src="/js/origem.js"></script>
-<div id="po" role="dialog" aria-modal="false" aria-labelledby="pot" style="display:none;position:fixed;left:12px;right:12px;bottom:88px;max-width:420px;margin:0 auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 14px 40px rgba(0,0,0,.22);z-index:60">
-<b id="pot" style="display:block;margin-bottom:4px">Como você conheceu a Yasmim?</b><span style="font-size:14px;color:var(--muted)">Pode pular, é só para a gente saber onde divulgar.</span>
-<div style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0">
-<button type="button" class="btn sm line" data-o="Instagram">Instagram</button><button type="button" class="btn sm line" data-o="Indicação de amigo ou familiar">Indicação</button><button type="button" class="btn sm line" data-o="Google">Google</button><button type="button" class="btn sm line" data-o="WhatsApp">WhatsApp</button><button type="button" class="btn sm line" data-o="Panfleto">Panfleto ou cartão</button><button type="button" class="btn sm line" data-o="Outro">Outro</button></div>
-<button type="button" id="pn" class="btn sm" style="margin:0">Agora não</button></div>
-<script src="/js/origem2.js"></script>
+<script src="/js/origem2.js?v=42"></script>
 <script src="/js/servicos.js?v=35"></script>
 <script src="/js/anim.js?v=34"></script>
 <script src="/js/fundo.js?v=41"></script>
