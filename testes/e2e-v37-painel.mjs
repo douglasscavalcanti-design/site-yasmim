@@ -114,7 +114,7 @@ ck('reenviado: pacote "Em conferência" de novo',pacSt()==='em_conferencia');
 await ad.reload();await ad.waitForSelector('#app:not([hidden])');await ad.click('[data-t=f]').catch(()=>{});await pausa(800);
 await ad.evaluate(id=>abrirFicha(id,'financeiro'),K.paciente_id);await pausa(800);
 await ad.getByRole('button',{name:'Conferir',exact:true}).first().click();await pausa(500);
-await ad.locator('.mdl').last().getByRole('button',{name:'Aprovar pagamento'}).click();await ad.locator('.yc').waitFor();ck('Aprovar: pede confirmação com paciente e valor antes (V44)',/Confirmar recebimento/.test(await ad.locator('.yc').innerText())&&/R\$/.test(await ad.locator('.yc').innerText()));await ad.locator('.yc').getByRole('button',{name:'Sim, o Pix caiu'}).click();await pausa(1500);
+await ad.locator('.mdl').last().getByRole('button',{name:'Aprovar pagamento'}).click();await ad.locator('.yc').waitFor();ck('Aprovar: pede confirmação com paciente e valor antes (V44)',/Confirmar recebimento/.test(await ad.locator('.yc').innerText())&&/R\$/.test(await ad.locator('.yc').innerText()));await ad.locator('.yc').getByRole('button',{name:'Sim, o Pix caiu'}).click();await ad.waitForFunction(()=>!document.querySelector('.mdl'),null,{timeout:10000}).catch(()=>{});await pausa(300);
 const K3=q1('SELECT * FROM pacotes WHERE id=?',K.id);
 ck('Aprovar: pacote ativo com vencimento e as 2 cobranças pagas',K3.status==='ativo'&&!!K3.vence&&db.raw.prepare("SELECT COUNT(*) n FROM lancamentos WHERE ((pacote_id=? AND tipo='pacote') OR referencia=?) AND status='pago'").get(K.id,'desl:'+L.id).n===2);
 ck('Aprovar: a janela fecha',(await ad.locator('.mdl').count())===0);

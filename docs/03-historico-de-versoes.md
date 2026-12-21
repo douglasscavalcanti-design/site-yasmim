@@ -648,7 +648,7 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Data | 21/12/2026 |
 | Objetivo | Etapa 1 da revisão de engenharia (o site deve durar muitos anos): deixar o código legível e impedir que uma versão com erro chegue ao ar. **Versão documentada.** |
 | Adicionado | package.json com as ferramentas de desenvolvimento (Prettier, Playwright, Acorn), formato padrão do código, `testes/rodar.mjs` (roda todos os testes e mostra um resumo), `ferramentas/mesmo-codigo.mjs` (prova que a reformatação não mudou o programa), robô “Testes” no GitHub para cada branch. |
-| Alterado | Os 18 arquivos de código do site foram reformatados (linhas de até 5.540 caracteres passaram a ter no máximo ~430); comparação da estrutura do código antes e depois: idêntica. A publicação agora roda também os testes de navegador e confere o formato. Para o Cloudflare só vão os arquivos do site. Os 24 arquivos LEIA-ME antigos foram para docs/historico. Três testes passaram a ignorar espaços ao ler o código. |
+| Alterado | Os 18 arquivos de código do site foram reformatados (linhas de até 5.540 caracteres passaram a ter no máximo ~430); comparação da estrutura do código antes e depois: idêntica. A publicação agora roda também os testes de navegador e confere o formato. Para o Cloudflare só vão os arquivos do site. Os 24 arquivos LEIA-ME antigos foram para docs/historico. Três testes passaram a ignorar espaços ao ler o código. Um teste de navegador que esperava tempo fixo passou a esperar a janela fechar; teste de navegador que falha ganha 1 nova tentativa, avisada no resumo. |
 | Removido (com autorização) | Nada (arquivos só mudaram de lugar). |
 | Correções | Nenhuma. |
 | Mudanças de experiência | Nenhuma. |
