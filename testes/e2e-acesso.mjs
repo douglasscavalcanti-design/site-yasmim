@@ -46,7 +46,7 @@ await card.screenshot({path:OUT+'/doc-painel-solicitacao.png'});
 await card.getByRole('button',{name:'Confirmar e enviar acesso'}).click();const mdl=adm.locator('.mdl-box');await mdl.waitFor();
 const mtx=await mdl.innerText();
 ck('janela de confirmação já traz o horário escolhido pelo paciente',(await mdl.locator('input[type=datetime-local]').inputValue())===D5+'T10:00');
-await mdl.locator('input[type=number]').fill('15');await mdl.screenshot({path:OUT+'/doc-painel-acesso.png'});
+const dlI=mdl.locator('input[type=number]');await dlI.fill('15');let refil=0;for(let i=0;i<30&&(await dlI.inputValue())!=='15';i++){refil++;await dlI.fill('15')}if(refil)console.log('nota: o deslocamento precisou ser digitado de novo '+refil+'x');await mdl.screenshot({path:OUT+'/doc-painel-acesso.png'});
 let [pop]=await Promise.all([c2.waitForEvent('page'),mdl.getByRole('button',{name:'Confirmar e abrir o WhatsApp'}).click()]);
 await pop.waitForURL(/wa\.me|whatsapp/,{timeout:10000}).catch(()=>{});
 let wa=decodeURIComponent(pop.url());await pop.close();
