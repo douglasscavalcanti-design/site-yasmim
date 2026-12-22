@@ -600,6 +600,16 @@ body.hero-vis .wa{opacity:0;pointer-events:none;transform:scale(.85)}
 .topo>.nav,.topo>.topo-g{position:relative;z-index:1}
 /* V56: o menu do celular abre por cima do texto do topo (antes ficava atrás e não dava para tocar) */
 .topo>.nav{z-index:3}
+/* V57: topo novo — chamada pelo benefício, preço inicial, próximo horário em destaque acima do botão */
+.topo-kick{display:inline-block;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--ouro);margin:0 0 18px}
+.topo h1{max-width:12ch}
+.topo-sub b{color:var(--claro);font-weight:600}
+.topo-txt .prox{margin-top:26px;padding:10px 16px;border:1px solid rgba(184,160,106,.45);border-radius:999px;background:rgba(184,160,106,.12);width:fit-content;max-width:100%;font-size:16px}
+.topo-txt .prox a{font-weight:600}
+.topo-txt .prox+.topo-acoes{margin-top:18px}
+@media(prefers-reduced-motion:no-preference){.topo-txt .prox i{animation:prox-pulso 2.4s ease-in-out infinite}}
+@keyframes prox-pulso{0%,100%{box-shadow:0 0 0 3px rgba(184,160,106,.25)}50%{box-shadow:0 0 0 7px rgba(184,160,106,.08)}}
+@media(max-width:560px){.topo-txt .prox{border-radius:16px;font-size:15px;padding:10px 14px}.topo h1{font-size:clamp(42px,11.5vw,52px)}.topo-kick{font-size:13px;margin-bottom:14px}.topo-sub{margin-top:18px}}
 .topo-fundo{position:absolute;inset:0;z-index:0;overflow:hidden;perspective:1000px;background:var(--escuro)}
 .topo-fundo picture,.topo-fundo img{display:block;width:100%;height:100%}
 .topo-fundo img{position:absolute;inset:-9%;width:118%;height:118%;max-width:none;object-fit:cover;object-position:62% 55%;transform:translate3d(var(--tx,0px),var(--ty,0px),0) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .9s cubic-bezier(.2,.7,.2,1);will-change:transform;animation:respira 16s ease-in-out infinite alternate}
@@ -647,11 +657,12 @@ body.hero-vis .wa{opacity:0;pointer-events:none;transform:scale(.85)}
   </nav>
   <div class="topo-g wrap">
     <div class="topo-txt">
-      <h1>Terapia manual na sua casa, no Recife.</h1>
-      <p class="topo-sub">Ventosaterapia e liberação miofascial com hora marcada. Sessões de 60&nbsp;minutos.</p>
-      <div class="topo-acoes"><a class="btn ouro" href="#solicitar" data-abrir="1">Agendar horário</a><a class="btn ouro-l" href="https://wa.me/5581985498280?text=Ol%C3%A1%2C%20Yasmim!%20Gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">Conversar no WhatsApp</a></div>
-      <ul class="conf" aria-label="Como funciona o atendimento"><li>Atende em todo o Recife</li><li>Materiais descartáveis</li><li>Horário marcado pelo site</li></ul>
+      <p class="topo-kick">Atendimento em domicílio no Recife</p>
+      <h1>Alívio para o corpo, sem sair de casa.</h1>
+      <p class="topo-sub">Massagem relaxante, ventosaterapia e liberação miofascial. Sessões de 60&nbsp;minutos, a partir de <b>R$&nbsp;60</b>.</p>
       <p class="prox" id="prox" hidden><i aria-hidden="true"></i><span>Próximo horário livre: <a class="lnk" id="proxb" href="#solicitar" data-abrir="1"></a></span></p>
+      <div class="topo-acoes"><a class="btn ouro" href="#solicitar" data-abrir="1">Agendar horário</a><a class="btn ouro-l" href="https://wa.me/5581985498280?text=Ol%C3%A1%2C%20Yasmim!%20Gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">Conversar no WhatsApp</a></div>
+      <ul class="conf" aria-label="Como funciona o atendimento"><li>Atende em todo o Recife</li><li>Materiais descartáveis</li><li>Pagamento por Pix</li></ul>
       <div class="bdg" id="bdg" hidden></div>
     </div>
   </div>
