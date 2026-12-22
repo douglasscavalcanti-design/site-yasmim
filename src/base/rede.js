@@ -68,3 +68,8 @@ const burst = (key, max, ms) => {
 };
 
 export { netKey, ipHash, lenOk, tsOn, tsOk, BUCK, burst };
+
+// V52: links enviados às pacientes (convite / nova senha) saem sempre do endereço oficial,
+// nunca de um endereço vindo do pedido. Só o teste local (localhost) usa o próprio endereço.
+export const SITE_URL = "https://yasmimaraujointegrativa.com.br";
+export const linkSite = (url) => (/^(localhost|127\.0\.0\.1)$/.test(url.hostname) ? url.origin : SITE_URL);

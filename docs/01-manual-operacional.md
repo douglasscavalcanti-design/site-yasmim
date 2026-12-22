@@ -1,7 +1,7 @@
 ---
 titulo: Manual de Uso e Administração da Plataforma
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "51"
+versao: "52"
 data: 21/12/2026
 ---
 

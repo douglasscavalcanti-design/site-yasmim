@@ -1,6 +1,6 @@
 import { J } from "../base/resposta.js";
 import { t2s } from "../base/sessao.js";
-import { tsOn, tsOk } from "../base/rede.js";
+import { tsOn, tsOk, linkSite } from "../base/rede.js";
 import { cfg, cut, waOk, ATIVO, PRECOS, NOMES } from "../base/regras.js";
 
 /* Rotas públicas do site (sem login). Devolve uma resposta, ou nada para seguir às próximas rotas. */
@@ -132,7 +132,7 @@ export async function publicas(c) {
                 : "") +
               (l.notas ? "Anotações: " + l.notas + "\n" : "") +
               "Painel: " +
-              url.origin +
+              linkSite(url) +
               "/admin"
           ),
         "BEGIN:VALARM",

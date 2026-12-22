@@ -158,6 +158,8 @@ var burst = (key, max, ms) => {
   }
   return ++b.c <= max;
 };
+var SITE_URL = "https://yasmimaraujointegrativa.com.br";
+var linkSite = (url) => /^(localhost|127\.0\.0\.1)$/.test(url.hostname) ? url.origin : SITE_URL;
 
 // src/banco.js
 var SQL = [
@@ -1335,7 +1337,7 @@ async function publicas(c) {
       if (loc) L.push("LOCATION:" + esc(loc));
       L.push(
         "DESCRIPTION:" + esc(
-          (tel ? "WhatsApp: https://wa.me/" + tel + "\n" : "") + (Number(l.deslocamento) > 0 ? "Deslocamento: R$ " + Number(l.deslocamento).toFixed(2).replace(".", ",") + "\n" : "") + (l.notas ? "Anotações: " + l.notas + "\n" : "") + "Painel: " + url.origin + "/admin"
+          (tel ? "WhatsApp: https://wa.me/" + tel + "\n" : "") + (Number(l.deslocamento) > 0 ? "Deslocamento: R$ " + Number(l.deslocamento).toFixed(2).replace(".", ",") + "\n" : "") + (l.notas ? "Anotações: " + l.notas + "\n" : "") + "Painel: " + linkSite(url) + "/admin"
         ),
         "BEGIN:VALARM",
         "ACTION:DISPLAY",
@@ -2310,7 +2312,7 @@ async function admin(c) {
       pix: await cfg(db, "pix") || { chave: "", nome: "" },
       agenda_link: await (async () => {
         const c2 = await cfg(db, "agenda_ics");
-        return c2 && c2.t ? url.origin + "/api/agenda-celular/" + c2.t + ".ics" : "";
+        return c2 && c2.t ? linkSite(url) + "/api/agenda-celular/" + c2.t + ".ics" : "";
       })(),
       indicacoes,
       beneficio: await cfg(db, "beneficio") || { ativo: 0, texto: "" },
@@ -2795,7 +2797,7 @@ async function admin(c) {
     const raw = token(), exp = Date.now() + 48 * 36e5;
     await db.prepare("INSERT INTO portal_convites(paciente_id,token_hash,expira,usado,criado) VALUES(?,?,?,0,?)").bind(pid, hx(await sha(raw)), exp, Date.now()).run();
     await db.prepare("UPDATE portal_convites SET usado=1 WHERE paciente_id=? AND token_hash<>? AND usado=0").bind(pid, hx(await sha(raw))).run();
-    return J({ ok: 1, url: url.origin + "/paciente?ativar=" + raw, expira: exp });
+    return J({ ok: 1, url: linkSite(url) + "/paciente?ativar=" + raw, expira: exp });
   }
   if (p === "/api/admin/redefinir-senha" && m === "POST") {
     const b = await body();
@@ -2813,7 +2815,7 @@ async function admin(c) {
       db.prepare("INSERT INTO portal_convites(paciente_id,token_hash,expira,usado,criado) VALUES(?,?,?,0,?)").bind(pid, hx(await sha(raw)), exp, agora),
       db.prepare("INSERT INTO portal_eventos(paciente_id,acao,criado) VALUES(?,?,?)").bind(pid, tinhaSenha ? "redefinicao_senha" : "novo_convite", agora)
     ]);
-    return J({ ok: 1, url: url.origin + "/paciente?ativar=" + raw, expira: exp, redefinido: tinhaSenha });
+    return J({ ok: 1, url: linkSite(url) + "/paciente?ativar=" + raw, expira: exp, redefinido: tinhaSenha });
   }
   if (p === "/api/admin/paciente" && m === "POST") {
     const b = await body();
@@ -3349,7 +3351,7 @@ async function admin(c) {
     }
     const t = token();
     await db.prepare("INSERT INTO config(k,v) VALUES('agenda_ics',?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").bind(JSON.stringify({ t })).run();
-    return J({ ok: 1, link: url.origin + "/api/agenda-celular/" + t + ".ics" });
+    return J({ ok: 1, link: linkSite(url) + "/api/agenda-celular/" + t + ".ics" });
   }
   if (p === "/api/admin/ficha" && m === "POST") {
     const b = await body();

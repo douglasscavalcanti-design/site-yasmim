@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "51"
+versao: "52"
 data: 21/12/2026
 ---
 
@@ -60,7 +60,8 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 48 | 21/12/2026 | Etapa 1, parte 3: registro numerado de mudanças do banco (o site acorda mais rápido) e correção de uma cobrança duplicada que apareceria depois de concluir um atendimento avulso. |
 | 49 | 22/12/2026 | Etapa 1, parte 4 (última): código do painel e da Área do Paciente dividido em 30 partes por assunto, com conferência automática. |
 | 50 | 22/12/2026 | Etapa 2, parte 1: conferência de tipos do código do servidor (TypeScript) a cada envio. |
-| 51 | 22/12/2026 | Etapa 2, parte 2: erros do site ficam anotados e aparecem como aviso no Início do painel. **Versão documentada.** |
+| 51 | 22/12/2026 | Etapa 2, parte 2: erros do site ficam anotados e aparecem como aviso no Início do painel. |
+| 52 | 22/12/2026 | Revisão jurídica e de acessibilidade (lista de 19 itens): aviso discreto de privacidade na página inicial, links enviados às pacientes sempre do endereço oficial, política sem fontes do Google, contraste da Área do Paciente e teste automático de acessibilidade. **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -204,6 +205,7 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Objetivo | Guardar o site no GitHub com publicação automática e corrigir a ligação entre solicitação e paciente. |
 | Adicionado | Repositório privado no GitHub com o histórico de cada alteração.<br>Publicação automática: cada alteração salva roda os testes e, só se passarem, publica no Cloudflare Pages (mesmo endereço).<br>Teste automático novo: testes/fluxo-solicitacao-paciente.mjs. |
 | Alterado | Pedidos e fichas reconhecem o mesmo WhatsApp com ou sem o 55. |
+| Segurança | Links de convite, de nova senha e da agenda do celular saem sempre do endereço oficial do site, nunca do endereço que chegou no pedido (proteção contra link de senha falsificado). Teste `link-fixo.mjs`. |
 | Removido (com autorização) | Nada. |
 | Correções | “Cadastrar paciente” não cria mais ficha duplicada quando o número vem com ou sem 55, e o botão some quando a pessoa já tem ficha.<br>Editar o WhatsApp de uma ficha para o número de outro paciente agora é recusado (antes misturava os dados).<br>Concluir um pedido direto, sem passar por Confirmado, agora liga à ficha e registra o atendimento no histórico (antes ficava sem registro).<br>Trocar o WhatsApp de uma ficha liga os pedidos soltos do novo número.<br>Aviso de pagamento no pedido: não é mais preciso “salvar de novo” depois de cadastrar o paciente. |
 | Mudanças de experiência | Nenhuma tela nova. Menos fichas duplicadas e menos passos depois de cadastrar o paciente. |
@@ -682,12 +684,30 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Testes realizados | Contrato: antes e depois da divisão, 96 pedidos e 26 tabelas idênticos; o bloqueio de src/ mudou só as 3 respostas esperadas. Bateria inteira (39 arquivos). Simulador oficial do Cloudflare (wrangler pages dev) com banco local: páginas e APIs respondendo. |
 | Pendências de validação | Etapa 1, próximas partes: registro numerado de mudanças do banco; dividir o código do painel e da Área do Paciente. |
 
+## Versão 52
+
+| Campo | Registro |
+|---|---|
+| Data | 22/12/2026 |
+| Objetivo | Revisão de riscos jurídicos e de acessibilidade a partir de uma lista de 19 itens trazida pelo usuário. Esta versão faz os 3 ajustes que não dependem de informações da Yasmim. **Versão documentada.** |
+| Adicionado | `js/aviso.js`: aviso discreto de privacidade na página inicial (não trava a tela, fica acima da barra "Agendar" no celular, some após "Entendi" e não volta). Teste `e2e-v52.mjs` (30), com acessibilidade automática (axe-core) em 7 páginas, no celular e no computador. |
+| Alterado | Política de privacidade: fontes do próprio site (antes carregava do Google), texto sobre fontes corrigido, item `ya_aviso` na tabela e seção com âncora `#cookies`; data 22/12/2026. Área do Paciente: 4 textos com contraste baixo escurecidos (monograma, legenda pequena e textos de apoio). |
+| Removido (com autorização) | Nada. |
+| Correções | A política dizia que o site usava fontes do Google, mas só ela mesma e o painel usavam. |
+| Mudanças de experiência | Primeira visita: aviso pequeno no canto. Área do Paciente: alguns textos um pouco mais escuros. |
+| Mudanças nas instruções | Nenhuma. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Não precisou. |
+| Catálogo atualizado? | Sim (I10). |
+| Testes realizados | Bateria inteira e e2e-v52.mjs (aviso, privacidade, acessibilidade sem nenhum problema). |
+| Pendências de validação | Faltam da lista: termos de uso e política de cancelamento/reembolso (inclui 7 dias de arrependimento), CNPJ no rodapé (depende de a Yasmim ter), avaliar com advogado o dry needling sem CREFITO, e decidir se desliga o medidor de visitas do Cloudflare que o site já bloqueia. |
+
 ## Versão 51
 
 | Campo | Registro |
 |---|---|
 | Data | 22/12/2026 |
-| Objetivo | Etapa 2, parte 2: saber quando algo dá errado no site antes que alguém reclame. **Versão documentada.** |
+| Objetivo | Etapa 2, parte 2: saber quando algo dá errado no site antes que alguém reclame. |
 | Adicionado | Migração 2: tabela `erros` (onde, método, mensagem, quantas vezes, primeira e última vez, visto). No Início do painel, o aviso "O site teve N erros recentemente" com a janela "Erros do site" (área em palavras simples, data e hora do Recife, quantas vezes) e o botão "Marcar como visto". Testes `erros.mjs` (16) e `e2e-v51.mjs` (8). |
 | Alterado | Envio de comprovante fora do formato de arquivo agora responde "pedido inválido" (400) em vez de "serviço indisponível" (503): o registro de erros mostrou que isso contava como falha do servidor. A conferência de formato do código passou a incluir as subpastas (o programa continua idêntico). |
 | Removido (com autorização) | Nada. |

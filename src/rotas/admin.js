@@ -1,7 +1,7 @@
 import { J } from "../base/resposta.js";
 import { hx, sha, igual, token, b32 } from "../base/cripto.js";
 import { ckSet, ckClr, t2s, t2Check, t2Commit, emitir, autorizado } from "../base/sessao.js";
-import { netKey, ipHash, burst, lenOk, tsOk } from "../base/rede.js";
+import { netKey, ipHash, burst, lenOk, tsOk, linkSite } from "../base/rede.js";
 import { toB64, proofBytes, fileResp, validProof } from "../base/arquivos.js";
 import { cfg, cut, ST, ATIVO, PRECOS, fichaLimpa, googleOk, NOMES } from "../base/regras.js";
 
@@ -172,7 +172,7 @@ export async function admin(c) {
           pix: (await cfg(db, "pix")) || { chave: "", nome: "" },
           agenda_link: await (async () => {
             const c = await cfg(db, "agenda_ics");
-            return c && c.t ? url.origin + "/api/agenda-celular/" + c.t + ".ics" : "";
+            return c && c.t ? linkSite(url) + "/api/agenda-celular/" + c.t + ".ics" : "";
           })(),
           indicacoes,
           beneficio: (await cfg(db, "beneficio")) || { ativo: 0, texto: "" },
@@ -878,7 +878,7 @@ export async function admin(c) {
           .prepare("UPDATE portal_convites SET usado=1 WHERE paciente_id=? AND token_hash<>? AND usado=0")
           .bind(pid, hx(await sha(raw)))
           .run();
-        return J({ ok: 1, url: url.origin + "/paciente?ativar=" + raw, expira: exp });
+        return J({ ok: 1, url: linkSite(url) + "/paciente?ativar=" + raw, expira: exp });
       }
       if (p === "/api/admin/redefinir-senha" && m === "POST") {
         const b = await body();
@@ -907,7 +907,7 @@ export async function admin(c) {
             .prepare("INSERT INTO portal_eventos(paciente_id,acao,criado) VALUES(?,?,?)")
             .bind(pid, tinhaSenha ? "redefinicao_senha" : "novo_convite", agora)
         ]);
-        return J({ ok: 1, url: url.origin + "/paciente?ativar=" + raw, expira: exp, redefinido: tinhaSenha });
+        return J({ ok: 1, url: linkSite(url) + "/paciente?ativar=" + raw, expira: exp, redefinido: tinhaSenha });
       }
       if (p === "/api/admin/paciente" && m === "POST") {
         const b = await body();
@@ -1710,7 +1710,7 @@ export async function admin(c) {
           .prepare("INSERT INTO config(k,v) VALUES('agenda_ics',?) ON CONFLICT(k) DO UPDATE SET v=excluded.v")
           .bind(JSON.stringify({ t }))
           .run();
-        return J({ ok: 1, link: url.origin + "/api/agenda-celular/" + t + ".ics" });
+        return J({ ok: 1, link: linkSite(url) + "/api/agenda-celular/" + t + ".ics" });
       }
       /* V38 — Ficha de saúde: só a Yasmim preenche e lê, pelo painel. Dado sensível (LGPD art. 11): exige a marcação de que o paciente
      autorizou o registro; é lida uma por vez (nunca vai na lista geral) e pode ser apagada a pedido do paciente. O paciente não vê. */
