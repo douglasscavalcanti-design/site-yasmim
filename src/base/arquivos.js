@@ -8,7 +8,7 @@ const blobBytes = (v) => {
   if (Array.isArray(v)) return Uint8Array.from(v);
   if (typeof v === "object") {
     const k = Object.keys(v);
-    if (k.length && k.every((x) => /^\d+$/.test(x))) return Uint8Array.from(k.sort((a, b) => a - b).map((x) => v[x]));
+    if (k.length && k.every((x) => /^\d+$/.test(x))) return Uint8Array.from(k.sort((a, b) => /** @type {any} */ (a) - /** @type {any} */ (b)).map((x) => v[x]));
   }
   return null;
 };

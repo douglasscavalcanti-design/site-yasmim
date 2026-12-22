@@ -27,4 +27,5 @@ const W=fs.readFileSync(ROOT+'src/base/resposta.js','utf8');
 ck('o servidor bloqueia /src (partes não ficam públicas)',/\|src\|/.test(W.slice(W.indexOf('const privado'))));
 const P=fs.readFileSync(ROOT+'.github/workflows/publicar.yml','utf8');
 ck('a publicação não envia src/ e confere a montagem',/--exclude='src'/.test(P)&&/montar-telas\.mjs --conferir/.test(P));
+ck('V50: a publicação confere os tipos do servidor e não envia tsconfig.json',/npx tsc -p \./.test(P)&&/--exclude='tsconfig\.json'/.test(P));
 console.log('\n'+ok+' passaram; '+bad+' falharam.');process.exit(bad?1:0);

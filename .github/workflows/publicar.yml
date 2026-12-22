@@ -51,6 +51,7 @@ jobs:
       # O _worker.js é montado a partir de src/. Confere nomes inexistentes e se o _worker.js está em dia.
       - name: Conferir o código do servidor
         run: |
+          npx tsc -p .
           npx eslint src paciente-inline.js admin.js admin-ui.js admin-horarios.js admin-pacotes.js
           node ferramentas/montar-worker.mjs --conferir
           node ferramentas/montar-telas.mjs --conferir
@@ -68,7 +69,7 @@ jobs:
             --exclude='node_modules' --exclude='package.json' --exclude='package-lock.json' \
             --exclude='.prettierrc.json' --exclude='.prettierignore' \
             --exclude='testes' --exclude='docs' --exclude='ferramentas' --exclude='CLAUDE.md' \
-            --exclude='src' --exclude='eslint.config.mjs' ./ dist/
+            --exclude='src' --exclude='eslint.config.mjs' --exclude='tsconfig.json' ./ dist/
           ls dist
 
       - name: Conferir se a chave do Cloudflare foi cadastrada

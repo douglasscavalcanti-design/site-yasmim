@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "49"
+versao: "50"
 data: 21/12/2026
 ---
 
@@ -58,7 +58,8 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 46 | 21/12/2026 | Etapa 1 da revisão de engenharia: código legível, todos os testes (inclusive de navegador) rodando no GitHub antes de publicar, pasta principal arrumada. Sem mudança visível. |
 | 47 | 21/12/2026 | Etapa 1, parte 2: o “cérebro” do site (servidor) foi dividido em 12 partes com nome claro; prova automática de que as respostas e o banco continuam iguais. Sem mudança visível. |
 | 48 | 21/12/2026 | Etapa 1, parte 3: registro numerado de mudanças do banco (o site acorda mais rápido) e correção de uma cobrança duplicada que apareceria depois de concluir um atendimento avulso. |
-| 49 | 22/12/2026 | Etapa 1, parte 4 (última): código do painel e da Área do Paciente dividido em 30 partes por assunto, com conferência automática. **Versão documentada.** |
+| 49 | 22/12/2026 | Etapa 1, parte 4 (última): código do painel e da Área do Paciente dividido em 30 partes por assunto, com conferência automática. |
+| 50 | 22/12/2026 | Etapa 2, parte 1: conferência de tipos do código do servidor (TypeScript) a cada envio. **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -680,12 +681,30 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Testes realizados | Contrato: antes e depois da divisão, 96 pedidos e 26 tabelas idênticos; o bloqueio de src/ mudou só as 3 respostas esperadas. Bateria inteira (39 arquivos). Simulador oficial do Cloudflare (wrangler pages dev) com banco local: páginas e APIs respondendo. |
 | Pendências de validação | Etapa 1, próximas partes: registro numerado de mudanças do banco; dividir o código do painel e da Área do Paciente. |
 
+## Versão 50
+
+| Campo | Registro |
+|---|---|
+| Data | 22/12/2026 |
+| Objetivo | Etapa 2, parte 1: conferir os tipos do código do servidor antes de publicar, sem mudar o site nem o Cloudflare. **Versão documentada.** |
+| Adicionado | `tsconfig.json` e as ferramentas TypeScript 7 e tipos oficiais do Cloudflare (só no computador e no GitHub; não vão para o site). O GitHub roda `tsc` antes dos testes. |
+| Alterado | 2 trechos do servidor ganharam anotações de tipo em comentário; o programa continua idêntico (conferido pela estrutura do código). |
+| Removido (com autorização) | Nada. |
+| Correções | Nenhuma necessária: a conferência achou só 4 avisos de tipo, sem erro real. |
+| Mudanças de experiência | Nenhuma. |
+| Mudanças nas instruções | O site continua no Cloudflare Pages (decisão do usuário: não migrar para Workers). |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Não precisou. |
+| Catálogo atualizado? | Sim (I10). |
+| Testes realizados | Bateria inteira, tsc sem erros, contrato (só o endereço novo /tsconfig.json, bloqueado com 404). |
+| Pendências de validação | Nenhuma. |
+
 ## Versão 49
 
 | Campo | Registro |
 |---|---|
 | Data | 22/12/2026 |
-| Objetivo | Etapa 1, parte 4 (última): dividir os 3 maiores arquivos das telas (painel e Área do Paciente, cerca de 9.900 linhas) em partes menores por assunto, sem mudar o que eles fazem. **Versão documentada.** |
+| Objetivo | Etapa 1, parte 4 (última): dividir os 3 maiores arquivos das telas (painel e Área do Paciente, cerca de 9.900 linhas) em partes menores por assunto, sem mudar o que eles fazem. |
 | Adicionado | Pasta `src/telas` (9 partes da Área do Paciente, 21 do painel) e `montagem.json` (ordem das partes). `ferramentas/montar-telas.mjs` monta `admin.js`, `admin-ui.js` e `paciente-inline.js`. ESLint passa a conferir também as telas. Teste `telas.mjs`. |
 | Alterado | Esses 3 arquivos agora são gerados (não editar à mão). O GitHub confere que estão em dia antes de publicar. |
 | Removido (com autorização) | Nada. |

@@ -8,14 +8,17 @@
     "conferir-formato": "prettier --check .",
     "testes": "node testes/rodar.mjs",
     "montar": "node ferramentas/montar-worker.mjs && node ferramentas/montar-telas.mjs",
-    "conferir": "eslint src paciente-inline.js admin.js admin-ui.js admin-horarios.js admin-pacotes.js && node ferramentas/montar-worker.mjs --conferir && node ferramentas/montar-telas.mjs --conferir && prettier --check ."
+    "conferir": "tsc -p . && eslint src paciente-inline.js admin.js admin-ui.js admin-horarios.js admin-pacotes.js && node ferramentas/montar-worker.mjs --conferir && node ferramentas/montar-telas.mjs --conferir && prettier --check .",
+    "tipos": "tsc -p ."
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "5.20261217.1",
     "acorn": "8.18.0",
     "esbuild": "0.28.2",
     "eslint": "10.17.0",
     "globals": "17.15.0",
     "playwright": "1.63.0",
-    "prettier": "3.8.1"
+    "prettier": "3.8.1",
+    "typescript": "7.1.2"
   }
 }

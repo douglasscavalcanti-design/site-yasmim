@@ -372,7 +372,9 @@ export function criarContexto({ req, env, ctx, url, p, m, db }) {
   const vapid = async () => {
     let r = await db.prepare("SELECT v FROM config WHERE k='vapid'").first();
     if (!r) {
-      const kp = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+      const kp = /** @type {CryptoKeyPair} */ (
+        await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"])
+      );
       const v = {
         jwk: await crypto.subtle.exportKey("jwk", kp.privateKey),
         pub: b64u(await crypto.subtle.exportKey("raw", kp.publicKey))

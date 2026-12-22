@@ -320,7 +320,11 @@ var blobBytes = (v) => {
   if (Array.isArray(v)) return Uint8Array.from(v);
   if (typeof v === "object") {
     const k = Object.keys(v);
-    if (k.length && k.every((x) => /^\d+$/.test(x))) return Uint8Array.from(k.sort((a, b) => a - b).map((x) => v[x]));
+    if (k.length && k.every((x) => /^\d+$/.test(x))) return Uint8Array.from(k.sort((a, b) => (
+      /** @type {any} */
+      a - /** @type {any} */
+      b
+    )).map((x) => v[x]));
   }
   return null;
 };
@@ -730,7 +734,10 @@ function criarContexto({ req, env, ctx, url, p, m, db }) {
   const vapid = async () => {
     let r = await db.prepare("SELECT v FROM config WHERE k='vapid'").first();
     if (!r) {
-      const kp = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+      const kp = (
+        /** @type {CryptoKeyPair} */
+        await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"])
+      );
       const v = {
         jwk: await crypto.subtle.exportKey("jwk", kp.privateKey),
         pub: b64u(await crypto.subtle.exportKey("raw", kp.publicKey))
