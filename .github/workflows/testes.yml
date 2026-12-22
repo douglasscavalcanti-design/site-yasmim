@@ -35,6 +35,8 @@ jobs:
       - name: Conferir o código do servidor
         run: |
           npx tsc -p .
+          # a publicação instala o wrangler 3.90.0 nesta pasta: conferir que não há conflito de pacotes
+          npm install --no-save --dry-run wrangler@3.90.0 > /dev/null
           npx eslint src paciente-inline.js admin.js admin-ui.js admin-horarios.js admin-pacotes.js
           node ferramentas/montar-worker.mjs --conferir
           node ferramentas/montar-telas.mjs --conferir
