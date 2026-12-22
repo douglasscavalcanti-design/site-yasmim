@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "55"
+versao: "56"
 data: 21/12/2026
 ---
 
@@ -64,7 +64,8 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 52 | 22/12/2026 | Revisão jurídica e de acessibilidade (lista de 19 itens): aviso discreto de privacidade na página inicial, links enviados às pacientes sempre do endereço oficial, política sem fontes do Google, contraste da Área do Paciente e teste automático de acessibilidade. |
 | 53 | 22/12/2026 | Formulário de pedido sem repetição: o preço aparece uma vez, na escolha "Sessão avulsa" ou nos cartões de pacote, e um único resumo "Seu pedido". |
 | 54 | 22/12/2026 | Celular: foto do topo sobe até os botões com escurecido suave. Pacotes dizem o que incluem (atendimento, técnicas, 60 minutos). |
-| 55 | 22/12/2026 | `llms.txt`: resumo do site para as inteligências artificiais (ChatGPT, Copilot, Perplexity etc.). **Versão documentada.** |
+| 55 | 22/12/2026 | `llms.txt`: resumo do site para as inteligências artificiais (ChatGPT, Copilot, Perplexity etc.). |
+| 56 | 22/12/2026 | Correção urgente: no celular, o menu abria atrás do texto do topo e as opções não podiam ser tocadas. **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -687,12 +688,30 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Testes realizados | Contrato: antes e depois da divisão, 96 pedidos e 26 tabelas idênticos; o bloqueio de src/ mudou só as 3 respostas esperadas. Bateria inteira (39 arquivos). Simulador oficial do Cloudflare (wrangler pages dev) com banco local: páginas e APIs respondendo. |
 | Pendências de validação | Etapa 1, próximas partes: registro numerado de mudanças do banco; dividir o código do painel e da Área do Paciente. |
 
+## Versão 56
+
+| Campo | Registro |
+|---|---|
+| Data | 22/12/2026 |
+| Objetivo | Correção urgente pedida pelo usuário com print do celular: ao abrir o "Menu", a lista aparecia por trás do título e dos botões do topo, misturada com eles, e as opções não respondiam ao toque. **Versão documentada.** |
+| Adicionado | Teste `e2e-v56.mjs` (5): no celular, claro e escuro, todas as opções do menu ficam por cima e levam à seção certa. O teste falha na versão antiga. |
+| Alterado | O menu passa a ficar numa camada acima do conteúdo do topo. |
+| Removido (com autorização) | Nada. |
+| Correções | Menu do celular coberto pelo texto do topo. A camada do menu e a do texto tinham o mesmo nível, e o texto, que vem depois, ficava por cima. |
+| Mudanças de experiência | O menu do celular volta a funcionar. |
+| Mudanças nas instruções | Nenhuma. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Não precisou. |
+| Catálogo atualizado? | Não precisou. |
+| Testes realizados | Bateria inteira e e2e-v56.mjs. |
+| Pendências de validação | Nenhuma nova. |
+
 ## Versão 55
 
 | Campo | Registro |
 |---|---|
 | Data | 22/12/2026 |
-| Objetivo | Preparar o site para ser citado por inteligências artificiais (GEO). O site já permitia a entrada dos robôs das IAs e já tinha dados estruturados e perguntas frequentes. Faltava o `llms.txt`. **Versão documentada.** |
+| Objetivo | Preparar o site para ser citado por inteligências artificiais (GEO). O site já permitia a entrada dos robôs das IAs e já tinha dados estruturados e perguntas frequentes. Faltava o `llms.txt`. |
 | Adicionado | `llms.txt` na raiz: quem é, onde atende, atendimentos e pacotes com preços, como agendar, perguntas frequentes, links das páginas e aviso de saúde igual ao do site. Teste `llms.mjs` (12): preços iguais aos do site, sem palavras proibidas e sem dados pessoais. |
 | Alterado | O servidor libera só `/llms.txt` entre os arquivos `.txt`, além do `robots.txt`. Os outros continuam bloqueados. |
 | Removido (com autorização) | Nada. |

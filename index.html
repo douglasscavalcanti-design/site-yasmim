@@ -598,6 +598,8 @@ body.hero-vis .wa{opacity:0;pointer-events:none;transform:scale(.85)}
 /* V41: fundo do topo com profundidade (acompanha o mouse no computador e a rolagem no celular) */
 .topo{position:relative;isolation:isolate}
 .topo>.nav,.topo>.topo-g{position:relative;z-index:1}
+/* V56: o menu do celular abre por cima do texto do topo (antes ficava atrás e não dava para tocar) */
+.topo>.nav{z-index:3}
 .topo-fundo{position:absolute;inset:0;z-index:0;overflow:hidden;perspective:1000px;background:var(--escuro)}
 .topo-fundo picture,.topo-fundo img{display:block;width:100%;height:100%}
 .topo-fundo img{position:absolute;inset:-9%;width:118%;height:118%;max-width:none;object-fit:cover;object-position:62% 55%;transform:translate3d(var(--tx,0px),var(--ty,0px),0) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .9s cubic-bezier(.2,.7,.2,1);will-change:transform;animation:respira 16s ease-in-out infinite alternate}
