@@ -1,7 +1,7 @@
 # Site Yasmim Araújo – Práticas Integrativas — notas para continuar o trabalho
 
 Arquivo privado (o Worker bloqueia `.md`). Leia inteiro antes de mexer em qualquer coisa.
-Última atualização: 22/12/2026, V50 (Etapa 2, parte 1) na branch `v50-tipos` (aguardando aprovação).
+Última atualização: 22/12/2026, V50 publicada (Etapa 2, parte 1). Próximo: V51 (registro de erros). Aguardando prints do vídeo do Instagram que o usuário pediu para analisar (não dá para abrir Instagram daqui).
 
 ## Quem é quem
 - O usuário (dono do repositório) escreve em português do Brasil e **não é programador**: respostas curtas, passo a passo, sem jargão.
@@ -40,8 +40,8 @@ Arquivo privado (o Worker bloqueia `.md`). Leia inteiro antes de mexer em qualqu
 - Mostrar telas ao usuário com prints (dados fictícios).
 
 ## Estado atual (21/12/2026)
-- **No ar: V49** (publicada em 22/12/2026 com aprovação do usuário; painel e Área do Paciente abertos no ar sem erro de JavaScript). V48 publicada em 21/12/2026. Ponto de restauração do D1 anotado antes: bookmark `00000148-00000004-00005148-bc94c3f7ea4b2c1eb16ae1ed0807b725` (21/12/2026 23:03 UTC). Depois: tabela migracoes com a migração 1, 0 lançamentos.
-  - **V50 (branch `v50-tipos`, não publicada) — Etapa 2, parte 1:** TypeScript 7.1.2 + @cloudflare/workers-types **4.x** (devDependencies; a v5 conflita com o wrangler 3.90 que a publicação instala na pasta do projeto e barrou a 1ª publicação; o robô Testes agora simula essa instalação), `tsconfig.json` (checkJs em src/, sem src/telas), `npx tsc -p .` no CI; 2 casts em JSDoc (arquivos.js sort, contexto.js vapid), AST do _worker.js idêntica; tsconfig.json fora do deploy e no contrato (404).
+- **No ar: V50** (publicada em 22/12/2026 com aprovação do usuário). V49 publicada em 22/12/2026 ( painel e Área do Paciente abertos no ar sem erro de JavaScript). V48 publicada em 21/12/2026. Ponto de restauração do D1 anotado antes: bookmark `00000148-00000004-00005148-bc94c3f7ea4b2c1eb16ae1ed0807b725` (21/12/2026 23:03 UTC). Depois: tabela migracoes com a migração 1, 0 lançamentos.
+  - **V50 (publicada em 22/12/2026, branch `v50b-tipos`) — Etapa 2, parte 1:** TypeScript 7.1.2 + @cloudflare/workers-types **4.x** (devDependencies; a v5 conflita com o wrangler 3.90 que a publicação instala na pasta do projeto e barrou a 1ª publicação; o robô Testes agora simula essa instalação), `tsconfig.json` (checkJs em src/, sem src/telas), `npx tsc -p .` no CI; 2 casts em JSDoc (arquivos.js sort, contexto.js vapid), AST do _worker.js idêntica; tsconfig.json fora do deploy e no contrato (404).
   - **Plano da Etapa 2 (aprovado pelo usuário em 22/12/2026, sem migrar para Workers):** V50 tipos; V51 registro de erros do servidor no D1 + aviso no Início do painel; V52 cópia automática diária para um 2º banco D1 (30 dias) por um "ajudante" agendado separado — **pedir aprovação antes de criar o ajudante e o banco**, explicando que o site continua no Pages.
   - **V49 (publicada em 22/12/2026) — Etapa 1, parte 4 (última):** admin.js (7 partes a01–a07), admin-ui.js (b01–b06, c01–c06, d01–d02) e paciente-inline.js (01–09) divididos em `src/telas/`, montados por `ferramentas/montar-telas.mjs`; AST idêntica à V48; contrato com 2 endereços novos (/src/telas → 404). Ficou para depois: ~135 esperas fixas (`waitForTimeout`/`pausa`) em testes e2e.
   - **V48 (publicada em 21/12/2026) — Etapa 1, parte 3:** registro numerado de migrações (`migracoes`; migração 1 = tudo até a V47, idêntico, rodando 1 vez; reinício faz só CREATE IF NOT EXISTS + SELECT). **Erro antigo corrigido:** a cópia de sessões antigas para o financeiro (INSERT OR IGNORE ... FROM sessoes WHERE pacote_id IS NULL) criava, a cada início, cobrança "Sessão avulsa" duplicada para sessões de pedido avulso concluído; agora `AND lead_id IS NULL`. Banco real conferido por contagem em 21/12: 0 casos (0 pedidos/sessões/lançamentos).
