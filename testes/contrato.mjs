@@ -126,7 +126,7 @@ for (let n = 2; n <= 8; n++)
     db.raw.prepare("INSERT OR IGNORE INTO horarios(dia,hora,criado) VALUES(?,?,?)").run(dia(n), hh, AGORA);
 
 // ---------- páginas e proteção de arquivos ----------
-for (const p of ["/", "/admin", "/paciente", "/massagem-relaxante-recife", "/robots.txt", "/sitemap.xml", "/favicon.ico", "/CLAUDE.md", "/docs/README.md", "/testes/test.mjs", "/package.json", "/.git/config", "/%2e%2e/_worker.js", "/LEIA-ME-V30-PACOTES.txt", "/nao-existe"])
+for (const p of ["/", "/admin", "/paciente", "/massagem-relaxante-recife", "/robots.txt", "/llms.txt", "/sitemap.xml", "/favicon.ico", "/CLAUDE.md", "/docs/README.md", "/testes/test.mjs", "/package.json", "/.git/config", "/%2e%2e/_worker.js", "/LEIA-ME-V30-PACOTES.txt", "/nao-existe"])
   await pede("GET", p);
 await pede("GET", "/admin", undefined, { cab: { host: "yasmim-araujo.pages.dev" } });
 

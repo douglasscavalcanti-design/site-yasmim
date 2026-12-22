@@ -41,7 +41,7 @@ var privado = (p) => {
     d
   ))
     return true;
-  if (/\.txt$/.test(d) && d !== "/robots.txt") return true;
+  if (/\.txt$/.test(d) && d !== "/robots.txt" && d !== "/llms.txt") return true;
   return false;
 };
 var NF = () => new Response("Não encontrado", {
@@ -3456,6 +3456,7 @@ var index_default = {
             "/favicon.svg": "image/svg+xml",
             "/sitemap.xml": "application/xml; charset=utf-8",
             "/robots.txt": "text/plain; charset=utf-8",
+            "/llms.txt": "text/plain; charset=utf-8",
             "/apple-touch-icon.png": "image/png",
             "/og.png": "image/png"
           };

@@ -47,6 +47,7 @@ export default {
             "/favicon.svg": "image/svg+xml",
             "/sitemap.xml": "application/xml; charset=utf-8",
             "/robots.txt": "text/plain; charset=utf-8",
+            "/llms.txt": "text/plain; charset=utf-8",
             "/apple-touch-icon.png": "image/png",
             "/og.png": "image/png"
           };

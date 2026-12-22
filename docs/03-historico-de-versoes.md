@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "54"
+versao: "55"
 data: 21/12/2026
 ---
 
@@ -63,7 +63,8 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 51 | 22/12/2026 | Etapa 2, parte 2: erros do site ficam anotados e aparecem como aviso no Início do painel. |
 | 52 | 22/12/2026 | Revisão jurídica e de acessibilidade (lista de 19 itens): aviso discreto de privacidade na página inicial, links enviados às pacientes sempre do endereço oficial, política sem fontes do Google, contraste da Área do Paciente e teste automático de acessibilidade. |
 | 53 | 22/12/2026 | Formulário de pedido sem repetição: o preço aparece uma vez, na escolha "Sessão avulsa" ou nos cartões de pacote, e um único resumo "Seu pedido". |
-| 54 | 22/12/2026 | Celular: foto do topo sobe até os botões com escurecido suave. Pacotes dizem o que incluem (atendimento, técnicas, 60 minutos). **Versão documentada.** |
+| 54 | 22/12/2026 | Celular: foto do topo sobe até os botões com escurecido suave. Pacotes dizem o que incluem (atendimento, técnicas, 60 minutos). |
+| 55 | 22/12/2026 | `llms.txt`: resumo do site para as inteligências artificiais (ChatGPT, Copilot, Perplexity etc.). **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -686,12 +687,30 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Testes realizados | Contrato: antes e depois da divisão, 96 pedidos e 26 tabelas idênticos; o bloqueio de src/ mudou só as 3 respostas esperadas. Bateria inteira (39 arquivos). Simulador oficial do Cloudflare (wrangler pages dev) com banco local: páginas e APIs respondendo. |
 | Pendências de validação | Etapa 1, próximas partes: registro numerado de mudanças do banco; dividir o código do painel e da Área do Paciente. |
 
+## Versão 55
+
+| Campo | Registro |
+|---|---|
+| Data | 22/12/2026 |
+| Objetivo | Preparar o site para ser citado por inteligências artificiais (GEO). O site já permitia a entrada dos robôs das IAs e já tinha dados estruturados e perguntas frequentes. Faltava o `llms.txt`. **Versão documentada.** |
+| Adicionado | `llms.txt` na raiz: quem é, onde atende, atendimentos e pacotes com preços, como agendar, perguntas frequentes, links das páginas e aviso de saúde igual ao do site. Teste `llms.mjs` (12): preços iguais aos do site, sem palavras proibidas e sem dados pessoais. |
+| Alterado | O servidor libera só `/llms.txt` entre os arquivos `.txt`, além do `robots.txt`. Os outros continuam bloqueados. |
+| Removido (com autorização) | Nada. |
+| Correções | Nenhuma. |
+| Mudanças de experiência | Nenhuma para quem visita. |
+| Mudanças nas instruções | Se mudar preço ou pacote no código, atualizar o `llms.txt`. O teste avisa se ficar diferente. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Não precisou. |
+| Catálogo atualizado? | Não precisou. |
+| Testes realizados | Bateria inteira, `llms.mjs` e contrato regravado (só o endereço novo; o resto igual, exceto horários). |
+| Pendências de validação | Preços mudados pelo painel (catálogo) não atualizam o `llms.txt` sozinhos. Avisar o usuário quando a Yasmim mudar preços. |
+
 ## Versão 54
 
 | Campo | Registro |
 |---|---|
 | Data | 22/12/2026 |
-| Objetivo | Pedido do usuário com prints do celular: a foto do topo ficava muito embaixo, e os pacotes mostravam só o nome, sem dizer o que são. **Versão documentada.** |
+| Objetivo | Pedido do usuário com prints do celular: a foto do topo ficava muito embaixo, e os pacotes mostravam só o nome, sem dizer o que são. |
 | Adicionado | Nos pacotes: título do atendimento com as técnicas e o preço avulso; em cada cartão, "N sessões de (atendimento)", as técnicas e "60 minutos cada". Teste `e2e-v54.mjs` (6). |
 | Alterado | Celular: a foto das ventosas começa atrás do texto e dos botões e vai até o fim do topo, com escurecido suave de cima para baixo; topo um pouco mais curto. |
 | Removido (com autorização) | Nada. |

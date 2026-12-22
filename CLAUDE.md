@@ -1,7 +1,7 @@
 # Site Yasmim Araújo – Práticas Integrativas — notas para continuar o trabalho
 
 Arquivo privado (o Worker bloqueia `.md`). Leia inteiro antes de mexer em qualquer coisa.
-Última atualização: 22/12/2026, V54 publicada (topo do celular e pacotes com descrição). Em aberto: usuário decidir Pages × Workers; cópia automática depende disso.
+Última atualização: 22/12/2026, V54 no ar; V55 (llms.txt) na branch `v55-llms` (aguardando aprovação). Em aberto: usuário decidir Pages × Workers; cópia automática depende disso.
 
 ## Quem é quem
 - O usuário (dono do repositório) escreve em português do Brasil e **não é programador**: respostas curtas, passo a passo, sem jargão.
@@ -70,4 +70,5 @@ Arquivo privado (o Worker bloqueia `.md`). Leia inteiro antes de mexer em qualqu
 5. Cadastrar as pacientes reais no painel e enviar convite (as contas antigas foram apagadas).
 6. Por volta de 25/12/2026: conferir `site:yasmimaraujointegrativa.com.br` no Google; se após ~3 semanas ainda aparecer "Cloudflare", investigar.
 7. Pedidos ao usuário (V42): foto real da Yasmim para "Quem vai até você" e a imagem das ventosas em tamanho maior para o topo.
-8. Ideias para depois: pagamento PagBank/Pix automático, foto real na seção Sobre, vale-presente, conteúdo de fisioterapia só quando ela tiver CREFITO.
+8. **Crédito "Criado por DSC Tech" no rodapé** (pedido do usuário em 22/12/2026): só depois que ele confirmar que comprou o domínio dsctech.com.br (link para o site da DSC Tech, discreto, sem tirar foco da Yasmim).
+9. Ideias para depois: pagamento PagBank/Pix automático, foto real na seção Sobre, vale-presente, conteúdo de fisioterapia só quando ela tiver CREFITO.

@@ -46,7 +46,7 @@ const privado = (p) => {
     )
   )
     return true;
-  if (/\.txt$/.test(d) && d !== "/robots.txt") return true;
+  if (/\.txt$/.test(d) && d !== "/robots.txt" && d !== "/llms.txt") return true;
   return false;
 };
 const NF = () =>
