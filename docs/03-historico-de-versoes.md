@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "56"
+versao: "57"
 data: 21/12/2026
 ---
 
@@ -65,7 +65,8 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 53 | 22/12/2026 | Formulário de pedido sem repetição: o preço aparece uma vez, na escolha "Sessão avulsa" ou nos cartões de pacote, e um único resumo "Seu pedido". |
 | 54 | 22/12/2026 | Celular: foto do topo sobe até os botões com escurecido suave. Pacotes dizem o que incluem (atendimento, técnicas, 60 minutos). |
 | 55 | 22/12/2026 | `llms.txt`: resumo do site para as inteligências artificiais (ChatGPT, Copilot, Perplexity etc.). |
-| 56 | 22/12/2026 | Correção urgente: no celular, o menu abria atrás do texto do topo e as opções não podiam ser tocadas. **Versão documentada.** |
+| 56 | 22/12/2026 | Correção urgente: no celular, o menu abria atrás do texto do topo e as opções não podiam ser tocadas. |
+| 57 | 22/12/2026 | Topo novo: título pelo benefício, preço inicial, próximo horário em destaque acima do botão e faixa de confiança com Pix. **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -688,12 +689,30 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Testes realizados | Contrato: antes e depois da divisão, 96 pedidos e 26 tabelas idênticos; o bloqueio de src/ mudou só as 3 respostas esperadas. Bateria inteira (39 arquivos). Simulador oficial do Cloudflare (wrangler pages dev) com banco local: páginas e APIs respondendo. |
 | Pendências de validação | Etapa 1, próximas partes: registro numerado de mudanças do banco; dividir o código do painel e da Área do Paciente. |
 
+## Versão 57
+
+| Campo | Registro |
+|---|---|
+| Data | 22/12/2026 |
+| Objetivo | Topo (primeira tela) mais claro e convincente, aprovado pelo usuário a partir de uma prévia: em 3 segundos a pessoa entende o que é, quanto custa e como marcar. **Versão documentada.** |
+| Adicionado | Faixa "Atendimento em domicílio no Recife" acima do título. "A partir de R$ 60" no texto de apoio. Teste `e2e-v57.mjs` (9). |
+| Alterado | Título: "Alívio para o corpo, sem sair de casa." (antes: "Terapia manual na sua casa, no Recife."). O próximo horário livre sobe para logo acima do botão "Agendar horário", em destaque, com um ponto que pulsa devagar (parado para quem pediu menos movimento). Faixa de confiança: "Pagamento por Pix" no lugar de "Horário marcado pelo site". |
+| Removido (com autorização) | Nada. |
+| Correções | Nenhuma. |
+| Mudanças de experiência | No celular, título, preço e botão cabem na primeira tela. |
+| Mudanças nas instruções | Se o menor preço avulso mudar, trocar também o "a partir de R$ 60" do topo (o teste avisa). |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Não precisou. |
+| Catálogo atualizado? | Não precisou. |
+| Testes realizados | Bateria inteira, e2e-v57.mjs e acessibilidade (e2e-v52). |
+| Pendências de validação | Foto real da Yasmim para o topo (depende do usuário). |
+
 ## Versão 56
 
 | Campo | Registro |
 |---|---|
 | Data | 22/12/2026 |
-| Objetivo | Correção urgente pedida pelo usuário com print do celular: ao abrir o "Menu", a lista aparecia por trás do título e dos botões do topo, misturada com eles, e as opções não respondiam ao toque. **Versão documentada.** |
+| Objetivo | Correção urgente pedida pelo usuário com print do celular: ao abrir o "Menu", a lista aparecia por trás do título e dos botões do topo, misturada com eles, e as opções não respondiam ao toque. |
 | Adicionado | Teste `e2e-v56.mjs` (5): no celular, claro e escuro, todas as opções do menu ficam por cima e levam à seção certa. O teste falha na versão antiga. |
 | Alterado | O menu passa a ficar numa camada acima do conteúdo do topo. |
 | Removido (com autorização) | Nada. |
