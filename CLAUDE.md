@@ -1,7 +1,7 @@
 # Site Yasmim Araújo – Práticas Integrativas — notas para continuar o trabalho
 
 Arquivo privado (o Worker bloqueia `.md`). Leia inteiro antes de mexer em qualquer coisa.
-Última atualização: 22/12/2026, V53 publicada (formulário sem repetição). Em aberto: usuário decidir Pages × Workers; cópia automática depende disso.
+Última atualização: 22/12/2026, V53 no ar; V54 (topo do celular e pacotes com descrição) na branch `v54-celular` (aguardando aprovação). Em aberto: usuário decidir Pages × Workers; cópia automática depende disso.
 
 ## Quem é quem
 - O usuário (dono do repositório) escreve em português do Brasil e **não é programador**: respostas curtas, passo a passo, sem jargão.

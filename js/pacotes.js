@@ -4,9 +4,30 @@
   "use strict";
   var d = document;
   var SV = [
-    ["s1", "Massagem relaxante + Ventosaterapia", "Relaxamento Terapêutico", "Relaxamento", 60],
-    ["s2", "Liberação miofascial + Ventosaterapia", "Alívio e Recuperação", "Alívio", 80],
-    ["s3", "Ventosa + Liberação + Dry needling", "Recuperação Integrada", "Integrada", 120]
+    [
+      "s1",
+      "Massagem relaxante + Ventosaterapia",
+      "Relaxamento Terapêutico",
+      "Relaxamento",
+      60,
+      "Massagem relaxante e ventosaterapia"
+    ],
+    [
+      "s2",
+      "Liberação miofascial + Ventosaterapia",
+      "Alívio e Recuperação",
+      "Alívio",
+      80,
+      "Liberação miofascial e ventosaterapia"
+    ],
+    [
+      "s3",
+      "Ventosa + Liberação + Dry needling",
+      "Recuperação Integrada",
+      "Integrada",
+      120,
+      "Ventosaterapia, liberação miofascial e dry needling, com avaliação individual"
+    ]
   ];
   var PAD = [
       [220, 420, 600],
@@ -60,7 +81,13 @@
     var a = el("article", "pk-c" + (Number(it.destaque) ? " dest" : ""));
     if (Number(it.destaque)) a.appendChild(el("p", "pk-selo", "Mais escolhido"));
     a.appendChild(el("h3", "", it.nome));
-    a.appendChild(el("p", "pk-ses", it.sessoes + " sessões · validade de " + it.validade + " dias"));
+    /* V54: o cartão diz o que é o pacote (atendimento e técnicas), como acontece na sessão avulsa */
+    var sv = SV.filter(function (x) {
+      return x[1] === it.servico;
+    })[0];
+    a.appendChild(el("p", "pk-oque", it.sessoes + " sessões de " + (sv ? sv[2] : it.atendimento || "")));
+    if (sv) a.appendChild(el("p", "pk-tec", sv[5] + " · 60 minutos cada"));
+    a.appendChild(el("p", "pk-ses", "Validade de " + it.validade + " dias"));
     var cheio = Number(it.avulso) * Number(it.sessoes),
       eco = cheio - Number(it.valor);
     var pr = el("p", "pk-pr");
@@ -115,7 +142,10 @@
       p.setAttribute("role", "tabpanel");
       p.setAttribute("aria-labelledby", "pka-" + s[0]);
       p.hidden = !on;
-      p.appendChild(el("p", "pk-cab", s[2] + " · sessão avulsa " + brl(s[4])));
+      var cab = el("div", "pk-cab");
+      cab.appendChild(el("b", "", s[2]));
+      cab.appendChild(el("span", "", s[5] + ". Sessão avulsa: " + brl(s[4]) + "."));
+      p.appendChild(cab);
       var g = el("div", "pk-g");
       itensDe(s[1]).forEach(function (it) {
         g.appendChild(cartao(it));
