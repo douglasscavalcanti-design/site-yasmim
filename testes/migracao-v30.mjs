@@ -30,7 +30,7 @@ const antes = Object.fromEntries(['leads', 'pacientes', 'pacotes', 'lancamentos'
 ck('banco antigo montado (paciente, pacote livre e pedido avulso pendente sem valor)', antes.pacientes === 1 && antes.pacotes === 1 && db.raw.prepare("SELECT valor FROM leads WHERE whatsapp='81991110001'").get().valor === 0);
 // 2) Código novo sobre o mesmo banco.
 const pub = await call(novo, 'GET', '/api/public');
-ck('código novo sobe sem erro no banco antigo', pub.status === 200 && pub.json.precos[RELAX] === 60);
+ck('código novo sobe sem erro no banco antigo', pub.status === 200 && pub.json.precos[RELAX] === 50);
 const depois = Object.fromEntries(['leads', 'pacientes', 'pacotes', 'lancamentos', 'sessoes'].map(t => [t, conta(t)]));
 ck('nenhuma linha foi apagada ou duplicada', JSON.stringify(antes) === JSON.stringify(depois), JSON.stringify([antes, depois]));
 const cols = t => db.raw.prepare('PRAGMA table_info(' + t + ')').all().map(c => c.name);

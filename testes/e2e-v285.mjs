@@ -89,18 +89,18 @@ ck('cartão confirmado mostra o lembrete e o botão Ficha do paciente',/Lembrete
 await card.getByRole('button',{name:'Mais ações'}).click();const mn=await adm.locator('.mnu').innerText();
 ck('menu ⋯ tem Lembrar, Pôr na agenda e Nova cobrança',/Lembrar pelo WhatsApp/.test(mn)&&/Pôr na minha agenda/.test(mn)&&/Nova cobrança/.test(mn),mn);
 await adm.locator('.mnu').getByText('Nova cobrança para este paciente').click();mdl=adm.locator('.mdl-box');await mdl.waitFor();
-ck('Nova cobrança já vem com o paciente e o serviço do pedido (R$ 80)',(await mdl.locator('select').first().inputValue())===String(P.id)&&(await mdl.locator('input[type=number]').last().inputValue())==='80',await mdl.locator('input[type=number]').last().inputValue());
+ck('Nova cobrança já vem com o paciente e o serviço do pedido (R$ 75)',(await mdl.locator('select').first().inputValue())===String(P.id)&&(await mdl.locator('input[type=number]').last().inputValue())==='75',await mdl.locator('input[type=number]').last().inputValue());
 await mdl.getByRole('button',{name:/Relaxamento/}).click();
-ck('trocar para Relaxamento preenche R$ 60 e a descrição',(await mdl.locator('input[type=number]').last().inputValue())==='60'&&(await mdl.locator('input[type=text]').first().inputValue())==='Sessão – Relaxamento Terapêutico');
+ck('trocar para Relaxamento preenche R$ 50 e a descrição',(await mdl.locator('input[type=number]').last().inputValue())==='50'&&(await mdl.locator('input[type=text]').first().inputValue())==='Sessão – Relaxamento Terapêutico');
 await mdl.locator('input[type=number]').last().fill('45');await mdl.getByRole('button',{name:/Integrada/}).click();
-ck('escolher outra opção atualiza descrição e valor sugeridos',(await mdl.locator('input[type=number]').last().inputValue())==='120');
+ck('escolher outra opção atualiza descrição e valor sugeridos',(await mdl.locator('input[type=number]').last().inputValue())==='100');
 await mdl.getByRole('button',{name:/Pacote de sessões/}).click();
 const pqt=mdl.locator('.opc-pk input[type=number]');await pqt.fill('4');await mdl.locator('.opc-pk select').selectOption('Liberação miofascial + Ventosaterapia');
-ck('pacote calcula 4 × R$ 80 = R$ 320',(await mdl.locator('input[type=number]').last().inputValue())==='320'&&/Pacote 4 sessões – Alívio e Recuperação/.test(await mdl.locator('input[type=text]').first().inputValue()));
+ck('pacote calcula 4 × R$ 75 = R$ 300',(await mdl.locator('input[type=number]').last().inputValue())==='300'&&/Pacote 4 sessões – Alívio e Recuperação/.test(await mdl.locator('input[type=text]').first().inputValue()));
 await mdl.screenshot({path:OUT+'/doc-novo-lancamento.png'});
 await mdl.getByRole('button',{name:'Salvar lançamento'}).click();await adm.waitForSelector('.mdl-box',{state:'detached'});
 const pk=db.raw.prepare('SELECT * FROM pacotes WHERE paciente_id=?').get(P.id),pl=pk&&db.raw.prepare("SELECT * FROM lancamentos WHERE pacote_id=? AND tipo='pacote'").get(pk.id);
-ck('pacote criado na ficha com cobrança de R$ 320 pendente',pk&&pk.total===4&&pk.servico==='Liberação miofascial + Ventosaterapia'&&pl&&pl.valor===320&&pl.status==='pendente');
+ck('pacote criado na ficha com cobrança de R$ 300 pendente',pk&&pk.total===4&&pk.servico==='Liberação miofascial + Ventosaterapia'&&pl&&pl.valor===300&&pl.status==='pendente');
 // lançamento avulso de deslocamento
 await adm.click('[data-t=f]');await adm.getByRole('button',{name:'+ Novo lançamento'}).click();mdl=adm.locator('.mdl-box');await mdl.waitFor();
 await mdl.locator('select').first().selectOption(String(P.id));await mdl.getByRole('button',{name:/Deslocamento/}).click();

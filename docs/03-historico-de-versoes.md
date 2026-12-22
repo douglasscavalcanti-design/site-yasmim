@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "58"
+versao: "59"
 data: 21/12/2026
 ---
 
@@ -67,7 +67,8 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 55 | 22/12/2026 | `llms.txt`: resumo do site para as inteligências artificiais (ChatGPT, Copilot, Perplexity etc.). |
 | 56 | 22/12/2026 | Correção urgente: no celular, o menu abria atrás do texto do topo e as opções não podiam ser tocadas. |
 | 57 | 22/12/2026 | Topo novo: título pelo benefício, preço inicial, próximo horário em destaque acima do botão e faixa de confiança com Pix. |
-| 58 | 22/12/2026 | Página de privacidade: uma única descrição para o Google, prévia de compartilhamento (WhatsApp/redes) e datas do mapa do site atualizadas. Pagamento informado como "Pix ou cartão em até 12x". **Versão documentada.** |
+| 58 | 22/12/2026 | Página de privacidade: uma única descrição para o Google, prévia de compartilhamento (WhatsApp/redes) e datas do mapa do site atualizadas. Pagamento informado como "Pix ou cartão em até 12x". |
+| 59 | 22/12/2026 | Preços novos pedidos pela Yasmim: avulso R$ 50/75/100; nos pacotes, cada sessão R$ 10 mais barata (R$ 20 na Integrada). **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -690,12 +691,30 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Testes realizados | Contrato: antes e depois da divisão, 96 pedidos e 26 tabelas idênticos; o bloqueio de src/ mudou só as 3 respostas esperadas. Bateria inteira (39 arquivos). Simulador oficial do Cloudflare (wrangler pages dev) com banco local: páginas e APIs respondendo. |
 | Pendências de validação | Etapa 1, próximas partes: registro numerado de mudanças do banco; dividir o código do painel e da Área do Paciente. |
 
+## Versão 59
+
+| Campo | Registro |
+|---|---|
+| Data | 22/12/2026 |
+| Objetivo | Nova tabela de preços pedida pela Yasmim, em todo o site, formulário, painel e Área do Paciente, sem mudar mais nada. **Versão documentada.** |
+| Adicionado | Nada. |
+| Alterado | Sessão avulsa: Relaxamento Terapêutico R$ 50 (antes 60), Alívio e Recuperação R$ 75 (antes 80), Recuperação Integrada R$ 100 (antes 120). Pacotes (4/8/12 sessões): Relaxamento R$ 160/320/480; Alívio R$ 260/520/780; Integrada R$ 320/640/960 (sessão do pacote R$ 10 mais barata no Relaxamento e no Alívio e R$ 20 na Integrada). Também nas páginas de técnicas, dados para o Google, llms.txt e valores sugeridos no "Novo lançamento" do painel. |
+| Removido (com autorização) | Nada. |
+| Correções | Nenhuma. |
+| Mudanças de experiência | Só os valores. Pedidos e pacotes feitos antes guardariam o preço da época (o banco real não tinha nenhum pedido nem catálogo editado no painel em 22/12/2026). |
+| Mudanças nas instruções | Tabela de preços do manual atualizada. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Sim (preços). |
+| Catálogo atualizado? | Sim (preços). |
+| Testes realizados | Bateria inteira; testes com preços atualizados; contrato regravado (só os valores mudaram). |
+| Pendências de validação | Nenhuma. |
+
 ## Versão 58
 
 | Campo | Registro |
 |---|---|
 | Data | 22/12/2026 |
-| Objetivo | Fechar os itens que faltavam da lista "20 checagens de SEO" (vídeo enviado pelo usuário). **Versão documentada.** |
+| Objetivo | Fechar os itens que faltavam da lista "20 checagens de SEO" (vídeo enviado pelo usuário). |
 | Adicionado | Prévia de compartilhamento na página de privacidade (og:title, og:description, og:url, og:image e twitter:card). Verificação nova em `seo.mjs`. |
 | Alterado | Datas (lastmod) da página inicial e da privacidade no sitemap.xml para 22/12/2026. |
 | Removido (com autorização) | A segunda descrição (meta description repetida) da página de privacidade. |

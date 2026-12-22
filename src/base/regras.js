@@ -23,9 +23,9 @@ const ST = ["Novo", "Em contato", "Agendado", "Concluído", "Cancelado", "Não c
 const ATIVO = "('Novo','Em contato','Agendado')";
 /* V30: preços avulsos e catálogo padrão de pacotes (a Yasmim pode editar no painel: menu Pacotes). */
 const PRECOS = {
-  "Massagem relaxante + Ventosaterapia": 60,
-  "Liberação miofascial + Ventosaterapia": 80,
-  "Ventosa + Liberação + Dry needling": 120
+  "Massagem relaxante + Ventosaterapia": 50,
+  "Liberação miofascial + Ventosaterapia": 75,
+  "Ventosa + Liberação + Dry needling": 100
 };
 /* V38 — Ficha de saúde: as 10 situações de "Quem não pode fazer?" (mesma ordem do site). */
 const FICHA_COND = [
@@ -80,9 +80,9 @@ const PLANOS = [
   ["completo", "Completo", 12, 120]
 ];
 const CATPAD = {
-  "Massagem relaxante + Ventosaterapia": [220, 420, 600],
-  "Liberação miofascial + Ventosaterapia": [300, 590, 870],
-  "Ventosa + Liberação + Dry needling": [460, 900, 1320]
+  "Massagem relaxante + Ventosaterapia": [160, 320, 480],
+  "Liberação miofascial + Ventosaterapia": [260, 520, 780],
+  "Ventosa + Liberação + Dry needling": [320, 640, 960]
 };
 
 export { cfg, cut, waOk, ST, ATIVO, PRECOS, FICHA_COND, fichaLimpa, googleOk, NOMES, PLANOS, CATPAD };

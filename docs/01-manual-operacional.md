@@ -1,7 +1,7 @@
 ---
 titulo: Manual de Uso e Administração da Plataforma
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "58"
+versao: "59"
 data: 21/12/2026
 ---
 
@@ -649,7 +649,7 @@ Na **Área do Paciente**, o paciente pode pedir novos horários (capítulo 8). E
 
 **Como funciona?**
 
-- Cada pessoa paga o valor normal da sessão (por exemplo, 2 × R$ 80 = R$ 160) e o **deslocamento é um só**, combinado com você.
+- Cada pessoa paga o valor normal da sessão (por exemplo, 2 × R$ 75 = R$ 150) e o **deslocamento é um só**, combinado com você.
 - O horário ocupa cerca de **2 horas** na agenda: o site só mostra horários com 2 horas livres.
 - Pacote é individual: com 2 pessoas, a opção de pacote fica desligada.
 - No cartão da solicitação aparece “2 pessoas: nome e nome · valor + 1 deslocamento · cerca de 2 horas”. A cobrança gerada já sai com o valor das duas sessões.
@@ -823,8 +823,8 @@ Na **Área do Paciente**, o paciente pode pedir novos horários (capítulo 8). E
 
 1. Escolha o **Paciente**.
 2. Em **O que você está cobrando?**, toque numa opção:
-   - **Relaxamento Terapêutico (R$ 60)**, **Alívio e Recuperação (R$ 80)** ou **Recuperação Integrada (R$ 120)**: uma sessão; descrição e valor do site já preenchidos.
-   - **Pacote de sessões**: informe a **Quantidade de sessões** e o **Serviço do pacote**. O valor é calculado (ex.: 4 × R$ 80 = R$ 320). Se der desconto, é só mudar o valor. Para pacotes pedidos pelo site, a cobrança já é criada ao confirmar a solicitação (7.4).
+   - **Relaxamento Terapêutico (R$ 50)**, **Alívio e Recuperação (R$ 75)** ou **Recuperação Integrada (R$ 100)**: uma sessão; descrição e valor do site já preenchidos.
+   - **Pacote de sessões**: informe a **Quantidade de sessões** e o **Serviço do pacote**. O valor é calculado (ex.: 4 × R$ 75 = R$ 300). Se der desconto, é só mudar o valor. Para pacotes pedidos pelo site, a cobrança já é criada ao confirmar a solicitação (7.4).
    - **Deslocamento**: é a combinar, então o valor vem vazio; digite o que combinou com o paciente.
    - **Outro valor**: cobrança avulsa; escreva a descrição e o valor.
 3. Confira a **Descrição** (é o que o paciente vê) e o **Valor**. Pode mudar os dois.
@@ -944,11 +944,11 @@ Desde a versão 30, o paciente pode pedir um pacote direto pelo site ou pela Ár
 
 | Atendimento | Avulso | Essencial (4 sessões, 45 dias) | Equilíbrio (8 sessões, 90 dias) | Completo (12 sessões, 120 dias) |
 |---|---|---|---|---|
-| Relaxamento Terapêutico | R$ 60 | R$ 220 | R$ 420 | R$ 600 |
-| Alívio e Recuperação | R$ 80 | R$ 300 | R$ 590 | R$ 870 |
-| Recuperação Integrada | R$ 120 | R$ 460 | R$ 900 | R$ 1.320 |
+| Relaxamento Terapêutico | R$ 50 | R$ 160 | R$ 320 | R$ 480 |
+| Alívio e Recuperação | R$ 75 | R$ 260 | R$ 520 | R$ 780 |
+| Recuperação Integrada | R$ 100 | R$ 320 | R$ 640 | R$ 960 |
 
-Desde a versão 35, a Recuperação Integrada avulsa custa R$ 120 (antes R$ 100) e os pacotes têm preços novos, pensados para a Yasmim receber por sessão entre R$ 50 e R$ 55 no Relaxamento, cerca de R$ 75 no Alívio e entre R$ 110 e R$ 115 na Integrada. Pedidos e pacotes feitos antes guardam o preço da época.
+Desde a versão 59 (pedido da Yasmim), a sessão avulsa custa R$ 50 (Relaxamento), R$ 75 (Alívio) e R$ 100 (Integrada). Nos pacotes, cada sessão sai R$ 10 mais barata no Relaxamento (R$ 40) e no Alívio (R$ 65) e R$ 20 mais barata na Integrada (R$ 80). Pedidos e pacotes feitos antes guardam o preço da época.
 
 > [!WARNING]
 > Se algum preço de pacote já tiver sido mudado no painel (Catálogo de pacotes), o valor do painel continua valendo. Confira o catálogo no painel e, se preciso, digite os valores desta tabela.
@@ -960,7 +960,7 @@ Regras mostradas ao paciente: deslocamento à parte; pagamento integral por Pix 
 
 ### Confirmar uma solicitação de pacote
 
-**O que é?** A solicitação mostra “Pacote solicitado: Equilíbrio · 8 sessões · R$ 590”. Ao confirmar, o sistema cria o pacote, a cobrança do pacote, a cobrança do deslocamento da 1ª sessão e reserva essa sessão.
+**O que é?** A solicitação mostra “Pacote solicitado: Equilíbrio · 8 sessões · R$ 520”. Ao confirmar, o sistema cria o pacote, a cobrança do pacote, a cobrança do deslocamento da 1ª sessão e reserva essa sessão.
 
 **Como utilizar?**
 
@@ -1160,9 +1160,9 @@ Os serviços e preços são exibidos no site e usados no formulário e na Área 
 
 | Serviço (como aparece no site) | Duração | Preço |
 |---|---|---|
-| Relaxamento Terapêutico (Massagem relaxante + Ventosaterapia) | 60 min | R$ 60 |
-| Alívio e Recuperação (Liberação miofascial + Ventosaterapia) | 60 min | R$ 80 |
-| Recuperação Integrada (Ventosa + Liberação + Dry needling; inclui avaliação individual) | 60 min | R$ 120 |
+| Relaxamento Terapêutico (Massagem relaxante + Ventosaterapia) | 60 min | R$ 50 |
+| Alívio e Recuperação (Liberação miofascial + Ventosaterapia) | 60 min | R$ 75 |
+| Recuperação Integrada (Ventosa + Liberação + Dry needling; inclui avaliação individual) | 60 min | R$ 100 |
 
 > [!WARNING]
 > **Como alterar serviços e preços**

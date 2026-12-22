@@ -28,7 +28,7 @@ const sessions=db.raw.prepare('SELECT COUNT(*) n FROM sessoes WHERE lead_id=?').
 ck('concluir solicitação gera sessão e consome pacote uma única vez',done.status===200&&sessions===1&&sessionsAfterRetry===1);
 const avulso=await call('POST','/api/paciente/agendar',{cookie,body:{servico:'Massagem relaxante + Ventosaterapia',data:new Date(Date.now()+6*86400000).toISOString().slice(0,10),turno:'Tarde'}});
 data=await call('GET','/api/paciente/dados',{cookie});const charge=data.json.lancamentos.find(x=>x.descricao==='Massagem relaxante + Ventosaterapia'&&x.tipo==='avulso');
-ck('atendimento avulso gera cobrança com valor cadastrado no servidor',avulso.status===200&&charge&&charge.valor===60&&charge.status==='pendente');
+ck('atendimento avulso gera cobrança com valor cadastrado no servidor',avulso.status===200&&charge&&charge.valor===50&&charge.status==='pendente');
 {const fd0=new FormData();fd0.append('lancamento_id',String(charge.id));fd0.append('arquivo',new Blob([new Uint8Array([137,80,78,71,13,10,26,10])],{type:'image/png'}),'pix.png');const antes=await call('POST','/api/paciente/comprovante',{cookie,body:fd0});ck('V28: comprovante recusado antes da confirmação do horário',antes.status===409);
 const lid=Number(String(charge.referencia||'').split(':')[1]);await call('POST','/api/admin/lead',{admin:true,body:{id:lid,status:'Agendado',agendado:'',notas:''}})}
 const fd=new FormData();fd.append('lancamento_id',String(charge.id));fd.append('arquivo',new Blob([new Uint8Array([137,80,78,71,13,10,26,10])],{type:'image/png'}),'pix.png');

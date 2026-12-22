@@ -12,7 +12,7 @@
       n: "Relaxamento Terapêutico",
       p: "Massagem Relaxante + Ventosaterapia",
       d: "Massagem relaxante associada à ventosaterapia, técnica que utiliza ventosas para promover sucção controlada na pele. Auxilia no relaxamento muscular, na circulação sanguínea local e no alívio das tensões.",
-      v: "R$ 60,00",
+      v: "R$ 50,00",
       s: "Massagem relaxante + Ventosaterapia",
       w: "Indicado para relaxar e aliviar as tensões do dia a dia."
     },
@@ -20,7 +20,7 @@
       n: "Alívio e Recuperação",
       p: "Liberação Miofascial + Ventosaterapia",
       d: "Combinação de técnicas que auxilia no alívio das tensões musculares, no relaxamento e na melhora da mobilidade, proporcionando mais conforto e bem-estar.",
-      v: "R$ 80,00",
+      v: "R$ 75,00",
       s: "Liberação miofascial + Ventosaterapia",
       w: "Indicado para tensão muscular e para quem quer mais mobilidade."
     },
@@ -28,7 +28,7 @@
       n: "Recuperação Integrada",
       p: "Ventosaterapia + Liberação Miofascial + Dry Needling",
       d: "Combinação de três técnicas que atua em diferentes aspectos da tensão muscular, auxiliando no relaxamento, na mobilidade e no alívio de pontos de tensão. Inclui avaliação individual para identificar as necessidades de cada paciente.",
-      v: "R$ 120,00",
+      v: "R$ 100,00",
       s: "Ventosa + Liberação + Dry needling",
       w: "Indicado para pontos de tensão persistentes. A avaliação individual já está inclusa."
     }

@@ -417,9 +417,9 @@ var waOk = (w) => {
 var ST = ["Novo", "Em contato", "Agendado", "Concluído", "Cancelado", "Não compareceu"];
 var ATIVO = "('Novo','Em contato','Agendado')";
 var PRECOS = {
-  "Massagem relaxante + Ventosaterapia": 60,
-  "Liberação miofascial + Ventosaterapia": 80,
-  "Ventosa + Liberação + Dry needling": 120
+  "Massagem relaxante + Ventosaterapia": 50,
+  "Liberação miofascial + Ventosaterapia": 75,
+  "Ventosa + Liberação + Dry needling": 100
 };
 var FICHA_COND = [
   "gestante",
@@ -466,9 +466,9 @@ var PLANOS = [
   ["completo", "Completo", 12, 120]
 ];
 var CATPAD = {
-  "Massagem relaxante + Ventosaterapia": [220, 420, 600],
-  "Liberação miofascial + Ventosaterapia": [300, 590, 870],
-  "Ventosa + Liberação + Dry needling": [460, 900, 1320]
+  "Massagem relaxante + Ventosaterapia": [160, 320, 480],
+  "Liberação miofascial + Ventosaterapia": [260, 520, 780],
+  "Ventosa + Liberação + Dry needling": [320, 640, 960]
 };
 
 // src/contexto.js

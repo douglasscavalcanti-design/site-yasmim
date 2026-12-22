@@ -43,7 +43,7 @@ c=await ctx({width:390,height:844},true);await c.addInitScript(()=>{try{localSto
 await p.goto(B+'/');await p.waitForSelector('#l2p',{state:'attached'});
 await p.locator('#ls').selectOption('Liberação miofascial + Ventosaterapia');
 await p.locator('#l2p').scrollIntoViewIfNeeded();await p.locator('#l2p').check();await pausa(500);
-ck('site: "2 pessoas" mostra o nome da 2ª pessoa e o preço x2',await p.locator('#l2n').isVisible()&&/2 × R\$ 80(,00)? = R\$ 160/.test(await p.locator('#lmh').innerText()),await p.locator('#lmh').innerText());
+ck('site: "2 pessoas" mostra o nome da 2ª pessoa e o preço x2',await p.locator('#l2n').isVisible()&&/2 × R\$ 75(,00)? = R\$ 150/.test(await p.locator('#lmh').innerText()),await p.locator('#lmh').innerText());
 ck('site: com 2 pessoas, "Pacote" fica desativado',await p.locator('#lmp').isDisabled());
 await p.waitForFunction(()=>document.querySelectorAll('#agc .ag-d').length>0,null,{timeout:6000}).catch(()=>{});
 await p.locator('#agc .ag-d').first().click();await pausa(300);const hs=await p.locator('#ags .ag-hr').allInnerTexts();
@@ -52,7 +52,7 @@ await p.fill('#ln','Marina Teste');await p.fill('#lw','81988887777');await p.fil
 await p.locator('#l2w').scrollIntoViewIfNeeded();await shot(p,'v38-site-2pessoas');
 await p.locator('#fl button[type=submit]').click();await p.waitForFunction(()=>/Pedido enviado|Solicitação enviada|Não foi/.test(document.getElementById('lm').textContent),null,{timeout:8000}).catch(()=>{});
 const L2=q1("SELECT * FROM leads WHERE whatsapp LIKE '%988887777'");
-ck('site: pedido de 2 pessoas chega com R$ 160 e o nome da 2ª pessoa',L2&&L2.pessoas===2&&L2.pessoa2==='Paulo Teste'&&L2.valor===160,JSON.stringify(L2||{}));
+ck('site: pedido de 2 pessoas chega com R$ 150 e o nome da 2ª pessoa',L2&&L2.pessoas===2&&L2.pessoa2==='Paulo Teste'&&L2.valor===150,JSON.stringify(L2||{}));
 ck('site: depois de enviar, "2 pessoas" volta a ficar desmarcado',!(await p.locator('#l2p').isChecked())&&!(await p.locator('#lmp').isDisabled()));
 // lista de espera
 await p.fill('#ln','Bianca Espera');await p.fill('#lw','81977776666');await p.check('#lc');
@@ -80,12 +80,12 @@ await shot(q,'v38-paciente-google');
 await q.getByRole('button',{name:/Agendar de novo/}).click();await pausa(600);
 ck('paciente: "Agendar de novo" abre o Agendar com o mesmo atendimento',await q.locator('#page-booking').isVisible()&&(await q.locator('#page-booking select').nth(1).inputValue())==='Liberação miofascial + Ventosaterapia');
 await q.locator('#page-booking .chk-p input').check();await pausa(700);
-ck('paciente: 2 pessoas mostra o nome da 2ª pessoa e R$ 160 com um deslocamento',/2 × R\$ 80,00 = R\$ 160,00/.test(await q.locator('#page-booking').innerText())&&await q.getByLabel('Nome da 2ª pessoa').isVisible());
+ck('paciente: 2 pessoas mostra o nome da 2ª pessoa e R$ 150 com um deslocamento',/2 × R\$ 75,00 = R\$ 150,00/.test(await q.locator('#page-booking').innerText())&&await q.getByLabel('Nome da 2ª pessoa').isVisible());
 await q.getByLabel('Nome da 2ª pessoa').fill('Pedro Exemplo');await q.waitForSelector('#page-booking .slot',{timeout:6000}).catch(()=>{});
 await q.locator('#page-booking .chk-p').scrollIntoViewIfNeeded();await shot(q,'v38-paciente-2pessoas');
 await q.locator('#page-booking .slot').first().click();await q.getByRole('button',{name:'Enviar solicitação'}).click();await pausa(1200);
 const LP=q1("SELECT * FROM leads WHERE paciente_id=? AND status='Novo'",PID);
-ck('paciente: pedido de 2 pessoas com R$ 160',LP&&LP.pessoas===2&&LP.pessoa2==='Pedro Exemplo'&&LP.valor===160,JSON.stringify(LP||{}));
+ck('paciente: pedido de 2 pessoas com R$ 150',LP&&LP.pessoas===2&&LP.pessoa2==='Pedro Exemplo'&&LP.valor===150,JSON.stringify(LP||{}));
 await q.goto(B+'/paciente');await q.waitForSelector('[data-page=booking]');await q.click('[data-page=booking]');await pausa(500);
 await q.getByRole('button',{name:'Entrar na lista de espera'}).click();await q.waitForSelector('text=Você está na lista de espera',{timeout:6000}).catch(()=>{});
 ck('paciente: entra na lista de espera e vê a situação',/Você está na lista de espera desde/.test(await q.locator('#page-booking').innerText()));
@@ -115,7 +115,7 @@ ck('painel: aba mostra ✓ e os dados voltam preenchidos',await a.getByRole('but
 await shot(a,'v38-painel-ficha');
 // pedido de 2 pessoas
 await a.click('[data-t=s]');await pausa(400);const st=await a.locator('#s').innerText();
-ck('painel: pedido mostra "2 pessoas" com os dois nomes e o valor',/2 pessoas: Marina e Paulo Teste · R\$ 160,00 \+ 1 deslocamento/.test(st),st.slice(0,500));
+ck('painel: pedido mostra "2 pessoas" com os dois nomes e o valor',/2 pessoas: Marina e Paulo Teste · R\$ 150,00 \+ 1 deslocamento/.test(st),st.slice(0,500));
 await a.locator('.sol',{hasText:'Marina Teste'}).scrollIntoViewIfNeeded();await shot(a,'v38-painel-2pessoas');
 // Google
 await a.click('[data-t=a]');await pausa(300);

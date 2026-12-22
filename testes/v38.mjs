@@ -28,7 +28,7 @@ let r=await call('POST','/api/lead',{body:lead({whatsapp:'81988880001',horario:D
 r=await call('POST','/api/lead',{body:lead({whatsapp:'81988880001',horario:D1+'T09:00',pessoas:2,pessoa2:'Maria',pacote:'alivio-4'})});ck('2 pessoas com pacote → 400 (pacote é individual)',r.status===400&&r.json.erro==='pacote_uma_pessoa');
 r=await call('POST','/api/lead',{body:lead({whatsapp:'81988880001',horario:D1+'T09:00',pessoas:2,pessoa2:'Maria <b>'})});ck('pedido para 2 pessoas às 09:00 → 200',r.status===200,JSON.stringify(r.json));
 const L2=db.raw.prepare("SELECT * FROM leads WHERE whatsapp='81988880001'").get();
-ck('pedido guarda 2 pessoas, nome limpo da 2ª e preço x2 (R$ 160)',L2.pessoas===2&&L2.pessoa2==='Maria b'&&L2.valor===160,JSON.stringify(L2));
+ck('pedido guarda 2 pessoas, nome limpo da 2ª e preço x2 (R$ 150)',L2.pessoas===2&&L2.pessoa2==='Maria b'&&L2.valor===150,JSON.stringify(L2));
 a=await call('GET','/api/agenda?mes='+mes);ck('2 pessoas ocupa 2 horas: 09:00 e 10:30 somem, 12:00 continua (intervalo de 30 min)',!a.json.dias[D1].includes('09:00')&&!a.json.dias[D1].includes('10:30')&&a.json.dias[D1].includes('12:00'),JSON.stringify(a.json.dias[D1]));
 r=await call('POST','/api/lead',{body:lead({whatsapp:'81988880002',horario:D1+'T10:30'})});ck('outra pessoa às 10:30 (dentro das 2 horas) → 409',r.status===409);
 a=await call('GET','/api/agenda?mes='+mes+'&pessoas=2');ck('para 2 pessoas, 12:00 continua livre',a.json.dias[D1].includes('12:00'),JSON.stringify(a.json.dias[D1]));
@@ -36,12 +36,12 @@ r=await call('POST','/api/lead',{body:lead({whatsapp:'81988880003',horario:D1+'T
 a=await call('GET','/api/agenda?mes='+mes+'&pessoas=2');ck('agora 12:00 não serve para 2 pessoas (precisaria até 14:30)',!(a.json.dias[D1]||[]).includes('12:00'),JSON.stringify(a.json.dias[D1]));
 a=await call('GET','/api/agenda?mes='+mes);ck('mas 12:00 ainda serve para 1 pessoa',(a.json.dias[D1]||[]).includes('12:00'),JSON.stringify(a.json.dias[D1]));
 r=await call('POST','/api/lead',{body:lead({whatsapp:'81988880004',horario:D1+'T12:00',pessoas:2,pessoa2:'João'})});ck('2 pessoas às 12:00 é recusado pelo servidor → 409',r.status===409);
-// confirmar: cobrança única R$ 160 + 1 deslocamento
+// confirmar: cobrança única R$ 150 + 1 deslocamento
 let pac=await call('POST','/api/admin/paciente',{admin:true,body:{nome:'Paciente Exemplo',whatsapp:'81988880001',endereco:'Rua A, 1',bairro:'Macaxeira'}});
 const pid=pac.json.id;
 r=await call('POST','/api/admin/lead',{admin:true,body:{id:L2.id,status:'Agendado',agendado:'',notas:'',deslocamento:'15'}});
 const ls=db.raw.prepare("SELECT descricao,valor,referencia FROM lancamentos WHERE referencia IN (?,?) ORDER BY id").all('lead:'+L2.id,'desl:'+L2.id);
-ck('confirmar gera 1 cobrança de R$ 160 (2 pessoas) e 1 deslocamento só',r.status===200&&ls.length===2&&ls[0].valor===160&&/2 pessoas/.test(ls[0].descricao)&&ls[1].valor===15,JSON.stringify(ls));
+ck('confirmar gera 1 cobrança de R$ 150 (2 pessoas) e 1 deslocamento só',r.status===200&&ls.length===2&&ls[0].valor===150&&/2 pessoas/.test(ls[0].descricao)&&ls[1].valor===15,JSON.stringify(ls));
 r=await call('POST','/api/admin/lead',{admin:true,body:{id:L2.id,status:'Agendado',horario:D1+'T12:00'}});ck('remarcar 2 pessoas para 12:00 (colide com 13:30) → 409',r.status===409);
 
 console.log('\n— Ficha de saúde (só a Yasmim, pelo painel)');

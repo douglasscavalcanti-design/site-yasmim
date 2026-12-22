@@ -4,14 +4,14 @@ import json, html, os, urllib.parse
 DOM = "https://yasmimaraujointegrativa.com.br"
 WA = "https://wa.me/5581985498280"
 ATD = {
- "s1": ("Relaxamento Terapêutico", 60, "Massagem relaxante e ventosaterapia. Para relaxar e aliviar as tensões do dia a dia."),
- "s2": ("Alívio e Recuperação", 80, "Liberação miofascial e ventosaterapia. Para tensão muscular e mais mobilidade."),
- "s3": ("Recuperação Integrada", 120, "Ventosaterapia, liberação miofascial e dry needling, com avaliação individual inclusa."),
+ "s1": ("Relaxamento Terapêutico", 50, "Massagem relaxante e ventosaterapia. Para relaxar e aliviar as tensões do dia a dia."),
+ "s2": ("Alívio e Recuperação", 75, "Liberação miofascial e ventosaterapia. Para tensão muscular e mais mobilidade."),
+ "s3": ("Recuperação Integrada", 100, "Ventosaterapia, liberação miofascial e dry needling, com avaliação individual inclusa."),
 }
 PAGS = [
  dict(slug="ventosaterapia-recife", nome="Ventosaterapia",
   titulo="Ventosaterapia em domicílio no Recife | Yasmim Araújo",
-  desc="Ventosaterapia em domicílio no Recife, com hora marcada e sessões de 60 minutos. Veja como funciona, os cuidados e os valores a partir de R$ 60.",
+  desc="Ventosaterapia em domicílio no Recife, com hora marcada e sessões de 60 minutos. Veja como funciona, os cuidados e os valores a partir de R$ 50.",
   h1="Ventosaterapia em domicílio no Recife",
   sub="Sessões de 60 minutos na sua casa, com hora marcada e materiais descartáveis.",
   oque=["A ventosaterapia usa ventosas que criam uma sucção controlada sobre a pele. Essa sucção puxa levemente os tecidos e é usada para ajudar no relaxamento muscular, na circulação sanguínea local e no alívio das tensões.",
@@ -24,10 +24,10 @@ PAGS = [
   faq=[("A ventosaterapia dói?","Em geral, não. A sensação é de pele sendo puxada. Pode haver um desconforto leve, e a intensidade é ajustada ao seu conforto."),
        ("As marcas saem?","Sim. As marcas arroxeadas são esperadas e temporárias, e costumam sumir em alguns dias. Se tiver um evento importante, avise para combinar a região."),
        ("Quem não deve fazer?","Gestantes, pessoas que usam anticoagulantes ou têm tendência a hematomas, e quem está com febre, infecção ou feridas na pele precisam avisar antes. Em alguns casos a sessão não é indicada."),
-       ("Quanto custa?","A ventosaterapia faz parte dos três atendimentos: Relaxamento Terapêutico (R$ 60), Alívio e Recuperação (R$ 80) e Recuperação Integrada (R$ 120). O deslocamento é combinado à parte.")]),
+       ("Quanto custa?","A ventosaterapia faz parte dos três atendimentos: Relaxamento Terapêutico (R$ 50), Alívio e Recuperação (R$ 75) e Recuperação Integrada (R$ 100). O deslocamento é combinado à parte.")]),
  dict(slug="liberacao-miofascial-recife", nome="Liberação miofascial",
   titulo="Liberação miofascial em domicílio no Recife | Yasmim Araújo",
-  desc="Liberação miofascial em domicílio no Recife, com hora marcada e sessões de 60 minutos. Veja como funciona, os cuidados e os valores a partir de R$ 80.",
+  desc="Liberação miofascial em domicílio no Recife, com hora marcada e sessões de 60 minutos. Veja como funciona, os cuidados e os valores a partir de R$ 75.",
   h1="Liberação miofascial em domicílio no Recife",
   sub="Técnica manual para tensão e rigidez muscular, na sua casa e com hora marcada.",
   oque=["A liberação miofascial é uma técnica manual que aplica pressão sustentada e movimentos lentos sobre os músculos e a fáscia, o tecido que envolve a musculatura.",
@@ -40,10 +40,10 @@ PAGS = [
   faq=[("A liberação miofascial dói?","Pode haver desconforto leve nos pontos de maior tensão, mas a pressão é sempre ajustada ao que você tolera."),
        ("Para quem é indicada?","Para quem sente tensão ou rigidez muscular, por exemplo no pescoço, nos ombros ou nas costas, ou quer mais mobilidade. Não substitui a avaliação médica."),
        ("Quantas sessões são necessárias?","Depende do que você sente. Na primeira sessão a Yasmim sugere uma frequência. Para acompanhamento, o mais comum é uma sessão por semana."),
-       ("Quanto custa?","A liberação miofascial está no Alívio e Recuperação (R$ 80) e na Recuperação Integrada (R$ 120). O deslocamento é combinado à parte.")]),
+       ("Quanto custa?","A liberação miofascial está no Alívio e Recuperação (R$ 75) e na Recuperação Integrada (R$ 100). O deslocamento é combinado à parte.")]),
  dict(slug="dry-needling-recife", nome="Dry needling",
   titulo="Dry needling em domicílio no Recife | Yasmim Araújo",
-  desc="Dry needling (agulhamento a seco) em domicílio no Recife, com avaliação individual e agulhas descartáveis. Sessões de 60 minutos por R$ 120.",
+  desc="Dry needling (agulhamento a seco) em domicílio no Recife, com avaliação individual e agulhas descartáveis. Sessões de 60 minutos por R$ 100.",
   h1="Dry needling em domicílio no Recife",
   sub="Agulhamento a seco com avaliação individual e agulhas descartáveis, na sua casa.",
   oque=["O dry needling, ou agulhamento a seco, usa agulhas finas, sem nenhum medicamento, aplicadas em pontos de tensão da musculatura.",
@@ -56,7 +56,7 @@ PAGS = [
   faq=[("O dry needling dói?","A agulha é muito fina. Pode haver uma pontada rápida ou uma contração do músculo, que passa em seguida. A sensação varia de pessoa para pessoa."),
        ("É a mesma coisa que acupuntura?","Não. As duas usam agulhas finas, mas o dry needling é aplicado em pontos de tensão da musculatura, a partir da avaliação de onde você sente o incômodo."),
        ("Quem não deve fazer?","Gestantes, pessoas que usam anticoagulantes, têm medo intenso de agulhas, estão com febre, infecção ou feridas na pele precisam avisar antes. Em alguns casos a técnica não é indicada."),
-       ("Quanto custa?","O dry needling faz parte da Recuperação Integrada: R$ 120 por sessão de 60 minutos, com avaliação individual inclusa. O deslocamento é combinado à parte.")]),
+       ("Quanto custa?","O dry needling faz parte da Recuperação Integrada: R$ 100 por sessão de 60 minutos, com avaliação individual inclusa. O deslocamento é combinado à parte.")]),
 ]
 E = html.escape
 def pagina(p):

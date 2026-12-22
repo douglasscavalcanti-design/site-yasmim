@@ -11,7 +11,7 @@ ck("começa com o título (formato llms.txt)", /^# Yasmim Araújo/.test(t));
 ck("tem o resumo em citação (>)", /^> /m.test(t));
 ck("sem fisioterapia/fisioterapeuta/clínica", !/fisioterap|cl[ií]nica/i.test(t));
 ck("sem dados pessoais (CPF, nascimento)", !/cpf|nascimento|\d{3}\.\d{3}\.\d{3}-\d{2}/i.test(t));
-for (const [nome, v] of [["Relaxamento Terapêutico", 60], ["Alívio e Recuperação", 80], ["Recuperação Integrada", 120]])
+for (const [nome, v] of [["Relaxamento Terapêutico", 50], ["Alívio e Recuperação", 75], ["Recuperação Integrada", 100]])
   ck(nome + " a R$ " + v + " (igual ao site)", new RegExp(nome + "[^\\n]*R\\$ " + v + "\\.").test(t) && new RegExp('"' + nome + '",\\s*"[^"]+",\\s*' + v + "[,\\]]").test(pk));
 const pad = pk.match(/PAD = \[\s*\[(\d+), (\d+), (\d+)\],\s*\[(\d+), (\d+), (\d+)\],\s*\[(\d+), (\d+), (\d+)\]/);
 const br = (n) => "R$ " + Number(n).toLocaleString("pt-BR");

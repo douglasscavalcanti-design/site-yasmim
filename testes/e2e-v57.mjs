@@ -28,7 +28,7 @@ await api('/api/public');
 const H=fs.readFileSync(ROOT+'index.html','utf8');
 ck('um único h1, com o título novo',(H.match(/<h1[ >]/g)||[]).length===1&&/<h1>Alívio para o corpo, sem sair de casa\.<\/h1>/.test(H));
 ck('"Recife" continua no topo (faixa acima do título)',/<p class="topo-kick">Atendimento em domicílio no Recife<\/p>/.test(H));
-ck('preço inicial igual ao menor preço avulso (R$ 60)',/a partir de <b>R\$&nbsp;60<\/b>/.test(H)&&/"Relaxamento Terapêutico",\s*"Relaxamento",\s*60[,\]]/.test(fs.readFileSync(ROOT+'js/pacotes.js','utf8')));
+ck('preço inicial igual ao menor preço avulso (R$ 50)',/a partir de <b>R\$&nbsp;50<\/b>/.test(H)&&/"Relaxamento Terapêutico",\s*"Relaxamento",\s*50[,\]]/.test(fs.readFileSync(ROOT+'js/pacotes.js','utf8')));
 ck('faixa de confiança com Pix e cartão em até 12x',/<li>Pix ou cartão em até 12x<\/li>/.test(H));
 const c=await br.newContext({viewport:{width:390,height:664},locale:'pt-BR',deviceScaleFactor:2,isMobile:true,hasTouch:true,colorScheme:'dark'});const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));
 await p.addInitScript(()=>localStorage.setItem('ya_aviso','1'));

@@ -32,8 +32,8 @@ if(!(await p.locator('#agd').evaluate(x=>x.open).catch(()=>false))){await p.goto
 const opts=await p.locator('#ls option').allInnerTexts();
 ck('menu de atendimento sem preço',opts.every(t=>!/R\$/.test(t)),opts.join(' | '));
 await p.locator('#ls').selectOption('Massagem relaxante + Ventosaterapia');
-ck('botão avulsa mostra o preço uma vez: "Sessão avulsa · R$ 60"',(await p.locator('#lmat').innerText()).trim()==='Sessão avulsa · R$ 60');
-ck('resumo único da sessão avulsa',/^Seu pedido: Relaxamento Terapêutico, sessão avulsa · R\$ 60 \+ deslocamento\.$/.test((await p.locator('#lmh').innerText()).trim()),await p.locator('#lmh').innerText());
+ck('botão avulsa mostra o preço uma vez: "Sessão avulsa · R$ 50"',(await p.locator('#lmat').innerText()).trim()==='Sessão avulsa · R$ 50');
+ck('resumo único da sessão avulsa',/^Seu pedido: Relaxamento Terapêutico, sessão avulsa · R\$ 50 \+ deslocamento\.$/.test((await p.locator('#lmh').innerText()).trim()),await p.locator('#lmh').innerText());
 ck('pacotes escondidos enquanto for avulsa',await p.locator('#lpkw').isHidden());
 await p.locator('#lmh').scrollIntoViewIfNeeded();await p.screenshot({path:OUT+'/v53-avulsa.png'});
 await p.locator('label:has(#lmp)').click();
@@ -41,12 +41,12 @@ ck('"Ver pacotes" mostra 3 cartões só deste atendimento',(await p.locator('#lp
 ck('menu de pacote antigo não aparece (sem lista repetida)',await p.locator('#lpk').isHidden());
 await p.locator('#lpkl label',{hasText:'Completo'}).click();
 ck('tocar num cartão escolhe o pacote',(await p.locator('#lpk').inputValue())==='s1-completo');
-ck('resumo único do pacote',/^Seu pedido: Relaxamento Terapêutico, pacote Completo \(12 sessões\) · R\$ 600 \+ deslocamento\.$/.test((await p.locator('#lmh').innerText()).trim()),await p.locator('#lmh').innerText());
+ck('resumo único do pacote',/^Seu pedido: Relaxamento Terapêutico, pacote Completo \(12 sessões\) · R\$ 480 \+ deslocamento\.$/.test((await p.locator('#lmh').innerText()).trim()),await p.locator('#lmh').innerText());
 ck('detalhe curto: economia, validade, nada cobrado agora',/economiza R\$ 120.*Validade de 120 dias.*Nada é cobrado agora/.test(await p.locator('#lpki').innerText()),await p.locator('#lpki').innerText());
 await p.locator('#lpkw').scrollIntoViewIfNeeded();await p.screenshot({path:OUT+'/v53-pacote.png'});
 await p.locator('#ls').selectOption('Quero mais informações');
 ck('"Quero mais informações": sem escolha de avulsa/pacote, só o aviso',await p.locator('#lmf').isHidden()&&/A Yasmim responde com os valores/.test(await p.locator('#lmh').innerText()));
 await p.locator('#ls').selectOption('Liberação miofascial + Ventosaterapia');
-ck('trocar de atendimento atualiza o preço do botão',(await p.locator('#lmat').innerText()).trim()==='Sessão avulsa · R$ 80');
+ck('trocar de atendimento atualiza o preço do botão',(await p.locator('#lmat').innerText()).trim()==='Sessão avulsa · R$ 75');
 ck('nenhum erro de JavaScript',errs.length===0,errs.join(' | '));
 await br.close();srv.close();console.log('\n'+ok+' passaram; '+bad+' falharam.');process.exit(bad?1:0);

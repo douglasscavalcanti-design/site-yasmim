@@ -34,7 +34,7 @@ ck('celular: a foto vai até o fim do topo',Math.abs(g.fundoAbaixo)<2,JSON.strin
 await p.screenshot({path:OUT+'/v54-topo.png'});
 await p.locator('#pacotes').scrollIntoViewIfNeeded();await p.waitForTimeout(400);
 const cab=await p.locator('#pkp-s1 .pk-cab').innerText();
-ck('aba Relaxamento diz o que é: nome, técnicas e preço avulso',/Relaxamento Terapêutico/.test(cab)&&/Massagem relaxante e ventosaterapia/.test(cab)&&/R\$ 60/.test(cab),cab);
+ck('aba Relaxamento diz o que é: nome, técnicas e preço avulso',/Relaxamento Terapêutico/.test(cab)&&/Massagem relaxante e ventosaterapia/.test(cab)&&/R\$ 50/.test(cab),cab);
 const eq=await p.locator('#pkp-s1 .pk-c',{hasText:'Equilíbrio'}).innerText();
 ck('cartão do pacote diz o que inclui (8 sessões de Relaxamento Terapêutico, técnicas, 60 minutos)',/8 sessões de Relaxamento Terapêutico/.test(eq)&&/Massagem relaxante e ventosaterapia · 60 minutos cada/.test(eq)&&/Validade de 90 dias/.test(eq),eq);
 await p.locator('#pka-s3').click();

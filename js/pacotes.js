@@ -9,7 +9,7 @@
       "Massagem relaxante + Ventosaterapia",
       "Relaxamento Terapêutico",
       "Relaxamento",
-      60,
+      50,
       "Massagem relaxante e ventosaterapia"
     ],
     [
@@ -17,7 +17,7 @@
       "Liberação miofascial + Ventosaterapia",
       "Alívio e Recuperação",
       "Alívio",
-      80,
+      75,
       "Liberação miofascial e ventosaterapia"
     ],
     [
@@ -25,14 +25,14 @@
       "Ventosa + Liberação + Dry needling",
       "Recuperação Integrada",
       "Integrada",
-      120,
+      100,
       "Ventosaterapia, liberação miofascial e dry needling, com avaliação individual"
     ]
   ];
   var PAD = [
-      [220, 420, 600],
-      [300, 590, 870],
-      [460, 900, 1320]
+      [160, 320, 480],
+      [260, 520, 780],
+      [320, 640, 960]
     ],
     PL = [
       ["essencial", "Essencial", 4, 45],

@@ -34,8 +34,8 @@ if(ld){
  ck('e-mail coincide com o do site',idx.includes(ld.email));
  ck('área atendida é Recife; sem endereço de rua exposto',ld.areaServed&&ld.areaServed.name==='Recife'&&!ld.address.streetAddress);
  const ofertas=(ld.hasOfferCatalog.itemListElement||[]);
- ck('3 serviços com preços iguais aos do site',ofertas.length>=3&&ofertas.slice(0,3).every(o=>idx.includes('R$ '+o.price))&&ofertas.slice(0,3).map(o=>o.price).join()==='60,80,120');
-ck('V30: 9 pacotes no JSON-LD com os valores do catálogo padrão',ofertas.slice(3).map(o=>o.price).join()==='220,420,600,300,590,870,460,900,1320');
+ ck('3 serviços com preços iguais aos do site',ofertas.length>=3&&ofertas.slice(0,3).every(o=>idx.includes('R$ '+o.price))&&ofertas.slice(0,3).map(o=>o.price).join()==='50,75,100');
+ck('V30: 9 pacotes no JSON-LD com os valores do catálogo padrão',ofertas.slice(3).map(o=>o.price).join()==='160,320,480,260,520,780,320,640,960');
  ck('nomes dos serviços existem no texto do site',ofertas.every(o=>idx.includes(o.itemOffered.name.split(' (')[0])));
  ck('sem avaliação inventada (aggregateRating ausente)',!('aggregateRating' in ld)&&!('review' in ld));
  ck('sem alegação profissional indevida (fisioterap/CREFITO)',!/fisioterap|crefito/i.test(raw));
@@ -63,7 +63,7 @@ for(const t of TEC){const h=rd(t+'.html');
  ck(t+': um único h1 e lang pt-BR',(h.match(/<h1[ >]/g)||[]).length===1&&/<html lang="pt-BR"/.test(h));
  const lds=[...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>{try{return JSON.parse(m[1])}catch(e){return null}});
  ck(t+': JSON-LD válido (Service, BreadcrumbList, FAQPage)',lds.length===3&&lds.every(Boolean)&&lds.map(x=>x['@type']).join()==='Service,BreadcrumbList,FAQPage');
- const pr=(lds[0]&&lds[0].offers||[]).map(o=>+o.price);ck(t+': preços do JSON-LD iguais aos da página inicial',pr.length&&pr.every(v=>[60,80,120].includes(v)&&idx.includes('R$ '+v)));
+ const pr=(lds[0]&&lds[0].offers||[]).map(o=>+o.price);ck(t+': preços do JSON-LD iguais aos da página inicial',pr.length&&pr.every(v=>[50,75,100].includes(v)&&idx.includes('R$ '+v)));
  ck(t+': sem termos proibidos nem script executável',!/fisioterap|crefito|cl[ií]nica/i.test(h)&&!/<script(?![^>]*application\/ld\+json)/.test(h));
  ck(t+': links para agendar levam ao formulário da home',/href="\/(\?servico=s[123])?#solicitar"/.test(h));
  ck('home tem link interno para /'+t,idx.includes('href="/'+t+'"'));}
@@ -101,11 +101,11 @@ const rc=await get('/css/paginas.css');ck('/css/paginas.css é entregue (não bl
 const rf=await get('/ferramentas/gerar-paginas-tecnicas.py');ck('gerador das páginas (.py) não é público',rf.status===404,rf.status);
 const ra=await get('/admin');ck('/admin segue com noindex',/noindex/.test(ra.headers.get('x-robots-tag')||''),ra.headers.get('x-robots-tag'));
 const rp=await get('/paciente');ck('/paciente segue protegido (sem cache público)',!/public/.test(rp.headers.get('cache-control')||''),rp.headers.get('cache-control'));
-// V35: Recuperação Integrada passa a R$ 120 em todo o site público e no servidor
+// V59: preços novos (Relaxamento 50, Alívio 75, Integrada 100) em todo o site público e no servidor
 {const fs=await import('node:fs');const pub=['index.html','massagem-relaxante-recife.html','ventosaterapia-recife.html','liberacao-miofascial-recife.html','dry-needling-recife.html','js/servicos.js','js/pacotes.js'].map(f=>fs.readFileSync(new URL('../'+f,import.meta.url),'utf8')).join('\n');
-ck('V35: nenhum "R$ 100" de sessão sobrou nas páginas públicas',!/R\$ ?100(,00)?\b/.test(pub));
-ck('V35: Recuperação Integrada a R$ 120 na página inicial, no formulário (preço aparece na escolha Avulsa) e no resumo',/<p class="preco">R\$ 120<small>/.test(idx)&&/>Recuperação Integrada<\/option>/.test(idx)&&/"Recuperação Integrada",\s*"Integrada",\s*120[,\]]/.test(fs.readFileSync(new URL('../js/pacotes.js',import.meta.url),'utf8'))&&/<b>R\$ 120,00<\/b>/.test(idx));
-const W=fs.readFileSync(new URL('../_worker.js',import.meta.url),'utf8');ck('V35: preço do servidor da Recuperação Integrada é 120',/"Ventosa \+ Liberação \+ Dry needling":\s*120\s*\}/.test(W));}
+ck('V59: nenhum preço avulso antigo (R$ 60, 80 ou 120) sobrou nas páginas públicas',!/R\$( |&nbsp;)?(60|80|120)(,00)?\b/.test(pub));
+ck('V59: Recuperação Integrada a R$ 100 na página inicial, no formulário (preço aparece na escolha Avulsa) e no resumo',/<p class="preco">R\$ 100<small>/.test(idx)&&/>Recuperação Integrada<\/option>/.test(idx)&&/"Recuperação Integrada",\s*"Integrada",\s*100[,\]]/.test(fs.readFileSync(new URL('../js/pacotes.js',import.meta.url),'utf8'))&&/<b>R\$ 100,00<\/b>/.test(idx));
+const W=fs.readFileSync(new URL('../_worker.js',import.meta.url),'utf8');ck('V59: preço do servidor da Recuperação Integrada é 100',/"Ventosa \+ Liberação \+ Dry needling":\s*100\s*\}/.test(W));}
 // V36: domínio próprio
 {const go=async(u,o={})=>worker.fetch(new Request(u,o),{ASSETS},{waitUntil(){}});
 let r=await go('https://yasmim-araujo.pages.dev/ventosaterapia-recife?x=1');ck('V36: endereço antigo leva ao domínio novo (301, mesmo caminho)',r.status===301&&r.headers.get('location')==='https://yasmimaraujointegrativa.com.br/ventosaterapia-recife?x=1',r.status+' '+r.headers.get('location'));

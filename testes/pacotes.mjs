@@ -54,9 +54,9 @@ await call('GET', '/api/public');
 
 sec('1. Preços e catálogo');
 let pub = (await call('GET', '/api/public')).json;
-ck('preço avulso do Relaxamento agora é R$ 60 (Alívio 80, Integrada 120)', pub.precos[RELAX] === 60 && pub.precos[ALIVIO] === 80 && pub.precos[INTEG] === 120, pub.precos);
+ck('preço avulso do Relaxamento agora é R$ 50 (Alívio 75, Integrada 100)', pub.precos[RELAX] === 50 && pub.precos[ALIVIO] === 75 && pub.precos[INTEG] === 100, pub.precos);
 ck('catálogo padrão tem 9 pacotes (3 atendimentos × Essencial/Equilíbrio/Completo)', pub.catalogo.length === 9);
-const tabela = { [RELAX]: [220, 420, 600], [ALIVIO]: [300, 590, 870], [INTEG]: [460, 900, 1320] };
+const tabela = { [RELAX]: [160, 320, 480], [ALIVIO]: [260, 520, 780], [INTEG]: [320, 640, 960] };
 ck('valores da tabela batem com o pedido', Object.entries(tabela).every(([s, v]) => ['essencial', 'equilibrio', 'completo'].every((p, j) => pub.catalogo.find(x => x.servico === s && x.plano === p).valor === v[j])));
 ck('sessões 4/8/12 e validades 45/90/120 dias', ['essencial', 'equilibrio', 'completo'].every((p, j) => pub.catalogo.filter(x => x.plano === p).every(x => x.sessoes === [4, 8, 12][j] && x.validade === [45, 90, 120][j])));
 ck('Equilíbrio é o destaque ("Mais escolhido")', pub.catalogo.filter(x => x.destaque).every(x => x.plano === 'equilibrio') && pub.catalogo.filter(x => x.destaque).length === 3);
@@ -74,7 +74,7 @@ r = await pedido('81990000001', { pacote: 's1-essencial', horario: dia(3) + 'T10
 const LA = leadDe('81990000001');
 ck('pedido com pacote é aceito e reserva o horário', r.status === 200 && LA.hdia === dia(3) && LA.status === 'Novo');
 const snapA = JSON.parse(LA.pac_snap);
-ck('o pedido guarda uma cópia do pacote (preço, sessões, validade)', snapA.valor === 220 && snapA.sessoes === 4 && snapA.validade === 45 && snapA.avulso === 60);
+ck('o pedido guarda uma cópia do pacote (preço, sessões, validade)', snapA.valor === 160 && snapA.sessoes === 4 && snapA.validade === 45 && snapA.avulso === 50);
 ck('P1 NÃO cria pacote nem cobrança', !q1('SELECT id FROM pacotes WHERE lead_id=?', LA.id) && !q1("SELECT id FROM lancamentos WHERE referencia LIKE ?", '%:' + LA.id));
 r = await pedido('81990000002', { pacote: 's2-equilibrio', horario: dia(3) + 'T14:00' });
 ck('pacote de outro atendimento é recusado (400)', r.status === 400 && r.json.erro === 'pacote_indisponivel');
@@ -101,8 +101,8 @@ r = await confirmar(LA.id);
 let L = leadDe('81990000001');
 const P = pk(L.pacote_id);
 ck('confirmar cria o paciente com os dados do pedido', r.status === 200 && L.paciente_id && q1('SELECT nome FROM pacientes WHERE id=?', L.paciente_id).nome === 'Paciente 0001');
-ck('confirmar cria o pacote "Aguardando pagamento" com a CÓPIA antiga (R$ 220, não R$ 240)', P && P.status === 'aguardando_pagamento' && P.valor === 220 && P.total === 4 && P.validade === 45 && P.lead_id === LA.id);
-ck('cria a cobrança do pacote (pendente, valor total)', lanc('pacote:' + P.id)?.status === 'pendente' && lanc('pacote:' + P.id).valor === 220);
+ck('confirmar cria o pacote "Aguardando pagamento" com a CÓPIA antiga (R$ 160, não R$ 240)', P && P.status === 'aguardando_pagamento' && P.valor === 160 && P.total === 4 && P.validade === 45 && P.lead_id === LA.id);
+ck('cria a cobrança do pacote (pendente, valor total)', lanc('pacote:' + P.id)?.status === 'pendente' && lanc('pacote:' + P.id).valor === 160);
 ck('cria a cobrança do deslocamento da 1ª sessão (desl:)', lanc('desl:' + LA.id)?.status === 'pendente' && lanc('desl:' + LA.id).valor === 15);
 ck('a 1ª sessão fica Agendada e reserva 1 do saldo', L.status === 'Agendado' && L.pacote_id === P.id);
 let PA = await pkAdm(P.id);
@@ -110,7 +110,7 @@ ck('saldo calculado no servidor: 4 − 0 consumidas − 1 reservada = 3', PA.sal
 ck('histórico do pacote registra a criação', qa('SELECT acao FROM pacote_historico WHERE pacote_id=?', P.id).some(x => x.acao === 'criado'));
 await confirmar(LA.id); await confirmar(LA.id);
 ck('duplo clique em Confirmar não duplica pacote nem cobranças', qa('SELECT id FROM pacotes WHERE lead_id=?', LA.id).length === 1 && qa("SELECT id FROM lancamentos WHERE referencia IN (?,?,?)", 'pacote:' + P.id, 'desl:' + LA.id, 'lead:' + LA.id).length === 3);
-ck('paciente recebe o aviso de confirmação com o total a pagar (pacote + deslocamento)', /1ª sessão do pacote Essencial.*R\$ 235,00/.test(avisosTxt(L.paciente_id)), avisosTxt(L.paciente_id));
+ck('paciente recebe o aviso de confirmação com o total a pagar (pacote + deslocamento)', /1ª sessão do pacote Essencial.*R\$ 175,00/.test(avisosTxt(L.paciente_id)), avisosTxt(L.paciente_id));
 const PID = L.paciente_id;
 ck('paciente sem conta: ainda não tem acesso (o painel oferece o convite)', !q1('SELECT 1 FROM portal_contas WHERE paciente_id=?', PID));
 const CK = await contaPaciente(PID);
@@ -260,7 +260,7 @@ sec('11. Pacote vencido, prorrogação (P9) e encerrar com devolução (P10)');
 const CKB = CK;
 let rb = await call('POST', '/api/paciente/agendar', { cookie: CKB, body: { servico: ALIVIO, horario: dia(18) + 'T10:00', pacote: 's2-equilibrio' } });
 const LB = q1('SELECT * FROM leads WHERE paciente_id=? ORDER BY id DESC LIMIT 1', PID);
-ck('P1 pela Área do paciente: pedido de pacote sem cobrança', rb.status === 200 && JSON.parse(LB.pac_snap).valor === 590 && !lanc('lead:' + LB.id));
+ck('P1 pela Área do paciente: pedido de pacote sem cobrança', rb.status === 200 && JSON.parse(LB.pac_snap).valor === 520 && !lanc('lead:' + LB.id));
 await confirmar(LB.id, { deslocamento: 20 });
 const PB = pk(q1('SELECT pacote_id FROM leads WHERE id=?', LB.id).pacote_id);
 ck('paciente que já tem cadastro é vinculado pelo WhatsApp (não duplica)', PB.paciente_id === PID && qa("SELECT id FROM pacientes WHERE whatsapp LIKE '%990000001'").length === 1);
@@ -282,9 +282,9 @@ ck('P9: prorrogação fica no histórico e o paciente é avisado', qa('SELECT ac
 r = await call('POST', '/api/admin/pacote', { admin: true, body: { id: PB.id, acao: 'prorrogar' } });
 ck('P9: só pode prorrogar 1 vez (409)', r.status === 409 && r.json.erro === 'ja_prorrogado');
 r = await call('POST', '/api/admin/pacote', { admin: true, body: { id: PB.id, acao: 'encerrar', previa: true } });
-ck('P10: mostra o cálculo antes de confirmar (590 − 1 × 80 = 510)', r.status === 200 && r.json.pago === 590 && r.json.consumidas === 1 && r.json.avulso === 80 && r.json.devolucao === 510 && pk(PB.id).status === 'ativo', r.json);
+ck('P10: mostra o cálculo antes de confirmar (520 − 1 × 75 = 445)', r.status === 200 && r.json.pago === 520 && r.json.consumidas === 1 && r.json.avulso === 75 && r.json.devolucao === 445 && pk(PB.id).status === 'ativo', r.json);
 r = await call('POST', '/api/admin/pacote', { admin: true, body: { id: PB.id, acao: 'encerrar' } });
-ck('P10: encerra com devolução e registra o lançamento "estornado"', r.status === 200 && pk(PB.id).status === 'encerrado_devolucao' && lanc('devol:' + PB.id)?.status === 'estornado' && lanc('devol:' + PB.id).valor === 510);
+ck('P10: encerra com devolução e registra o lançamento "estornado"', r.status === 200 && pk(PB.id).status === 'encerrado_devolucao' && lanc('devol:' + PB.id)?.status === 'estornado' && lanc('devol:' + PB.id).valor === 445);
 ck('P10: libera os horários reservados do pacote', q1('SELECT status FROM leads WHERE id=?', LB2.id).status === 'Cancelado');
 r = await call('POST', '/api/admin/pacote', { admin: true, body: { id: PB.id, acao: 'encerrar' } });
 ck('encerrar duas vezes é recusado (409) e não duplica a devolução', r.status === 409 && qa("SELECT id FROM lancamentos WHERE referencia=?", 'devol:' + PB.id).length === 1);
@@ -341,13 +341,13 @@ ck('o sistema NÃO cancela sozinho', leadDe('81990000030').status === 'Agendado'
 sec('14. Pedido avulso continua existindo');
 r = await pedido('81990000040', { horario: dia(25) + 'T10:00' });
 const LV = leadDe('81990000040');
-ck('pedido avulso grava o preço do momento (R$ 60)', r.status === 200 && LV.valor === 60 && !LV.pac_snap);
+ck('pedido avulso grava o preço do momento (R$ 50)', r.status === 200 && LV.valor === 50 && !LV.pac_snap);
 await call('POST', '/api/admin/paciente', { admin: true, body: { nome: 'Paciente Avulso', whatsapp: '81990000040' } }); await confirmar(LV.id, { deslocamento: 10 });
-ck('avulso confirmado gera cobrança de R$ 60 + deslocamento, sem pacote', lanc('lead:' + LV.id)?.valor === 60 && lanc('desl:' + LV.id)?.valor === 10 && !leadDe('81990000040').pacote_id);
+ck('avulso confirmado gera cobrança de R$ 50 + deslocamento, sem pacote', lanc('lead:' + LV.id)?.valor === 50 && lanc('desl:' + LV.id)?.valor === 10 && !leadDe('81990000040').pacote_id);
 
 sec('15. Dados no painel');
 const DF = await dadosAdm();
-ck('painel recebe catálogo, preços, histórico e nomes dos status', DF.catalogo.length === 9 && DF.precos[RELAX] === 60 && DF.pacote_historico.length > 5 && DF.pacote_status.ativo === 'Ativo');
+ck('painel recebe catálogo, preços, histórico e nomes dos status', DF.catalogo.length === 9 && DF.precos[RELAX] === 50 && DF.pacote_historico.length > 5 && DF.pacote_status.ativo === 'Ativo');
 ck('cada pacote vem com saldo, consumidas, reservadas e situação calculados no servidor', DF.pacotes.every(x => typeof x.saldo === 'number' && typeof x.consumidas === 'number' && x.situacao));
 
 console.log(`\n${pass} passaram; ${fail} falharam.`);

@@ -44,8 +44,8 @@ await p.goto(B+'/');await p.waitForSelector('#pk-abas [role=tab]');
 ck('P1 seção Pacotes mostra as 3 abas de atendimento',(await p.locator('#pk-abas [role=tab]').count())===3);
 await p.locator('#pacotes').scrollIntoViewIfNeeded();await pausa(900);
 const cards=await p.locator('#pkp-s1 .pk-c').allInnerTexts();
-ck('P1 Relaxamento: 3 cartões, o do meio "Mais escolhido", avulso riscado R$ 480 e economia R$ 60',cards.length===3&&/Mais escolhido/.test(cards[1])&&/R\$ 480/.test(cards[1])&&/R\$ 420/.test(cards[1])&&/economiza R\$ 60/.test(cards[1])&&/1 sessão por semana/.test(cards[0]));
-await p.locator('#pka-s2').click();await pausa(600);ck('P1 aba Alívio mostra Equilíbrio por R$ 590 (economia R$ 50)',/R\$ 590/.test(await p.locator('#pkp-s2').innerText())&&/economiza R\$ 50/.test(await p.locator('#pkp-s2').innerText()));
+ck('P1 Relaxamento: 3 cartões, o do meio "Mais escolhido", avulso riscado R$ 400 e economia R$ 80',cards.length===3&&/Mais escolhido/.test(cards[1])&&/R\$ 400/.test(cards[1])&&/R\$ 320/.test(cards[1])&&/economiza R\$ 80/.test(cards[1])&&/1 sessão por semana/.test(cards[0]));
+await p.locator('#pka-s2').click();await pausa(600);ck('P1 aba Alívio mostra Equilíbrio por R$ 520 (economia R$ 80)',/R\$ 520/.test(await p.locator('#pkp-s2').innerText())&&/economiza R\$ 80/.test(await p.locator('#pkp-s2').innerText()));
 await p.locator('#pka-s1').click();await pausa(400);
 await p.locator('#pkp-s1 a[data-pk="s1-equilibrio"]').click();await p.waitForSelector('#agd[open]');await pausa(700);
 ck('P1 "Quero este pacote" abre o pedido com Pacote e Equilíbrio escolhidos',await p.locator('#lmp').isChecked()&&(await p.locator('#lpk').inputValue())==='s1-equilibrio'&&(await p.locator('#ls').inputValue())==='Massagem relaxante + Ventosaterapia');
@@ -54,7 +54,7 @@ await p.fill('#ln','Joana Pacote Teste');await p.fill('#lw','81999990501');await
 await p.locator('.ag-d').nth(1).click();await p.locator('.ag-hr').first().click();await p.check('#lc');await pausa(500);
 await p.locator('#fl button[type=submit]').click();await p.waitForFunction(()=>/Pedido enviado|Solicitação enviada|Não foi/.test(document.getElementById('lm').textContent),null,{timeout:8000}).catch(()=>{});await pausa(1200);
 const L=q1("SELECT * FROM leads WHERE whatsapp LIKE '%999990501' ORDER BY id DESC");
-ck('P1 pedido gravado com cópia do pacote (R$ 420, 8 sessões, 90 dias) e sem pacote/cobrança ainda',L&&L.pac_item==='s1-equilibrio'&&L.valor===420&&/"sessoes":8/.test(L.pac_snap)&&!q1('SELECT id FROM pacotes WHERE lead_id=?',L.id)&&!q1("SELECT id FROM lancamentos WHERE referencia IN (?,?)",'lead:'+L.id,'desl:'+L.id),JSON.stringify(L&&{pac_item:L.pac_item,valor:L.valor}));
+ck('P1 pedido gravado com cópia do pacote (R$ 320, 8 sessões, 90 dias) e sem pacote/cobrança ainda',L&&L.pac_item==='s1-equilibrio'&&L.valor===320&&/"sessoes":8/.test(L.pac_snap)&&!q1('SELECT id FROM pacotes WHERE lead_id=?',L.id)&&!q1("SELECT id FROM lancamentos WHERE referencia IN (?,?)",'lead:'+L.id,'desl:'+L.id),JSON.stringify(L&&{pac_item:L.pac_item,valor:L.valor}));
 ck('P1 mensagem fala que nada é cobrado agora',/nada é cobrado agora/i.test(await p.locator('#lm').innerText()));
 await c.close();
 // painel mostra o pedido de pacote
@@ -71,20 +71,20 @@ await c.close();
 // ===== P2/P3: Área do paciente (celular) =====
 c=await ctxV({width:390,height:844},true);const q=await c.newPage();vigia(q);await q.goto(B+'/paciente');await q.waitForSelector('[data-page=packages]');await pausa(800);
 await q.click('[data-page=packages]');await pausa(800);let tx=await q.locator('#page-packages').innerText();
-ck('P2 paciente vê "Aguardando pagamento", saldo 7 (1 agendada) e total R$ 440 (pacote + deslocamento)',/Aguardando pagamento/.test(tx)&&/1 agendada/.test(tx)&&/saldo: 7/.test(tx)&&/R\$ 440,00/.test(tx)&&/Validade de 90 dias/.test(tx)&&/começa a contar quando o pagamento for confirmado/.test(tx)&&/Faltam 8 sessões/.test(tx),tx.slice(0,400));
+ck('P2 paciente vê "Aguardando pagamento", saldo 7 (1 agendada) e total R$ 340 (pacote + deslocamento)',/Aguardando pagamento/.test(tx)&&/1 agendada/.test(tx)&&/saldo: 7/.test(tx)&&/R\$ 340,00/.test(tx)&&/Validade de 90 dias/.test(tx)&&/começa a contar quando o pagamento for confirmado/.test(tx)&&/Faltam 8 sessões/.test(tx),tx.slice(0,400));
 {const pkc=q.locator('#page-packages');
 ck('Área do paciente: nome comercial com as técnicas numa linha menor',/Relaxamento Terapêutico/.test(await pkc.innerText())&&(await pkc.locator('.tec',{hasText:'Massagem relaxante + Ventosaterapia'}).count())>0);
 ck('Cancelar pacote fica no menu ⋯ (escondido até abrir o menu)',!(await q.getByRole('button',{name:'Cancelar pacote'}).isVisible())&&(await pkc.locator('details.pk-mais summary').count())===1);
 await pkc.locator('details.pk-mais summary').click();await pausa(300);ck('o menu ⋯ abre e mostra "Cancelar pacote"',await q.getByRole('button',{name:'Cancelar pacote'}).isVisible());await pkc.locator('details.pk-mais summary').click();await pausa(200);}
 await q.getByRole('button',{name:/Pagar com Pix e enviar comprovante/}).first().click();await pausa(800);
-const fr=q.locator('.fin-grupo');{const pxr=await api('/api/admin/pix',{chave:'+5581999990000',nome:'Yasmim Araújo'});if(pxr.status===200){await q.reload();await q.waitForSelector('[data-page=finance]');await q.click('[data-page=finance]');await q.waitForSelector('.fin-grupo .pix-pagar')}const pc=await q.locator('.fin-grupo .pix-pagar button',{hasText:'Copiar código Pix'}).getAttribute('data-pix').catch(()=>'');ck('V33 cartão único traz Pix copia e cola de R$ 440,00 (pacote + deslocamento) com um identificador só',/1\. Pague R\$ 440,00 com Pix/.test(await q.locator('.fin-grupo .pix-pagar').innerText().catch(()=>''))&&/5406440\.00/.test(pc)&&/0505YA\d+E\d+|05\d\dYA\d+E\d+/.test(pc),pc)}
+const fr=q.locator('.fin-grupo');{const pxr=await api('/api/admin/pix',{chave:'+5581999990000',nome:'Yasmim Araújo'});if(pxr.status===200){await q.reload();await q.waitForSelector('[data-page=finance]');await q.click('[data-page=finance]');await q.waitForSelector('.fin-grupo .pix-pagar')}const pc=await q.locator('.fin-grupo .pix-pagar button',{hasText:'Copiar código Pix'}).getAttribute('data-pix').catch(()=>'');ck('V33 cartão único traz Pix copia e cola de R$ 340,00 (pacote + deslocamento) com um identificador só',/1\. Pague R\$ 340,00 com Pix/.test(await q.locator('.fin-grupo .pix-pagar').innerText().catch(()=>''))&&/5406340\.00/.test(pc)&&/0505YA\d+E\d+|05\d\dYA\d+E\d+/.test(pc),pc)}
 {const ft=await q.locator('#page-finance').innerText();
-ck('P3 Financeiro mostra UM cartão "Total a pagar: R$ 440,00 (pacote + deslocamento)" com UM botão de comprovante',(await fr.count())===1&&/Total a pagar: R\$ 440,00/.test(await fr.innerText())&&(await q.locator('#page-finance button',{hasText:/Anexar comprovante/}).count())===1,ft.slice(0,300));
+ck('P3 Financeiro mostra UM cartão "Total a pagar: R$ 340,00 (pacote + deslocamento)" com UM botão de comprovante',(await fr.count())===1&&/Total a pagar: R\$ 340,00/.test(await fr.innerText())&&(await q.locator('#page-finance button',{hasText:/Anexar comprovante/}).count())===1,ft.slice(0,300));
 ck('P3 indicadores "Em aberto", "Em conferência" e "Já pago"',/Em aberto/.test(ft)&&/Em conferência/.test(ft)&&/Já pago/.test(ft));}
 await fr.locator('input[type=file]').setInputFiles({name:'pix.png',mimeType:'image/png',buffer:PNG});
 await q.waitForFunction(()=>/2 cobranças|Não foi possível/.test(document.getElementById('page-finance').innerText),null,{timeout:8000}).catch(()=>{});await pausa(1200);
 const lp=db.raw.prepare("SELECT id,status FROM lancamentos WHERE (pacote_id=? AND tipo='pacote') OR referencia=?").all(K.id,'desl:'+L.id);
-ck('P3 em conferência: o cartão não oferece um 2º envio (evita comprovante duplicado)',(await q.locator('.fin-grupo button',{hasText:/comprovante/i}).count())===0&&/Em conferência\s*R\$ 440,00/.test(await q.locator('#page-finance').innerText()));
+ck('P3 em conferência: o cartão não oferece um 2º envio (evita comprovante duplicado)',(await q.locator('.fin-grupo button',{hasText:/comprovante/i}).count())===0&&/Em conferência\s*R\$ 340,00/.test(await q.locator('#page-finance').innerText()));
 ck('P3 um comprovante deixa as 2 cobranças em conferência e o pacote "Em conferência"',lp.every(x=>x.status==='comprovante_enviado')&&q1('SELECT status FROM pacotes WHERE id=?',K.id).status==='em_conferencia');
 // ===== V37: painel =====
 const pacSt=()=>q1('SELECT status FROM pacotes WHERE id=?',K.id).status;
@@ -99,7 +99,7 @@ await ad.evaluate(id=>abrirFicha(id,'financeiro'),K.paciente_id);await pausa(800
 await ad.getByRole('button',{name:'Conferir',exact:true}).first().click();await pausa(500);
 const lm=ad.locator('.mdl').last();
 ck('ficha › Financeiro: "Conferir" abre o Lançamento com "Aprovar pagamento" e "Recusar comprovante"',await lm.getByRole('button',{name:'Aprovar pagamento'}).isVisible()&&await lm.getByRole('button',{name:'Recusar comprovante'}).isVisible()&&!(await lm.getByRole('button',{name:/Aprovar ou recusar/}).count()));
-ck('Lançamento mostra que o comprovante paga 2 cobranças (pacote + deslocamento)',/paga 2 cobranças \(total R\$ 440,00\)/.test(await lm.innerText()));
+ck('Lançamento mostra que o comprovante paga 2 cobranças (pacote + deslocamento)',/paga 2 cobranças \(total R\$ 340,00\)/.test(await lm.innerText()));
 await lm.screenshot({path:OUT+'/v37-lancamento.png'});await lm.getByRole('button',{name:'Recusar comprovante'}).click();await pausa(400);
 const rm=ad.locator('.mdl').last();await rm.locator('input').fill('Valor diferente do total');await rm.getByRole('button',{name:'Recusar comprovante'}).click();await pausa(1200);
 ck('Recusar: pacote volta a "Aguardando pagamento" e as cobranças ficam a receber',pacSt()==='aguardando_pagamento'&&db.raw.prepare("SELECT COUNT(*) n FROM lancamentos WHERE ((pacote_id=? AND tipo='pacote') OR referencia=?) AND status='pendente'").get(K.id,'desl:'+L.id).n===2);
@@ -131,7 +131,7 @@ const lab=await q.locator('#page-booking label').first().innerText();
 ck('Agendar: pergunta "Como você quer agendar?"',/Como você quer agendar\?/.test(lab),lab);
 ck('Agendar: "Só esta sessão (sessão avulsa)"',ops.o[0]==='Só esta sessão (sessão avulsa)',ops.o[0]);
 ck('Agendar: grupo "Usar um pacote que já tenho" com quantas sessões restam',ops.g.includes('Usar um pacote que já tenho')&&ops.o.includes('Equilíbrio · restam 7 sessões'),JSON.stringify(ops.o.slice(0,3)));
-ck('Agendar: grupo "Comprar pacote novo" com sessões e preço',ops.g.includes('Comprar pacote novo · Relaxamento Terapêutico')&&ops.o.includes('Essencial · 4 sessões · R$ 220')&&ops.o.includes('Completo · 12 sessões · R$ 1.320'),JSON.stringify(ops.o.slice(-3)));
+ck('Agendar: grupo "Comprar pacote novo" com sessões e preço',ops.g.includes('Comprar pacote novo · Relaxamento Terapêutico')&&ops.o.includes('Essencial · 4 sessões · R$ 160')&&ops.o.includes('Completo · 12 sessões · R$ 960'),JSON.stringify(ops.o.slice(-3)));
 {const se=q.locator('#page-booking select').first();await se.evaluate(s=>{s.size=s.options.length+s.querySelectorAll('optgroup').length;s.style.height='auto'});await se.locator('xpath=ancestor::div[1]').screenshot({path:OUT+'/v37-agendar.png'});await se.evaluate(s=>{s.size=0;s.style.height=''})}
 ck('sem erros de JavaScript nas telas',!errs.length,errs.join(' | '));
 await br.close();srv.close();console.log('\n'+ok+' passaram; '+bad+' falharam.');process.exit(bad?1:0);

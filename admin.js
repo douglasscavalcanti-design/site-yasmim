@@ -326,9 +326,9 @@ function msi(o) {
 }
 var PS = 0,
   SVC = [
-    ["Massagem relaxante + Ventosaterapia", 60],
-    ["Liberação miofascial + Ventosaterapia", 80],
-    ["Ventosa + Liberação + Dry needling", 120]
+    ["Massagem relaxante + Ventosaterapia", 50],
+    ["Liberação miofascial + Ventosaterapia", 75],
+    ["Ventosa + Liberação + Dry needling", 100]
   ];
 function brl(v) {
   return "R$ " + (+v || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
