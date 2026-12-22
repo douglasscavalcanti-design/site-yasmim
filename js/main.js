@@ -508,7 +508,7 @@ $("fl").addEventListener("submit", function (e) {
                 " horas, até a Yasmim confirmar pelo WhatsApp. Ainda não é uma confirmação."
               : "Solicitação enviada! A Yasmim vai te chamar no WhatsApp em breve.") +
             (pk
-              ? " Pacote: nada é cobrado agora. Depois da confirmação, você paga por Pix e a validade começa a contar a partir do pagamento."
+              ? " Pacote: nada é cobrado agora. Depois da confirmação, você paga por Pix ou cartão em até 12x e a validade começa a contar a partir do pagamento."
               : "");
           f.reset();
           doisPessoas(false);

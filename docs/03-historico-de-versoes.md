@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "59"
+versao: "60"
 data: 21/12/2026
 ---
 
@@ -68,7 +68,8 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 56 | 22/12/2026 | Correção urgente: no celular, o menu abria atrás do texto do topo e as opções não podiam ser tocadas. |
 | 57 | 22/12/2026 | Topo novo: título pelo benefício, preço inicial, próximo horário em destaque acima do botão e faixa de confiança com Pix. |
 | 58 | 22/12/2026 | Página de privacidade: uma única descrição para o Google, prévia de compartilhamento (WhatsApp/redes) e datas do mapa do site atualizadas. Pagamento informado como "Pix ou cartão em até 12x". |
-| 59 | 22/12/2026 | Preços novos pedidos pela Yasmim: avulso R$ 50/75/100; nos pacotes, cada sessão R$ 10 mais barata (R$ 20 na Integrada). **Versão documentada.** |
+| 59 | 22/12/2026 | Preços novos pedidos pela Yasmim: avulso R$ 50/75/100; nos pacotes, cada sessão R$ 10 mais barata (R$ 20 na Integrada). |
+| 60 | 22/12/2026 | Seção Pacotes, "Como funcionam os pacotes" e o aviso do formulário passam a dizer "Pix ou cartão em até 12x". **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -691,12 +692,30 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Testes realizados | Contrato: antes e depois da divisão, 96 pedidos e 26 tabelas idênticos; o bloqueio de src/ mudou só as 3 respostas esperadas. Bateria inteira (39 arquivos). Simulador oficial do Cloudflare (wrangler pages dev) com banco local: páginas e APIs respondendo. |
 | Pendências de validação | Etapa 1, próximas partes: registro numerado de mudanças do banco; dividir o código do painel e da Área do Paciente. |
 
+## Versão 60
+
+| Campo | Registro |
+|---|---|
+| Data | 22/12/2026 |
+| Objetivo | Completar a V58: três textos de pagamento ainda diziam só Pix. **Versão documentada.** |
+| Adicionado | Verificação em `e2e-v57.mjs`. |
+| Alterado | Introdução da seção Pacotes ("pague uma vez (Pix ou cartão em até 12x)"), "Como funcionam os pacotes" ("pago integralmente antes da 1ª sessão, por Pix ou cartão em até 12x") e o aviso de pacote no formulário (js/main.js, `?v=60`). |
+| Removido (com autorização) | Nada. |
+| Correções | Textos que contradiziam o pagamento por cartão. |
+| Mudanças de experiência | Só esses textos. |
+| Mudanças nas instruções | Nenhuma. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Não precisou. |
+| Catálogo atualizado? | Não precisou. |
+| Testes realizados | Bateria inteira. |
+| Pendências de validação | Nenhuma. |
+
 ## Versão 59
 
 | Campo | Registro |
 |---|---|
 | Data | 22/12/2026 |
-| Objetivo | Nova tabela de preços pedida pela Yasmim, em todo o site, formulário, painel e Área do Paciente, sem mudar mais nada. **Versão documentada.** |
+| Objetivo | Nova tabela de preços pedida pela Yasmim, em todo o site, formulário, painel e Área do Paciente, sem mudar mais nada. |
 | Adicionado | Nada. |
 | Alterado | Sessão avulsa: Relaxamento Terapêutico R$ 50 (antes 60), Alívio e Recuperação R$ 75 (antes 80), Recuperação Integrada R$ 100 (antes 120). Pacotes (4/8/12 sessões): Relaxamento R$ 160/320/480; Alívio R$ 260/520/780; Integrada R$ 320/640/960 (sessão do pacote R$ 10 mais barata no Relaxamento e no Alívio e R$ 20 na Integrada). Também nas páginas de técnicas, dados para o Google, llms.txt e valores sugeridos no "Novo lançamento" do painel. |
 | Removido (com autorização) | Nada. |
