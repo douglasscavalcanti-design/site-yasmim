@@ -236,7 +236,17 @@
     info = d.getElementById("lpki"),
     modoP = d.getElementById("lmp"),
     modoA = d.getElementById("lma"),
-    ajuda = d.getElementById("lmh");
+    ajuda = d.getElementById("lmh"),
+    lista = d.getElementById("lpkl"),
+    rotA = d.getElementById("lmat"),
+    fsModo = d.getElementById("lmf");
+  /* V53: nome do atendimento escolhido (o menu não mostra mais o preço; o preço aparece uma vez só, na escolha) */
+  function nomeSv() {
+    var s = SV.filter(function (x) {
+      return x[1] === (ls && ls.value);
+    })[0];
+    return s ? s[2] : "";
+  }
   function modo() {
     return modoP && modoP.checked ? "pacote" : "avulso";
   }
@@ -274,35 +284,66 @@
       })[0];
       if (dd) lpk.value = dd.id;
     }
-    var p = modo() === "pacote";
+    var p = modo() === "pacote",
+      pr = preco();
     wrap.hidden = !p;
-    if (p) {
-      var it = its.filter(function (x) {
-        return x.id === lpk.value;
-      })[0];
-      if (it) {
-        var eco = it.avulso * it.sessoes - it.valor;
-        info.textContent =
-          brl(Math.round((it.valor / it.sessoes) * 100) / 100) +
-          " por sessão" +
-          (eco > 0 ? " · você economiza " + brl(eco) : "") +
-          ". Validade de " +
-          it.validade +
-          " dias, contada a partir do pagamento. Este pedido já marca a 1ª sessão. Nada é cobrado agora: depois da confirmação, você paga o pacote e o deslocamento por Pix. Na Área do Paciente você acompanha quantas sessões faltam e quantos dias faltam para vencer.";
-      }
+    if (fsModo) fsModo.hidden = !pr;
+    if (rotA) rotA.textContent = pr ? "Sessão avulsa · " + brl(pr) : "Sessão avulsa";
+    if (lista) {
+      lista.textContent = "";
+      its.forEach(function (it) {
+        var lb = el("label"),
+          r = el("input");
+        r.type = "radio";
+        r.name = "lpkr";
+        r.value = it.id;
+        r.checked = it.id === lpk.value;
+        r.addEventListener("change", function () {
+          lpk.value = it.id;
+          atualiza();
+        });
+        var t = el("span");
+        t.appendChild(el("b", "", it.nome));
+        t.appendChild(
+          el("small", "", it.sessoes + " sessões · " + brl(Math.round((it.valor / it.sessoes) * 100) / 100) + " cada")
+        );
+        lb.append(r, t, el("span", "v", brl(it.valor)));
+        lista.appendChild(lb);
+      });
+    }
+    var it = its.filter(function (x) {
+      return x.id === lpk.value;
+    })[0];
+    if (p && it) {
+      var eco = it.avulso * it.sessoes - it.valor;
+      info.textContent =
+        (eco > 0 ? "Você economiza " + brl(eco) + ". " : "") +
+        "Validade de " +
+        it.validade +
+        " dias a partir do pagamento. Nada é cobrado agora: depois da confirmação, você paga por Pix.";
     }
     if (ajuda)
-      ajuda.textContent = p
-        ? ""
-        : preco()
-          ? dois
-            ? "2 pessoas: 2 × " +
-              brl(preco()) +
+      ajuda.textContent = !pr
+        ? "A Yasmim responde com os valores pelo WhatsApp."
+        : p && it
+          ? "Seu pedido: " +
+            nomeSv() +
+            ", pacote " +
+            it.nome +
+            " (" +
+            it.sessoes +
+            " sessões) · " +
+            brl(it.valor) +
+            " + deslocamento."
+          : dois
+            ? "Seu pedido: " +
+              nomeSv() +
+              " para 2 pessoas · 2 × " +
+              brl(pr) +
               " = " +
-              brl(preco() * 2) +
-              " + um deslocamento combinado com a Yasmim. Pacote é individual."
-            : "Sessão avulsa: " + brl(preco()) + " + deslocamento combinado com a Yasmim."
-          : "A Yasmim responde com os valores pelo WhatsApp.";
+              brl(pr * 2) +
+              " + um deslocamento. Pacote é individual."
+            : "Seu pedido: " + nomeSv() + ", sessão avulsa · " + brl(pr) + " + deslocamento.";
   }
   [ls, lpk, modoP, modoA].forEach(function (x) {
     if (x)

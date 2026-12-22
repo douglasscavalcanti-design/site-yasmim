@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "52"
+versao: "53"
 data: 21/12/2026
 ---
 
@@ -61,7 +61,8 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 49 | 22/12/2026 | Etapa 1, parte 4 (última): código do painel e da Área do Paciente dividido em 30 partes por assunto, com conferência automática. |
 | 50 | 22/12/2026 | Etapa 2, parte 1: conferência de tipos do código do servidor (TypeScript) a cada envio. |
 | 51 | 22/12/2026 | Etapa 2, parte 2: erros do site ficam anotados e aparecem como aviso no Início do painel. |
-| 52 | 22/12/2026 | Revisão jurídica e de acessibilidade (lista de 19 itens): aviso discreto de privacidade na página inicial, links enviados às pacientes sempre do endereço oficial, política sem fontes do Google, contraste da Área do Paciente e teste automático de acessibilidade. **Versão documentada.** |
+| 52 | 22/12/2026 | Revisão jurídica e de acessibilidade (lista de 19 itens): aviso discreto de privacidade na página inicial, links enviados às pacientes sempre do endereço oficial, política sem fontes do Google, contraste da Área do Paciente e teste automático de acessibilidade. |
+| 53 | 22/12/2026 | Formulário de pedido sem repetição: o preço aparece uma vez, na escolha "Sessão avulsa" ou nos cartões de pacote, e um único resumo "Seu pedido". **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -684,12 +685,30 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Testes realizados | Contrato: antes e depois da divisão, 96 pedidos e 26 tabelas idênticos; o bloqueio de src/ mudou só as 3 respostas esperadas. Bateria inteira (39 arquivos). Simulador oficial do Cloudflare (wrangler pages dev) com banco local: páginas e APIs respondendo. |
 | Pendências de validação | Etapa 1, próximas partes: registro numerado de mudanças do banco; dividir o código do painel e da Área do Paciente. |
 
+## Versão 53
+
+| Campo | Registro |
+|---|---|
+| Data | 22/12/2026 |
+| Objetivo | O usuário achou o formulário de pedido confuso: o preço aparecia no menu do atendimento, de novo no menu do pacote e num texto longo. Agora a cliente escolhe o atendimento, depois "Sessão avulsa · R$ X" ou "Ver pacotes", e vê um único resumo do que está pedindo. **Versão documentada.** |
+| Adicionado | Cartões de pacote no formulário (nome, sessões, valor por sessão e total), resumo "Seu pedido". Teste `e2e-v53.mjs` (12). |
+| Alterado | Menu "Serviço que procura" sem preço; botão "Pacote de sessões" virou "Ver pacotes"; texto do pacote mais curto (economia, validade, nada cobrado agora); com "Quero mais informações" a escolha avulsa/pacote some. |
+| Removido (com autorização) | O menu de pacotes repetido (substituído pelos cartões). |
+| Correções | Nenhuma. |
+| Mudanças de experiência | Formulário mais curto e direto. O pedido que chega no painel continua igual (atendimento + pacote escolhido). |
+| Mudanças nas instruções | Nenhuma. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Não precisou. |
+| Catálogo atualizado? | Não precisou. |
+| Testes realizados | Bateria inteira e e2e-v53.mjs. |
+| Pendências de validação | As mesmas da V52. |
+
 ## Versão 52
 
 | Campo | Registro |
 |---|---|
 | Data | 22/12/2026 |
-| Objetivo | Revisão de riscos jurídicos e de acessibilidade a partir de uma lista de 19 itens trazida pelo usuário. Esta versão faz os 3 ajustes que não dependem de informações da Yasmim. **Versão documentada.** |
+| Objetivo | Revisão de riscos jurídicos e de acessibilidade a partir de uma lista de 19 itens trazida pelo usuário. Esta versão faz os 3 ajustes que não dependem de informações da Yasmim. |
 | Adicionado | `js/aviso.js`: aviso discreto de privacidade na página inicial (não trava a tela, fica acima da barra "Agendar" no celular, some após "Entendi" e não volta). Teste `e2e-v52.mjs` (30), com acessibilidade automática (axe-core) em 7 páginas, no celular e no computador. |
 | Alterado | Política de privacidade: fontes do próprio site (antes carregava do Google), texto sobre fontes corrigido, item `ya_aviso` na tabela e seção com âncora `#cookies`; data 22/12/2026. Área do Paciente: 4 textos com contraste baixo escurecidos (monograma, legenda pequena e textos de apoio). |
 | Removido (com autorização) | Nada. |

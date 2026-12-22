@@ -103,7 +103,7 @@ const rp=await get('/paciente');ck('/paciente segue protegido (sem cache públic
 // V35: Recuperação Integrada passa a R$ 120 em todo o site público e no servidor
 {const fs=await import('node:fs');const pub=['index.html','massagem-relaxante-recife.html','ventosaterapia-recife.html','liberacao-miofascial-recife.html','dry-needling-recife.html','js/servicos.js','js/pacotes.js'].map(f=>fs.readFileSync(new URL('../'+f,import.meta.url),'utf8')).join('\n');
 ck('V35: nenhum "R$ 100" de sessão sobrou nas páginas públicas',!/R\$ ?100(,00)?\b/.test(pub));
-ck('V35: Recuperação Integrada a R$ 120 na página inicial, no formulário e no resumo',/<p class="preco">R\$ 120<small>/.test(idx)&&/Recuperação Integrada · R\$ 120</.test(idx)&&/<b>R\$ 120,00<\/b>/.test(idx));
+ck('V35: Recuperação Integrada a R$ 120 na página inicial, no formulário (preço aparece na escolha Avulsa) e no resumo',/<p class="preco">R\$ 120<small>/.test(idx)&&/>Recuperação Integrada<\/option>/.test(idx)&&/"Recuperação Integrada", "Integrada", 120\]/.test(fs.readFileSync(new URL('../js/pacotes.js',import.meta.url),'utf8'))&&/<b>R\$ 120,00<\/b>/.test(idx));
 const W=fs.readFileSync(new URL('../_worker.js',import.meta.url),'utf8');ck('V35: preço do servidor da Recuperação Integrada é 120',/"Ventosa \+ Liberação \+ Dry needling":\s*120\s*\}/.test(W));}
 // V36: domínio próprio
 {const go=async(u,o={})=>worker.fetch(new Request(u,o),{ASSETS},{waitUntil(){}});
