@@ -127,10 +127,7 @@ function lista() {
     hd = el("div", "pt-lh"),
     Ps = (D.pacientes || []).slice().sort(cmp);
   var t = el("div");
-  t.append(
-    el("h2", "", "Pacientes"),
-    el("small", "", Ps.length + (Ps.length === 1 ? " cadastrado" : " cadastrados"))
-  );
+  t.append(el("h2", "", "Pacientes"), el("small", "", Ps.length + (Ps.length === 1 ? " cadastrado" : " cadastrados")));
   var hb = el("div", "pac-hd-ac");
   hb.append(
     btn("Planilha", "t sm", function () {

@@ -120,9 +120,7 @@ function pkResumo(p) {
     el(
       "small",
       "",
-      "de " +
-        pl(Number(p.total) || 0, "sessão", "sessões") +
-        (rs ? " · " + pl(rs, "já agendada", "já agendadas") : "")
+      "de " + pl(Number(p.total) || 0, "sessão", "sessões") + (rs ? " · " + pl(rs, "já agendada", "já agendadas") : "")
     )
   );
   box.appendChild(a);

@@ -1,4 +1,3 @@
-
 /* ---------- aba Financeiro ---------- */
 function abrirAba(t) {
   var b = document.querySelector('.tabs button[data-t="' + t + '"]');
@@ -24,8 +23,7 @@ var CHIPS = [
 ];
 function chipMatch(x, c) {
   return (
-    c === "todos" ||
-    (c === "outros" ? x.status === "incluido_no_pacote" || x.status === "sem_status" : x.status === c)
+    c === "todos" || (c === "outros" ? x.status === "incluido_no_pacote" || x.status === "sem_status" : x.status === c)
   );
 }
 function finAll() {

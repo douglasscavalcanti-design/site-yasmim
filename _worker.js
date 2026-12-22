@@ -289,6 +289,16 @@ var MIGRACOES = [
         ]);
       }
     }
+  },
+  {
+    id: 2,
+    nome: "V51: registro de erros do servidor (tabela erros)",
+    rodar: async (db) => {
+      await db.prepare(
+        "CREATE TABLE IF NOT EXISTS erros(id INTEGER PRIMARY KEY AUTOINCREMENT, chave TEXT UNIQUE, rota TEXT, metodo TEXT, msg TEXT, vezes INTEGER DEFAULT 1, primeiro INTEGER, ultimo INTEGER, visto INTEGER DEFAULT 0)"
+      ).run();
+      await db.prepare("CREATE INDEX IF NOT EXISTS idx_erros_visto ON erros(visto,ultimo)").run();
+    }
   }
 ];
 var preparar = async (db) => {
@@ -320,11 +330,12 @@ var blobBytes = (v) => {
   if (Array.isArray(v)) return Uint8Array.from(v);
   if (typeof v === "object") {
     const k = Object.keys(v);
-    if (k.length && k.every((x) => /^\d+$/.test(x))) return Uint8Array.from(k.sort((a, b) => (
-      /** @type {any} */
-      a - /** @type {any} */
-      b
-    )).map((x) => v[x]));
+    if (k.length && k.every((x) => /^\d+$/.test(x)))
+      return Uint8Array.from(k.sort((a, b) => (
+        /** @type {any} */
+        a - /** @type {any} */
+        b
+      )).map((x) => v[x]));
   }
   return null;
 };
@@ -1236,7 +1247,32 @@ var autorizado = async (req, env, db) => {
 
 // src/rotas/publicas.js
 async function publicas(c) {
-  const { req, env, ctx, url, p, m, db, body, dia, rate, REC, slotMs, validDia, validHora, hmin, agCfg, hist, varrer, inicioLead, lembrar, saiuEspera, catalogo, snapDe, jsonPost } = c;
+  const {
+    req,
+    env,
+    ctx,
+    url,
+    p,
+    m,
+    db,
+    body,
+    dia,
+    rate,
+    REC,
+    slotMs,
+    validDia,
+    validHora,
+    hmin,
+    agCfg,
+    hist,
+    varrer,
+    inicioLead,
+    lembrar,
+    saiuEspera,
+    catalogo,
+    snapDe,
+    jsonPost
+  } = c;
   if (p === "/api/track" && m === "POST") {
     if (!jsonPost()) return J({ erro: "requisicao invalida" }, 403);
     if (!await rate("track", 120, 6e4)) return J({ ok: 1 }, 202);
@@ -1447,8 +1483,7 @@ async function publicas(c) {
       const cfg2 = await agCfg(), now = Date.now();
       await varrer();
       ctx.waitUntil(lembrar());
-      if (slotMs(hz.dia, hz.hora) - now < cfg2.antecedencia_h * 36e5)
-        return J({ erro: "horario_indisponivel" }, 409);
+      if (slotMs(hz.dia, hz.hora) - now < cfg2.antecedencia_h * 36e5) return J({ erro: "horario_indisponivel" }, 409);
       let ch = 0;
       try {
         const r = await db.prepare(
@@ -1601,7 +1636,47 @@ async function publicas(c) {
 
 // src/rotas/paciente.js
 async function paciente(c) {
-  const { req, env, ctx, url, p, m, db, guardaArq, lerProva, soltarArq, body, dia, rate, slotMs, validDia, validHora, hmin, agCfg, hist, varrer, inicioLead, lembrar, vapid, PUSH_HOSTS, avisar, saiuEspera, quandoTxt, hojeR, catalogo, snapDe, CONS, RES, pkVer, pkSync, posConsumo, varrerPacotes, cancelarPacote, sameOrigin, jsonPost } = c;
+  const {
+    req,
+    env,
+    ctx,
+    url,
+    p,
+    m,
+    db,
+    guardaArq,
+    lerProva,
+    soltarArq,
+    body,
+    dia,
+    rate,
+    slotMs,
+    validDia,
+    validHora,
+    hmin,
+    agCfg,
+    hist,
+    varrer,
+    inicioLead,
+    lembrar,
+    vapid,
+    PUSH_HOSTS,
+    avisar,
+    saiuEspera,
+    quandoTxt,
+    hojeR,
+    catalogo,
+    snapDe,
+    CONS,
+    RES,
+    pkVer,
+    pkSync,
+    posConsumo,
+    varrerPacotes,
+    cancelarPacote,
+    sameOrigin,
+    jsonPost
+  } = c;
   const patientId = async () => {
     const c2 = req.headers.get("cookie") || "", m2 = c2.match(/(?:^|;\s*)__Host-yp=([a-f0-9]{64})/);
     if (!m2) return 0;
@@ -1783,8 +1858,7 @@ async function paciente(c) {
     }
     if (p === "/api/paciente/avaliacao" && m === "POST") {
       if (!jsonPost()) return J({ erro: "requisicao_invalida" }, 403);
-      if (!await rate("portal_avaliacao", 6, 36e5))
-        return J({ erro: "limite" }, 429, { "Retry-After": "3600" });
+      if (!await rate("portal_avaliacao", 6, 36e5)) return J({ erro: "limite" }, 429, { "Retry-After": "3600" });
       const b = await body();
       if (!b) return J({ erro: "dados_invalidos" }, 400);
       const lid = Number(b.lead_id), nota = Number(b.nota);
@@ -1819,8 +1893,7 @@ async function paciente(c) {
       return r === 200 ? J({ ok: 1 }) : J({ erro: "transicao_invalida" }, r);
     }
     if (p === "/api/paciente/agendar" && m === "POST") {
-      if (!jsonPost() || !await rate("portal_booking", 5, 36e5))
-        return J({ erro: "limite_de_solicitacoes" }, 429);
+      if (!jsonPost() || !await rate("portal_booking", 5, 36e5)) return J({ erro: "limite_de_solicitacoes" }, 429);
       const b = await body();
       if (!b) return J({ erro: "dados_invalidos" }, 400);
       const pessoas = Number(b.pessoas) === 2 ? 2 : 1, pessoa2 = pessoas === 2 ? cut(b.pessoa2, 80) : "";
@@ -1835,16 +1908,13 @@ async function paciente(c) {
         const hh = Number(hz.hora.slice(0, 2));
         turnoBase = hh < 12 ? "Manhã" : hh < 18 ? "Tarde" : "Noite";
       }
-      if (!servico || !turnoBase || !data || data < dia)
-        return J({ erro: "informe_servico_data_turno_validos" }, 400);
+      if (!servico || !turnoBase || !data || data < dia) return J({ erro: "informe_servico_data_turno_validos" }, 400);
       const turno = data + " · " + turnoBase;
       const paciente2 = await db.prepare("SELECT nome,whatsapp,endereco,bairro FROM pacientes WHERE id=?").bind(pid).first();
       if (!paciente2) return J({ erro: "nao_encontrado" }, 404);
       let valor = 0, descricao = servico, tipo = "avulso", ref = "", pack = null, pacItem = "", pacSnap = "";
       if (pacoteId) {
-        pack = await db.prepare(
-          "SELECT id,nome,total,valor,ativo,servico,status,vence FROM pacotes WHERE id=? AND paciente_id=?"
-        ).bind(pacoteId, pid).first();
+        pack = await db.prepare("SELECT id,nome,total,valor,ativo,servico,status,vence FROM pacotes WHERE id=? AND paciente_id=?").bind(pacoteId, pid).first();
         if (!pack) return J({ erro: "pacote_indisponivel" }, 400);
         if (pack.status) {
           if (pack.status === "vencido") return J({ erro: "pacote_vencido" }, 409);
@@ -1855,8 +1925,7 @@ async function paciente(c) {
           if (Number(pack.ativo) !== 1) return J({ erro: "pacote_indisponivel" }, 400);
           if (pack.servico && pack.servico !== servico) return J({ erro: "pacote_nao_cobre_servico" }, 409);
           const pg = await db.prepare("SELECT status FROM lancamentos WHERE pacote_id=? AND tipo='pacote' ORDER BY id DESC LIMIT 1").bind(pacoteId).first();
-          if (pg && !["pago", "sem_status"].includes(pg.status))
-            return J({ erro: "pacote_pendente_pagamento" }, 409);
+          if (pg && !["pago", "sem_status"].includes(pg.status)) return J({ erro: "pacote_pendente_pagamento" }, 409);
         }
         tipo = "pacote_sessao";
         descricao = "Utilização do pacote: " + pack.nome;
@@ -1877,8 +1946,7 @@ async function paciente(c) {
       if (hz) {
         const c2 = await agCfg(), now = Date.now();
         await varrer();
-        if (slotMs(hz.dia, hz.hora) - now < c2.antecedencia_h * 36e5)
-          return J({ erro: "horario_indisponivel" }, 409);
+        if (slotMs(hz.dia, hz.hora) - now < c2.antecedencia_h * 36e5) return J({ erro: "horario_indisponivel" }, 409);
         let ch = 0;
         try {
           lead = await db.prepare(
@@ -2016,7 +2084,9 @@ async function paciente(c) {
       }
       if (!await rate("portal_upload", 10, 36e5))
         return J({ erro: "limite_de_envios" }, 429, { "Retry-After": "3600" });
-      const f = await req.formData(), id = Number(f.get("lancamento_id")), file = f.get("arquivo");
+      const f = await req.formData().catch(() => null);
+      if (!f) return J({ erro: "arquivo_ou_lancamento_invalido" }, 400);
+      const id = Number(f.get("lancamento_id")), file = f.get("arquivo");
       if (!Number.isSafeInteger(id) || id <= 0 || !file || typeof file.arrayBuffer !== "function")
         return J({ erro: "arquivo_ou_lancamento_invalido" }, 400);
       const ids = [id];
@@ -2217,7 +2287,9 @@ async function admin(c) {
     const horarios = (await db.prepare("SELECT dia,hora FROM horarios WHERE dia>=date(?,'-7 days') ORDER BY dia,hora LIMIT 1500").bind(REC().dia).all()).results, agenda_cfg = await agCfg(), agenda_hist = (await db.prepare(
       "SELECT h.id,h.lead_id,h.quem,h.acao,h.detalhe,h.ts,l.nome FROM agenda_historico h LEFT JOIN leads l ON l.id=h.lead_id ORDER BY h.id DESC LIMIT 200"
     ).all()).results;
+    const erros = (await db.prepare("SELECT id,rota,metodo,msg,vezes,primeiro,ultimo FROM erros WHERE visto=0 ORDER BY ultimo DESC LIMIT 50").all()).results;
     return J({
+      erros,
       horarios,
       agenda_cfg,
       agenda_hist,
@@ -2693,6 +2765,17 @@ async function admin(c) {
       }
     }
     return J({ erro: "falha" }, 500);
+  }
+  if (p === "/api/admin/erros" && m === "POST") {
+    const b = await body();
+    if (!b) return J({ erro: "dados invalidos" }, 400);
+    if (b.todos) await db.prepare("UPDATE erros SET visto=1 WHERE visto=0").run();
+    else {
+      const id = Number(b.id);
+      if (!Number.isInteger(id) || id < 1) return J({ erro: "dados invalidos" }, 400);
+      await db.prepare("UPDATE erros SET visto=1 WHERE id=?").bind(id).run();
+    }
+    return J({ ok: 1 });
   }
   if (p === "/api/admin/beneficio" && m === "POST") {
     const b = await body();
@@ -3205,7 +3288,9 @@ async function admin(c) {
       const lo = lenOk(req);
       if (lo) return J({ erro: lo === 411 ? "tamanho_obrigatorio" : "arquivo_muito_grande" }, lo);
     }
-    const f = await req.formData(), id = Number(f.get("lancamento_id")), file = f.get("arquivo");
+    const f = await req.formData().catch(() => null);
+    if (!f) return J({ erro: "arquivo_ou_lancamento_invalido" }, 400);
+    const id = Number(f.get("lancamento_id")), file = f.get("arquivo");
     if (!Number.isSafeInteger(id) || id <= 0 || !file || typeof file.arrayBuffer !== "function")
       return J({ erro: "arquivo_ou_lancamento_invalido" }, 400);
     const lanc = await db.prepare("SELECT id,paciente_id,status,referencia,tipo,pacote_id FROM lancamentos WHERE id=?").bind(id).first();
@@ -3328,6 +3413,24 @@ async function admin(c) {
   return J({ erro: "nao encontrado" }, 404);
 }
 
+// src/base/erros.js
+var limpar = (t, n) => String(t || "").replace(/[^\s@]+@[^\s@]+/g, "[e-mail]").replace(/\d{6,}/g, "#").slice(0, n);
+var rotaDe = (p) => limpar(
+  String(p || "/").split("?")[0].replace(/\/\d+(?=\/|$)/g, "/:n").replace(/\/[A-Za-z0-9_-]{20,}(?=\/|\.|$)/g, "/:t"),
+  120
+);
+async function registrarErro(db, metodo, caminho, e) {
+  if (!db) return;
+  try {
+    const rota = rotaDe(caminho), msg = limpar(e && (e.message || e.toString && e.toString()) || "erro desconhecido", 300) || "erro desconhecido", agora = Date.now(), met = String(metodo || "").slice(0, 8);
+    await db.prepare(
+      "INSERT INTO erros(chave,rota,metodo,msg,vezes,primeiro,ultimo,visto) VALUES(?,?,?,?,1,?,?,0) ON CONFLICT(chave) DO UPDATE SET vezes=vezes+1,ultimo=excluded.ultimo,visto=0"
+    ).bind(met + " " + rota + " " + msg, rota, met, msg, agora, agora).run();
+    await db.prepare("DELETE FROM erros WHERE ultimo<?").bind(agora - 60 * 864e5).run();
+  } catch (_) {
+  }
+}
+
 // src/index.js
 var index_default = {
   async fetch(req, env, ctx) {
@@ -3379,7 +3482,7 @@ var index_default = {
         "/api/admin/lancamento": "POST",
         "/api/lembretes": "GET, POST"
       };
-      const need = MT[p] || (/^\/api\/admin\/(lead|review|msg|indicacao|beneficio|paciente|pacote|sessao|pix|convite|redefinir-senha|lancamento|comprovante|horarios|agenda-celular|catalogo|copia|arquivos)$/.test(
+      const need = MT[p] || (/^\/api\/admin\/(lead|review|msg|indicacao|beneficio|paciente|pacote|sessao|pix|convite|redefinir-senha|lancamento|comprovante|horarios|agenda-celular|catalogo|copia|arquivos|erros)$/.test(
         p
       ) ? "POST" : /^\/api\/admin\/comprovante\/\d+$/.test(p) ? "GET" : "");
       if (need && !need.split(", ").includes(m)) {
@@ -3399,6 +3502,11 @@ var index_default = {
       return await publicas(c) || await paciente(c) || await admin(c);
     } catch (e) {
       console.error("Worker request failed", e);
+      if (env && env.DB) {
+        const reg = registrarErro(env.DB, req.method, new URL(req.url).pathname, e);
+        if (ctx && ctx.waitUntil) ctx.waitUntil(reg);
+        else await reg;
+      }
       return J({ erro: "servico temporariamente indisponivel" }, 503);
     }
   }

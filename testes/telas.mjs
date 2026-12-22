@@ -28,4 +28,5 @@ ck('o servidor bloqueia /src (partes não ficam públicas)',/\|src\|/.test(W.sli
 const P=fs.readFileSync(ROOT+'.github/workflows/publicar.yml','utf8');
 ck('a publicação não envia src/ e confere a montagem',/--exclude='src'/.test(P)&&/montar-telas\.mjs --conferir/.test(P));
 ck('V50: a publicação confere os tipos do servidor e não envia tsconfig.json',/npx tsc -p \./.test(P)&&/--exclude='tsconfig\.json'/.test(P));
+ck('V51: a conferência de formato inclui as subpastas de src (rotas, base, telas)',/^!src\/\*\*\/$/m.test(fs.readFileSync(ROOT+'.prettierignore','utf8')));
 console.log('\n'+ok+' passaram; '+bad+' falharam.');process.exit(bad?1:0);

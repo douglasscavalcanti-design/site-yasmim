@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "50"
+versao: "51"
 data: 21/12/2026
 ---
 
@@ -59,7 +59,8 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 47 | 21/12/2026 | Etapa 1, parte 2: o “cérebro” do site (servidor) foi dividido em 12 partes com nome claro; prova automática de que as respostas e o banco continuam iguais. Sem mudança visível. |
 | 48 | 21/12/2026 | Etapa 1, parte 3: registro numerado de mudanças do banco (o site acorda mais rápido) e correção de uma cobrança duplicada que apareceria depois de concluir um atendimento avulso. |
 | 49 | 22/12/2026 | Etapa 1, parte 4 (última): código do painel e da Área do Paciente dividido em 30 partes por assunto, com conferência automática. |
-| 50 | 22/12/2026 | Etapa 2, parte 1: conferência de tipos do código do servidor (TypeScript) a cada envio. **Versão documentada.** |
+| 50 | 22/12/2026 | Etapa 2, parte 1: conferência de tipos do código do servidor (TypeScript) a cada envio. |
+| 51 | 22/12/2026 | Etapa 2, parte 2: erros do site ficam anotados e aparecem como aviso no Início do painel. **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -681,12 +682,30 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Testes realizados | Contrato: antes e depois da divisão, 96 pedidos e 26 tabelas idênticos; o bloqueio de src/ mudou só as 3 respostas esperadas. Bateria inteira (39 arquivos). Simulador oficial do Cloudflare (wrangler pages dev) com banco local: páginas e APIs respondendo. |
 | Pendências de validação | Etapa 1, próximas partes: registro numerado de mudanças do banco; dividir o código do painel e da Área do Paciente. |
 
+## Versão 51
+
+| Campo | Registro |
+|---|---|
+| Data | 22/12/2026 |
+| Objetivo | Etapa 2, parte 2: saber quando algo dá errado no site antes que alguém reclame. **Versão documentada.** |
+| Adicionado | Migração 2: tabela `erros` (onde, método, mensagem, quantas vezes, primeira e última vez, visto). No Início do painel, o aviso "O site teve N erros recentemente" com a janela "Erros do site" (área em palavras simples, data e hora do Recife, quantas vezes) e o botão "Marcar como visto". Testes `erros.mjs` (16) e `e2e-v51.mjs` (8). |
+| Alterado | Envio de comprovante fora do formato de arquivo agora responde "pedido inválido" (400) em vez de "serviço indisponível" (503): o registro de erros mostrou que isso contava como falha do servidor. A conferência de formato do código passou a incluir as subpastas (o programa continua idêntico). |
+| Removido (com autorização) | Nada. |
+| Correções | As duas respostas de envio de comprovante citadas acima. |
+| Mudanças de experiência | Painel: aviso novo no Início, só quando houver erro. Site e Área do Paciente: nada muda. |
+| Mudanças nas instruções | Se o aviso aparecer de novo depois de marcado como visto, mandar um print da janela "Erros do site" para quem cuida do site. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Sim (painel: aviso de erros). |
+| Catálogo atualizado? | Sim (I10). |
+| Testes realizados | Bateria inteira, erros.mjs, e2e-v51.mjs, contrato (mudaram só: lista de erros vazia no painel e 400 no envio de comprovante fora do formato). |
+| Pendências de validação | Depois de publicar: conferir que a tabela erros existe e está vazia. |
+
 ## Versão 50
 
 | Campo | Registro |
 |---|---|
 | Data | 22/12/2026 |
-| Objetivo | Etapa 2, parte 1: conferir os tipos do código do servidor antes de publicar, sem mudar o site nem o Cloudflare. **Versão documentada.** |
+| Objetivo | Etapa 2, parte 1: conferir os tipos do código do servidor antes de publicar, sem mudar o site nem o Cloudflare. |
 | Adicionado | `tsconfig.json` e as ferramentas TypeScript 7 e tipos oficiais do Cloudflare (só no computador e no GitHub; não vão para o site). O GitHub roda `tsc` antes dos testes. |
 | Alterado | 2 trechos do servidor ganharam anotações de tipo em comentário; o programa continua idêntico (conferido pela estrutura do código). |
 | Removido (com autorização) | Nada. |

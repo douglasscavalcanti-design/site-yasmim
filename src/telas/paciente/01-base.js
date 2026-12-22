@@ -145,9 +145,5 @@ function card(title, sub) {
   return c;
 }
 function statusClass(s) {
-  return s === "Agendado" || s === "Concluído"
-    ? "ok"
-    : s === "Cancelado" || s === "Não compareceu"
-      ? "cancel"
-      : "wait";
+  return s === "Agendado" || s === "Concluído" ? "ok" : s === "Cancelado" || s === "Não compareceu" ? "cancel" : "wait";
 }

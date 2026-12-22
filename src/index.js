@@ -5,6 +5,7 @@ import { criarContexto } from "./contexto.js";
 import { publicas } from "./rotas/publicas.js";
 import { paciente } from "./rotas/paciente.js";
 import { admin } from "./rotas/admin.js";
+import { registrarErro } from "./base/erros.js";
 
 /* Servidor do site (Cloudflare). O arquivo _worker.js é GERADO a partir desta pasta: node ferramentas/montar-worker.mjs */
 export default {
@@ -80,7 +81,7 @@ export default {
       };
       const need =
         MT[p] ||
-        (/^\/api\/admin\/(lead|review|msg|indicacao|beneficio|paciente|pacote|sessao|pix|convite|redefinir-senha|lancamento|comprovante|horarios|agenda-celular|catalogo|copia|arquivos)$/.test(
+        (/^\/api\/admin\/(lead|review|msg|indicacao|beneficio|paciente|pacote|sessao|pix|convite|redefinir-senha|lancamento|comprovante|horarios|agenda-celular|catalogo|copia|arquivos|erros)$/.test(
           p
         )
           ? "POST"
@@ -105,6 +106,11 @@ export default {
       return (await publicas(c)) || (await paciente(c)) || (await admin(c));
     } catch (e) {
       console.error("Worker request failed", e);
+      if (env && env.DB) {
+        const reg = registrarErro(env.DB, req.method, new URL(req.url).pathname, e);
+        if (ctx && ctx.waitUntil) ctx.waitUntil(reg);
+        else await reg;
+      }
       return J({ erro: "servico temporariamente indisponivel" }, 503);
     }
   }

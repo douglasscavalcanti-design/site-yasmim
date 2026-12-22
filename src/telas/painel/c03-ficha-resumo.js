@@ -1,4 +1,3 @@
-
 /* ---------- Resumo ---------- */
 function tabResumo(P, body) {
   var ps = mine(D.pacotes, P.id),

@@ -94,9 +94,7 @@ function leadDe(x) {
 function aguardando(x) {
   var l = leadDe(x);
   return (
-    !!l &&
-    (l.status === "Novo" || l.status === "Em contato") &&
-    (x.status === "pendente" || x.status === "sem_status")
+    !!l && (l.status === "Novo" || l.status === "Em contato") && (x.status === "pendente" || x.status === "sem_status")
   );
 }
 function cobrancasDe(lid) {

@@ -252,9 +252,7 @@ function anexarUI(x, junto) {
           fb,
           T[m] ||
             "Não foi possível enviar" +
-              (m && !/^Falha|Failed|NetworkError/.test(m)
-                ? " (" + m + ")"
-                : ". Verifique a internet e tente de novo") +
+              (m && !/^Falha|Failed|NetworkError/.test(m) ? " (" + m + ")" : ". Verifique a internet e tente de novo") +
               ".",
           "err"
         );

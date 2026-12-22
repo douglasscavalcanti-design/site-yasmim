@@ -1,4 +1,3 @@
-
 /* ---------- financeiro: modelos ---------- */
 var FS = {
   pendente: ["A receber", "wait"],

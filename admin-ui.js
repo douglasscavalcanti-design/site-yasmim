@@ -48,8 +48,7 @@
     pacote_pendente_pagamento: "Este pacote ainda está com o pagamento pendente. Confirme o pagamento antes de usá-lo.",
     pacote_nao_cobre_servico: "O serviço escolhido não está incluído nesse pacote.",
     pacote_inativo_ou_invalido: "Este pacote está desativado.",
-    lancamento_de_pacote_ativo:
-      "Esse lançamento pertence a um pacote ativo. Arquive ou exclua o pacote para removê-lo.",
+    lancamento_de_pacote_ativo: "Esse lançamento pertence a um pacote ativo. Arquive ou exclua o pacote para removê-lo.",
     registro_automatico_do_pacote: "É um registro automático do pacote e não pode ser excluído aqui.",
     confirme_exclusao_de_pagamento: "Confirme a exclusão do pagamento.",
     quantidade_menor_que_sessoes_utilizadas: "A quantidade não pode ser menor que as sessões já usadas.",
@@ -278,7 +277,6 @@
     };
     return b;
   }
-
 
   /* ---------- financeiro: modelos ---------- */
   var FS = {
@@ -1204,7 +1202,6 @@
     });
   }
 
-
   /* ---------- V31: cópia de segurança e onde ficam os comprovantes ---------- */
   function baixarJson(obj, nome) {
     var u = URL.createObjectURL(new Blob([JSON.stringify(obj)], { type: "application/json" })),
@@ -1657,7 +1654,6 @@
     });
   }
 
-
   /* ---------- aba Financeiro ---------- */
   function abrirAba(t) {
     var b = document.querySelector('.tabs button[data-t="' + t + '"]');
@@ -1683,8 +1679,7 @@
   ];
   function chipMatch(x, c) {
     return (
-      c === "todos" ||
-      (c === "outros" ? x.status === "incluido_no_pacote" || x.status === "sem_status" : x.status === c)
+      c === "todos" || (c === "outros" ? x.status === "incluido_no_pacote" || x.status === "sem_status" : x.status === c)
     );
   }
   function finAll() {
@@ -2007,10 +2002,7 @@ window.__ui.prazoPk = function (k) {
       hd = el("div", "pt-lh"),
       Ps = (D.pacientes || []).slice().sort(cmp);
     var t = el("div");
-    t.append(
-      el("h2", "", "Pacientes"),
-      el("small", "", Ps.length + (Ps.length === 1 ? " cadastrado" : " cadastrados"))
-    );
+    t.append(el("h2", "", "Pacientes"), el("small", "", Ps.length + (Ps.length === 1 ? " cadastrado" : " cadastrados")));
     var hb = el("div", "pac-hd-ac");
     hb.append(
       btn("Planilha", "t sm", function () {
@@ -2195,7 +2187,6 @@ window.__ui.prazoPk = function (k) {
     return sec;
   }
 
-
   /* ---------- V38: Ficha de saúde (só a Yasmim preenche e vê; o paciente não tem acesso) ---------- */
   var FICHA_COND = [
     ["gestante", "Está grávida ou suspeita de gestação"],
@@ -2355,7 +2346,6 @@ window.__ui.prazoPk = function (k) {
         c.appendChild(el("p", "err", msgErr(e)));
       });
   }
-
 
   /* ---------- Resumo ---------- */
   function tabResumo(P, body) {
@@ -2576,7 +2566,6 @@ window.__ui.prazoPk = function (k) {
       );
     body.append(c, pd, q, info);
   }
-
 
   /* ---------- Pacotes ---------- */
   function tabPacotes(P, body) {
@@ -3060,7 +3049,6 @@ window.__ui.prazoPk = function (k) {
     });
   }
 
-
   /* ---------- Financeiro do paciente ---------- */
   function tabFin(P, body) {
     var L = mine(U.lancs(), P.id).sort(function (a, b) {
@@ -3423,7 +3411,6 @@ window.__ui.prazoPk = function (k) {
       );
     else go();
   }
-
 
   /* ---------- cadastro ---------- */
   function pacForm(P, bd, close) {
@@ -3938,7 +3925,6 @@ window.__ui.prazoPk = function (k) {
     return wrap;
   }
 
-
   /* ---------- dados ---------- */
   function dayKey(ts) {
     var d = new Date(Number(ts) || 0);
@@ -4116,6 +4102,59 @@ window.__ui.prazoPk = function (k) {
     U.abrirAba("f");
     finAll();
   }
+  /* V51: lista dos erros do servidor (onde e quando). Não mostra dados de pacientes. */
+  function areaErro(r) {
+    r = String(r || "");
+    if (/^\/api\/admin/.test(r)) return "Painel";
+    if (/^\/api\/paciente/.test(r)) return "Área do Paciente";
+    if (/^\/api\/(lead|agenda)/.test(r)) return "Agendamento pelo site";
+    if (/^\/api\/reviews/.test(r)) return "Avaliações";
+    return "Site";
+  }
+  function quandoErro(t) {
+    try {
+      return new Date(Number(t)).toLocaleString("pt-BR", {
+        timeZone: "America/Recife",
+        day: "2-digit",
+        month: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    } catch (_) {
+      return "";
+    }
+  }
+  function errosModal() {
+    U.modal("Erros do site", function (bd, close) {
+      bd.appendChild(
+        el(
+          "p",
+          "ask",
+          "Quando algo dá errado no site, fica anotado aqui. Se continuar acontecendo, avise quem cuida do site e mande um print desta tela."
+        )
+      );
+      var ul = el("ul", "erros-lista");
+      (D.erros || []).forEach(function (x) {
+        var li = el("li");
+        li.append(
+          el("b", "", areaErro(x.rota) + " · " + quandoErro(x.ultimo) + (x.vezes > 1 ? " · " + x.vezes + " vezes" : "")),
+          el("br"),
+          el("small", "", (x.metodo || "") + " " + (x.rota || "") + " — " + (x.msg || ""))
+        );
+        ul.appendChild(li);
+      });
+      bd.appendChild(ul);
+      var acs = actions(bd);
+      acs.append(btn("Fechar", "t", close));
+      var ok = btn("Marcar como visto", "s", function () {
+        run(ok, api("/api/admin/erros", { todos: 1 }), "Erros marcados como vistos").then(function () {
+          close();
+          if (window.painel) painel();
+        });
+      });
+      acs.append(ok);
+    });
+  }
   function atencao() {
     var itens = [],
       nv = (D.leads || []).filter(function (l) {
@@ -4148,6 +4187,21 @@ window.__ui.prazoPk = function (k) {
           if (window.lista) lista();
         }
       ]);
+    /* V51: erros do servidor ainda não vistos */
+    var errs = D.erros || [];
+    if (errs.length) {
+      var vz = errs.reduce(function (t, x) {
+        return t + (Number(x.vezes) || 1);
+      }, 0);
+      itens.unshift([
+        "attn",
+        "O site teve " +
+          (vz === 1 ? "1 erro" : vz + " erros") +
+          " recentemente. Pode ter atrapalhado alguém: veja onde aconteceu.",
+        "Ver",
+        errosModal
+      ]);
+    }
     if (conf.length)
       itens.push([
         "attn",
@@ -4368,14 +4422,12 @@ window.__ui.prazoPk = function (k) {
               ok: "Tirar da lista"
             }).then(function (sim) {
               if (sim)
-                run(b, api("/api/admin/espera", { id: e.id, acao: "remover" }), "Removido da lista.").then(
-                  function (x) {
-                    if (x) {
-                      close();
-                      esperaModal();
-                    }
+                run(b, api("/api/admin/espera", { id: e.id, acao: "remover" }), "Removido da lista.").then(function (x) {
+                  if (x) {
+                    close();
+                    esperaModal();
                   }
-                );
+                });
             });
           })
         );

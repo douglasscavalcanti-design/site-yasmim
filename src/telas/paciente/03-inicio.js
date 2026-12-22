@@ -35,9 +35,7 @@ function pkUsavel(p, used) {
   );
 }
 function pkSaldo(p, used) {
-  return p.status
-    ? Math.max(0, Number(p.saldo) || 0)
-    : Math.max(0, Number(p.total) - Number((used || {})[p.id] || 0));
+  return p.status ? Math.max(0, Number(p.saldo) || 0) : Math.max(0, Number(p.total) - Number((used || {})[p.id] || 0));
 }
 function pkDe(id) {
   return (

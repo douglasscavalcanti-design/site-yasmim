@@ -1,4 +1,3 @@
-
 /* ---------- V38: Ficha de saúde (só a Yasmim preenche e vê; o paciente não tem acesso) ---------- */
 var FICHA_COND = [
   ["gestante", "Está grávida ou suspeita de gestação"],

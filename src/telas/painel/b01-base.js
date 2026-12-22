@@ -42,8 +42,7 @@ var ERR = {
   pacote_pendente_pagamento: "Este pacote ainda está com o pagamento pendente. Confirme o pagamento antes de usá-lo.",
   pacote_nao_cobre_servico: "O serviço escolhido não está incluído nesse pacote.",
   pacote_inativo_ou_invalido: "Este pacote está desativado.",
-  lancamento_de_pacote_ativo:
-    "Esse lançamento pertence a um pacote ativo. Arquive ou exclua o pacote para removê-lo.",
+  lancamento_de_pacote_ativo: "Esse lançamento pertence a um pacote ativo. Arquive ou exclua o pacote para removê-lo.",
   registro_automatico_do_pacote: "É um registro automático do pacote e não pode ser excluído aqui.",
   confirme_exclusao_de_pagamento: "Confirme a exclusão do pagamento.",
   quantidade_menor_que_sessoes_utilizadas: "A quantidade não pode ser menor que as sessões já usadas.",

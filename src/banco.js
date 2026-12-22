@@ -142,6 +142,18 @@ const MIGRACOES = [
         ]);
       }
     }
+  },
+  {
+    id: 2,
+    nome: "V51: registro de erros do servidor (tabela erros)",
+    rodar: async (db) => {
+      await db
+        .prepare(
+          "CREATE TABLE IF NOT EXISTS erros(id INTEGER PRIMARY KEY AUTOINCREMENT, chave TEXT UNIQUE, rota TEXT, metodo TEXT, msg TEXT, vezes INTEGER DEFAULT 1, primeiro INTEGER, ultimo INTEGER, visto INTEGER DEFAULT 0)"
+        )
+        .run();
+      await db.prepare("CREATE INDEX IF NOT EXISTS idx_erros_visto ON erros(visto,ultimo)").run();
+    }
   }
 ];
 

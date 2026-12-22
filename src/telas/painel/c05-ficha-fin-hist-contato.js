@@ -1,4 +1,3 @@
-
 /* ---------- Financeiro do paciente ---------- */
 function tabFin(P, body) {
   var L = mine(U.lancs(), P.id).sort(function (a, b) {

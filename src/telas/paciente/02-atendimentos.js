@@ -109,8 +109,7 @@ function trad(h) {
     return m ? m[3] + "/" + m[2] + " às " + m[4] : t;
   }
   if (h.acao === "reservou") return "Horário reservado por você: " + hh(d);
-  if (h.acao === "remarcou")
-    return "Horário alterado pela Yasmim: " + d.replace(/\d{4}-\d{2}-\d{2} \d{2}:\d{2}/g, hh);
+  if (h.acao === "remarcou") return "Horário alterado pela Yasmim: " + d.replace(/\d{4}-\d{2}-\d{2} \d{2}:\d{2}/g, hh);
   if (h.acao === "reserva_expirada")
     return "A reserva de " + hh(d) + " expirou sem confirmação e o horário foi liberado.";
   if (h.acao === "status")

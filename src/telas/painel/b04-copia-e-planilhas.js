@@ -1,4 +1,3 @@
-
 /* ---------- V31: cópia de segurança e onde ficam os comprovantes ---------- */
 function baixarJson(obj, nome) {
   var u = URL.createObjectURL(new Blob([JSON.stringify(obj)], { type: "application/json" })),

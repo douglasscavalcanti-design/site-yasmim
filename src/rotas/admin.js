@@ -145,7 +145,13 @@ export async function admin(c) {
               )
               .all()
           ).results;
+        const erros = (
+          await db
+            .prepare("SELECT id,rota,metodo,msg,vezes,primeiro,ultimo FROM erros WHERE visto=0 ORDER BY ultimo DESC LIMIT 50")
+            .all()
+        ).results;
         return J({
+          erros,
           horarios,
           agenda_cfg,
           agenda_hist,
@@ -832,6 +838,17 @@ export async function admin(c) {
           } catch (e) {}
         }
         return J({ erro: "falha" }, 500);
+      }
+      if (p === "/api/admin/erros" && m === "POST") {
+        const b = await body();
+        if (!b) return J({ erro: "dados invalidos" }, 400);
+        if (b.todos) await db.prepare("UPDATE erros SET visto=1 WHERE visto=0").run();
+        else {
+          const id = Number(b.id);
+          if (!Number.isInteger(id) || id < 1) return J({ erro: "dados invalidos" }, 400);
+          await db.prepare("UPDATE erros SET visto=1 WHERE id=?").bind(id).run();
+        }
+        return J({ ok: 1 });
       }
       if (p === "/api/admin/beneficio" && m === "POST") {
         const b = await body();
@@ -1609,8 +1626,10 @@ export async function admin(c) {
           const lo = lenOk(req);
           if (lo) return J({ erro: lo === 411 ? "tamanho_obrigatorio" : "arquivo_muito_grande" }, lo);
         }
-        const f = await req.formData(),
-          id = Number(f.get("lancamento_id")),
+        /* V51: envio fora do formato de arquivo é pedido inválido (400), não falha do servidor */
+        const f = await req.formData().catch(() => null);
+        if (!f) return J({ erro: "arquivo_ou_lancamento_invalido" }, 400);
+        const           id = Number(f.get("lancamento_id")),
           file = f.get("arquivo");
         if (!Number.isSafeInteger(id) || id <= 0 || !file || typeof file.arrayBuffer !== "function")
           return J({ erro: "arquivo_ou_lancamento_invalido" }, 400);

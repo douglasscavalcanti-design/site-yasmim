@@ -5,6 +5,7 @@
 !js/
 !js/*.js
 !src/
+!src/**/
 !src/**/*.js
 _worker.js
 admin.js

@@ -1,4 +1,3 @@
-
 /* ---------- dados ---------- */
 function dayKey(ts) {
   var d = new Date(Number(ts) || 0);
@@ -176,6 +175,59 @@ function goFin(chip) {
   U.abrirAba("f");
   finAll();
 }
+/* V51: lista dos erros do servidor (onde e quando). Não mostra dados de pacientes. */
+function areaErro(r) {
+  r = String(r || "");
+  if (/^\/api\/admin/.test(r)) return "Painel";
+  if (/^\/api\/paciente/.test(r)) return "Área do Paciente";
+  if (/^\/api\/(lead|agenda)/.test(r)) return "Agendamento pelo site";
+  if (/^\/api\/reviews/.test(r)) return "Avaliações";
+  return "Site";
+}
+function quandoErro(t) {
+  try {
+    return new Date(Number(t)).toLocaleString("pt-BR", {
+      timeZone: "America/Recife",
+      day: "2-digit",
+      month: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+  } catch (_) {
+    return "";
+  }
+}
+function errosModal() {
+  U.modal("Erros do site", function (bd, close) {
+    bd.appendChild(
+      el(
+        "p",
+        "ask",
+        "Quando algo dá errado no site, fica anotado aqui. Se continuar acontecendo, avise quem cuida do site e mande um print desta tela."
+      )
+    );
+    var ul = el("ul", "erros-lista");
+    (D.erros || []).forEach(function (x) {
+      var li = el("li");
+      li.append(
+        el("b", "", areaErro(x.rota) + " · " + quandoErro(x.ultimo) + (x.vezes > 1 ? " · " + x.vezes + " vezes" : "")),
+        el("br"),
+        el("small", "", (x.metodo || "") + " " + (x.rota || "") + " — " + (x.msg || ""))
+      );
+      ul.appendChild(li);
+    });
+    bd.appendChild(ul);
+    var acs = actions(bd);
+    acs.append(btn("Fechar", "t", close));
+    var ok = btn("Marcar como visto", "s", function () {
+      run(ok, api("/api/admin/erros", { todos: 1 }), "Erros marcados como vistos").then(function () {
+        close();
+        if (window.painel) painel();
+      });
+    });
+    acs.append(ok);
+  });
+}
 function atencao() {
   var itens = [],
     nv = (D.leads || []).filter(function (l) {
@@ -208,6 +260,21 @@ function atencao() {
         if (window.lista) lista();
       }
     ]);
+  /* V51: erros do servidor ainda não vistos */
+  var errs = D.erros || [];
+  if (errs.length) {
+    var vz = errs.reduce(function (t, x) {
+      return t + (Number(x.vezes) || 1);
+    }, 0);
+    itens.unshift([
+      "attn",
+      "O site teve " +
+        (vz === 1 ? "1 erro" : vz + " erros") +
+        " recentemente. Pode ter atrapalhado alguém: veja onde aconteceu.",
+      "Ver",
+      errosModal
+    ]);
+  }
   if (conf.length)
     itens.push([
       "attn",
@@ -428,14 +495,12 @@ function esperaModal() {
             ok: "Tirar da lista"
           }).then(function (sim) {
             if (sim)
-              run(b, api("/api/admin/espera", { id: e.id, acao: "remover" }), "Removido da lista.").then(
-                function (x) {
-                  if (x) {
-                    close();
-                    esperaModal();
-                  }
+              run(b, api("/api/admin/espera", { id: e.id, acao: "remover" }), "Removido da lista.").then(function (x) {
+                if (x) {
+                  close();
+                  esperaModal();
                 }
-              );
+              });
           });
         })
       );

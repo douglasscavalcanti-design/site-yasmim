@@ -105,10 +105,7 @@ function renderFinance(sessions, packages) {
   });
   root.appendChild(c);
   if (espera.length) {
-    var ce = card(
-      "Aguardando confirmação",
-      "Estes valores só serão cobrados depois que a Yasmim confirmar o horário."
-    );
+    var ce = card("Aguardando confirmação", "Estes valores só serão cobrados depois que a Yasmim confirmar o horário.");
     espera.forEach(function (x) {
       ce.appendChild(finRow(x, proofs));
     });
@@ -132,10 +129,7 @@ function renderProfile(p) {
   root.textContent = "";
   var title = el("div", "page-title");
   title.appendChild(el("div", ""));
-  title.firstChild.append(
-    el("h2", "", "Meu perfil"),
-    el("p", "muted", "Mantenha seus dados de contato atualizados.")
-  );
+  title.firstChild.append(el("h2", "", "Meu perfil"), el("p", "muted", "Mantenha seus dados de contato atualizados."));
   root.appendChild(title);
   var c = card(
     "Dados cadastrais",

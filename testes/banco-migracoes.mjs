@@ -40,7 +40,7 @@ const contagens = () => Object.fromEntries(tabelas().filter((t) => t !== "migrac
 let W = await iniciar();
 ck("banco novo: primeira resposta normal", (await pede(W, "GET", "/api/public")).s === 200);
 const reg = db.raw.prepare("SELECT id,nome FROM migracoes").all();
-ck("banco novo: migração 1 anotada", reg.length === 1 && reg[0].id === 1, JSON.stringify(reg));
+ck("banco novo: todas as migrações anotadas em ordem (1, 2...)", reg.length >= 2 && reg.every((r, i) => r.id === i + 1), JSON.stringify(reg));
 ck("banco novo: tabelas principais criadas", ["leads", "pacientes", "lancamentos", "pacotes", "sessoes", "config"].every((t) => tabelas().includes(t)));
 ck("banco novo: coluna acrescentada depois existe (reviews.paciente_id)", db.raw.prepare("PRAGMA table_info(reviews)").all().some((c) => c.name === "paciente_id"));
 

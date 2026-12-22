@@ -1,7 +1,7 @@
 ---
 titulo: Manual de Uso e Administração da Plataforma
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "50"
+versao: "51"
 data: 21/12/2026
 ---
 
@@ -175,6 +175,7 @@ O menu lateral é dividido em grupos. Os números vermelhos indicam pendências:
 **Como utilizar?**
 
 1. Leia primeiro o cartão **O que fazer hoje**: solicitações novas (e quantas estão há mais de 24 horas sem resposta), comprovantes para conferir, mensagens novas, atendimentos de hoje e de amanhã e valores a receber. Cada linha tem um botão (Abrir, Conferir, WhatsApp, Ver) que leva direto à tela certa.
+   Se aparecer em vermelho **O site teve N erros recentemente**, toque em **Ver**: a janela mostra onde e quando aconteceu. Depois de ver, toque em **Marcar como visto**. Se voltar a aparecer, mande um print dessa janela para quem cuida do site.
 2. Logo abaixo ficam **Próximos atendimentos**, **Sem resposta há mais de 24 horas** e **Pacientes para retomar contato**. Em **Próximos atendimentos**, cada atendimento confirmado mostra quando é (“hoje”, “amanhã” ou a data), a situação do **lembrete automático** e três botões: **Lembrar pelo WhatsApp** (mensagem de lembrete pronta), **Ver pedido** (abre a solicitação na aba Confirmados) e **Ficha** (abre a ficha do paciente). O botão **Pôr na agenda do celular** liga a sua agenda (veja “Agenda no celular” no capítulo 5).
 3. Escolha o período em **7 dias**, **30 dias** ou **90 dias** (canto superior direito) para os números de baixo.
 4. A parte **Atendimentos e financeiro** usa só os lançamentos reais do Financeiro: recebido, pendente, receita por mês, recebido por tipo e a média **Recebido por atendimento**.

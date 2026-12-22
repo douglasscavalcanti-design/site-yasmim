@@ -148,11 +148,7 @@
     return c;
   }
   function statusClass(s) {
-    return s === "Agendado" || s === "Concluído"
-      ? "ok"
-      : s === "Cancelado" || s === "Não compareceu"
-        ? "cancel"
-        : "wait";
+    return s === "Agendado" || s === "Concluído" ? "ok" : s === "Cancelado" || s === "Não compareceu" ? "cancel" : "wait";
   }
 
   /* V28.5: salvar o atendimento confirmado na agenda do celular, com lembretes 1 dia e 2 horas antes. */
@@ -266,8 +262,7 @@
       return m ? m[3] + "/" + m[2] + " às " + m[4] : t;
     }
     if (h.acao === "reservou") return "Horário reservado por você: " + hh(d);
-    if (h.acao === "remarcou")
-      return "Horário alterado pela Yasmim: " + d.replace(/\d{4}-\d{2}-\d{2} \d{2}:\d{2}/g, hh);
+    if (h.acao === "remarcou") return "Horário alterado pela Yasmim: " + d.replace(/\d{4}-\d{2}-\d{2} \d{2}:\d{2}/g, hh);
     if (h.acao === "reserva_expirada")
       return "A reserva de " + hh(d) + " expirou sem confirmação e o horário foi liberado.";
     if (h.acao === "status")
@@ -570,9 +565,7 @@
     );
   }
   function pkSaldo(p, used) {
-    return p.status
-      ? Math.max(0, Number(p.saldo) || 0)
-      : Math.max(0, Number(p.total) - Number((used || {})[p.id] || 0));
+    return p.status ? Math.max(0, Number(p.saldo) || 0) : Math.max(0, Number(p.total) - Number((used || {})[p.id] || 0));
   }
   function pkDe(id) {
     return (
@@ -1733,9 +1726,7 @@
       el(
         "small",
         "",
-        "de " +
-          pl(Number(p.total) || 0, "sessão", "sessões") +
-          (rs ? " · " + pl(rs, "já agendada", "já agendadas") : "")
+        "de " + pl(Number(p.total) || 0, "sessão", "sessões") + (rs ? " · " + pl(rs, "já agendada", "já agendadas") : "")
       )
     );
     box.appendChild(a);
@@ -1990,9 +1981,7 @@
   function aguardando(x) {
     var l = leadDe(x);
     return (
-      !!l &&
-      (l.status === "Novo" || l.status === "Em contato") &&
-      (x.status === "pendente" || x.status === "sem_status")
+      !!l && (l.status === "Novo" || l.status === "Em contato") && (x.status === "pendente" || x.status === "sem_status")
     );
   }
   function cobrancasDe(lid) {
@@ -2344,9 +2333,7 @@
             fb,
             T[m] ||
               "Não foi possível enviar" +
-                (m && !/^Falha|Failed|NetworkError/.test(m)
-                  ? " (" + m + ")"
-                  : ". Verifique a internet e tente de novo") +
+                (m && !/^Falha|Failed|NetworkError/.test(m) ? " (" + m + ")" : ". Verifique a internet e tente de novo") +
                 ".",
             "err"
           );
@@ -2524,10 +2511,7 @@
     });
     root.appendChild(c);
     if (espera.length) {
-      var ce = card(
-        "Aguardando confirmação",
-        "Estes valores só serão cobrados depois que a Yasmim confirmar o horário."
-      );
+      var ce = card("Aguardando confirmação", "Estes valores só serão cobrados depois que a Yasmim confirmar o horário.");
       espera.forEach(function (x) {
         ce.appendChild(finRow(x, proofs));
       });
@@ -2551,10 +2535,7 @@
     root.textContent = "";
     var title = el("div", "page-title");
     title.appendChild(el("div", ""));
-    title.firstChild.append(
-      el("h2", "", "Meu perfil"),
-      el("p", "muted", "Mantenha seus dados de contato atualizados.")
-    );
+    title.firstChild.append(el("h2", "", "Meu perfil"), el("p", "muted", "Mantenha seus dados de contato atualizados."));
     root.appendChild(title);
     var c = card(
       "Dados cadastrais",

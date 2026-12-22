@@ -2440,7 +2440,6 @@ function idleReset() {
 });
 idleReset();
 
-
 /* V28.5: lembretes e ligações entre telas. */
 function abaDe(st) {
   for (var i = 0; i < ABAS.length - 1; i++) if (ABAS[i][2].indexOf(st) > -1) return ABAS[i][0];

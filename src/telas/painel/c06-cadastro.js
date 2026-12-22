@@ -1,4 +1,3 @@
-
 /* ---------- cadastro ---------- */
 function pacForm(P, bd, close) {
   var nm = inp("text", P ? P.nome : "", "Nome completo", { maxlength: 80 }),
