@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "48"
+versao: "49"
 data: 21/12/2026
 ---
 
@@ -57,7 +57,8 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 45 | 21/12/2026 | Pacote mostra quantas sessões faltam e em quantos dias vence, para a paciente e para a Yasmim. |
 | 46 | 21/12/2026 | Etapa 1 da revisão de engenharia: código legível, todos os testes (inclusive de navegador) rodando no GitHub antes de publicar, pasta principal arrumada. Sem mudança visível. |
 | 47 | 21/12/2026 | Etapa 1, parte 2: o “cérebro” do site (servidor) foi dividido em 12 partes com nome claro; prova automática de que as respostas e o banco continuam iguais. Sem mudança visível. |
-| 48 | 21/12/2026 | Etapa 1, parte 3: registro numerado de mudanças do banco (o site acorda mais rápido) e correção de uma cobrança duplicada que apareceria depois de concluir um atendimento avulso. **Versão documentada.** |
+| 48 | 21/12/2026 | Etapa 1, parte 3: registro numerado de mudanças do banco (o site acorda mais rápido) e correção de uma cobrança duplicada que apareceria depois de concluir um atendimento avulso. |
+| 49 | 22/12/2026 | Etapa 1, parte 4 (última): código do painel e da Área do Paciente dividido em 30 partes por assunto, com conferência automática. **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -679,12 +680,30 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Testes realizados | Contrato: antes e depois da divisão, 96 pedidos e 26 tabelas idênticos; o bloqueio de src/ mudou só as 3 respostas esperadas. Bateria inteira (39 arquivos). Simulador oficial do Cloudflare (wrangler pages dev) com banco local: páginas e APIs respondendo. |
 | Pendências de validação | Etapa 1, próximas partes: registro numerado de mudanças do banco; dividir o código do painel e da Área do Paciente. |
 
+## Versão 49
+
+| Campo | Registro |
+|---|---|
+| Data | 22/12/2026 |
+| Objetivo | Etapa 1, parte 4 (última): dividir os 3 maiores arquivos das telas (painel e Área do Paciente, cerca de 9.900 linhas) em partes menores por assunto, sem mudar o que eles fazem. **Versão documentada.** |
+| Adicionado | Pasta `src/telas` (9 partes da Área do Paciente, 21 do painel) e `montagem.json` (ordem das partes). `ferramentas/montar-telas.mjs` monta `admin.js`, `admin-ui.js` e `paciente-inline.js`. ESLint passa a conferir também as telas. Teste `telas.mjs`. |
+| Alterado | Esses 3 arquivos agora são gerados (não editar à mão). O GitHub confere que estão em dia antes de publicar. |
+| Removido (com autorização) | Nada. |
+| Correções | Nenhuma necessária: a conferência do ESLint não achou nenhum nome usado sem existir. |
+| Mudanças de experiência | Nenhuma. O programa montado é idêntico ao anterior (conferido pela estrutura do código). |
+| Mudanças nas instruções | Para mudar o painel ou a Área do Paciente: editar a parte em `src/telas/` e rodar `node ferramentas/montar-telas.mjs`. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Não precisou. |
+| Catálogo atualizado? | Sim (I10). |
+| Testes realizados | Bateria inteira (41 arquivos), mesmo-codigo.mjs nos 3 arquivos (idênticos), contrato (só 2 endereços novos, ambos bloqueados com 404), telas.mjs (16). |
+| Pendências de validação | Depois de publicar: abrir o painel e a Área do Paciente no ar. |
+
 ## Versão 48
 
 | Campo | Registro |
 |---|---|
 | Data | 21/12/2026 |
-| Objetivo | Etapa 1, parte 3: as mudanças do banco passam a rodar uma vez só, com registro. Na revisão, apareceu e foi corrigido um erro antigo de cobrança duplicada. **Versão documentada.** |
+| Objetivo | Etapa 1, parte 3: as mudanças do banco passam a rodar uma vez só, com registro. Na revisão, apareceu e foi corrigido um erro antigo de cobrança duplicada. |
 | Adicionado | Tabela `migracoes` (número, nome e data de cada mudança do banco). Lista numerada em src/banco.js; a 1ª reúne tudo que existia até a V47. Teste `banco-migracoes.mjs` (banco novo, banco antigo sem registro, reinício, cobrança duplicada, regras). |
 | Alterado | A cada início do servidor, em vez de mais de 70 comandos no banco, só 2 (conferir o registro). |
 | Removido (com autorização) | Nada. |

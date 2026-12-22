@@ -1,0 +1,72 @@
+{
+  "paciente-inline.js": [
+    {
+      "iife": true,
+      "partes": [
+        "paciente/01-base.js",
+        "paciente/02-atendimentos.js",
+        "paciente/03-inicio.js",
+        "paciente/04-agendar.js",
+        "paciente/05-pacotes.js",
+        "paciente/06-historico.js",
+        "paciente/07-pix-e-comprovante.js",
+        "paciente/08-financeiro-e-perfil.js",
+        "paciente/09-ao-abrir.js"
+      ]
+    }
+  ],
+  "admin.js": [
+    {
+      "iife": false,
+      "partes": [
+        "painel/a01-base-e-login.js",
+        "painel/a02-pix-e-qr.js",
+        "painel/a03-pedidos-acoes.js",
+        "painel/a04-inicio.js",
+        "painel/a05-solicitacoes.js",
+        "painel/a06-avaliacoes-e-mensagens.js",
+        "painel/a07-lembretes.js"
+      ]
+    }
+  ],
+  "admin-ui.js": [
+    {
+      "nota": "/* Yasmim Araújo — painel administrativo V26 (interface reformulada).\n   Carrega depois de admin.js: substitui as telas Pacientes e Financeiro e acrescenta\n   avisos, gráficos interativos e indicadores no Dashboard. */",
+      "iife": true,
+      "partes": [
+        "painel/b01-base.js",
+        "painel/b02-lancamentos.js",
+        "painel/b03-novo-lancamento-e-pix.js",
+        "painel/b04-copia-e-planilhas.js",
+        "painel/b05-financeiro.js"
+      ]
+    },
+    {
+      "nota": "/* V45: quanto falta do pacote — sessões e dias até vencer (data do Recife) */",
+      "iife": false,
+      "partes": [
+        "painel/b06-pacote-prazo.js"
+      ]
+    },
+    {
+      "nota": "/* Aba Pacientes: lista + ficha com abas (Resumo, Pacotes, Financeiro, Histórico, Contato e acesso). */",
+      "iife": true,
+      "partes": [
+        "painel/c01-pacientes.js",
+        "painel/c02-ficha-saude.js",
+        "painel/c03-ficha-resumo.js",
+        "painel/c04-ficha-pacotes.js",
+        "painel/c05-ficha-fin-hist-contato.js",
+        "painel/c06-cadastro.js"
+      ]
+    },
+    {
+      "nota": "/* Dashboard: avisos do dia, gráficos interativos (passe o mouse ou toque) e selos de pendências no menu. */",
+      "iife": true,
+      "partes": [
+        "painel/d01-graficos.js",
+        "painel/d02-inicio-e-avisos.js"
+      ]
+    }
+  ]
+}

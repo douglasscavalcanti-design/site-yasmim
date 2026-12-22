@@ -5134,6 +5134,52 @@
     ]
    ],
    "corpo": "Não encontrado"
+  },
+  {
+   "pedido": "GET /src/telas/montagem.json",
+   "situacao": 404,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-type",
+     "text/plain; charset=utf-8"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow"
+    ]
+   ],
+   "corpo": "Não encontrado"
+  },
+  {
+   "pedido": "GET /src/telas/paciente/01-base.js",
+   "situacao": 404,
+   "cabecalhos": [
+    [
+     "cache-control",
+     "no-store"
+    ],
+    [
+     "content-type",
+     "text/plain; charset=utf-8"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "x-robots-tag",
+     "noindex, nofollow"
+    ]
+   ],
+   "corpo": "Não encontrado"
   }
  ],
  "banco": {

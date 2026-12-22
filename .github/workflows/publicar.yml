@@ -51,8 +51,9 @@ jobs:
       # O _worker.js é montado a partir de src/. Confere nomes inexistentes e se o _worker.js está em dia.
       - name: Conferir o código do servidor
         run: |
-          npx eslint src
+          npx eslint src paciente-inline.js admin.js admin-ui.js admin-horarios.js admin-pacotes.js
           node ferramentas/montar-worker.mjs --conferir
+          node ferramentas/montar-telas.mjs --conferir
 
       # Todos os testes, inclusive os de navegador (e2e). Se algum falhar, NADA é publicado.
       - name: Rodar os testes (se falhar, não publica)

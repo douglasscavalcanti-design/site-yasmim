@@ -1,3 +1,4 @@
+/* ARQUIVO GERADO a partir de src/telas/ — não edite aqui. Edite as partes e rode: node ferramentas/montar-telas.mjs */
 var D = null,
   ST = ["Novo", "Em contato", "Agendado", "Concluído", "Cancelado", "Não compareceu"],
   LB = { "Novo": "Aguardando confirmação", "Agendado": "Confirmado" },
@@ -287,6 +288,7 @@ document.querySelectorAll(".tabs button").forEach(function (b) {
     }
   };
 });
+
 function wl(l, t) {
   var d = l.whatsapp;
   if (d.indexOf("55") !== 0 || d.length < 12) d = "55" + d;
@@ -593,6 +595,7 @@ function ind() {
     ])
   );
 }
+
 /* Solicitação → paciente com acesso, num clique: cria a ficha (se faltar), confirma o pedido, gera o convite da Área do Paciente (se ainda não tem senha) e abre o WhatsApp com tudo pronto. */
 function waNum(w) {
   var d = String(w || "").replace(/\D/g, "");
@@ -1127,6 +1130,7 @@ function render() {
   if (window.horarios) horarios();
   if (window.badges) badges();
 }
+
 var PD = 30;
 function painel() {
   var p = $("p");
@@ -1653,6 +1657,7 @@ function painel() {
     ])
   );
 }
+
 function uniq(k) {
   var o = {};
   D.leads.forEach(function (l) {
@@ -2245,6 +2250,7 @@ function csv2() {
   a.click();
   if (window.__ui) __ui.toast("Planilha baixada.", "ok");
 }
+
 function aval() {
   var a = $("a");
   a.textContent = "";
@@ -2433,6 +2439,7 @@ function idleReset() {
   document.addEventListener(ev, idleReset, { passive: true });
 });
 idleReset();
+
 
 /* V28.5: lembretes e ligações entre telas. */
 function abaDe(st) {

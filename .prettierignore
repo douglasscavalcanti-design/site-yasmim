@@ -7,6 +7,9 @@
 !src/
 !src/**/*.js
 _worker.js
+admin.js
+admin-ui.js
+paciente-inline.js
 qrcode.js
 node_modules/
 dist/

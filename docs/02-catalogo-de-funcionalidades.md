@@ -1,7 +1,7 @@
 ---
 titulo: Catálogo de Funcionalidades e Regras de Negócio
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "48"
+versao: "49"
 data: 21/12/2026
 ---
 
@@ -1097,12 +1097,12 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Item | Descrição |
 |---|---|
 | Objetivo | Manter o site fácil de manter por muitos anos, por qualquer programador. |
-| Como funciona | O código do site segue um formato padrão (Prettier), conferido a cada envio. Um comando roda todos os testes (`node testes/rodar.mjs`). No GitHub, todo envio para uma branch roda todos os testes, inclusive os de navegador; a publicação só acontece se todos passarem. Para o Cloudflare só vão os arquivos do site (testes, documentação e ferramentas ficam de fora). Desde a V47, o servidor é escrito em partes na pasta src/ (base, banco, contexto e rotas públicas, da paciente e do painel) e montado num arquivo só (`_worker.js`) por `node ferramentas/montar-worker.mjs`; o teste “contrato” prova que as respostas e o banco ficam iguais. Desde a V48, as mudanças do banco ficam num registro numerado (tabela migracoes): cada uma roda uma vez só, só acrescenta e nunca apaga. |
+| Como funciona | O código do site segue um formato padrão (Prettier), conferido a cada envio. Um comando roda todos os testes (`node testes/rodar.mjs`). No GitHub, todo envio para uma branch roda todos os testes, inclusive os de navegador; a publicação só acontece se todos passarem. Para o Cloudflare só vão os arquivos do site (testes, documentação e ferramentas ficam de fora). Desde a V47, o servidor é escrito em partes na pasta src/ (base, banco, contexto e rotas públicas, da paciente e do painel) e montado num arquivo só (`_worker.js`) por `node ferramentas/montar-worker.mjs`; o teste “contrato” prova que as respostas e o banco ficam iguais. Desde a V48, as mudanças do banco ficam num registro numerado (tabela migracoes): cada uma roda uma vez só, só acrescenta e nunca apaga. Desde a V49, o painel e a Área do Paciente também são montados a partir de partes menores, por assunto (pasta src/telas), e conferidos por ESLint: nenhum nome usado sem existir. |
 | Quem utiliza | Quem mantém o site |
 | Dependências | GitHub Actions; ferramentas de desenvolvimento em package.json (não vão para o site). |
 | Regras de negócio | Reformatar o código não pode mudar o programa: `ferramentas/mesmo-codigo.mjs` compara a estrutura do código antes e depois. |
 | Resultado esperado | Nenhuma versão com erro chega ao ar. |
-| Limitações | Etapa 1 em andamento: falta dividir o código do painel e da Área do Paciente. |
+| Limitações | Etapa 1 concluída. Ainda há esperas fixas em alguns testes de navegador (trocar aos poucos por esperas de condição). |
 | Status | **Implementada e funcional** |
 
 ### I3 Domínio próprio

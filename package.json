@@ -7,8 +7,8 @@
     "formatar": "prettier --write .",
     "conferir-formato": "prettier --check .",
     "testes": "node testes/rodar.mjs",
-    "montar": "node ferramentas/montar-worker.mjs",
-    "conferir": "eslint src && node ferramentas/montar-worker.mjs --conferir && prettier --check ."
+    "montar": "node ferramentas/montar-worker.mjs && node ferramentas/montar-telas.mjs",
+    "conferir": "eslint src paciente-inline.js admin.js admin-ui.js admin-horarios.js admin-pacotes.js && node ferramentas/montar-worker.mjs --conferir && node ferramentas/montar-telas.mjs --conferir && prettier --check ."
   },
   "devDependencies": {
     "acorn": "8.18.0",

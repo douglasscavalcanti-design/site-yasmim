@@ -1,3 +1,4 @@
+/* ARQUIVO GERADO a partir de src/telas/ — não edite aqui. Edite as partes e rode: node ferramentas/montar-telas.mjs */
 /* Yasmim Araújo — painel administrativo V26 (interface reformulada).
    Carrega depois de admin.js: substitui as telas Pacientes e Financeiro e acrescenta
    avisos, gráficos interativos e indicadores no Dashboard. */
@@ -277,6 +278,7 @@
     };
     return b;
   }
+
 
   /* ---------- financeiro: modelos ---------- */
   var FS = {
@@ -939,6 +941,7 @@
       true
     );
   }
+
   var NOME_SVC = {
     "Massagem relaxante + Ventosaterapia": "Relaxamento Terapêutico",
     "Liberação miofascial + Ventosaterapia": "Alívio e Recuperação",
@@ -1200,6 +1203,7 @@
       );
     });
   }
+
 
   /* ---------- V31: cópia de segurança e onde ficam os comprovantes ---------- */
   function baixarJson(obj, nome) {
@@ -1653,6 +1657,7 @@
     });
   }
 
+
   /* ---------- aba Financeiro ---------- */
   function abrirAba(t) {
     var b = document.querySelector('.tabs button[data-t="' + t + '"]');
@@ -1870,7 +1875,6 @@ window.__ui.prazoPk = function (k) {
     d: d
   };
 };
-
 /* Aba Pacientes: lista + ficha com abas (Resumo, Pacotes, Financeiro, Histórico, Contato e acesso). */
 (function () {
   "use strict";
@@ -2191,6 +2195,7 @@ window.__ui.prazoPk = function (k) {
     return sec;
   }
 
+
   /* ---------- V38: Ficha de saúde (só a Yasmim preenche e vê; o paciente não tem acesso) ---------- */
   var FICHA_COND = [
     ["gestante", "Está grávida ou suspeita de gestação"],
@@ -2350,6 +2355,7 @@ window.__ui.prazoPk = function (k) {
         c.appendChild(el("p", "err", msgErr(e)));
       });
   }
+
 
   /* ---------- Resumo ---------- */
   function tabResumo(P, body) {
@@ -2570,6 +2576,7 @@ window.__ui.prazoPk = function (k) {
       );
     body.append(c, pd, q, info);
   }
+
 
   /* ---------- Pacotes ---------- */
   function tabPacotes(P, body) {
@@ -3053,6 +3060,7 @@ window.__ui.prazoPk = function (k) {
     });
   }
 
+
   /* ---------- Financeiro do paciente ---------- */
   function tabFin(P, body) {
     var L = mine(U.lancs(), P.id).sort(function (a, b) {
@@ -3415,6 +3423,7 @@ window.__ui.prazoPk = function (k) {
       );
     else go();
   }
+
 
   /* ---------- cadastro ---------- */
   function pacForm(P, bd, close) {
@@ -3928,6 +3937,7 @@ window.__ui.prazoPk = function (k) {
     });
     return wrap;
   }
+
 
   /* ---------- dados ---------- */
   function dayKey(ts) {

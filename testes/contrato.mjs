@@ -217,7 +217,7 @@ await pede("GET", "/api/paciente/dados");
 await pede("POST", "/api/admin/logout", {});
 
 // ---------- arquivos de código e ferramentas nunca são públicos (V47) ----------
-for (const p of ["/src/index.js", "/src/base/sessao.js", "/ferramentas/montar-worker.mjs", "/eslint.config.mjs", "/SRC/index.js"])
+for (const p of ["/src/index.js", "/src/base/sessao.js", "/ferramentas/montar-worker.mjs", "/eslint.config.mjs", "/SRC/index.js", "/src/telas/montagem.json", "/src/telas/paciente/01-base.js"])
   await pede("GET", p);
 
 // ---------- banco no fim ----------

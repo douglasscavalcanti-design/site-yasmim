@@ -1,0 +1,363 @@
+
+/* ---------- Financeiro do paciente ---------- */
+function tabFin(P, body) {
+  var L = mine(U.lancs(), P.id).sort(function (a, b) {
+      return Number(b.criado) - Number(a.criado);
+    }),
+    head = el("div", "tabhead");
+  head.append(
+    el("h3", "", "Financeiro"),
+    btn("+ Novo lançamento", "s sm", function () {
+      U.novoLancModal(P.id);
+    })
+  );
+  body.appendChild(head);
+  var c = el("div", "k lbox");
+  if (!L.length) {
+    var em = el("div", "empty");
+    em.append(el("b", "", "Nenhum lançamento"), el("span", "", "Cobranças de pacotes e sessões aparecem aqui."));
+    c.appendChild(em);
+  }
+  L.forEach(function (x) {
+    c.appendChild(U.lancRow(x, {}));
+  });
+  body.appendChild(c);
+}
+
+/* ---------- Histórico ---------- */
+function tabHist(P, body) {
+  var head = el("div", "tabhead");
+  head.append(
+    el("h3", "", "Histórico de atendimentos"),
+    btn("+ Registrar atendimento", "s sm", function () {
+      sessaoModal(P);
+    })
+  );
+  body.appendChild(head);
+  var S = mine(D.sessoes, P.id).sort(function (a, b) {
+      return String(b.data).localeCompare(String(a.data)) || b.id - a.id;
+    }),
+    c = el("div", "k lbox");
+  if (!S.length) {
+    var em = el("div", "empty");
+    em.append(
+      el("b", "", "Nenhum atendimento registrado"),
+      el("span", "", "Registre o primeiro para começar o histórico.")
+    );
+    c.appendChild(em);
+  }
+  S.forEach(function (s) {
+    var pk = s.pacote_id
+        ? (D.pacotes || []).filter(function (k) {
+            return Number(k.id) === Number(s.pacote_id);
+          })[0]
+        : null,
+      r = el("div", "lrow"),
+      m = el("div", "lmain");
+    m.append(
+      el("b", "", nomeSvc(s.servico)),
+      el("small", "tec", s.servico !== nomeSvc(s.servico) ? s.servico : ""),
+      el("small", "", U.dstr(s.data) + (pk ? " · Pacote: " + pk.nome : " · Avulso"))
+    );
+    var chip = pk
+        ? el("span", "chip muted", "No pacote")
+        : el("span", "chip " + (s.pago ? "ok" : "wait"), s.pago ? "Pago" : "A receber"),
+      ac = el("div", "lact");
+    ac.appendChild(
+      moreBtn([
+        !pk && !s.pago
+          ? {
+              t: "Marcar como pago",
+              f: function () {
+                confirma({
+                  titulo: "Registrar pagamento",
+                  texto: "Você já recebeu o pagamento deste atendimento?",
+                  itens: [
+                    ["Paciente", P.nome],
+                    ["Atendimento", nomeSvc(s.servico) + " · " + U.dstr(s.data)],
+                    ["Valor", Number(s.valor) > 0 ? brl(s.valor) : ""]
+                  ],
+                  nota: "Ao confirmar, o atendimento fica pago e, se veio de um pedido do site, a cobrança dele também.",
+                  ok: "Sim, recebi",
+                  focoVoltar: true
+                }).then(function (sim) {
+                  if (sim) run(null, api("/api/admin/sessao", { id: s.id, pago: 1 }), "Pagamento registrado.");
+                });
+              }
+            }
+          : null,
+        {
+          t: "Excluir registro",
+          danger: true,
+          f: function () {
+            ask(
+              "Excluir atendimento",
+              "Excluir o atendimento de " +
+                U.dstr(s.data) +
+                " (" +
+                nomeSvc(s.servico) +
+                ")? Se for de pacote, a sessão volta ao saldo. Esta ação não pode ser desfeita.",
+              "Excluir",
+              true,
+              function () {
+                run(null, api("/api/admin/sessao", { id: s.id, apagar: 1 }), "Atendimento excluído.");
+              }
+            );
+          }
+        }
+      ])
+    );
+    r.append(m, el("div", "lval", pk ? "—" : brl(s.valor)), chip, ac);
+    c.appendChild(r);
+  });
+  body.appendChild(c);
+}
+function sessaoModal(P, pkId) {
+  modal("Registrar atendimento", function (bd, close) {
+    var d = inp("date", D.hoje || new Date().toISOString().slice(0, 10)),
+      sv = sel(
+        SVC.map(function (x) {
+          return [x[0], x[0]];
+        }),
+        SVC[1][0]
+      );
+    var ps = mine(D.pacotes, P.id).filter(pkUsable),
+      sk = sel(
+        [["", "Atendimento avulso (sem pacote)"]].concat(
+          ps.map(function (k) {
+            return [k.id, k.nome + " — " + (k.total - used(k)) + " restantes"];
+          })
+        ),
+        pkId || ""
+      );
+    var vl = inp("number", "", "0,00", { min: 0, step: "0.01", inputmode: "decimal" }),
+      pg = el("input");
+    pg.type = "checkbox";
+    var pgl = el("label", "chk");
+    pgl.append(pg, document.createTextNode(" Pagamento já recebido"));
+    function recalc() {
+      var k = ps.filter(function (x) {
+        return String(x.id) === sk.value;
+      })[0];
+      if (k && k.servico) {
+        sv.value = k.servico;
+        sv.disabled = true;
+      } else sv.disabled = false;
+      var x = SVC.filter(function (y) {
+        return y[0] === sv.value;
+      })[0];
+      vl.value = k ? 0 : x ? x[1] : 0;
+      vl.disabled = !!k;
+      pgl.hidden = !!k;
+    }
+    sk.onchange = recalc;
+    sv.onchange = recalc;
+    recalc();
+    bd.append(
+      fld("Data do atendimento", d),
+      fld("Serviço", sv),
+      fld("Pacote", sk),
+      fld("Valor (R$)", vl, "Atendimentos de pacote não geram nova cobrança."),
+      pgl
+    );
+    var ac = actions(bd);
+    ac.append(
+      btn("Cancelar", "t", close),
+      btn("Registrar", "s", function () {
+        if (!d.value) return toast("Informe a data do atendimento.", "err");
+        var b = this;
+        run(
+          b,
+          api("/api/admin/sessao", {
+            paciente_id: P.id,
+            pacote_id: sk.value ? +sk.value : null,
+            data: d.value,
+            servico: sv.value,
+            valor: +vl.value || 0,
+            pago: pg.checked && !sk.value ? 1 : 0
+          }),
+          "Atendimento registrado."
+        ).then(close);
+      })
+    );
+  });
+}
+
+/* ---------- Contato e acesso ---------- */
+function tabContato(P, body) {
+  var nome = String(P.nome).split(" ")[0];
+  /* acesso */
+  var tem = (D.contas || []).indexOf(P.id) >= 0,
+    st = el("small", "msg-acesso"),
+    c1 = el("div", "k");
+  c1.appendChild(el("h3", "", "Área do Paciente"));
+  c1.appendChild(
+    el(
+      "p",
+      "muted",
+      tem
+        ? "Senha criada. Se o paciente esquecer, redefina: a senha atual deixa de funcionar e um novo convite é gerado."
+        : "Gere um convite individual (válido por 48 horas) para o paciente criar a senha e acessar a área."
+    )
+  );
+  var r1 = el("div", "qa");
+  r1.append(
+    el("span", "chip " + (tem ? "ok" : "muted"), tem ? "Senha criada" : "Sem senha"),
+    btn(tem ? "Redefinir e enviar novo convite" : "Convidar pelo WhatsApp", "s", function () {
+      acesso(P, tem, this, st, function () {
+        tem = true;
+      });
+    })
+  );
+  c1.append(r1, st);
+  /* lembrete */
+  var c2 = el("div", "k");
+  c2.appendChild(el("h3", "", "Lembrete de atendimento"));
+  var ld = inp("datetime-local", ""),
+    r2 = el("div", "qa");
+  r2.append(
+    ld,
+    btn("Enviar pelo WhatsApp", "s", function () {
+      if (!ld.value) return toast("Escolha a data e a hora.", "err");
+      var d = new Date(ld.value);
+      window.open(
+        wl(
+          P,
+          "Olá, " +
+            nome +
+            "! Tudo bem? Passando para lembrar do nosso atendimento em " +
+            d.toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "2-digit" }) +
+            " às " +
+            d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) +
+            ". Se precisar ajustar, é só me avisar. Até lá!"
+        ),
+        "_blank"
+      );
+    })
+  );
+  c2.appendChild(r2);
+  /* cobrança Pix */
+  var c3 = el("div", "k");
+  c3.appendChild(el("h3", "", "Cobrança via Pix"));
+  var px = D.pix || {};
+  if (!px.chave) {
+    c3.append(
+      el("p", "muted", "Cadastre sua chave Pix para gerar o código copia e cola."),
+      btn("Cadastrar chave Pix", "s", U.pixModal)
+    );
+  } else {
+    var oa = openAmt(P.id),
+      vv = inp("number", oa || "", "Valor (R$)", { min: 0, step: "0.01", inputmode: "decimal" }),
+      code = el("textarea", "pix-code");
+    code.readOnly = true;
+    code.rows = 3;
+    code.placeholder = "O código copia e cola aparece aqui.";
+    var cur = "";
+    function gen() {
+      var v = +vv.value;
+      cur = v > 0 ? pix(px.chave, px.nome, v) : "";
+      code.value = cur;
+    }
+    vv.oninput = gen;
+    gen();
+    var r3 = el("div", "qa");
+    r3.append(
+      btn("Copiar código", "t", function () {
+        if (!cur) return toast("Informe um valor maior que zero.", "err");
+        if (navigator.clipboard && navigator.clipboard.writeText)
+          navigator.clipboard.writeText(cur).then(function () {
+            toast("Código Pix copiado.", "ok");
+          });
+        else {
+          code.select();
+          toast("Selecione e copie o código.", "");
+        }
+      }),
+      btn("Enviar pelo WhatsApp", "s", function () {
+        if (!cur) return toast("Informe um valor maior que zero.", "err");
+        window.open(
+          wl(
+            P,
+            "Olá, " +
+              nome +
+              "! Segue o código Pix copia e cola para o pagamento de " +
+              brl(+vv.value) +
+              ":\n\n" +
+              cur +
+              "\n\nDepois de pagar, você pode anexar o comprovante na sua Área do Paciente. Obrigada!"
+          ),
+          "_blank"
+        );
+      })
+    );
+    c3.append(
+      fld("Valor da cobrança (R$)", vv, oa ? "Sugerido: valor em aberto deste paciente." : null),
+      code,
+      r3,
+      el("small", "muted", "Confira o valor e o recebedor no aplicativo do banco antes de pagar.")
+    );
+  }
+  body.append(c1, c2, c3);
+}
+function acesso(P, redefinir, bt, st, done) {
+  function go() {
+    var win = window.open("about:blank", "_blank");
+    try {
+      if (win) win.opener = null;
+    } catch (e) {}
+    bt.disabled = true;
+    st.textContent = "";
+    api(redefinir ? "/api/admin/redefinir-senha" : "/api/admin/convite", { paciente_id: P.id })
+      .then(function (r) {
+        var nome = String(P.nome).split(" ")[0],
+          msg = redefinir
+            ? "Olá, " +
+              nome +
+              "! Aqui é a Yasmim. Preparei um novo acesso à sua Área do Paciente, e a senha anterior não funciona mais.\n\n" +
+              r.url +
+              "\n\nO link é individual, vale por 24 horas e pode ser usado uma única vez."
+            : "Olá, " +
+              nome +
+              "! Aqui é a Yasmim. Preparei seu acesso à Área do Paciente:\n\n" +
+              r.url +
+              "\n\nO convite é individual, válido por 48 horas e pode ser utilizado uma única vez.";
+        if (win) win.location.href = wl(P, msg);
+        else if (window.YAUI)
+          YAUI.mostrarTexto({
+            titulo: "Envie pelo WhatsApp",
+            dica:
+              "O navegador bloqueou a abertura do WhatsApp. Copie a mensagem e envie para " +
+              String(P.nome).split(" ")[0] +
+              ".",
+            texto: msg
+          });
+        st.textContent = redefinir
+          ? "Acesso redefinido. Senha anterior invalidada; novo convite válido por 24 horas."
+          : "Convite gerado, válido por 48 horas.";
+        if (done) done();
+      })
+      .catch(function (er) {
+        if (win) win.close();
+        toast(
+          er && er.status === 409
+            ? "Este paciente já tem senha. Use “Redefinir”."
+            : "Não foi possível gerar o convite.",
+          "err"
+        );
+      })
+      .then(function () {
+        bt.disabled = false;
+      });
+  }
+  if (redefinir)
+    ask(
+      "Redefinir acesso",
+      "A senha atual de " +
+        String(P.nome).split(" ")[0] +
+        " deixa de funcionar, os acessos abertos são encerrados e os convites anteriores são cancelados. O novo convite vale por 24 horas.",
+      "Redefinir e gerar convite",
+      false,
+      go
+    );
+  else go();
+}

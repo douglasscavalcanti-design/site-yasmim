@@ -1,3 +1,4 @@
+/* ARQUIVO GERADO a partir de src/telas/ — não edite aqui. Edite as partes e rode: node ferramentas/montar-telas.mjs */
 (function () {
   "use strict";
   var NCOM = {
@@ -153,6 +154,7 @@
         ? "cancel"
         : "wait";
   }
+
   /* V28.5: salvar o atendimento confirmado na agenda do celular, com lembretes 1 dia e 2 horas antes. */
   function inicioMs(x) {
     var d = x && x.hdia ? x.hdia + "T" + x.hhora : String((x && x.agendado) || "");
@@ -530,6 +532,7 @@
         } else msg($("feedback"), "Não foi possível carregar seus dados. " + e.message, "err");
       });
   }
+
   /* V30: pacotes com situação (aguardando pagamento → em conferência → ativo → concluído/vencido/cancelado/encerrado). */
   var PKN = {
     aguardando_pagamento: "Aguardando pagamento",
@@ -1055,6 +1058,7 @@
     w.appendChild(fb);
     return w;
   }
+
   function renderBooking() {
     var root = $("page-booking");
     root.textContent = "";
@@ -1606,6 +1610,7 @@
     });
     root.appendChild(list);
   }
+
   function renderPackages(active, archived, used) {
     var root = $("page-packages");
     root.textContent = "";
@@ -1888,6 +1893,7 @@
     if (acts.childNodes.length) it.appendChild(acts);
     return it;
   }
+
   function renderHistory(sessions) {
     var root = $("page-history");
     root.textContent = "";
@@ -2083,6 +2089,7 @@
     }
     return it;
   }
+
   /* V33 — Pix copia e cola com o valor certo e QR code, por cobrança (padrão BR Code do Banco Central, Pix estático).
    O identificador (YA + número da cobrança) aparece no extrato de alguns bancos e ajuda a Yasmim a achar o pagamento. */
   function pixTl(id, v) {
@@ -2409,6 +2416,7 @@
       im.src = u;
     });
   }
+
   function renderFinance(sessions, packages) {
     var root = $("page-finance");
     root.textContent = "";
@@ -2644,6 +2652,7 @@
     pass.appendChild(pf);
     root.appendChild(pass);
   }
+
   if (token) {
     $("authTitle").textContent = "Ative seu acesso";
     $("authDesc").textContent = "Crie uma senha pessoal para acessar sua área. Este convite é individual e temporário.";
