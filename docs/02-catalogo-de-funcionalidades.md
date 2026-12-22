@@ -1,7 +1,7 @@
 ---
 titulo: Catálogo de Funcionalidades e Regras de Negócio
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "57"
+versao: "58"
 data: 21/12/2026
 ---
 

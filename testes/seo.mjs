@@ -42,6 +42,7 @@ ck('V30: 9 pacotes no JSON-LD com os valores do catálogo padrão',ofertas.slice
 }
 ck('JSON-LD não é bloqueado pela CSP (bloco de dados, não script executável)',/script-src 'self'/.test(rd('_headers'))&&/type="application\/ld\+json"/.test(idx));
 console.log('— Outras páginas');
+ck('V58 privacidade: uma única description e prévia de compartilhamento (og:image)',(priv.match(/name="description"/g)||[]).length===1&&priv.includes('property="og:image" content="'+DOM+'/og.png"')&&priv.includes('property="og:url" content="'+DOM+'/privacidade"'));
 ck('privacidade: description e canonical',meta(priv,/name="description" content="([^"]{60,})"/)!==''&&meta(priv,/<link rel="canonical" href="([^"]*)"/)===DOM+'/privacidade');
 ck('Área do Paciente e painel continuam noindex',/name="robots" content="noindex,nofollow"/.test(pac)&&/name="robots" content="noindex,nofollow"/.test(adm));
 ck('painel tem X-Robots-Tag noindex no _headers',/\/admin\.html\s+Cache-Control: no-store\s+X-Robots-Tag: noindex/.test(rd('_headers')));

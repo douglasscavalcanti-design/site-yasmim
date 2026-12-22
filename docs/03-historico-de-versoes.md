@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "57"
+versao: "58"
 data: 21/12/2026
 ---
 
@@ -66,7 +66,8 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 54 | 22/12/2026 | Celular: foto do topo sobe até os botões com escurecido suave. Pacotes dizem o que incluem (atendimento, técnicas, 60 minutos). |
 | 55 | 22/12/2026 | `llms.txt`: resumo do site para as inteligências artificiais (ChatGPT, Copilot, Perplexity etc.). |
 | 56 | 22/12/2026 | Correção urgente: no celular, o menu abria atrás do texto do topo e as opções não podiam ser tocadas. |
-| 57 | 22/12/2026 | Topo novo: título pelo benefício, preço inicial, próximo horário em destaque acima do botão e faixa de confiança com Pix. **Versão documentada.** |
+| 57 | 22/12/2026 | Topo novo: título pelo benefício, preço inicial, próximo horário em destaque acima do botão e faixa de confiança com Pix. |
+| 58 | 22/12/2026 | Página de privacidade: uma única descrição para o Google, prévia de compartilhamento (WhatsApp/redes) e datas do mapa do site atualizadas. Pagamento informado como "Pix ou cartão em até 12x". **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -689,12 +690,30 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Testes realizados | Contrato: antes e depois da divisão, 96 pedidos e 26 tabelas idênticos; o bloqueio de src/ mudou só as 3 respostas esperadas. Bateria inteira (39 arquivos). Simulador oficial do Cloudflare (wrangler pages dev) com banco local: páginas e APIs respondendo. |
 | Pendências de validação | Etapa 1, próximas partes: registro numerado de mudanças do banco; dividir o código do painel e da Área do Paciente. |
 
+## Versão 58
+
+| Campo | Registro |
+|---|---|
+| Data | 22/12/2026 |
+| Objetivo | Fechar os itens que faltavam da lista "20 checagens de SEO" (vídeo enviado pelo usuário). **Versão documentada.** |
+| Adicionado | Prévia de compartilhamento na página de privacidade (og:title, og:description, og:url, og:image e twitter:card). Verificação nova em `seo.mjs`. |
+| Alterado | Datas (lastmod) da página inicial e da privacidade no sitemap.xml para 22/12/2026. |
+| Removido (com autorização) | A segunda descrição (meta description repetida) da página de privacidade. |
+| Correções | Página de privacidade tinha duas descrições para o Google. |
+| Mudanças de experiência | Ao compartilhar o link da privacidade, aparece a imagem e o título do site. No topo, nos pacotes, em "Como funciona" e nas perguntas frequentes, o pagamento passa a aparecer como "Pix ou cartão em até 12x" (pedido do usuário). |
+| Mudanças nas instruções | Nenhuma. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Não precisou. |
+| Catálogo atualizado? | Não precisou. |
+| Testes realizados | Bateria inteira e seo.mjs. |
+| Pendências de validação | Nenhuma. |
+
 ## Versão 57
 
 | Campo | Registro |
 |---|---|
 | Data | 22/12/2026 |
-| Objetivo | Topo (primeira tela) mais claro e convincente, aprovado pelo usuário a partir de uma prévia: em 3 segundos a pessoa entende o que é, quanto custa e como marcar. **Versão documentada.** |
+| Objetivo | Topo (primeira tela) mais claro e convincente, aprovado pelo usuário a partir de uma prévia: em 3 segundos a pessoa entende o que é, quanto custa e como marcar. |
 | Adicionado | Faixa "Atendimento em domicílio no Recife" acima do título. "A partir de R$ 60" no texto de apoio. Teste `e2e-v57.mjs` (9). |
 | Alterado | Título: "Alívio para o corpo, sem sair de casa." (antes: "Terapia manual na sua casa, no Recife."). O próximo horário livre sobe para logo acima do botão "Agendar horário", em destaque, com um ponto que pulsa devagar (parado para quem pediu menos movimento). Faixa de confiança: "Pagamento por Pix" no lugar de "Horário marcado pelo site". |
 | Removido (com autorização) | Nada. |

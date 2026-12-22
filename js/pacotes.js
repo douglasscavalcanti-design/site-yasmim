@@ -350,7 +350,7 @@
         (eco > 0 ? "Você economiza " + brl(eco) + ". " : "") +
         "Validade de " +
         it.validade +
-        " dias a partir do pagamento. Nada é cobrado agora: depois da confirmação, você paga por Pix.";
+        " dias a partir do pagamento. Nada é cobrado agora: depois da confirmação, você paga por Pix ou cartão em até 12x.";
     }
     if (ajuda)
       ajuda.textContent = !pr
