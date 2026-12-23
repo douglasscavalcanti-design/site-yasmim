@@ -1455,13 +1455,20 @@ export async function admin(c) {
         }
         const serv = cut(b.servico, 80),
           val = Math.max(0, Math.min(1000000, +b.valor || 0)),
+          /* V63: deslocamento no mesmo registro. Avulso: entra na mesma cobrança (um pagamento só).
+             Pacote: o pacote cobre a sessão; o deslocamento vira a cobrança deste atendimento. */
+          desl = Math.max(0, Math.min(100000, Math.round((+b.deslocamento || 0) * 100) / 100)),
           now = Date.now(),
           sess = await db
-            .prepare("INSERT INTO sessoes(paciente_id,pacote_id,data,servico,valor,pago,criado) VALUES(?,?,?,?,?,?,?)")
-            .bind(pid, b.pacote_id ? Number(b.pacote_id) : null, d, serv, val, b.pago ? 1 : 0, now)
+            .prepare(
+              "INSERT INTO sessoes(paciente_id,pacote_id,data,servico,valor,pago,criado,deslocamento) VALUES(?,?,?,?,?,?,?,?)"
+            )
+            .bind(pid, b.pacote_id ? Number(b.pacote_id) : null, d, serv, val, b.pago ? 1 : 0, now, desl)
             .run();
         if (b.pacote_id) await posConsumo(Number(b.pacote_id));
-        if (!b.pacote_id) {
+        const brl2 = (n) => "R$ " + Number(n).toLocaleString("pt-BR", { minimumFractionDigits: 2 }),
+          dtx = d.split("-").reverse().join("/");
+        if (!b.pacote_id || desl > 0) {
           await db
             .prepare(
               "INSERT INTO lancamentos(paciente_id,criado,descricao,tipo,valor,status,servico,sessoes,referencia,origem,atualizado) VALUES(?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(referencia) DO NOTHING"
@@ -1469,12 +1476,16 @@ export async function admin(c) {
             .bind(
               pid,
               now,
-              "Sessão avulsa — " + (NOMES[serv] || serv),
-              "avulso",
-              val,
+              b.pacote_id
+                ? "Deslocamento — atendimento do pacote (" + dtx + ")"
+                : "Sessão avulsa — " +
+                    (NOMES[serv] || serv) +
+                    (desl > 0 ? " (" + brl2(val) + ") + Deslocamento (" + brl2(desl) + ")" : ""),
+              b.pacote_id ? "deslocamento" : "avulso",
+              b.pacote_id ? desl : Math.round((val + desl) * 100) / 100,
               b.pago ? "pago" : "pendente",
-              serv,
-              1,
+              b.pacote_id ? "Deslocamento" : serv,
+              b.pacote_id ? 0 : 1,
               "sessao:" + sess.meta.last_row_id,
               "administracao",
               now
@@ -1503,6 +1514,21 @@ export async function admin(c) {
             valor > 1000000
           )
             return J({ erro: "dados_lancamento_invalidos" }, 400);
+          /* V63: cobrança de sessão feita no Financeiro também entra no histórico de atendimentos (espelho),
+             ligada à mesma cobrança (referência sessao:N): pagar, excluir e contar ficam iguais nos dois lugares. */
+          let refL = "manual:" + token();
+          if (b.atendimento && !b.pacote_id && PRECOS[cut(b.servico, 80)] !== undefined) {
+            const dA = /^\d{4}-\d{2}-\d{2}$/.test(b.data) ? b.data : dia,
+              vS = Math.max(0, Math.min(1000000, +b.valor_sessao || 0)),
+              vD = Math.max(0, Math.min(100000, Math.round((+b.deslocamento || 0) * 100) / 100)),
+              ss = await db
+                .prepare(
+                  "INSERT INTO sessoes(paciente_id,pacote_id,data,servico,valor,pago,criado,deslocamento) VALUES(?,?,?,?,?,?,?,?)"
+                )
+                .bind(pid, null, dA, cut(b.servico, 80), vS, b.pago ? 1 : 0, Date.now(), vD)
+                .run();
+            refL = "sessao:" + ss.meta.last_row_id;
+          }
           const r = await db
             .prepare(
               "INSERT INTO lancamentos(paciente_id,criado,descricao,tipo,valor,status,pacote_id,servico,sessoes,referencia,origem,forma_pagamento,atualizado) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)"
@@ -1517,7 +1543,7 @@ export async function admin(c) {
               Number(b.pacote_id) || null,
               cut(b.servico, 80),
               qtd,
-              "manual:" + token(),
+              refL,
               "administracao",
               cut(b.forma_pagamento, 40),
               Date.now()

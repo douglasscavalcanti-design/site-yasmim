@@ -170,6 +170,17 @@ const MIGRACOES = [
         )
         .run();
     }
+  },
+  {
+    id: 4,
+    nome: "V63: deslocamento no registro de atendimento",
+    rodar: async (db) => {
+      try {
+        await db.prepare("ALTER TABLE sessoes ADD COLUMN deslocamento REAL DEFAULT 0").run();
+      } catch (e) {
+        if (!/duplicate column/i.test(String((e && e.message) || e))) throw e;
+      }
+    }
   }
 ];
 

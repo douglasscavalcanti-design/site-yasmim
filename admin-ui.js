@@ -1100,6 +1100,21 @@
       };
       var res = el("p", "muted opc-r");
       var valw = fld("Valor (R$)", val);
+      /* V63: espelho no histórico de atendimentos (vem desmarcado quando a cobrança nasce de um pedido,
+         porque o pedido concluído já registra o atendimento). */
+      var atc = el("input"),
+        atd = inp("date", D.hoje || new Date().toISOString().slice(0, 10)),
+        atw = el("div", "at-esp"),
+        atl = el("label", "chk");
+      atc.type = "checkbox";
+      atc.checked = !opt.servico;
+      atl.append(atc, document.createTextNode(" Lançar também no histórico de atendimentos"));
+      var atdw = fld("Data do atendimento", atd);
+      atw.append(atl, atdw);
+      atdw.hidden = !atc.checked;
+      atc.onchange = function () {
+        atdw.hidden = !atc.checked;
+      };
       bd.append(
         fld("Paciente", sp),
         el("div", "fl", "O que você está cobrando?"),
@@ -1110,6 +1125,7 @@
         fld("Descrição (aparece para o paciente)", desc),
         valw,
         hint,
+        atw,
         pgl,
         fmw,
         res
@@ -1195,6 +1211,7 @@
         });
         var cb = cur === "combinado";
         cmb.hidden = !cb;
+        atw.hidden = pac || !svcK;
         rS.hidden = !svcK;
         rD.hidden = !des;
         rO.hidden = !out;
@@ -1252,7 +1269,9 @@
               "Pacote criado. A cobrança aparece na Área do Paciente."
             ).then(close);
           }
-          var svc = svcK || (des ? "Deslocamento" : "");
+          var svc = svcK || (des ? "Deslocamento" : ""),
+            cb2 = cur === "combinado";
+          if (svcK && atc.checked && !atd.value) return toast("Informe a data do atendimento.", "err");
           run(
             b,
             api("/api/admin/lancamento", {
@@ -1263,10 +1282,15 @@
               servico: svc,
               valor: v,
               sessoes: svcK ? 1 : 0,
+              atendimento: svcK && atc.checked ? 1 : 0,
+              data: atd.value,
+              valor_sessao: cb2 ? numv(ivS) : v,
+              deslocamento: cb2 && des ? numv(ivD) : 0,
               pago: pg.checked,
               forma_pagamento: pg.checked ? fm.value : ""
             }),
-            cur === "combinado" ? "Cobrança única criada (" + brl(v) + ")." : "Lançamento criado."
+            (cb2 ? "Cobrança única criada (" + brl(v) + ")." : "Lançamento criado.") +
+              (svcK && atc.checked ? " Atendimento lançado no histórico." : "")
           ).then(close);
         })
       );
@@ -3229,15 +3253,23 @@ window.__ui.prazoPk = function (k) {
       m.append(
         el("b", "", nomeSvc(s.servico)),
         el("small", "tec", s.servico !== nomeSvc(s.servico) ? s.servico : ""),
-        el("small", "", U.dstr(s.data) + (pk ? " · Pacote: " + pk.nome : " · Avulso"))
+        el(
+          "small",
+          "",
+          U.dstr(s.data) +
+            (pk ? " · Pacote: " + pk.nome : " · Avulso") +
+            (Number(s.deslocamento) > 0 ? " · deslocamento " + brl(s.deslocamento) : "")
+        )
       );
-      var chip = pk
-          ? el("span", "chip muted", "No pacote")
-          : el("span", "chip " + (s.pago ? "ok" : "wait"), s.pago ? "Pago" : "A receber"),
+      var dsl = Number(s.deslocamento) || 0,
+        chip =
+          pk && !dsl
+            ? el("span", "chip muted", "No pacote")
+            : el("span", "chip " + (s.pago ? "ok" : "wait"), s.pago ? "Pago" : "A receber"),
         ac = el("div", "lact");
       ac.appendChild(
         moreBtn([
-          !pk && !s.pago
+          (!pk || dsl) && !s.pago
             ? {
                 t: "Marcar como pago",
                 f: function () {
@@ -3247,7 +3279,10 @@ window.__ui.prazoPk = function (k) {
                     itens: [
                       ["Paciente", P.nome],
                       ["Atendimento", nomeSvc(s.servico) + " · " + U.dstr(s.data)],
-                      ["Valor", Number(s.valor) > 0 ? brl(s.valor) : ""]
+                      [
+                        "Valor",
+                        (pk ? 0 : Number(s.valor) || 0) + dsl > 0 ? brl((pk ? 0 : Number(s.valor) || 0) + dsl) : ""
+                      ]
                     ],
                     nota: "Ao confirmar, o atendimento fica pago e, se veio de um pedido do site, a cobrança dele também.",
                     ok: "Sim, recebi",
@@ -3279,7 +3314,7 @@ window.__ui.prazoPk = function (k) {
           }
         ])
       );
-      r.append(m, el("div", "lval", pk ? "—" : brl(s.valor)), chip, ac);
+      r.append(m, el("div", "lval", pk ? (dsl ? brl(dsl) : "—") : brl((Number(s.valor) || 0) + dsl)), chip, ac);
       c.appendChild(r);
     });
     body.appendChild(c);
@@ -3303,7 +3338,39 @@ window.__ui.prazoPk = function (k) {
           pkId || ""
         );
       var vl = inp("number", "", "0,00", { min: 0, step: "0.01", inputmode: "decimal" }),
+        dl = inp("number", "", "A combinar", { min: 0, step: "0.01", inputmode: "decimal" }),
+        dlc = el("input"),
+        tt = el("p", "muted opc-r"),
         pg = el("input");
+      /* V63: caixinha de deslocamento; o valor vai junto para o Financeiro e a Área do Paciente. */
+      dlc.type = "checkbox";
+      var dll = el("label", "chk");
+      dll.append(dlc, document.createTextNode(" Teve deslocamento"));
+      var dlw = fld("Deslocamento (R$)", dl);
+      dlw.hidden = true;
+      dlc.onchange = function () {
+        dlw.hidden = !dlc.checked;
+        pgl.hidden = !!sk.value && !dlc.checked;
+        if (dlc.checked) dl.focus();
+        total();
+      };
+      dl.oninput = total;
+      vl.oninput = total;
+      function total() {
+        var a = sk.value ? 0 : Number(vl.value) || 0,
+          b2 = dlc.checked ? Number(dl.value) || 0 : 0;
+        tt.textContent = !(b2 > 0)
+          ? ""
+          : sk.value
+            ? "O pacote cobre a sessão. Vai para o Financeiro uma cobrança de " + brl(b2) + " (deslocamento)."
+            : "Vai para o Financeiro uma cobrança só de " +
+              brl(a + b2) +
+              " (sessão " +
+              brl(a) +
+              " + deslocamento " +
+              brl(b2) +
+              "): o paciente paga uma vez.";
+      }
       pg.type = "checkbox";
       var pgl = el("label", "chk");
       pgl.append(pg, document.createTextNode(" Pagamento já recebido"));
@@ -3320,7 +3387,8 @@ window.__ui.prazoPk = function (k) {
         })[0];
         vl.value = k ? 0 : x ? x[1] : 0;
         vl.disabled = !!k;
-        pgl.hidden = !!k;
+        pgl.hidden = !!k && !dlc.checked;
+        total();
       }
       sk.onchange = recalc;
       sv.onchange = recalc;
@@ -3329,7 +3397,10 @@ window.__ui.prazoPk = function (k) {
         fld("Data do atendimento", d),
         fld("Serviço", sv),
         fld("Pacote", sk),
-        fld("Valor (R$)", vl, "Atendimentos de pacote não geram nova cobrança."),
+        fld("Valor (R$)", vl, "Atendimentos de pacote não geram nova cobrança da sessão."),
+        dll,
+        dlw,
+        tt,
         pgl
       );
       var ac = actions(bd);
@@ -3337,6 +3408,7 @@ window.__ui.prazoPk = function (k) {
         btn("Cancelar", "t", close),
         btn("Registrar", "s", function () {
           if (!d.value) return toast("Informe a data do atendimento.", "err");
+          if (dlc.checked && !(Number(dl.value) > 0)) return toast("Informe o valor do deslocamento.", "err");
           var b = this;
           run(
             b,
@@ -3346,7 +3418,8 @@ window.__ui.prazoPk = function (k) {
               data: d.value,
               servico: sv.value,
               valor: +vl.value || 0,
-              pago: pg.checked && !sk.value ? 1 : 0
+              deslocamento: dlc.checked ? +dl.value || 0 : 0,
+              pago: pg.checked && (!sk.value || dlc.checked) ? 1 : 0
             }),
             "Atendimento registrado."
           ).then(close);

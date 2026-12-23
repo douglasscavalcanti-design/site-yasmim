@@ -1,7 +1,7 @@
 ---
 titulo: Manual de Uso e Administração da Plataforma
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "62"
+versao: "63"
 data: 23/12/2026
 ---
 
@@ -435,9 +435,14 @@ Paciente é quem tem ficha cadastrada. Quem apenas enviou uma solicitação aind
 
 1. Escolha o **Paciente** (já preenchido), **Serviço**, **Data do atendimento** e, se for sessão de pacote, o **Pacote**.
 2. Se for avulso, confira o **Valor (R$)** e, se já foi pago, marque como pago.
-3. Salve.
+3. Se você foi até a casa do paciente com custo de deslocamento, marque **Teve deslocamento** e digite o valor. O total aparece embaixo.
+4. Salve.
 
-**O que acontece depois?** A sessão aparece em **Histórico**. Se for de pacote, o saldo diminui. Se for avulsa, nasce um lançamento em **Financeiro**.
+**O que acontece depois?** A sessão aparece em **Histórico** (com “deslocamento R$ X”, se houver). Se for de pacote, o saldo diminui e, se houver deslocamento, nasce no **Financeiro** uma cobrança só do deslocamento. Se for avulsa, nasce **uma** cobrança no **Financeiro** com sessão + deslocamento (o paciente paga uma vez). Atendimento e cobrança ficam ligados: receber no Financeiro marca o atendimento como pago, e excluir o atendimento tira a cobrança.
+
+![Registrar atendimento com deslocamento](img/doc-registro-deslocamento.png "maxW=420 maxH=700")
+
+*Figura – Registrar atendimento com deslocamento. Dados fictícios.*
 
 **Cuidados importantes**
 
@@ -851,6 +856,7 @@ Na **Área do Paciente**, o paciente pode pedir novos horários (capítulo 8). E
    - **Pacote de sessões**: informe a **Quantidade de sessões** e o **Serviço do pacote**. O valor é calculado (ex.: 4 × R$ 75 = R$ 300). Se der desconto, é só mudar o valor. Para pacotes pedidos pelo site, a cobrança já é criada ao confirmar a solicitação (7.4).
    - **Deslocamento**: é a combinar, então o valor vem vazio; digite o que combinou com o paciente.
    - **Outro valor**: cobrança avulsa; escreva a descrição e o valor.
+   - **Lançar também no histórico de atendimentos** (aparece quando há uma sessão marcada): já vem marcado, com a data de hoje. O atendimento entra na ficha do paciente (aba Histórico e contagem de atendimentos), ligado a esta cobrança: receber num lugar marca pago no outro. Desmarque se o atendimento ainda vai ser registrado de outro jeito (por exemplo, pedido do site que você vai concluir).
    - **Combinar (uma cobrança só):** toque em mais de um quadrinho, por exemplo **Relaxamento Terapêutico** + **Deslocamento**. Aparece **Valor de cada parte**: confira o da sessão e digite o do deslocamento. O **Total** é somado sozinho e a descrição mostra cada parte. O paciente paga tudo num Pix só. Tocar de novo num quadrinho desmarca (para cobrar só o deslocamento, desmarque a sessão). **Pacote de sessões** é sempre cobrado sozinho.
 3. Confira a **Descrição** (é o que o paciente vê) e o **Valor**. Pode mudar os dois.
 4. Se já recebeu, marque **Já foi pago** e a forma de pagamento.

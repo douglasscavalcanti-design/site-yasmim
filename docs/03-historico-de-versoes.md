@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "62"
+versao: "63"
 data: 23/12/2026
 ---
 
@@ -71,7 +71,8 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 59 | 22/12/2026 | Preços novos pedidos pela Yasmim: avulso R$ 50/75/100; nos pacotes, cada sessão R$ 10 mais barata (R$ 20 na Integrada). |
 | 60 | 22/12/2026 | Seção Pacotes, "Como funcionam os pacotes" e o aviso do formulário passam a dizer "Pix ou cartão em até 12x". |
 | 61 | 23/12/2026 | Avisos no celular da Yasmim: pedido novo, comprovante, mensagem e lista de espera chegam como notificação, sem abrir o painel. |
-| 62 | 23/12/2026 | Novo lançamento com opções combinadas (sessão + deslocamento + outro valor) numa cobrança só; na Área do Paciente, atendimento + deslocamento do mesmo pedido viram um total e um Pix. **Versão documentada.** |
+| 62 | 23/12/2026 | Novo lançamento com opções combinadas (sessão + deslocamento + outro valor) numa cobrança só; na Área do Paciente, atendimento + deslocamento do mesmo pedido viram um total e um Pix. |
+| 63 | 23/12/2026 | Registrar atendimento com caixinha de deslocamento; atendimento e Financeiro espelhados (cobrança de sessão no Financeiro entra no histórico de atendimentos). **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -693,6 +694,24 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Catálogo atualizado? | Sim (I10). |
 | Testes realizados | Contrato: antes e depois da divisão, 96 pedidos e 26 tabelas idênticos; o bloqueio de src/ mudou só as 3 respostas esperadas. Bateria inteira (39 arquivos). Simulador oficial do Cloudflare (wrangler pages dev) com banco local: páginas e APIs respondendo. |
 | Pendências de validação | Etapa 1, próximas partes: registro numerado de mudanças do banco; dividir o código do painel e da Área do Paciente. |
+
+## Versão 63
+
+| Campo | Registro |
+|---|---|
+| Data | 23/12/2026 |
+| Objetivo | Informações do paciente 100% integradas entre atendimento e Financeiro, com deslocamento (pedido do proprietário). **Versão documentada.** |
+| Adicionado | **Registrar atendimento:** caixinha **Teve deslocamento** com o valor. Avulso: uma cobrança só (sessão + deslocamento) no Financeiro e na Área do Paciente. De pacote: o pacote cobre a sessão e o deslocamento vira a cobrança do atendimento. A ficha mostra “deslocamento R$ X” no atendimento. **Novo lançamento** de sessão: **Lançar também no histórico de atendimentos** (marcado, com data; desmarcado quando vem de um pedido, que já registra o atendimento ao ser concluído). Migração 4: coluna `deslocamento` em `sessoes` (só acrescentando). |
+| Alterado | Atendimento e cobrança ficam ligados: receber num lugar marca pago no outro; excluir o atendimento tira a cobrança ligada. |
+| Removido (com autorização) | Nada. |
+| Correções | Cobrança de sessão feita no Financeiro não aparecia no histórico nem na contagem de atendimentos. |
+| Mudanças de experiência | Uma caixinha a mais no registro e uma no Novo lançamento. |
+| Mudanças nas instruções | Manual: Registrar atendimento e Novo lançamento. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Sim. |
+| Catálogo atualizado? | Sim (E6). |
+| Testes realizados | Novo `testes/e2e-v63.mjs` (19: deslocamento avulso e de pacote, cobrança única, ficha, pago espelhado, exclusão, sem deslocamento igual a antes, espelho Financeiro → histórico). Contrato regravado (coluna nova e migração 4). Bateria inteira. |
+| Pendências de validação | Cobranças criadas antes da V63 não ganham atendimento automaticamente (ex.: a do Lucas de 23/12): se quiser, excluir e lançar de novo. |
 
 ## Versão 62
 

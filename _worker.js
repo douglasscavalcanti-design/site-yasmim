@@ -313,6 +313,17 @@ var MIGRACOES = [
         "CREATE TABLE IF NOT EXISTS admin_avisos(id INTEGER PRIMARY KEY AUTOINCREMENT, texto TEXT, criado INTEGER, entregue INTEGER DEFAULT 0)"
       ).run();
     }
+  },
+  {
+    id: 4,
+    nome: "V63: deslocamento no registro de atendimento",
+    rodar: async (db) => {
+      try {
+        await db.prepare("ALTER TABLE sessoes ADD COLUMN deslocamento REAL DEFAULT 0").run();
+      } catch (e) {
+        if (!/duplicate column/i.test(String(e && e.message || e))) throw e;
+      }
+    }
   }
 ];
 var preparar = async (db) => {
@@ -3255,20 +3266,23 @@ async function admin(c) {
         if (Number(used && used.n) >= Number(pack.total)) return J({ erro: "pacote_sem_sessoes" }, 409);
       }
     }
-    const serv = cut(b.servico, 80), val = Math.max(0, Math.min(1e6, +b.valor || 0)), now = Date.now(), sess = await db.prepare("INSERT INTO sessoes(paciente_id,pacote_id,data,servico,valor,pago,criado) VALUES(?,?,?,?,?,?,?)").bind(pid, b.pacote_id ? Number(b.pacote_id) : null, d, serv, val, b.pago ? 1 : 0, now).run();
+    const serv = cut(b.servico, 80), val = Math.max(0, Math.min(1e6, +b.valor || 0)), desl = Math.max(0, Math.min(1e5, Math.round((+b.deslocamento || 0) * 100) / 100)), now = Date.now(), sess = await db.prepare(
+      "INSERT INTO sessoes(paciente_id,pacote_id,data,servico,valor,pago,criado,deslocamento) VALUES(?,?,?,?,?,?,?,?)"
+    ).bind(pid, b.pacote_id ? Number(b.pacote_id) : null, d, serv, val, b.pago ? 1 : 0, now, desl).run();
     if (b.pacote_id) await posConsumo(Number(b.pacote_id));
-    if (!b.pacote_id) {
+    const brl2 = (n) => "R$ " + Number(n).toLocaleString("pt-BR", { minimumFractionDigits: 2 }), dtx = d.split("-").reverse().join("/");
+    if (!b.pacote_id || desl > 0) {
       await db.prepare(
         "INSERT INTO lancamentos(paciente_id,criado,descricao,tipo,valor,status,servico,sessoes,referencia,origem,atualizado) VALUES(?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(referencia) DO NOTHING"
       ).bind(
         pid,
         now,
-        "Sessão avulsa — " + (NOMES[serv] || serv),
-        "avulso",
-        val,
+        b.pacote_id ? "Deslocamento — atendimento do pacote (" + dtx + ")" : "Sessão avulsa — " + (NOMES[serv] || serv) + (desl > 0 ? " (" + brl2(val) + ") + Deslocamento (" + brl2(desl) + ")" : ""),
+        b.pacote_id ? "deslocamento" : "avulso",
+        b.pacote_id ? desl : Math.round((val + desl) * 100) / 100,
         b.pago ? "pago" : "pendente",
-        serv,
-        1,
+        b.pacote_id ? "Deslocamento" : serv,
+        b.pacote_id ? 0 : 1,
         "sessao:" + sess.meta.last_row_id,
         "administracao",
         now
@@ -3284,6 +3298,13 @@ async function admin(c) {
       const pid = Number(b.paciente_id), valor = Number(b.valor), descricao = cut(b.descricao, 180), tipo = cut(b.tipo || "avulso", 30), qtd = Math.max(0, Math.min(100, Number(b.sessoes) || 0));
       if (!Number.isSafeInteger(pid) || pid <= 0 || !await db.prepare("SELECT id FROM pacientes WHERE id=?").bind(pid).first() || !descricao || !Number.isFinite(valor) || valor < 0 || valor > 1e6)
         return J({ erro: "dados_lancamento_invalidos" }, 400);
+      let refL = "manual:" + token();
+      if (b.atendimento && !b.pacote_id && PRECOS[cut(b.servico, 80)] !== void 0) {
+        const dA = /^\d{4}-\d{2}-\d{2}$/.test(b.data) ? b.data : dia, vS = Math.max(0, Math.min(1e6, +b.valor_sessao || 0)), vD = Math.max(0, Math.min(1e5, Math.round((+b.deslocamento || 0) * 100) / 100)), ss = await db.prepare(
+          "INSERT INTO sessoes(paciente_id,pacote_id,data,servico,valor,pago,criado,deslocamento) VALUES(?,?,?,?,?,?,?,?)"
+        ).bind(pid, null, dA, cut(b.servico, 80), vS, b.pago ? 1 : 0, Date.now(), vD).run();
+        refL = "sessao:" + ss.meta.last_row_id;
+      }
       const r = await db.prepare(
         "INSERT INTO lancamentos(paciente_id,criado,descricao,tipo,valor,status,pacote_id,servico,sessoes,referencia,origem,forma_pagamento,atualizado) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)"
       ).bind(
@@ -3296,7 +3317,7 @@ async function admin(c) {
         Number(b.pacote_id) || null,
         cut(b.servico, 80),
         qtd,
-        "manual:" + token(),
+        refL,
         "administracao",
         cut(b.forma_pagamento, 40),
         Date.now()

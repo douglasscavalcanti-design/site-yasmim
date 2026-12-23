@@ -158,6 +158,21 @@ function novoLancModal(preId, opt) {
     };
     var res = el("p", "muted opc-r");
     var valw = fld("Valor (R$)", val);
+    /* V63: espelho no histórico de atendimentos (vem desmarcado quando a cobrança nasce de um pedido,
+       porque o pedido concluído já registra o atendimento). */
+    var atc = el("input"),
+      atd = inp("date", D.hoje || new Date().toISOString().slice(0, 10)),
+      atw = el("div", "at-esp"),
+      atl = el("label", "chk");
+    atc.type = "checkbox";
+    atc.checked = !opt.servico;
+    atl.append(atc, document.createTextNode(" Lançar também no histórico de atendimentos"));
+    var atdw = fld("Data do atendimento", atd);
+    atw.append(atl, atdw);
+    atdw.hidden = !atc.checked;
+    atc.onchange = function () {
+      atdw.hidden = !atc.checked;
+    };
     bd.append(
       fld("Paciente", sp),
       el("div", "fl", "O que você está cobrando?"),
@@ -168,6 +183,7 @@ function novoLancModal(preId, opt) {
       fld("Descrição (aparece para o paciente)", desc),
       valw,
       hint,
+      atw,
       pgl,
       fmw,
       res
@@ -253,6 +269,7 @@ function novoLancModal(preId, opt) {
       });
       var cb = cur === "combinado";
       cmb.hidden = !cb;
+      atw.hidden = pac || !svcK;
       rS.hidden = !svcK;
       rD.hidden = !des;
       rO.hidden = !out;
@@ -310,7 +327,9 @@ function novoLancModal(preId, opt) {
             "Pacote criado. A cobrança aparece na Área do Paciente."
           ).then(close);
         }
-        var svc = svcK || (des ? "Deslocamento" : "");
+        var svc = svcK || (des ? "Deslocamento" : ""),
+          cb2 = cur === "combinado";
+        if (svcK && atc.checked && !atd.value) return toast("Informe a data do atendimento.", "err");
         run(
           b,
           api("/api/admin/lancamento", {
@@ -321,10 +340,15 @@ function novoLancModal(preId, opt) {
             servico: svc,
             valor: v,
             sessoes: svcK ? 1 : 0,
+            atendimento: svcK && atc.checked ? 1 : 0,
+            data: atd.value,
+            valor_sessao: cb2 ? numv(ivS) : v,
+            deslocamento: cb2 && des ? numv(ivD) : 0,
             pago: pg.checked,
             forma_pagamento: pg.checked ? fm.value : ""
           }),
-          cur === "combinado" ? "Cobrança única criada (" + brl(v) + ")." : "Lançamento criado."
+          (cb2 ? "Cobrança única criada (" + brl(v) + ")." : "Lançamento criado.") +
+            (svcK && atc.checked ? " Atendimento lançado no histórico." : "")
         ).then(close);
       })
     );
