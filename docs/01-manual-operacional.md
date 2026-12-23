@@ -1,8 +1,8 @@
 ---
 titulo: Manual de Uso e Administração da Plataforma
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "60"
-data: 21/12/2026
+versao: "61"
+data: 23/12/2026
 ---
 
 # Como usar este manual
@@ -176,7 +176,7 @@ O menu lateral é dividido em grupos. Os números vermelhos indicam pendências:
 
 1. Leia primeiro o cartão **O que fazer hoje**: solicitações novas (e quantas estão há mais de 24 horas sem resposta), comprovantes para conferir, mensagens novas, atendimentos de hoje e de amanhã e valores a receber. Cada linha tem um botão (Abrir, Conferir, WhatsApp, Ver) que leva direto à tela certa.
    Se aparecer em vermelho **O site teve N erros recentemente**, toque em **Ver**: a janela mostra onde e quando aconteceu. Depois de ver, toque em **Marcar como visto**. Se voltar a aparecer, mande um print dessa janela para quem cuida do site.
-2. Logo abaixo ficam **Próximos atendimentos**, **Sem resposta há mais de 24 horas** e **Pacientes para retomar contato**. Em **Próximos atendimentos**, cada atendimento confirmado mostra quando é (“hoje”, “amanhã” ou a data), a situação do **lembrete automático** e três botões: **Lembrar pelo WhatsApp** (mensagem de lembrete pronta), **Ver pedido** (abre a solicitação na aba Confirmados) e **Ficha** (abre a ficha do paciente). O botão **Pôr na agenda do celular** liga a sua agenda (veja “Agenda no celular” no capítulo 5).
+2. Logo abaixo ficam **Próximos atendimentos**, **Sem resposta há mais de 24 horas** e **Pacientes para retomar contato**. Em **Próximos atendimentos**, cada atendimento confirmado mostra quando é (“hoje”, “amanhã” ou a data), a situação do **lembrete automático** e três botões: **Lembrar pelo WhatsApp** (mensagem de lembrete pronta), **Ver pedido** (abre a solicitação na aba Confirmados) e **Ficha** (abre a ficha do paciente). O botão **Pôr na agenda do celular** liga a sua agenda (veja “Agenda no celular” no capítulo 5) e o botão **Avisos no celular** faz o celular avisar quando chega pedido, comprovante, mensagem ou alguém na lista de espera (veja “Avisos no celular” no capítulo 5).
 3. Escolha o período em **7 dias**, **30 dias** ou **90 dias** (canto superior direito) para os números de baixo.
 4. A parte **Atendimentos e financeiro** usa só os lançamentos reais do Financeiro: recebido, pendente, receita por mês, recebido por tipo e a média **Recebido por atendimento**.
 5. A parte **Seu site e divulgação** traz visitas, funil, avaliações, mensagens e a origem dos pedidos. Passe o mouse (ou toque) nos gráficos para ver os valores.
@@ -583,6 +583,30 @@ Paciente é quem tem ficha cadastrada. Quem apenas enviou uma solicitação aind
 ![Agenda no celular](img/doc-agenda-celular.png "maxW=420 maxH=600")
 
 *Figura – Janela Atendimentos na agenda do celular. Tela real (link de exemplo).*
+
+### Avisos no celular
+
+**O que é?** O seu celular mostra uma notificação na hora em que chega um **pedido novo** (pelo site ou pela Área do Paciente), um **comprovante de pagamento**, uma **mensagem pelo site** ou alguém entra na **lista de espera**. Tocando no aviso, o painel abre. Você não precisa ficar abrindo o painel para conferir.
+
+**Onde encontrar?** Início → **Próximos atendimentos** → **Avisos no celular**.
+
+**Como utilizar?**
+
+1. **Android:** abra o painel no Chrome do celular e entre com sua senha.
+2. **iPhone:** abra o painel no Safari, toque em **Compartilhar** → **Adicionar à Tela de Início**. Depois abra o painel **pelo ícone criado** e entre com sua senha. (Sem isso, o iPhone não permite avisos.)
+3. Toque em **Avisos no celular** → **Ativar neste celular** e, quando o celular perguntar, toque em **Permitir**.
+4. Aparece “Ativado neste aparelho ✓” e chega um primeiro aviso: “Notificações ativadas…”.
+5. Para parar: **Avisos no celular** → **Desativar neste celular**.
+
+**Cuidados importantes**
+
+- O aviso mostra só um resumo, por exemplo: “Novo pedido: Maria · Relaxamento Terapêutico · Tarde”. Telefone, endereço e o resto ficam no painel, protegidos pela sua senha.
+- Se você clicar em **Sair** no painel (ou a entrada vencer), o aviso continua chegando, mas só com “Você tem novidades no painel.” Entre de novo para ver os detalhes.
+- Modo “não perturbe” ou economia de bateria podem atrasar ou silenciar avisos. Se trocar de celular, ative de novo no aparelho novo.
+
+![Avisos no celular](img/doc-avisos-celular.png "maxW=420 maxH=600")
+
+*Figura – Janela Avisos no celular, já ativada. Tela de teste com dados fictícios.*
 
 Na **Área do Paciente**, o paciente pode pedir novos horários (capítulo 8). Esses pedidos chegam em **Solicitações** como **Novo**, com origem “Área do Paciente”, e dependem da sua confirmação.
 

@@ -301,6 +301,18 @@ var MIGRACOES = [
       ).run();
       await db.prepare("CREATE INDEX IF NOT EXISTS idx_erros_visto ON erros(visto,ultimo)").run();
     }
+  },
+  {
+    id: 3,
+    nome: "V61: notificações no celular da Yasmim (aparelhos e avisos do painel)",
+    rodar: async (db) => {
+      await db.prepare(
+        "CREATE TABLE IF NOT EXISTS admin_push(id INTEGER PRIMARY KEY AUTOINCREMENT, endpoint TEXT NOT NULL UNIQUE, criado INTEGER, ultimo INTEGER)"
+      ).run();
+      await db.prepare(
+        "CREATE TABLE IF NOT EXISTS admin_avisos(id INTEGER PRIMARY KEY AUTOINCREMENT, texto TEXT, criado INTEGER, entregue INTEGER DEFAULT 0)"
+      ).run();
+    }
   }
 ];
 var preparar = async (db) => {
@@ -764,6 +776,12 @@ function criarContexto({ req, env, ctx, url, p, m, db }) {
   const empurrar = async (pid) => {
     try {
       const subs = (await db.prepare("SELECT id,endpoint FROM push_inscricoes WHERE paciente_id=? LIMIT 5").bind(pid).all()).results;
+      await enviarPush(subs, "push_inscricoes");
+    } catch (e) {
+    }
+  };
+  const enviarPush = async (subs, tabela) => {
+    try {
       if (!subs.length) return;
       const v = await vapid(), key = await crypto.subtle.importKey("jwk", v.jwk, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]), enc2 = new TextEncoder();
       for (const sb of subs) {
@@ -789,10 +807,21 @@ function criarContexto({ req, env, ctx, url, p, m, db }) {
           }
         }).catch(() => null);
         if (r && (r.status === 404 || r.status === 410))
-          await db.prepare("DELETE FROM push_inscricoes WHERE id=?").bind(sb.id).run();
+          await db.prepare("DELETE FROM " + tabela + " WHERE id=?").bind(sb.id).run();
         else if (r && r.ok)
-          await db.prepare("UPDATE push_inscricoes SET ultimo=? WHERE id=?").bind(Date.now(), sb.id).run();
+          await db.prepare("UPDATE " + tabela + " SET ultimo=? WHERE id=?").bind(Date.now(), sb.id).run();
       }
+    } catch (e) {
+    }
+  };
+  const primeiroNome = (n) => String(n || "").trim().split(/\s+/)[0] || "Alguém";
+  const avisarYasmim = async (texto) => {
+    try {
+      const subs = (await db.prepare("SELECT id,endpoint FROM admin_push ORDER BY id DESC LIMIT 5").all()).results || [];
+      if (!subs.length) return;
+      await db.prepare("INSERT INTO admin_avisos(texto,criado,entregue) VALUES(?,?,0)").bind(String(texto).slice(0, 200), Date.now()).run();
+      await db.prepare("DELETE FROM admin_avisos WHERE id NOT IN (SELECT id FROM admin_avisos ORDER BY id DESC LIMIT 50)").run();
+      ctx.waitUntil(enviarPush(subs, "admin_push"));
     } catch (e) {
     }
   };
@@ -1159,6 +1188,8 @@ function criarContexto({ req, env, ctx, url, p, m, db }) {
     PUSH_HOSTS,
     empurrar,
     avisar,
+    avisarYasmim,
+    primeiroNome,
     saiuEspera,
     quandoTxt,
     plural,
@@ -1273,8 +1304,19 @@ async function publicas(c) {
     saiuEspera,
     catalogo,
     snapDe,
-    jsonPost
+    jsonPost,
+    avisarYasmim,
+    primeiroNome,
+    quandoTxt
   } = c;
+  const txtPedido = (l, quando, pacSnap, pessoas) => {
+    let pk = "";
+    try {
+      pk = pacSnap ? " · pacote " + (JSON.parse(pacSnap).nome || "") : "";
+    } catch (e) {
+    }
+    return "Novo pedido: " + primeiroNome(l.nome) + " · " + (NOMES[l.servico] || l.servico || "atendimento") + (pessoas === 2 ? " · 2 pessoas" : "") + pk + (quando ? " · " + quando : "");
+  };
   if (p === "/api/track" && m === "POST") {
     if (!jsonPost()) return J({ erro: "requisicao invalida" }, 403);
     if (!await rate("track", 120, 6e4)) return J({ ok: 1 }, 202);
@@ -1536,6 +1578,7 @@ async function publicas(c) {
           }).catch(() => {
           })
         );
+      ctx.waitUntil(avisarYasmim(txtPedido(l, quandoTxt({ hdia: hz.dia, hhora: hz.hora }), pacSnap, pessoas)));
       return J({ ok: 1, horario: hz.dia + "T" + hz.hora, prazo_h: cfg2.prazo_h });
     }
     await db.prepare(
@@ -1559,6 +1602,7 @@ async function publicas(c) {
       pessoa2
     ).run();
     await saiuEspera(l.whatsapp, 0);
+    ctx.waitUntil(avisarYasmim(txtPedido(l, l.turno, pacSnap, pessoas)));
     if (/^https:\/\//.test(String(env.SHEETS_URL || "")))
       ctx.waitUntil(
         fetch(env.SHEETS_URL, {
@@ -1596,6 +1640,11 @@ async function publicas(c) {
       await db.prepare(
         "INSERT INTO lista_espera(criado,nome,whatsapp,servico,turno,bairro,obs,status,atualizado) VALUES(?,?,?,?,?,?,?,'aguardando',?)"
       ).bind(now, e.nome, wa, e.servico, e.turno, e.bairro, e.obs, now).run();
+      ctx.waitUntil(
+        avisarYasmim(
+          "Lista de espera: " + primeiroNome(e.nome) + " · " + (NOMES[e.servico] || e.servico || "qualquer atendimento")
+        )
+      );
     }
     return J({ ok: 1 });
   }
@@ -1623,6 +1672,7 @@ async function publicas(c) {
     const dm = await db.prepare("SELECT id FROM mensagens WHERE contato=? AND mensagem=? AND criado>?").bind(l.contato, l.mensagem, Date.now() - 6e5).first();
     if (dm) return J({ ok: 1 });
     await db.prepare("INSERT INTO mensagens(criado,nome,contato,mensagem) VALUES(?,?,?,?)").bind(Date.now(), l.nome, l.contato, l.mensagem).run();
+    ctx.waitUntil(avisarYasmim("Nova mensagem de " + primeiroNome(l.nome) + " pelo site"));
     if (/^https:\/\//.test(String(env.SHEETS_URL || "")))
       ctx.waitUntil(
         fetch(env.SHEETS_URL, {
@@ -1664,6 +1714,8 @@ async function paciente(c) {
     vapid,
     PUSH_HOSTS,
     avisar,
+    avisarYasmim,
+    primeiroNome,
     saiuEspera,
     quandoTxt,
     hojeR,
@@ -1856,6 +1908,9 @@ async function paciente(c) {
         await db.prepare(
           "INSERT INTO lista_espera(criado,nome,whatsapp,servico,turno,bairro,obs,paciente_id,status,atualizado) VALUES(?,?,?,?,?,?,?,?,'aguardando',?)"
         ).bind(now, pc.nome, wa, sv, tn, pc.bairro || "", ob, pid, now).run();
+      ctx.waitUntil(
+        avisarYasmim("Lista de espera: " + primeiroNome(pc.nome) + " · " + (NOMES[sv] || sv || "qualquer atendimento"))
+      );
       return J({ ok: 1 });
     }
     if (p === "/api/paciente/avaliacao" && m === "POST") {
@@ -2070,6 +2125,18 @@ async function paciente(c) {
         "Agendamento solicitado" + (hz ? " para " + quandoTxt({ hdia: hz.dia, hhora: hz.hora }) : "") + ". Aguardando a confirmação da Yasmim.",
         false
       );
+      {
+        let pk = pacoteId ? " · sessão do pacote" : "";
+        try {
+          if (pacSnap) pk = " · pacote " + (JSON.parse(pacSnap).nome || "");
+        } catch (e) {
+        }
+        ctx.waitUntil(
+          avisarYasmim(
+            "Novo pedido (Área do Paciente): " + primeiroNome(paciente2.nome) + " · " + (NOMES[servico] || servico) + (pessoas === 2 ? " · 2 pessoas" : "") + pk + " · " + (hz ? quandoTxt({ hdia: hz.dia, hhora: hz.hora }) : turno)
+          )
+        );
+      }
       return J({
         ok: 1,
         solicitacao_id: leadId,
@@ -2098,7 +2165,7 @@ async function paciente(c) {
       }
       const lancs = [];
       for (const lid of ids) {
-        const lanc = await db.prepare("SELECT id,status,referencia,tipo,pacote_id FROM lancamentos WHERE id=? AND paciente_id=?").bind(lid, pid).first();
+        const lanc = await db.prepare("SELECT id,status,referencia,tipo,pacote_id,valor FROM lancamentos WHERE id=? AND paciente_id=?").bind(lid, pid).first();
         if (!lanc) return J({ erro: "lancamento_nao_encontrado" }, 404);
         {
           const mr = /^(?:lead|desl):(\d+)$/.exec(String(lanc.referencia || ""));
@@ -2142,6 +2209,15 @@ async function paciente(c) {
         throw e;
       }
       for (const lc of lancs) if (lc.tipo === "pacote" && lc.pacote_id) await pkSync(lc.pacote_id, "paciente");
+      ctx.waitUntil(
+        (async () => {
+          const pn = await db.prepare("SELECT nome FROM pacientes WHERE id=?").bind(pid).first(), tot = lancs.reduce((a, x) => a + (Number(x.valor) || 0), 0);
+          await avisarYasmim(
+            "Comprovante recebido: " + primeiroNome(pn && pn.nome) + (tot > 0 ? " · R$ " + tot.toLocaleString("pt-BR", { minimumFractionDigits: 2 }) : "") + ". Confira no Financeiro."
+          );
+        })().catch(() => {
+        })
+      );
       return J({ ok: 1, quitando: lancs.length });
     }
     const patientFile = p.match(/^\/api\/paciente\/comprovante\/(\d+)$/);
@@ -2220,7 +2296,7 @@ async function paciente(c) {
 
 // src/rotas/admin.js
 async function admin(c) {
-  const { req, env, ctx, url, p, m, db, ARQ, guardaArq, lerProva, chavesDe, soltarArq, body, dia, rate, REC, validDia, validHora, hmin, agCfg, hist, varrer, inicioLead, JANELA_LEMBRETE, lembrar, vincular, cobrar, avisar, quandoTxt, plural, reais, hojeR, somaDias, catPadrao, catalogo, lerSnap, CONS, RES, PKST, pkLer, pkVer, pkHist, pkMover, LT, LZ, pkSync, posConsumo, varrerPacotes, criarPacoteDoLead, liberarReservas, cancelarPacote, calcDevolucao, novoHorarioDia, sameOrigin, jsonPost } = c;
+  const { req, env, ctx, url, p, m, db, ARQ, guardaArq, lerProva, chavesDe, soltarArq, body, dia, rate, REC, validDia, validHora, hmin, agCfg, hist, varrer, inicioLead, JANELA_LEMBRETE, lembrar, vincular, cobrar, avisar, vapid, PUSH_HOSTS, quandoTxt, plural, reais, hojeR, somaDias, catPadrao, catalogo, lerSnap, CONS, RES, PKST, pkLer, pkVer, pkHist, pkMover, LT, LZ, pkSync, posConsumo, varrerPacotes, criarPacoteDoLead, liberarReservas, cancelarPacote, calcDevolucao, novoHorarioDia, sameOrigin, jsonPost } = c;
   if (p === "/api/admin/login" && m === "POST") {
     if (!jsonPost()) return J({ erro: "requisicao invalida" }, 403);
     const b = await body();
@@ -2257,6 +2333,43 @@ async function admin(c) {
   }
   if (!await autorizado(req, env, db)) return J({ erro: "nao autorizado" }, 401);
   if (m === "POST" && !jsonPost() && p !== "/api/admin/comprovante") return J({ erro: "requisicao invalida" }, 403);
+  if (p === "/api/admin/push" && m === "GET") {
+    const v = await vapid(), n = await db.prepare("SELECT COUNT(*) n FROM admin_push").first();
+    return J({ chave: v.pub, inscricoes: Number(n && n.n) || 0 });
+  }
+  if (p === "/api/admin/push" && m === "POST") {
+    const b = await body();
+    if (!b) return J({ erro: "dados invalidos" }, 400);
+    const ep = String(b.endpoint || "");
+    let u = null;
+    try {
+      u = new URL(ep);
+    } catch (e) {
+    }
+    if (!u || ep.length > 800 || u.protocol !== "https:" || !PUSH_HOSTS.test(u.hostname))
+      return J({ erro: "endpoint invalido" }, 400);
+    if (b.ativo === false) {
+      await db.prepare("DELETE FROM admin_push WHERE endpoint=?").bind(ep).run();
+      return J({ ok: 1 });
+    }
+    await db.prepare(
+      "INSERT INTO admin_push(endpoint,criado,ultimo) VALUES(?,?,0) ON CONFLICT(endpoint) DO UPDATE SET criado=excluded.criado"
+    ).bind(ep, Date.now()).run();
+    await db.prepare("DELETE FROM admin_push WHERE id NOT IN (SELECT id FROM admin_push ORDER BY id DESC LIMIT 5)").run();
+    await db.prepare("INSERT INTO admin_avisos(texto,criado,entregue) VALUES(?,?,0)").bind("Notificações ativadas. Você vai receber aqui os pedidos novos, comprovantes e mensagens.", Date.now()).run();
+    return J({ ok: 1 });
+  }
+  if (p === "/api/admin/avisos" && m === "GET") {
+    const novos = (await db.prepare("SELECT id,texto,criado FROM admin_avisos WHERE entregue=0 ORDER BY id DESC LIMIT 5").all()).results;
+    if (novos.length) await db.prepare("UPDATE admin_avisos SET entregue=1 WHERE entregue=0").run();
+    else {
+      const ult = await db.prepare("SELECT id,texto,criado FROM admin_avisos WHERE criado>? ORDER BY id DESC LIMIT 1").bind(Date.now() - 12e4).first();
+      if (ult && url.searchParams.get("push") === "1") novos.push(ult);
+    }
+    const r = J({ novos });
+    r.headers.set("Cache-Control", "no-store");
+    return r;
+  }
   if (p === "/api/admin/dados") {
     await varrer();
     await varrerPacotes();

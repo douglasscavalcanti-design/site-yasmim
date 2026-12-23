@@ -36,7 +36,7 @@ const tsT=await p.evaluate(()=>window.__tsTema||{});ck('caixa anti-robô usa o t
 ck('calendário aparece porque há horários abertos',await p.locator('#agbox').isVisible());
 const dias=await p.locator('.ag-d').count();ck('só os dias abertos são tocáveis ('+dias+' dias)',dias>5&&await p.locator('.ag-x').first().isDisabled());
 await p.locator('#fl').scrollIntoViewIfNeeded();
-await p.locator('.ag-d').nth(1).click();ck('escolher o dia mostra manhã/tarde/noite',(await p.locator('.ag-hr').count())>=4&&await p.locator('.ag-s').first().isVisible());
+await p.locator('.ag-d:not([aria-label^="Sáb"]):not([aria-label^="sáb"])').nth(1).click();ck('escolher o dia mostra manhã/tarde/noite',(await p.locator('.ag-hr').count())>=4&&await p.locator('.ag-s').first().isVisible());
 await p.locator('.ag-hr',{hasText:'14:00'}).first().click();
 await p.fill('#ln','Paciente Exemplo Silva');await p.fill('#lw','81999990001');await p.fill('#le','Rua Exemplo, 100');await p.fill('#lb','Macaxeira');await p.check('#lc');
 await p.locator('#fl').screenshot({path:OUT+'/01-site-agendamento-desktop.png'});await p.locator('#agbox').screenshot({path:OUT+'/doc-site-calendario.png'});

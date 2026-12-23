@@ -33,6 +33,8 @@ export async function paciente(c) {
     vapid,
     PUSH_HOSTS,
     avisar,
+    avisarYasmim,
+    primeiroNome,
     saiuEspera,
     quandoTxt,
     hojeR,
@@ -342,6 +344,9 @@ export async function paciente(c) {
           )
           .bind(now, pc.nome, wa, sv, tn, pc.bairro || "", ob, pid, now)
           .run();
+      ctx.waitUntil(
+        avisarYasmim("Lista de espera: " + primeiroNome(pc.nome) + " · " + (NOMES[sv] || sv || "qualquer atendimento"))
+      );
       return J({ ok: 1 });
     }
     /* V38 — Avaliação depois do atendimento: só de um atendimento concluído do próprio paciente, uma por atendimento.
@@ -620,6 +625,24 @@ export async function paciente(c) {
           ". Aguardando a confirmação da Yasmim.",
         false
       );
+      {
+        let pk = pacoteId ? " · sessão do pacote" : "";
+        try {
+          if (pacSnap) pk = " · pacote " + (JSON.parse(pacSnap).nome || "");
+        } catch (e) {}
+        ctx.waitUntil(
+          avisarYasmim(
+            "Novo pedido (Área do Paciente): " +
+              primeiroNome(paciente.nome) +
+              " · " +
+              (NOMES[servico] || servico) +
+              (pessoas === 2 ? " · 2 pessoas" : "") +
+              pk +
+              " · " +
+              (hz ? quandoTxt({ hdia: hz.dia, hhora: hz.hora }) : turno)
+          )
+        );
+      }
       return J({
         ok: 1,
         solicitacao_id: leadId,
@@ -652,7 +675,7 @@ export async function paciente(c) {
       const lancs = [];
       for (const lid of ids) {
         const lanc = await db
-          .prepare("SELECT id,status,referencia,tipo,pacote_id FROM lancamentos WHERE id=? AND paciente_id=?")
+          .prepare("SELECT id,status,referencia,tipo,pacote_id,valor FROM lancamentos WHERE id=? AND paciente_id=?")
           .bind(lid, pid)
           .first();
         if (!lanc) return J({ erro: "lancamento_nao_encontrado" }, 404);
@@ -710,6 +733,18 @@ export async function paciente(c) {
         throw e;
       }
       for (const lc of lancs) if (lc.tipo === "pacote" && lc.pacote_id) await pkSync(lc.pacote_id, "paciente");
+      ctx.waitUntil(
+        (async () => {
+          const pn = await db.prepare("SELECT nome FROM pacientes WHERE id=?").bind(pid).first(),
+            tot = lancs.reduce((a, x) => a + (Number(x.valor) || 0), 0);
+          await avisarYasmim(
+            "Comprovante recebido: " +
+              primeiroNome(pn && pn.nome) +
+              (tot > 0 ? " · R$ " + tot.toLocaleString("pt-BR", { minimumFractionDigits: 2 }) : "") +
+              ". Confira no Financeiro."
+          );
+        })().catch(() => {})
+      );
       return J({ ok: 1, quitando: lancs.length });
     }
     const patientFile = p.match(/^\/api\/paciente\/comprovante\/(\d+)$/);

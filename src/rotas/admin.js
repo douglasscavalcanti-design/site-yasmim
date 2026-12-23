@@ -7,7 +7,7 @@ import { cfg, cut, ST, ATIVO, PRECOS, fichaLimpa, googleOk, NOMES } from "../bas
 
 /* Rotas do painel da Yasmim (login e tudo que exige login). Devolve uma resposta, ou nada para seguir às próximas rotas. */
 export async function admin(c) {
-  const { req, env, ctx, url, p, m, db, ARQ, guardaArq, lerProva, chavesDe, soltarArq, body, dia, rate, REC, validDia, validHora, hmin, agCfg, hist, varrer, inicioLead, JANELA_LEMBRETE, lembrar, vincular, cobrar, avisar, quandoTxt, plural, reais, hojeR, somaDias, catPadrao, catalogo, lerSnap, CONS, RES, PKST, pkLer, pkVer, pkHist, pkMover, LT, LZ, pkSync, posConsumo, varrerPacotes, criarPacoteDoLead, liberarReservas, cancelarPacote, calcDevolucao, novoHorarioDia, sameOrigin, jsonPost } = c;
+  const { req, env, ctx, url, p, m, db, ARQ, guardaArq, lerProva, chavesDe, soltarArq, body, dia, rate, REC, validDia, validHora, hmin, agCfg, hist, varrer, inicioLead, JANELA_LEMBRETE, lembrar, vincular, cobrar, avisar, vapid, PUSH_HOSTS, quandoTxt, plural, reais, hojeR, somaDias, catPadrao, catalogo, lerSnap, CONS, RES, PKST, pkLer, pkVer, pkHist, pkMover, LT, LZ, pkSync, posConsumo, varrerPacotes, criarPacoteDoLead, liberarReservas, cancelarPacote, calcDevolucao, novoHorarioDia, sameOrigin, jsonPost } = c;
       if (p === "/api/admin/login" && m === "POST") {
         if (!jsonPost()) return J({ erro: "requisicao invalida" }, 403);
         const b = await body();
@@ -65,6 +65,59 @@ export async function admin(c) {
       }
       if (!(await autorizado(req, env, db))) return J({ erro: "nao autorizado" }, 401);
       if (m === "POST" && !jsonPost() && p !== "/api/admin/comprovante") return J({ erro: "requisicao invalida" }, 403);
+      /* V61: notificações no celular da Yasmim. O aparelho guarda só o endereço do serviço de avisos (Google/Apple);
+         o texto é buscado em /api/admin/avisos pelo próprio aparelho, com a sessão do painel. */
+      if (p === "/api/admin/push" && m === "GET") {
+        const v = await vapid(),
+          n = await db.prepare("SELECT COUNT(*) n FROM admin_push").first();
+        return J({ chave: v.pub, inscricoes: Number(n && n.n) || 0 });
+      }
+      if (p === "/api/admin/push" && m === "POST") {
+        const b = await body();
+        if (!b) return J({ erro: "dados invalidos" }, 400);
+        const ep = String(b.endpoint || "");
+        let u = null;
+        try {
+          u = new URL(ep);
+        } catch (e) {}
+        if (!u || ep.length > 800 || u.protocol !== "https:" || !PUSH_HOSTS.test(u.hostname))
+          return J({ erro: "endpoint invalido" }, 400);
+        if (b.ativo === false) {
+          await db.prepare("DELETE FROM admin_push WHERE endpoint=?").bind(ep).run();
+          return J({ ok: 1 });
+        }
+        await db
+          .prepare(
+            "INSERT INTO admin_push(endpoint,criado,ultimo) VALUES(?,?,0) ON CONFLICT(endpoint) DO UPDATE SET criado=excluded.criado"
+          )
+          .bind(ep, Date.now())
+          .run();
+        await db
+          .prepare("DELETE FROM admin_push WHERE id NOT IN (SELECT id FROM admin_push ORDER BY id DESC LIMIT 5)")
+          .run();
+        await db
+          .prepare("INSERT INTO admin_avisos(texto,criado,entregue) VALUES(?,?,0)")
+          .bind("Notificações ativadas. Você vai receber aqui os pedidos novos, comprovantes e mensagens.", Date.now())
+          .run();
+        return J({ ok: 1 });
+      }
+      if (p === "/api/admin/avisos" && m === "GET") {
+        const novos = (
+          await db.prepare("SELECT id,texto,criado FROM admin_avisos WHERE entregue=0 ORDER BY id DESC LIMIT 5").all()
+        ).results;
+        if (novos.length) await db.prepare("UPDATE admin_avisos SET entregue=1 WHERE entregue=0").run();
+        else {
+          /* Segundo aparelho da Yasmim: o primeiro já buscou; repete o aviso dos últimos 2 minutos. */
+          const ult = await db
+            .prepare("SELECT id,texto,criado FROM admin_avisos WHERE criado>? ORDER BY id DESC LIMIT 1")
+            .bind(Date.now() - 120000)
+            .first();
+          if (ult && url.searchParams.get("push") === "1") novos.push(ult);
+        }
+        const r = J({ novos });
+        r.headers.set("Cache-Control", "no-store");
+        return r;
+      }
       if (p === "/api/admin/dados") {
         await varrer();
         await varrerPacotes();

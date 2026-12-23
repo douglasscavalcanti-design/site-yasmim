@@ -25,7 +25,8 @@
         "painel/a04-inicio.js",
         "painel/a05-solicitacoes.js",
         "painel/a06-avaliacoes-e-mensagens.js",
-        "painel/a07-lembretes.js"
+        "painel/a07-lembretes.js",
+        "painel/a08-avisos-celular.js"
       ]
     }
   ],

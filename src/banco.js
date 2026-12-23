@@ -154,6 +154,22 @@ const MIGRACOES = [
         .run();
       await db.prepare("CREATE INDEX IF NOT EXISTS idx_erros_visto ON erros(visto,ultimo)").run();
     }
+  },
+  {
+    id: 3,
+    nome: "V61: notificações no celular da Yasmim (aparelhos e avisos do painel)",
+    rodar: async (db) => {
+      await db
+        .prepare(
+          "CREATE TABLE IF NOT EXISTS admin_push(id INTEGER PRIMARY KEY AUTOINCREMENT, endpoint TEXT NOT NULL UNIQUE, criado INTEGER, ultimo INTEGER)"
+        )
+        .run();
+      await db
+        .prepare(
+          "CREATE TABLE IF NOT EXISTS admin_avisos(id INTEGER PRIMARY KEY AUTOINCREMENT, texto TEXT, criado INTEGER, entregue INTEGER DEFAULT 0)"
+        )
+        .run();
+    }
   }
 ];
 

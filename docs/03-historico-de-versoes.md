@@ -1,8 +1,8 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "60"
-data: 21/12/2026
+versao: "61"
+data: 23/12/2026
 ---
 
 # Como ler este histórico
@@ -69,7 +69,8 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 57 | 22/12/2026 | Topo novo: título pelo benefício, preço inicial, próximo horário em destaque acima do botão e faixa de confiança com Pix. |
 | 58 | 22/12/2026 | Página de privacidade: uma única descrição para o Google, prévia de compartilhamento (WhatsApp/redes) e datas do mapa do site atualizadas. Pagamento informado como "Pix ou cartão em até 12x". |
 | 59 | 22/12/2026 | Preços novos pedidos pela Yasmim: avulso R$ 50/75/100; nos pacotes, cada sessão R$ 10 mais barata (R$ 20 na Integrada). |
-| 60 | 22/12/2026 | Seção Pacotes, "Como funcionam os pacotes" e o aviso do formulário passam a dizer "Pix ou cartão em até 12x". **Versão documentada.** |
+| 60 | 22/12/2026 | Seção Pacotes, "Como funcionam os pacotes" e o aviso do formulário passam a dizer "Pix ou cartão em até 12x". |
+| 61 | 23/12/2026 | Avisos no celular da Yasmim: pedido novo, comprovante, mensagem e lista de espera chegam como notificação, sem abrir o painel. **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -691,6 +692,24 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Catálogo atualizado? | Sim (I10). |
 | Testes realizados | Contrato: antes e depois da divisão, 96 pedidos e 26 tabelas idênticos; o bloqueio de src/ mudou só as 3 respostas esperadas. Bateria inteira (39 arquivos). Simulador oficial do Cloudflare (wrangler pages dev) com banco local: páginas e APIs respondendo. |
 | Pendências de validação | Etapa 1, próximas partes: registro numerado de mudanças do banco; dividir o código do painel e da Área do Paciente. |
+
+## Versão 61
+
+| Campo | Registro |
+|---|---|
+| Data | 23/12/2026 |
+| Objetivo | A Yasmim saber na hora que chegou interesse, sem precisar olhar o painel (pedido do proprietário). **Versão documentada.** |
+| Adicionado | Botão **Avisos no celular** no Início (ao lado de “Pôr na agenda do celular”), com Ativar/Desativar neste celular e passo a passo do iPhone. Avisos para: pedido novo (site e Área do Paciente), comprovante de pagamento enviado, mensagem pelo site e entrada na lista de espera (site e Área do Paciente). Arquivo `sw-admin.js` (recebe o aviso no celular), `admin.webmanifest` (o painel vira “aplicativo” na Tela de Início do iPhone, exigência da Apple para avisos), migração 3 do banco (tabelas `admin_push` e `admin_avisos`, só acrescentando), rotas `/api/admin/push` e `/api/admin/avisos` (só com a sessão do painel). |
+| Alterado | O envio de notificações das pacientes passou a usar a mesma função do envio para a Yasmim (comportamento igual). Teste do calendário em `e2e-local.mjs` escolhe um dia de semana (falhava quando o 2º dia aberto era sábado). |
+| Removido (com autorização) | Nada. |
+| Correções | Nenhuma no site. |
+| Mudanças de experiência | A Yasmim ativa uma vez por celular. O aviso mostra só um resumo (primeiro nome, atendimento, dia/turno ou valor do comprovante); a notificação passa pelo Google/Apple **vazia** e o texto é buscado pelo próprio celular com a sessão do painel. Se a sessão do painel venceu, o aviso diz só “Você tem novidades no painel.” |
+| Mudanças nas instruções | Manual 3.1 e capítulo 5 (Avisos no celular). |
+| Treinamento necessário | Não: um botão. No iPhone, primeiro “Adicionar à Tela de Início”. |
+| Manual atualizado? | Sim. |
+| Catálogo atualizado? | Sim (C8 passa a implementada). |
+| Testes realizados | Novo `testes/aviso-yasmim.mjs` (23: cada tipo de aviso, sem sobrenome/telefone/endereço, notificação vazia, aparelho expirado esquecido, desativar, segundo celular, sessão vencida, pacientes não recebem). Novo `testes/e2e-v61.mjs` (navegador: botão, ativar/desativar, `sw-admin.js` no escopo /admin, passo a passo do iPhone, cartão de aplicativo do painel, sem erro de JavaScript). Contrato regravado: só as 2 tabelas novas e o registro da migração mudaram; 105 respostas iguais. Bateria inteira. |
+| Pendências de validação | Ativar no celular real da Yasmim depois de publicar (o navegador de teste não tem o serviço de notificações do Google/Apple). |
 
 ## Versão 60
 

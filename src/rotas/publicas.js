@@ -29,8 +29,27 @@ export async function publicas(c) {
     saiuEspera,
     catalogo,
     snapDe,
-    jsonPost
+    jsonPost,
+    avisarYasmim,
+    primeiroNome,
+    quandoTxt
   } = c;
+  /* V61: texto curto do aviso de pedido novo no celular da Yasmim. */
+  const txtPedido = (l, quando, pacSnap, pessoas) => {
+    let pk = "";
+    try {
+      pk = pacSnap ? " · pacote " + (JSON.parse(pacSnap).nome || "") : "";
+    } catch (e) {}
+    return (
+      "Novo pedido: " +
+      primeiroNome(l.nome) +
+      " · " +
+      (NOMES[l.servico] || l.servico || "atendimento") +
+      (pessoas === 2 ? " · 2 pessoas" : "") +
+      pk +
+      (quando ? " · " + quando : "")
+    );
+  };
   if (p === "/api/track" && m === "POST") {
     if (!jsonPost()) return J({ erro: "requisicao invalida" }, 403);
     if (!(await rate("track", 120, 60000))) return J({ ok: 1 }, 202);
@@ -374,6 +393,7 @@ export async function publicas(c) {
             body: JSON.stringify({ ...l, horario: hz.dia + " " + hz.hora })
           }).catch(() => {})
         );
+      ctx.waitUntil(avisarYasmim(txtPedido(l, quandoTxt({ hdia: hz.dia, hhora: hz.hora }), pacSnap, pessoas)));
       return J({ ok: 1, horario: hz.dia + "T" + hz.hora, prazo_h: cfg.prazo_h });
     }
     await db
@@ -400,6 +420,7 @@ export async function publicas(c) {
       )
       .run();
     await saiuEspera(l.whatsapp, 0);
+    ctx.waitUntil(avisarYasmim(txtPedido(l, l.turno, pacSnap, pessoas)));
     if (/^https:\/\//.test(String(env.SHEETS_URL || "")))
       ctx.waitUntil(
         fetch(env.SHEETS_URL, {
@@ -446,6 +467,11 @@ export async function publicas(c) {
         )
         .bind(now, e.nome, wa, e.servico, e.turno, e.bairro, e.obs, now)
         .run();
+      ctx.waitUntil(
+        avisarYasmim(
+          "Lista de espera: " + primeiroNome(e.nome) + " · " + (NOMES[e.servico] || e.servico || "qualquer atendimento")
+        )
+      );
     }
     return J({ ok: 1 });
   }
@@ -479,6 +505,7 @@ export async function publicas(c) {
       .prepare("INSERT INTO mensagens(criado,nome,contato,mensagem) VALUES(?,?,?,?)")
       .bind(Date.now(), l.nome, l.contato, l.mensagem)
       .run();
+    ctx.waitUntil(avisarYasmim("Nova mensagem de " + primeiroNome(l.nome) + " pelo site"));
     if (/^https:\/\//.test(String(env.SHEETS_URL || "")))
       ctx.waitUntil(
         fetch(env.SHEETS_URL, {

@@ -80,7 +80,8 @@ function proximos(pro) {
         "button",
         { type: "button", class: "t sm", onclick: agendaCelular },
         D.agenda_link ? "Agenda no celular ✓" : "Pôr na agenda do celular"
-      )
+      ),
+      h("button", { type: "button", class: "t sm", onclick: avisosCelular }, "Avisos no celular")
     ]);
   c.appendChild(hd);
   if (!pro.length) {

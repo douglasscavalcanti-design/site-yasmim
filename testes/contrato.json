@@ -5249,6 +5249,8 @@
   }
  ],
  "banco": {
+  "admin_avisos": [],
+  "admin_push": [],
   "agenda_historico": [
    {
     "id": 1,
@@ -5672,6 +5674,11 @@
    {
     "id": 2,
     "nome": "V51: registro de erros do servidor (tabela erros)",
+    "aplicada": 1797865201000
+   },
+   {
+    "id": 3,
+    "nome": "V61: notificações no celular da Yasmim (aparelhos e avisos do painel)",
     "aplicada": 1797865201000
    }
   ],

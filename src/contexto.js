@@ -386,11 +386,17 @@ export function criarContexto({ req, env, ctx, url, p, m, db }) {
   };
   const PUSH_HOSTS =
     /^(fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|web\.push\.apple\.com|[a-z0-9-]+\.notify\.windows\.com|[a-z0-9.-]+\.push\.apple\.com)$/;
+  /* V61: o envio serve aos aparelhos das pacientes (push_inscricoes) e aos da Yasmim (admin_push). */
   const empurrar = async (pid) => {
     try {
       const subs = (
         await db.prepare("SELECT id,endpoint FROM push_inscricoes WHERE paciente_id=? LIMIT 5").bind(pid).all()
       ).results;
+      await enviarPush(subs, "push_inscricoes");
+    } catch (e) {}
+  };
+  const enviarPush = async (subs, tabela) => {
+    try {
       if (!subs.length) return;
       const v = await vapid(),
         key = await crypto.subtle.importKey("jwk", v.jwk, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]),
@@ -420,10 +426,38 @@ export function criarContexto({ req, env, ctx, url, p, m, db }) {
           }
         }).catch(() => null);
         if (r && (r.status === 404 || r.status === 410))
-          await db.prepare("DELETE FROM push_inscricoes WHERE id=?").bind(sb.id).run();
+          await db
+            .prepare("DELETE FROM " + tabela + " WHERE id=?")
+            .bind(sb.id)
+            .run();
         else if (r && r.ok)
-          await db.prepare("UPDATE push_inscricoes SET ultimo=? WHERE id=?").bind(Date.now(), sb.id).run();
+          await db
+            .prepare("UPDATE " + tabela + " SET ultimo=? WHERE id=?")
+            .bind(Date.now(), sb.id)
+            .run();
       }
+    } catch (e) {}
+  };
+  /* V61: aviso no celular da Yasmim (pedido novo, comprovante, mensagem, lista de espera).
+     Como para as pacientes, a notificação sai vazia; o texto é buscado pelo aparelho dela, com a sessão do painel.
+     Nunca atrapalha o pedido: qualquer falha aqui é ignorada. */
+  const primeiroNome = (n) =>
+    String(n || "")
+      .trim()
+      .split(/\s+/)[0] || "Alguém";
+  const avisarYasmim = async (texto) => {
+    try {
+      const subs =
+        (await db.prepare("SELECT id,endpoint FROM admin_push ORDER BY id DESC LIMIT 5").all()).results || [];
+      if (!subs.length) return;
+      await db
+        .prepare("INSERT INTO admin_avisos(texto,criado,entregue) VALUES(?,?,0)")
+        .bind(String(texto).slice(0, 200), Date.now())
+        .run();
+      await db
+        .prepare("DELETE FROM admin_avisos WHERE id NOT IN (SELECT id FROM admin_avisos ORDER BY id DESC LIMIT 50)")
+        .run();
+      ctx.waitUntil(enviarPush(subs, "admin_push"));
     } catch (e) {}
   };
   const avisar = async (pid, leadId, texto, push = true) => {
@@ -932,6 +966,8 @@ export function criarContexto({ req, env, ctx, url, p, m, db }) {
     PUSH_HOSTS,
     empurrar,
     avisar,
+    avisarYasmim,
+    primeiroNome,
     saiuEspera,
     quandoTxt,
     plural,

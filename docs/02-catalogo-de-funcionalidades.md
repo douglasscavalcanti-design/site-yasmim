@@ -1,8 +1,8 @@
 ---
 titulo: Catálogo de Funcionalidades e Regras de Negócio
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "60"
-data: 21/12/2026
+versao: "61"
+data: 23/12/2026
 ---
 
 # Como ler o catálogo
@@ -460,14 +460,14 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 
 | Item | Descrição |
 |---|---|
-| Objetivo | Avisar a Yasmim. |
-| Como funciona | — |
-| Quem utiliza | — |
-| Dependências | — |
-| Regras de negócio | Removida por decisão do proprietário (Telegram/ntfy/e-mail). |
-| Resultado esperado | — |
-| Limitações | Precisa abrir o painel; selo vermelho no menu indica novas. |
-| Status | **Não implementada** |
+| Objetivo | Avisar a Yasmim no celular, na hora, sem ela precisar abrir o painel. |
+| Como funciona | Desde a V61: Início → Avisos no celular → Ativar neste celular (o celular pergunta se permite notificações). Avisa pedido novo (site e Área do Paciente), comprovante enviado, mensagem pelo site e entrada na lista de espera. Tocar no aviso abre o painel. Até 5 aparelhos; Desativar neste celular tira o aparelho. |
+| Quem utiliza | Yasmim |
+| Dependências | Chrome no Android; no iPhone (iOS 16.4 ou mais novo), o painel adicionado à Tela de Início. |
+| Regras de negócio | O aviso mostra só o primeiro nome e o que chegou (atendimento, dia/turno, valor do comprovante); nunca telefone, sobrenome ou endereço. A notificação passa pelo Google/Apple vazia; o texto é buscado pelo celular com a sessão do painel. Sessão vencida: “Você tem novidades no painel.” Aparelho que deixou de existir é esquecido sozinho. Uma falha no aviso nunca atrapalha o pedido. |
+| Resultado esperado | A Yasmim responde rápido a quem demonstrou interesse. |
+| Limitações | Se ela sair do painel ou a sessão vencer, o aviso chega sem detalhes. Modo “não perturbe” e economia de bateria do celular podem atrasar ou silenciar avisos. |
+| Status | **Implementada e funcional** |
 
 # D. Pacientes e pacotes
 
