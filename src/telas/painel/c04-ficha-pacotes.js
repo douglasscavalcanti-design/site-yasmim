@@ -49,8 +49,11 @@ function tabPacotes(P, body) {
     c.appendChild(el("small", "pk-n", u + " de " + k.total + " sessões usadas · saldo " + pkSaldo(k)));
     var ac = el("div", "pk-ac");
     if (pkUsable(k))
-      ac.appendChild(
-        btn("Registrar atendimento", "s sm", function () {
+      ac.append(
+        btn("Agendar sessão", "s sm", function () {
+          agendarModal(P, k.id);
+        }),
+        btn("Registrar sessão realizada", "t sm", function () {
           sessaoModal(P, k.id);
         })
       );
@@ -234,12 +237,19 @@ function pkCard(P, k) {
         receberModal(lc.id);
       })
     );
-  if (pkUsable(k))
+  if (pkUsable(k)) {
+    if (k.status !== "vencido")
+      ac.appendChild(
+        btn("Agendar sessão", "s sm", function () {
+          agendarModal(P, k.id);
+        })
+      );
     ac.appendChild(
-      btn("Registrar atendimento", k.status === "ativo" ? "s sm" : "t sm", function () {
+      btn("Registrar sessão realizada", "t sm", function () {
         sessaoModal(P, k.id);
       })
     );
+  }
   if (["ativo", "vencido"].indexOf(k.status) > -1 && !Number(k.prorrogado) && k.vence)
     mais.push({
       t: "Prorrogar +15 dias (só 1 vez)",

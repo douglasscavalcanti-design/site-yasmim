@@ -119,7 +119,10 @@ function tabResumo(P, body) {
   q.appendChild(el("h3", "", "Ações rápidas"));
   var row = el("div", "qa");
   row.append(
-    btn("Registrar atendimento", "s", function () {
+    btn("Agendar atendimento", "s", function () {
+      agendarModal(P);
+    }),
+    btn("Registrar atendimento realizado", "t", function () {
       sessaoModal(P);
     }),
     btn("Novo pacote", "t", function () {

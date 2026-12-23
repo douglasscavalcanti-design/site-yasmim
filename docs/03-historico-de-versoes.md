@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "63"
+versao: "64"
 data: 23/12/2026
 ---
 
@@ -72,6 +72,7 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 60 | 22/12/2026 | Seção Pacotes, "Como funcionam os pacotes" e o aviso do formulário passam a dizer "Pix ou cartão em até 12x". |
 | 61 | 23/12/2026 | Avisos no celular da Yasmim: pedido novo, comprovante, mensagem e lista de espera chegam como notificação, sem abrir o painel. |
 | 62 | 23/12/2026 | Novo lançamento com opções combinadas (sessão + deslocamento + outro valor) numa cobrança só; na Área do Paciente, atendimento + deslocamento do mesmo pedido viram um total e um Pix. |
+| 64 | 23/12/2026 | Dois botões separados na ficha: **Agendar atendimento** (futuro) e **Registrar atendimento realizado** (passado); destaque no Início para ativar os avisos no celular. **Versão documentada.** |
 | 63 | 23/12/2026 | Registrar atendimento com caixinha de deslocamento; atendimento e Financeiro espelhados (cobrança de sessão no Financeiro entra no histórico de atendimentos). **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
@@ -694,6 +695,24 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Catálogo atualizado? | Sim (I10). |
 | Testes realizados | Contrato: antes e depois da divisão, 96 pedidos e 26 tabelas idênticos; o bloqueio de src/ mudou só as 3 respostas esperadas. Bateria inteira (39 arquivos). Simulador oficial do Cloudflare (wrangler pages dev) com banco local: páginas e APIs respondendo. |
 | Pendências de validação | Etapa 1, próximas partes: registro numerado de mudanças do banco; dividir o código do painel e da Área do Paciente. |
+
+## Versão 64
+
+| Campo | Registro |
+|---|---|
+| Data | 23/12/2026 |
+| Objetivo | Não confundir atendimento que já aconteceu com atendimento marcado (pedido do proprietário: “registrar atendimento que já aconteceu, ou registrar um agendamento, para não gerar confusão”). **Versão documentada.** |
+| Adicionado | Botão **Agendar atendimento** na ficha (Resumo e Histórico) e **Agendar sessão** no pacote: dia, horário, serviço, pacote, deslocamento e observação. Vira um atendimento **Agendado** (como um pedido do site confirmado): aparece em Próximos atendimentos, na Área do Paciente como agendado, na agenda do celular, ganha lembrete, ocupa o horário no site e gera a cobrança (sessão + deslocamento num Pix só). Rota nova `/api/admin/agendar` (não exige horário aberto em Meus horários, mas recusa horário encostado em outro atendimento e data no passado). Destaque **Receba os pedidos no celular** no topo do Início, com **Ativar avisos** e **Agora não** (some quando o celular já está ativado). |
+| Alterado | “Registrar atendimento” passou a se chamar **Registrar atendimento realizado** (no pacote, **Registrar sessão realizada**), com aviso “Para um atendimento que JÁ ACONTECEU” e sem aceitar data futura. |
+| Removido (com autorização) | Nada. |
+| Correções | Atendimento futuro registrado pelo histórico aparecia ao paciente como “Realizado”. O botão Avisos no celular ficava escondido no meio do Início. |
+| Mudanças de experiência | Dois botões com nomes claros em vez de um. |
+| Mudanças nas instruções | Manual: Agendar atendimento, Registrar atendimento realizado, Avisos no celular. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Sim. |
+| Catálogo atualizado? | Sim (D4 e D4.1). |
+| Testes realizados | Novo `testes/e2e-v64.mjs` (18: dois botões, data futura recusada no registro, agendar com deslocamento, Agendado no dia e hora, cobranças, nada no histórico até concluir, horário some do site, Próximos atendimentos, horário encostado recusado, data passada recusada no servidor, Área do Paciente vê agendado e paga R$ 70 num Pix, Concluído vira realizado, sessão de pacote sem cobrança). `e2e-v61` com o destaque (aparece e some). Contrato sem diferenças. Bateria inteira. |
+| Pendências de validação | Depois do atendimento, a Yasmim precisa marcar **Concluído** em Solicitações → Confirmados para ele virar “Realizado”. |
 
 ## Versão 63
 

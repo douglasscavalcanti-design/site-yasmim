@@ -82,7 +82,10 @@
     falha_ao_gravar_arquivo:
       "O armazenamento de arquivos não confirmou a gravação. Nada foi apagado; tente de novo mais tarde.",
     copia_muito_grande: "A cópia ficou grande demais. Tente de novo.",
-    mes_invalido: "Escolha um mês válido."
+    mes_invalido: "Escolha um mês válido.",
+    horario_ocupado: "Já existe um atendimento nesse horário (contando o intervalo entre atendimentos). Escolha outro.",
+    data_no_passado: "Essa data já passou. Para um atendimento que já aconteceu, use Registrar atendimento realizado.",
+    servico: "Escolha o serviço."
   };
   function msgErr(er) {
     var m = er && er.message;
@@ -2614,7 +2617,10 @@ window.__ui.prazoPk = function (k) {
     q.appendChild(el("h3", "", "Ações rápidas"));
     var row = el("div", "qa");
     row.append(
-      btn("Registrar atendimento", "s", function () {
+      btn("Agendar atendimento", "s", function () {
+        agendarModal(P);
+      }),
+      btn("Registrar atendimento realizado", "t", function () {
         sessaoModal(P);
       }),
       btn("Novo pacote", "t", function () {
@@ -2764,8 +2770,11 @@ window.__ui.prazoPk = function (k) {
       c.appendChild(el("small", "pk-n", u + " de " + k.total + " sessões usadas · saldo " + pkSaldo(k)));
       var ac = el("div", "pk-ac");
       if (pkUsable(k))
-        ac.appendChild(
-          btn("Registrar atendimento", "s sm", function () {
+        ac.append(
+          btn("Agendar sessão", "s sm", function () {
+            agendarModal(P, k.id);
+          }),
+          btn("Registrar sessão realizada", "t sm", function () {
             sessaoModal(P, k.id);
           })
         );
@@ -2949,12 +2958,19 @@ window.__ui.prazoPk = function (k) {
           receberModal(lc.id);
         })
       );
-    if (pkUsable(k))
+    if (pkUsable(k)) {
+      if (k.status !== "vencido")
+        ac.appendChild(
+          btn("Agendar sessão", "s sm", function () {
+            agendarModal(P, k.id);
+          })
+        );
       ac.appendChild(
-        btn("Registrar atendimento", k.status === "ativo" ? "s sm" : "t sm", function () {
+        btn("Registrar sessão realizada", "t sm", function () {
           sessaoModal(P, k.id);
         })
       );
+    }
     if (["ativo", "vencido"].indexOf(k.status) > -1 && !Number(k.prorrogado) && k.vence)
       mais.push({
         t: "Prorrogar +15 dias (só 1 vez)",
@@ -3225,9 +3241,18 @@ window.__ui.prazoPk = function (k) {
     var head = el("div", "tabhead");
     head.append(
       el("h3", "", "Histórico de atendimentos"),
-      btn("+ Registrar atendimento", "s sm", function () {
-        sessaoModal(P);
-      })
+      (function () {
+        var w = el("div", "tabhead-ac");
+        w.append(
+          btn("+ Agendar atendimento", "s sm", function () {
+            agendarModal(P);
+          }),
+          btn("+ Registrar atendimento realizado", "t sm", function () {
+            sessaoModal(P);
+          })
+        );
+        return w;
+      })()
     );
     body.appendChild(head);
     var S = mine(D.sessoes, P.id).sort(function (a, b) {
@@ -3320,14 +3345,23 @@ window.__ui.prazoPk = function (k) {
     body.appendChild(c);
   }
   function sessaoModal(P, pkId) {
-    modal("Registrar atendimento", function (bd, close) {
-      var d = inp("date", D.hoje || new Date().toISOString().slice(0, 10)),
-        sv = sel(
-          SVC.map(function (x) {
-            return [x[0], x[0]];
-          }),
-          SVC[1][0]
-        );
+    modal("Registrar atendimento realizado", function (bd, close) {
+      var hoje0 = D.hoje || new Date().toISOString().slice(0, 10),
+        d = inp("date", hoje0);
+      d.max = hoje0;
+      bd.appendChild(
+        el(
+          "p",
+          "fh reg-aviso",
+          "Para um atendimento que JÁ ACONTECEU. Ele entra no histórico como realizado. Para marcar um horário que ainda vai acontecer, use Agendar atendimento."
+        )
+      );
+      var sv = sel(
+        SVC.map(function (x) {
+          return [x[0], x[0]];
+        }),
+        SVC[1][0]
+      );
       var ps = mine(D.pacotes, P.id).filter(pkUsable),
         sk = sel(
           [["", "Atendimento avulso (sem pacote)"]].concat(
@@ -3408,6 +3442,8 @@ window.__ui.prazoPk = function (k) {
         btn("Cancelar", "t", close),
         btn("Registrar", "s", function () {
           if (!d.value) return toast("Informe a data do atendimento.", "err");
+          if (d.value > hoje0)
+            return toast("Essa data ainda não chegou. Para marcar um horário futuro, use Agendar atendimento.", "err");
           if (dlc.checked && !(Number(dl.value) > 0)) return toast("Informe o valor do deslocamento.", "err");
           var b = this;
           run(
@@ -3423,6 +3459,129 @@ window.__ui.prazoPk = function (k) {
             }),
             "Atendimento registrado."
           ).then(close);
+        })
+      );
+    });
+  }
+
+  /* V64: agendar um atendimento futuro pelo painel. Vira um pedido Agendado (como um pedido do site confirmado):
+     aparece em Próximos atendimentos, na Área do Paciente, na agenda do celular, no lembrete e ocupa o horário no site.
+     Depois, em Solicitações → Confirmados, marque Concluído (vira "Realizado" no histórico), Cancelado ou Não compareceu. */
+  function agendarModal(P, pkId) {
+    modal("Agendar atendimento", function (bd, close) {
+      var hoje0 = D.hoje || new Date().toISOString().slice(0, 10);
+      bd.appendChild(
+        el(
+          "p",
+          "fh reg-aviso",
+          "Para marcar um atendimento que AINDA VAI ACONTECER. O paciente vê como Agendado e recebe o lembrete 1 dia antes. Depois do atendimento, marque como Concluído."
+        )
+      );
+      var d = inp("date", ""),
+        hr = inp("time", "", "", { step: 300 }),
+        sv = sel(
+          SVC.map(function (x) {
+            return [x[0], nomeSvc(x[0]) + " (" + brl(x[1]) + ")"];
+          }),
+          SVC[0][0]
+        );
+      d.min = hoje0;
+      var ps = mine(D.pacotes, P.id).filter(function (k) {
+          return pkUsable(k) && k.status !== "vencido";
+        }),
+        sk = sel(
+          [["", "Atendimento avulso (sem pacote)"]].concat(
+            ps.map(function (k) {
+              return [k.id, k.nome + " — " + pkSaldo(k) + " para agendar"];
+            })
+          ),
+          pkId || ""
+        );
+      var dl = inp("number", "", "A combinar", { min: 0, step: "0.01", inputmode: "decimal" }),
+        dlc = el("input"),
+        ob = inp("text", "", "Opcional (aparece para o paciente)", { maxlength: 200 }),
+        tt = el("p", "muted opc-r");
+      dlc.type = "checkbox";
+      var dll = el("label", "chk");
+      dll.append(dlc, document.createTextNode(" Tem deslocamento"));
+      var dlw = fld("Deslocamento (R$)", dl);
+      dlw.hidden = true;
+      function preco() {
+        var x = SVC.filter(function (y) {
+          return y[0] === sv.value;
+        })[0];
+        return x ? Number(x[1]) || 0 : 0;
+      }
+      function total() {
+        var k = ps.filter(function (x) {
+          return String(x.id) === sk.value;
+        })[0];
+        if (k && k.servico) {
+          sv.value = k.servico;
+          sv.disabled = true;
+        } else sv.disabled = false;
+        var a = k ? 0 : preco(),
+          b2 = dlc.checked ? Number(dl.value) || 0 : 0;
+        tt.textContent = k
+          ? b2 > 0
+            ? "Sessão do pacote " + k.nome + ". Cobrança só do deslocamento: " + brl(b2) + "."
+            : "Sessão do pacote " + k.nome + ". Nada a cobrar agora."
+          : "Cobrança que vai para o Financeiro e a Área do Paciente: " +
+            brl(a + b2) +
+            (b2 > 0 ? " (sessão " + brl(a) + " + deslocamento " + brl(b2) + ", um pagamento só)." : ".");
+      }
+      dlc.onchange = function () {
+        dlw.hidden = !dlc.checked;
+        if (dlc.checked) dl.focus();
+        total();
+      };
+      dl.oninput = sk.onchange = sv.onchange = total;
+      var linha = el("div", "ag-dh");
+      linha.append(fld("Dia", d), fld("Horário", hr));
+      bd.append(linha, fld("Serviço", sv), fld("Pacote", sk), dll, dlw, fld("Observação", ob), tt);
+      total();
+      var ac = actions(bd);
+      ac.append(
+        btn("Cancelar", "t", close),
+        btn("Agendar", "s", function () {
+          if (!d.value || !hr.value) return toast("Escolha o dia e o horário.", "err");
+          if (d.value < hoje0)
+            return toast(
+              "Essa data já passou. Para um atendimento que já aconteceu, use Registrar atendimento realizado.",
+              "err"
+            );
+          if (dlc.checked && !(Number(dl.value) > 0)) return toast("Informe o valor do deslocamento.", "err");
+          var b = this;
+          b.disabled = true;
+          var novo = 0;
+          api("/api/admin/agendar", {
+            paciente_id: P.id,
+            data: d.value,
+            hora: hr.value,
+            servico: sv.value,
+            pacote_id: sk.value ? +sk.value : null,
+            obs: ob.value
+          })
+            .then(function (r) {
+              novo = r.id;
+              return api("/api/admin/lead", {
+                id: novo,
+                status: "Agendado",
+                agendado: "",
+                notas: "",
+                deslocamento: dlc.checked ? +dl.value || 0 : ""
+              });
+            })
+            .then(function () {
+              toast("Atendimento agendado para " + U.dstr(d.value) + " às " + hr.value + ".");
+              close();
+              load();
+            })
+            .catch(function (e) {
+              b.disabled = false;
+              if (novo) api("/api/admin/lead", { id: novo, apagar: 1 }).catch(function () {});
+              toast(msgErr(e), "err");
+            });
         })
       );
     });
@@ -3683,6 +3842,7 @@ window.__ui.prazoPk = function (k) {
   }
   window.__ui.pacModal = pacModal;
   window.__ui.sessaoModal = sessaoModal;
+  window.__ui.agendarModal = agendarModal;
 })();
 /* Dashboard: avisos do dia, gráficos interativos (passe o mouse ou toque) e selos de pendências no menu. */
 (function () {

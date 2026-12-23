@@ -105,3 +105,55 @@ function avisosCelular() {
       });
   });
 }
+
+/* V64: destaque no topo do Início enquanto este aparelho não recebe os avisos. "Agora não" esconde por 7 dias. */
+function avisosDestaque(box) {
+  try {
+    var ate = Number(localStorage.getItem("ya_avcel_depois") || 0);
+    if (ate > Date.now()) return;
+  } catch (e) {}
+  if (typeof Notification !== "undefined" && Notification.permission === "denied") return;
+  function mostra() {
+    box.textContent = "";
+    box.appendChild(
+      h("div", { class: "av-cel-tx" }, [
+        h("b", 0, "Receba os pedidos no celular"),
+        h(
+          "span",
+          0,
+          "Pedido novo, comprovante, mensagem e lista de espera chegam como notificação, sem abrir o painel."
+        )
+      ])
+    );
+    box.appendChild(
+      h("div", { class: "av-cel-ac" }, [
+        h("button", { type: "button", class: "s sm", onclick: avisosCelular }, "Ativar avisos"),
+        h(
+          "button",
+          {
+            type: "button",
+            class: "t sm",
+            onclick: function () {
+              try {
+                localStorage.setItem("ya_avcel_depois", String(Date.now() + 7 * 864e5));
+              } catch (e) {}
+              box.hidden = true;
+            }
+          },
+          "Agora não"
+        )
+      ])
+    );
+    box.hidden = false;
+  }
+  if (!("serviceWorker" in navigator)) return mostra();
+  navigator.serviceWorker
+    .getRegistration("/admin")
+    .then(function (reg) {
+      return reg && reg.pushManager ? reg.pushManager.getSubscription() : null;
+    })
+    .then(function (sub) {
+      if (!sub) mostra();
+    })
+    .catch(mostra);
+}

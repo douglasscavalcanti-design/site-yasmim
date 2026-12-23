@@ -1,7 +1,7 @@
 ---
 titulo: Manual de Uso e Administração da Plataforma
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "63"
+versao: "64"
 data: 23/12/2026
 ---
 
@@ -320,7 +320,7 @@ Paciente é quem tem ficha cadastrada. Quem apenas enviou uma solicitação aind
 2. Clique no paciente. Um selo vermelho **Conferir** indica comprovante aguardando conferência.
 3. Use as abas **Resumo**, **Pacotes**, **Financeiro**, **Histórico**, **Ficha de saúde** e **Contato e acesso**.
 5. Desde a versão 38.1, tudo o que se faz em **Solicitações** também se faz na ficha, sem sair dela. Em “Precisa de atenção”, cada pedido aguardando tem **Confirmar** e **Recusar**. Em **Pedidos e atendimentos** aparece o cartão completo de cada pedido em andamento (e do último concluído), com os mesmos botões de Solicitações: confirmar, **Concluir atendimento**, **Pedir avaliação**, WhatsApp, o menu **⋯** (lembrar, não compareceu, cancelar, apagar) e **Editar pedido** (data, deslocamento, anotações).
-4. Na aba **Resumo**, “Precisa de atenção” lista pendências (por exemplo, paciente sem acesso à Área do Paciente, com botão **Convidar**) e “Ações rápidas” oferece **Registrar atendimento**, **Novo pacote** e **Novo lançamento (cobrar)**. O bloco **Pedidos e atendimentos pelo site** mostra os pedidos em andamento desse paciente (aguardando ou confirmados, com a situação do lembrete) e o botão **Ver pedido** leva direto à solicitação. Pedido aguardando confirmação também aparece em “Precisa de atenção”.
+4. Na aba **Resumo**, “Precisa de atenção” lista pendências (por exemplo, paciente sem acesso à Área do Paciente, com botão **Convidar**) e “Ações rápidas” oferece **Agendar atendimento**, **Registrar atendimento realizado**, **Novo pacote** e **Novo lançamento (cobrar)**. O bloco **Pedidos e atendimentos pelo site** mostra os pedidos em andamento desse paciente (aguardando ou confirmados, com a situação do lembrete) e o botão **Ver pedido** leva direto à solicitação. Pedido aguardando confirmação também aparece em “Precisa de atenção”.
 
 **Cuidados importantes**
 
@@ -338,7 +338,7 @@ Paciente é quem tem ficha cadastrada. Quem apenas enviou uma solicitação aind
 | 3 | Lista de pacientes |
 | 4 | Abas da ficha: Resumo, Pacotes, Financeiro, Histórico, Contato e acesso |
 | 5 | Pendências do paciente |
-| 6 | Registrar atendimento |
+| 6 | Agendar atendimento e Registrar atendimento realizado |
 
 ### Ficha de saúde
 
@@ -425,11 +425,32 @@ Paciente é quem tem ficha cadastrada. Quem apenas enviou uma solicitação aind
 | 2 | Editar pacote |
 | 3 | Menu ⋯: Desativar, Arquivar, Excluir |
 
-### Registrar atendimento
+### Agendar atendimento
 
-**O que é?** Registra que uma sessão foi realizada. É o que faz o saldo do pacote diminuir e o histórico crescer.
+**O que é?** Marca um atendimento que **ainda vai acontecer**. O paciente vê como **Agendado** (não como realizado).
 
-**Onde encontrar?** Ficha do paciente → **Registrar atendimento** (aba Resumo, aba Histórico ou dentro do pacote).
+**Onde encontrar?** Ficha do paciente → **Agendar atendimento** (aba Resumo ou aba Histórico). Dentro do pacote: **Agendar sessão**.
+
+**Como utilizar?**
+
+1. Escolha o **Dia** e o **Horário**.
+2. Confira o **Serviço** e, se for sessão de pacote, escolha o **Pacote**.
+3. Se houver custo para ir até a casa do paciente, marque **Tem deslocamento** e digite o valor. Embaixo aparece quanto será cobrado (sessão + deslocamento num pagamento só).
+4. Toque em **Agendar**.
+
+**O que acontece depois?** O atendimento aparece em **Próximos atendimentos** no Início e em **Solicitações → Confirmados**; o paciente vê na Área do Paciente como agendado, recebe o lembrete 1 dia antes e paga pelo Pix (sessão + deslocamento juntos). O horário deixa de aparecer no site para outras pessoas. **Depois do atendimento**, marque **Concluído** em Solicitações → Confirmados: só então ele entra no Histórico como realizado. Se não acontecer, marque **Cancelado** ou **Não compareceu**.
+
+**Atenção:** não precisa abrir o horário em Meus horários antes. Mas o sistema não deixa agendar em cima de outro atendimento (contando o intervalo entre atendimentos) nem em data que já passou.
+
+![Agendar atendimento](img/doc-agendar-atendimento.png "maxW=420 maxH=700")
+
+*Figura – Agendar atendimento com deslocamento. Dados fictícios.*
+
+### Registrar atendimento realizado
+
+**O que é?** Registra que uma sessão **já aconteceu**. É o que faz o saldo do pacote diminuir e o histórico crescer. Não aceita data no futuro: para isso use **Agendar atendimento**.
+
+**Onde encontrar?** Ficha do paciente → **Registrar atendimento realizado** (aba Resumo ou aba Histórico). Dentro do pacote: **Registrar sessão realizada**.
 
 **Como utilizar?**
 
@@ -593,7 +614,11 @@ Paciente é quem tem ficha cadastrada. Quem apenas enviou uma solicitação aind
 
 **O que é?** O seu celular mostra uma notificação na hora em que chega um **pedido novo** (pelo site ou pela Área do Paciente), um **comprovante de pagamento**, uma **mensagem pelo site** ou alguém entra na **lista de espera**. Tocando no aviso, o painel abre. Você não precisa ficar abrindo o painel para conferir.
 
-**Onde encontrar?** Início → **Próximos atendimentos** → **Avisos no celular**.
+**Onde encontrar?** Enquanto este celular não estiver ativado, aparece no topo do Início o quadro **Receba os pedidos no celular** com o botão **Ativar avisos** (**Agora não** esconde por 7 dias). Também fica sempre em Início → **Próximos atendimentos** → **Avisos no celular**.
+
+![Destaque para ativar os avisos](img/doc-destaque-avisos.png "maxW=420 maxH=300")
+
+*Figura – Destaque no topo do Início. Dados fictícios.*
 
 **Como utilizar?**
 

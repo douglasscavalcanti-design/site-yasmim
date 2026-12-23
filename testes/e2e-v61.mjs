@@ -25,12 +25,15 @@ async function api(p,body){const h={'content-type':'application/json',origin:'ht
 async function pagina(vp){const c=await br.newContext({viewport:vp,locale:'pt-BR',timezoneId:'America/Recife',deviceScaleFactor:2});const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));return {c,p}}
 await api('/api/public');
 // O Chromium de teste não tem serviço de push nem pergunta de permissão: simulamos só a assinatura e o "Permitir" do navegador (o resto é o código real).
-const FALSO=()=>{let sub=null;const mk=()=>({endpoint:'https://fcm.googleapis.com/fcm/send/e2eYasmim',unsubscribe:async()=>{sub=null;return true}});
+const FALSO=()=>{const mk=()=>({endpoint:'https://fcm.googleapis.com/fcm/send/e2eYasmim',unsubscribe:async()=>{localStorage.removeItem('fakesub');return true}});
   Object.defineProperty(Notification,'permission',{get:()=>'granted'});Notification.requestPermission=async()=>'granted';
-  PushManager.prototype.getSubscription=async function(){return sub};PushManager.prototype.subscribe=async function(o){if(!o||!o.applicationServerKey||o.applicationServerKey.length!==65)throw new Error('chave');sub=mk();return sub};};
+  PushManager.prototype.getSubscription=async function(){return localStorage.getItem('fakesub')?mk():null};PushManager.prototype.subscribe=async function(o){if(!o||!o.applicationServerKey||o.applicationServerKey.length!==65)throw new Error('chave');localStorage.setItem('fakesub','1');return mk()};};
 const {c,p}=await pagina({width:390,height:844});
 await c.grantPermissions(['notifications'],{origin:'http://localhost:8861'});await c.addInitScript(FALSO);
 await p.goto('http://localhost:8861/admin');await p.waitForSelector('#app:not([hidden])');
+const dq=p.locator('.av-cel');await dq.waitFor({timeout:10000});
+ck('V64: Início mostra o destaque "Receba os pedidos no celular" com "Ativar avisos"',/Receba os pedidos no celular/.test(await dq.innerText())&&await dq.getByRole('button',{name:'Ativar avisos'}).isVisible());
+await dq.screenshot({path:OUT+'/v64-destaque.png'});
 const bt=p.getByRole('button',{name:'Avisos no celular'});await bt.waitFor({timeout:10000});
 ck('Início tem o botão "Avisos no celular" junto de "Próximos atendimentos"',await bt.isVisible());
 await bt.click();const mdl=p.locator('.mdl-box');await mdl.waitFor();
@@ -43,8 +46,9 @@ ck('ativar guarda este celular no servidor',db.raw.prepare("SELECT COUNT(*) n FR
 ck('mostra que está ativado e que o aviso traz só um resumo',/Ativado neste aparelho/.test(await mdl.innerText())&&/só um resumo/.test(await mdl.innerText()));
 ck('o arquivo de avisos do painel (sw-admin.js) instala no escopo /admin',await p.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration('/admin');return !!r&&/sw-admin\.js$/.test((r.active||r.waiting||r.installing).scriptURL)}));
 await mdl.screenshot({path:OUT+'/v61-ativado.png'});
-await mdl.getByRole('button',{name:'Desativar neste celular'}).click();
-await mdl.getByRole('button',{name:'Ativar neste celular'}).waitFor({timeout:10000});
+await mdl.getByRole('button',{name:'Fechar'}).last().click();await p.reload();await p.waitForSelector('#app:not([hidden])');await p.waitForTimeout(800);
+ck('V64: com o celular ativado, o destaque some',!(await p.locator('.av-cel').isVisible()));
+await p.getByRole('button',{name:'Avisos no celular'}).click();await mdl.waitFor();await mdl.getByRole('button',{name:'Desativar neste celular'}).click();await mdl.getByRole('button',{name:'Ativar neste celular'}).waitFor({timeout:10000});
 ck('desativar tira este celular do servidor',db.raw.prepare('SELECT COUNT(*) n FROM admin_push').get().n===0);
 const mf=await p.evaluate(async()=>{const l=document.querySelector('link[rel=manifest]');if(!l)return null;const r=await fetch(l.href);return {st:r.status,j:await r.json().catch(()=>null)}});
 ck('painel tem cartão de aplicativo próprio (iPhone precisa para avisos): abre no /admin, em tela cheia',mf&&mf.st===200&&mf.j&&mf.j.start_url==='/admin'&&mf.j.scope==='/admin'&&mf.j.display==='standalone',JSON.stringify(mf));

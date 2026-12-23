@@ -115,6 +115,10 @@ function painel() {
       )
     ])
   );
+  /* V64: destaque para ativar os avisos no celular (some quando este aparelho já está ativado) */
+  var avb = h("div", { class: "av-cel", hidden: "" });
+  p.appendChild(avb);
+  avisosDestaque(avb);
   /* 1. Hoje: o que precisa de ação (preenchido por admin-ui.js) e a agenda próxima */
   p.appendChild(h("div", { "data-slot": "atencao" }));
   var pend = D.leads.filter(function (l) {

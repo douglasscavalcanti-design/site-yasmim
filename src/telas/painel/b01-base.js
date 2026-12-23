@@ -76,7 +76,10 @@ var ERR = {
   falha_ao_gravar_arquivo:
     "O armazenamento de arquivos não confirmou a gravação. Nada foi apagado; tente de novo mais tarde.",
   copia_muito_grande: "A cópia ficou grande demais. Tente de novo.",
-  mes_invalido: "Escolha um mês válido."
+  mes_invalido: "Escolha um mês válido.",
+  horario_ocupado: "Já existe um atendimento nesse horário (contando o intervalo entre atendimentos). Escolha outro.",
+  data_no_passado: "Essa data já passou. Para um atendimento que já aconteceu, use Registrar atendimento realizado.",
+  servico: "Escolha o serviço."
 };
 function msgErr(er) {
   var m = er && er.message;

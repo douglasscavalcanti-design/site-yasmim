@@ -2588,6 +2588,63 @@ async function admin(c) {
     await db.prepare("INSERT INTO config(k,v) VALUES('pacotes_catalogo',?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").bind(JSON.stringify(mix)).run();
     return J({ ok: 1, catalogo: await catalogo() });
   }
+  if (p === "/api/admin/agendar" && m === "POST") {
+    const b = await body();
+    if (!b) return J({ erro: "dados invalidos" }, 400);
+    const pid = Number(b.paciente_id), dA = String(b.data || ""), hA = String(b.hora || ""), serv = cut(b.servico, 80);
+    if (!Number.isSafeInteger(pid) || pid <= 0) return J({ erro: "paciente" }, 400);
+    const pc = await db.prepare("SELECT id,nome,whatsapp,endereco,bairro FROM pacientes WHERE id=?").bind(pid).first();
+    if (!pc) return J({ erro: "paciente" }, 400);
+    if (!validDia(dA) || !validHora(hA)) return J({ erro: "horario" }, 400);
+    if (dA < dia) return J({ erro: "data_no_passado" }, 400);
+    if (PRECOS[serv] === void 0) return J({ erro: "servico" }, 400);
+    let pkId = null;
+    if (b.pacote_id) {
+      const k = pkVer(await pkLer(Number(b.pacote_id)));
+      if (!k || Number(k.paciente_id) !== pid) return J({ erro: "pacote_inativo_ou_invalido" }, 400);
+      if (k.status && k.status !== "ativo") return J({ erro: "pacote_nao_ativo" }, 409);
+      if (k.servico && k.servico !== serv) return J({ erro: "pacote_nao_cobre_servico" }, 409);
+      if (k.vence && dA > k.vence) return J({ erro: "data_fora_da_validade" }, 409);
+      if (Number(k.saldo) <= 0) return J({ erro: "pacote_sem_sessoes" }, 409);
+      pkId = k.id;
+    }
+    const c2 = await agCfg(), now = Date.now();
+    let r = null;
+    try {
+      r = await db.prepare(
+        "INSERT INTO leads(criado,nome,whatsapp,endereco,bairro,servico,turno,obs,status,origem,aceite,paciente_id,pacote_id,valor,hdia,hhora,reserva_expira,pessoas) SELECT ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1 WHERE NOT EXISTS(SELECT 1 FROM leads WHERE hdia=? AND status IN " + ATIVO + " AND (CAST(substr(hhora,1,2) AS INTEGER)*60+CAST(substr(hhora,4,2) AS INTEGER))<?+? AND ?<(CAST(substr(hhora,1,2) AS INTEGER)*60+CAST(substr(hhora,4,2) AS INTEGER))+60*COALESCE(pessoas,1)+?)"
+      ).bind(
+        now,
+        pc.nome,
+        pc.whatsapp || "",
+        pc.endereco || "",
+        pc.bairro || "",
+        serv,
+        "",
+        cut(b.obs, 400),
+        "Em contato",
+        "Painel",
+        now,
+        pid,
+        pkId,
+        pkId ? 0 : Number(PRECOS[serv]) || 0,
+        dA,
+        hA,
+        now + 36e5,
+        dA,
+        hmin(hA),
+        60 + c2.intervalo,
+        hmin(hA),
+        c2.intervalo
+      ).run();
+    } catch (e) {
+      if (!/unique|constraint/i.test(String(e && e.message || e))) throw e;
+    }
+    if (!(r && r.meta && r.meta.changes)) return J({ erro: "horario_ocupado" }, 409);
+    const lid = Number(r.meta.last_row_id);
+    await hist(lid, "admin", "agendou pelo painel", dA + " " + hA).run();
+    return J({ ok: 1, id: lid });
+  }
   if (p === "/api/admin/lead" && m === "POST") {
     const b = await body();
     if (!b) return J({ erro: "dados invalidos" }, 400);

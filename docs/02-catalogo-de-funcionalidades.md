@@ -1,7 +1,7 @@
 ---
 titulo: Catálogo de Funcionalidades e Regras de Negócio
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "63"
+versao: "64"
 data: 23/12/2026
 ---
 
@@ -461,7 +461,7 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Item | Descrição |
 |---|---|
 | Objetivo | Avisar a Yasmim no celular, na hora, sem ela precisar abrir o painel. |
-| Como funciona | Desde a V61: Início → Avisos no celular → Ativar neste celular (o celular pergunta se permite notificações). Avisa pedido novo (site e Área do Paciente), comprovante enviado, mensagem pelo site e entrada na lista de espera. Tocar no aviso abre o painel. Até 5 aparelhos; Desativar neste celular tira o aparelho. |
+| Como funciona | Desde a V61: Início → Avisos no celular → Ativar neste celular (desde a V64 também pelo destaque “Receba os pedidos no celular” no topo do Início, que some quando o aparelho já está ativado) (o celular pergunta se permite notificações). Avisa pedido novo (site e Área do Paciente), comprovante enviado, mensagem pelo site e entrada na lista de espera. Tocar no aviso abre o painel. Até 5 aparelhos; Desativar neste celular tira o aparelho. |
 | Quem utiliza | Yasmim |
 | Dependências | Chrome no Android; no iPhone (iOS 16.4 ou mais novo), o painel adicionado à Tela de Início. |
 | Regras de negócio | O aviso mostra só o primeiro nome e o que chegou (atendimento, dia/turno, valor do comprovante); nunca telefone, sobrenome ou endereço. A notificação passa pelo Google/Apple vazia; o texto é buscado pelo celular com a sessão do painel. Sessão vencida: “Você tem novidades no painel.” Aparelho que deixou de existir é esquecido sozinho. Uma falha no aviso nunca atrapalha o pedido. |
@@ -575,17 +575,30 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Limitações | Não é prontuário; sem anexos. |
 | Status | **Implementada e funcional** |
 
-### D4 Registrar atendimento
+### D4 Registrar atendimento realizado
 
 | Item | Descrição |
 |---|---|
-| Objetivo | Registrar sessões realizadas. |
-| Como funciona | Serviço, data, pacote ou avulso, valor/pago. |
+| Objetivo | Registrar sessões que já aconteceram. |
+| Como funciona | Serviço, data (até hoje; data futura é recusada com orientação para Agendar atendimento), pacote ou avulso, valor/pago, deslocamento. No pacote o botão se chama Registrar sessão realizada (V64). |
 | Quem utiliza | Yasmim |
 | Dependências | — |
 | Regras de negócio | Sessão de pacote baixa saldo; avulsa cria lançamento. |
 | Resultado esperado | Histórico e saldo atualizados. |
 | Limitações | — |
+| Status | **Implementada e funcional** |
+
+### D4.1 Agendar atendimento (V64)
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Marcar pelo painel um atendimento futuro de um paciente cadastrado, sem confundir com atendimento realizado. |
+| Como funciona | Ficha → Agendar atendimento (ou Agendar sessão no pacote): dia, horário, serviço, pacote, deslocamento, observação. Cria um pedido de origem “Painel” e confirma como Agendado. |
+| Quem utiliza | Yasmim |
+| Dependências | Fluxo de Solicitações (Agendado → Concluído), cobrança automática, lembrete, agenda do celular. |
+| Regras de negócio | Data de hoje em diante; não exige horário aberto em Meus horários; recusa horário encostado em outro atendimento ativo (intervalo da agenda); pacote ativo com saldo, do mesmo serviço e dentro da validade. Sessão de pacote não gera cobrança de sessão (só de deslocamento). |
+| Resultado esperado | Paciente vê como agendado; vira Realizado quando a Yasmim marca Concluído. |
+| Limitações | O horário de término considera 60 minutos por atendimento. |
 | Status | **Implementada e funcional** |
 
 ### D5 Histórico de atendimentos

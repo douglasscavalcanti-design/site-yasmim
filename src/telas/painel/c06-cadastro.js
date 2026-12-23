@@ -74,3 +74,4 @@ function excluirPac(P) {
 }
 window.__ui.pacModal = pacModal;
 window.__ui.sessaoModal = sessaoModal;
+window.__ui.agendarModal = agendarModal;
