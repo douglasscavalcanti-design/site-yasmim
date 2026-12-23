@@ -31,7 +31,7 @@ const FALSO=()=>{const mk=()=>({endpoint:'https://fcm.googleapis.com/fcm/send/e2
 const {c,p}=await pagina({width:390,height:844});
 await c.grantPermissions(['notifications'],{origin:'http://localhost:8861'});await c.addInitScript(FALSO);
 await p.goto('http://localhost:8861/admin');await p.waitForSelector('#app:not([hidden])');
-const dq=p.locator('.av-cel');await dq.waitFor({timeout:10000});
+const dq=p.locator('.av-cel',{hasText:'Receba os pedidos'});await dq.waitFor({timeout:10000});
 ck('V64: Início mostra o destaque "Receba os pedidos no celular" com "Ativar avisos"',/Receba os pedidos no celular/.test(await dq.innerText())&&await dq.getByRole('button',{name:'Ativar avisos'}).isVisible());
 await dq.screenshot({path:OUT+'/v64-destaque.png'});
 const bt=p.getByRole('button',{name:'Avisos no celular'});await bt.waitFor({timeout:10000});
@@ -47,7 +47,7 @@ ck('mostra que está ativado e que o aviso traz só um resumo',/Ativado neste ap
 ck('o arquivo de avisos do painel (sw-admin.js) instala no escopo /admin',await p.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration('/admin');return !!r&&/sw-admin\.js$/.test((r.active||r.waiting||r.installing).scriptURL)}));
 await mdl.screenshot({path:OUT+'/v61-ativado.png'});
 await mdl.getByRole('button',{name:'Fechar'}).last().click();await p.reload();await p.waitForSelector('#app:not([hidden])');await p.waitForTimeout(800);
-ck('V64: com o celular ativado, o destaque some',!(await p.locator('.av-cel').isVisible()));
+ck('V64: com o celular ativado, o destaque some',!(await p.locator('.av-cel',{hasText:'Receba os pedidos'}).isVisible()));
 await p.getByRole('button',{name:'Avisos no celular'}).click();await mdl.waitFor();await mdl.getByRole('button',{name:'Desativar neste celular'}).click();await mdl.getByRole('button',{name:'Ativar neste celular'}).waitFor({timeout:10000});
 ck('desativar tira este celular do servidor',db.raw.prepare('SELECT COUNT(*) n FROM admin_push').get().n===0);
 const mf=await p.evaluate(async()=>{const l=document.querySelector('link[rel=manifest]');if(!l)return null;const r=await fetch(l.href);return {st:r.status,j:await r.json().catch(()=>null)}});

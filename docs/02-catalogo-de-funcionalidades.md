@@ -1,7 +1,7 @@
 ---
 titulo: Catálogo de Funcionalidades e Regras de Negócio
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "64"
+versao: "65"
 data: 23/12/2026
 ---
 
@@ -258,6 +258,19 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Resultado esperado | Login só com senha + código. |
 | Limitações | Perda do celular exige suporte técnico. |
 | Status | **Implementada, depende de configuração** |
+
+### B6 Passkey: entrar com digital, rosto ou PIN (V65)
+
+| Item | Descrição |
+|---|---|
+| Objetivo | Entrar no painel e na Área do Paciente sem digitar senha, com uma chave guardada no aparelho (WebAuthn), resistente a sites falsos. |
+| Como funciona | Criar depois de entrar (painel: destaque no Início ou “Entrar com digital” em Próximos atendimentos; paciente: Perfil). Entrar pelo botão na tela de entrada, sem digitar nada (passkey “detectável”). Lista com nome do aparelho, criação, último uso e Remover. |
+| Quem utiliza | Yasmim e pacientes com acesso |
+| Dependências | Navegador com passkey (Chrome, Safari, Edge atuais); tabelas `passkeys` e `passkey_desafios` (migração 5). |
+| Regras de negócio | Exige verificação da pessoa (digital, rosto ou PIN); desafio de uso único válido por 5 minutos; confere domínio, origem e assinatura (ES256 ou RS256) no servidor; contador do aparelho não pode voltar; passkey do painel não entra na Área do Paciente e vice-versa; até 10 por pessoa; Redefinir senha e apagar paciente apagam as passkeys dele. Vale como login completo (não pede o código 2FA). |
+| Resultado esperado | Sessão igual à do login com senha (painel 8 h ou 3 dias com “Manter conectado”; paciente 8 h). |
+| Limitações | A senha continua necessária para o primeiro acesso e como reserva. |
+| Status | **Implementada e funcional** |
 
 ### B3 Tela de carregamento e “Tentar de novo”
 

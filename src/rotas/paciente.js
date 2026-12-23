@@ -3,6 +3,7 @@ import { hx, sha, igual, hmac, token, passHash } from "../base/cripto.js";
 import { pckSet, pckClr } from "../base/sessao.js";
 import { lenOk } from "../base/rede.js";
 import { toB64, fileResp, validProof } from "../base/arquivos.js";
+import { passkeyEntrar, passkeyConta } from "./passkey.js";
 import { cfg, cut, ATIVO, PRECOS, googleOk, NOMES } from "../base/regras.js";
 
 /* Rotas da Área do Paciente. Devolve uma resposta, ou nada para seguir às próximas rotas. */
@@ -99,6 +100,26 @@ export async function paciente(c) {
       .run();
     return J({ ok: 1 }, 200, { "Set-Cookie": pckSet(st, 8 * 3600000) });
   }
+  /* V65: entrar na Área do Paciente com passkey (sem digitar WhatsApp e senha). */
+  const pkE = await passkeyEntrar(
+    c,
+    "paciente",
+    async (dono) => {
+      const st = token(),
+        exp = Date.now() + 8 * 3600000;
+      await db
+        .prepare("INSERT INTO portal_sessoes(paciente_id,token_hash,expira,criado) VALUES(?,?,?,?)")
+        .bind(Number(dono.slice(2)), hx(await sha(st)), exp, Date.now())
+        .run();
+      return J({ ok: 1 }, 200, { "Set-Cookie": pckSet(st, 8 * 3600000) });
+    },
+    async (dono) => {
+      const id = Number(String(dono).slice(2));
+      if (!/^p:\d+$/.test(dono) || !Number.isSafeInteger(id)) return false;
+      return !!(await db.prepare("SELECT paciente_id FROM portal_contas WHERE paciente_id=?").bind(id).first());
+    }
+  );
+  if (pkE) return pkE;
   if (p === "/api/paciente/login" && m === "POST") {
     if (!jsonPost()) return J({ erro: "requisicao_invalida" }, 403);
     if (!(await rate("portal_login", 8, 900000))) return J({ erro: "muitas_tentativas" }, 429);
@@ -158,6 +179,16 @@ export async function paciente(c) {
   if (p.startsWith("/api/paciente/")) {
     const pid = await patientId();
     if (!pid) return J({ erro: "nao_autorizado" }, 401, { "Set-Cookie": pckClr });
+    if (p === "/api/paciente/passkeys" || p.startsWith("/api/paciente/passkey/")) {
+      if (m === "POST" && !jsonPost()) return J({ erro: "requisicao_invalida" }, 403);
+      const pc = await db.prepare("SELECT nome FROM pacientes WHERE id=?").bind(pid).first();
+      const nm =
+        String((pc && pc.nome) || "Paciente")
+          .trim()
+          .split(/\s+/)[0] + " - Área do Paciente";
+      const pkC = await passkeyConta(c, "paciente", "p:" + pid, nm);
+      if (pkC) return pkC;
+    }
     if (p === "/api/paciente/avisos" && m === "GET") {
       const novos = (
         await db

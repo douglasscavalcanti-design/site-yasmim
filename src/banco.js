@@ -181,6 +181,23 @@ const MIGRACOES = [
         if (!/duplicate column/i.test(String((e && e.message) || e))) throw e;
       }
     }
+  },
+  {
+    id: 5,
+    nome: "V65: passkeys (entrar com digital, rosto ou PIN do aparelho)",
+    rodar: async (db) => {
+      await db
+        .prepare(
+          "CREATE TABLE IF NOT EXISTS passkeys(id INTEGER PRIMARY KEY AUTOINCREMENT, area TEXT NOT NULL, dono TEXT NOT NULL, cred TEXT NOT NULL UNIQUE, chave TEXT NOT NULL, alg INTEGER NOT NULL, contador INTEGER DEFAULT 0, nome TEXT, criado INTEGER, ultimo INTEGER)"
+        )
+        .run();
+      await db.prepare("CREATE INDEX IF NOT EXISTS idx_passkeys_dono ON passkeys(area,dono)").run();
+      await db
+        .prepare(
+          "CREATE TABLE IF NOT EXISTS passkey_desafios(hash TEXT PRIMARY KEY, area TEXT, tipo TEXT, dono TEXT, expira INTEGER)"
+        )
+        .run();
+    }
   }
 ];
 

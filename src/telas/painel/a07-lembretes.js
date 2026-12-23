@@ -81,7 +81,18 @@ function proximos(pro) {
         { type: "button", class: "t sm", onclick: agendaCelular },
         D.agenda_link ? "Agenda no celular ✓" : "Pôr na agenda do celular"
       ),
-      h("button", { type: "button", class: "t sm", onclick: avisosCelular }, "Avisos no celular")
+      h("button", { type: "button", class: "t sm", onclick: avisosCelular }, "Avisos no celular"),
+      h(
+        "button",
+        {
+          type: "button",
+          class: "t sm",
+          onclick: function () {
+            passkeysModal();
+          }
+        },
+        "Entrar com digital"
+      )
     ]);
   c.appendChild(hd);
   if (!pro.length) {

@@ -3,11 +3,30 @@ import { hx, sha, igual, token, b32 } from "../base/cripto.js";
 import { ckSet, ckClr, t2s, t2Check, t2Commit, emitir, autorizado } from "../base/sessao.js";
 import { netKey, ipHash, burst, lenOk, tsOk, linkSite } from "../base/rede.js";
 import { toB64, proofBytes, fileResp, validProof } from "../base/arquivos.js";
+import { passkeyEntrar, passkeyConta } from "./passkey.js";
 import { cfg, cut, ST, ATIVO, PRECOS, fichaLimpa, googleOk, NOMES } from "../base/regras.js";
 
 /* Rotas do painel da Yasmim (login e tudo que exige login). Devolve uma resposta, ou nada para seguir às próximas rotas. */
 export async function admin(c) {
   const { req, env, ctx, url, p, m, db, ARQ, guardaArq, lerProva, chavesDe, soltarArq, body, dia, rate, REC, validDia, validHora, hmin, agCfg, hist, varrer, inicioLead, JANELA_LEMBRETE, lembrar, vincular, cobrar, avisar, vapid, PUSH_HOSTS, quandoTxt, plural, reais, hojeR, somaDias, catPadrao, catalogo, lerSnap, CONS, RES, PKST, pkLer, pkVer, pkHist, pkMover, LT, LZ, pkSync, posConsumo, varrerPacotes, criarPacoteDoLead, liberarReservas, cancelarPacote, calcDevolucao, novoHorarioDia, sameOrigin, jsonPost } = c;
+      /* V65: entrar no painel com passkey (digital, rosto ou PIN do aparelho). Vale como login completo:
+         a passkey já exige o aparelho e a verificação da pessoa. */
+      const pkE = await passkeyEntrar(
+        c,
+        "admin",
+        async (dono, b) => {
+          const ms = b.manter ? 3 * 864e5 : 8 * 3600e3,
+            tk = await emitir(env, ms);
+          return J({ ok: 1 }, 200, { "Set-Cookie": ckSet(tk, ms) });
+        },
+        async (dono) =>
+          dono === "admin" &&
+          !!env.ADMIN_USER &&
+          !!env.ADMIN_KEY &&
+          String(env.ADMIN_KEY).length >= 16 &&
+          String(env.SESSION_SECRET || "").length >= 32
+      );
+      if (pkE) return pkE;
       if (p === "/api/admin/login" && m === "POST") {
         if (!jsonPost()) return J({ erro: "requisicao invalida" }, 403);
         const b = await body();
@@ -65,6 +84,8 @@ export async function admin(c) {
       }
       if (!(await autorizado(req, env, db))) return J({ erro: "nao autorizado" }, 401);
       if (m === "POST" && !jsonPost() && p !== "/api/admin/comprovante") return J({ erro: "requisicao invalida" }, 403);
+      const pkC = await passkeyConta(c, "admin", "admin", "Painel - Yasmim Araújo");
+      if (pkC) return pkC;
       /* V61: notificações no celular da Yasmim. O aparelho guarda só o endereço do serviço de avisos (Google/Apple);
          o texto é buscado em /api/admin/avisos pelo próprio aparelho, com a sessão do painel. */
       if (p === "/api/admin/push" && m === "GET") {
@@ -1022,6 +1043,7 @@ export async function admin(c) {
         await db.batch([
           db.prepare("DELETE FROM portal_contas WHERE paciente_id=?").bind(pid),
           db.prepare("DELETE FROM portal_sessoes WHERE paciente_id=?").bind(pid),
+          db.prepare("DELETE FROM passkeys WHERE area='paciente' AND dono=?").bind("p:" + pid),
           db.prepare("UPDATE portal_convites SET usado=1 WHERE paciente_id=? AND usado=0").bind(pid),
           db
             .prepare("INSERT INTO portal_convites(paciente_id,token_hash,expira,usado,criado) VALUES(?,?,?,0,?)")
@@ -1050,6 +1072,7 @@ export async function admin(c) {
             db.prepare("DELETE FROM portal_avisos WHERE paciente_id=?").bind(id),
             db.prepare("DELETE FROM portal_convites WHERE paciente_id=?").bind(id),
             db.prepare("DELETE FROM portal_contas WHERE paciente_id=?").bind(id),
+            db.prepare("DELETE FROM passkeys WHERE area='paciente' AND dono=?").bind("p:" + id),
             db.prepare("DELETE FROM sessoes WHERE paciente_id=?").bind(id),
             db.prepare("DELETE FROM pacotes WHERE paciente_id=?").bind(id),
             db.prepare("DELETE FROM pacientes WHERE id=?").bind(id)

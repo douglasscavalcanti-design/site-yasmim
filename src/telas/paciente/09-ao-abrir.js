@@ -19,6 +19,31 @@ $("login").addEventListener("click", function () {
       b.disabled = false;
     });
 });
+/* V65: entrar com passkey (digital, rosto ou PIN), sem WhatsApp e senha */
+if (window.YAPK && YAPK.existe() && $("pkw")) {
+  $("pkw").classList.remove("hidden");
+  $("pkb").addEventListener("click", function () {
+    var b = this;
+    b.disabled = true;
+    YAPK.entrar("paciente")
+      .then(showPortal)
+      .catch(function (e) {
+        if (e && e.cancelado) return;
+        msg(
+          $("feedback"),
+          e && e.message === "passkey_desconhecida"
+            ? "Essa passkey não vale mais. Entre com WhatsApp e senha e crie outra no seu Perfil."
+            : e && e.message === "muitas_tentativas"
+              ? "Muitas tentativas. Aguarde um minuto e tente de novo."
+              : "Não foi possível entrar com a passkey. Tente de novo ou use WhatsApp e senha.",
+          "err"
+        );
+      })
+      .finally(function () {
+        b.disabled = false;
+      });
+  });
+}
 $("activate").addEventListener("click", function () {
   var a = $("newpw").value;
   if (a.length < 10 || a !== $("confpw").value)

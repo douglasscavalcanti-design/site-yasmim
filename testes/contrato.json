@@ -5685,6 +5685,11 @@
     "id": 4,
     "nome": "V63: deslocamento no registro de atendimento",
     "aplicada": 1797865201000
+   },
+   {
+    "id": 5,
+    "nome": "V65: passkeys (entrar com digital, rosto ou PIN do aparelho)",
+    "aplicada": 1797865201000
    }
   ],
   "pacientes": [
@@ -5741,6 +5746,8 @@
     "ref": ""
    }
   ],
+  "passkey_desafios": [],
+  "passkeys": [],
   "portal_avisos": [
    {
     "id": 1,

@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "64"
+versao: "65"
 data: 23/12/2026
 ---
 
@@ -72,6 +72,7 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 60 | 22/12/2026 | Seção Pacotes, "Como funcionam os pacotes" e o aviso do formulário passam a dizer "Pix ou cartão em até 12x". |
 | 61 | 23/12/2026 | Avisos no celular da Yasmim: pedido novo, comprovante, mensagem e lista de espera chegam como notificação, sem abrir o painel. |
 | 62 | 23/12/2026 | Novo lançamento com opções combinadas (sessão + deslocamento + outro valor) numa cobrança só; na Área do Paciente, atendimento + deslocamento do mesmo pedido viram um total e um Pix. |
+| 65 | 23/12/2026 | Passkey: entrar no painel e na Área do Paciente com digital, rosto ou PIN do aparelho, sem senha. **Versão documentada.** |
 | 64 | 23/12/2026 | Dois botões separados na ficha: **Agendar atendimento** (futuro) e **Registrar atendimento realizado** (passado); destaque no Início para ativar os avisos no celular. **Versão documentada.** |
 | 63 | 23/12/2026 | Registrar atendimento com caixinha de deslocamento; atendimento e Financeiro espelhados (cobrança de sessão no Financeiro entra no histórico de atendimentos). **Versão documentada.** |
 
@@ -695,6 +696,24 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Catálogo atualizado? | Sim (I10). |
 | Testes realizados | Contrato: antes e depois da divisão, 96 pedidos e 26 tabelas idênticos; o bloqueio de src/ mudou só as 3 respostas esperadas. Bateria inteira (39 arquivos). Simulador oficial do Cloudflare (wrangler pages dev) com banco local: páginas e APIs respondendo. |
 | Pendências de validação | Etapa 1, próximas partes: registro numerado de mudanças do banco; dividir o código do painel e da Área do Paciente. |
+
+## Versão 65
+
+| Campo | Registro |
+|---|---|
+| Data | 23/12/2026 |
+| Objetivo | Passkey nos logins do painel e da Área do Paciente (pedido do proprietário). **Versão documentada.** |
+| Adicionado | Botão **Entrar com passkey** na entrada do painel e **Entrar com digital ou rosto** na Área do Paciente; criar, listar e remover passkeys (painel: destaque no Início e botão em Próximos atendimentos; paciente: Perfil). Servidor confere tudo sem biblioteca externa. Migração 5: tabelas `passkeys` e `passkey_desafios` (só acrescentando). |
+| Alterado | Redefinir senha e apagar paciente também apagam as passkeys dele. |
+| Removido (com autorização) | Nada. A senha continua valendo. |
+| Correções | Nenhuma. |
+| Mudanças de experiência | Um botão a mais nas telas de entrada e um quadro no Perfil/Início. |
+| Mudanças nas instruções | Manual: Entrar com digital ou rosto (painel) e Como o paciente ativa e entra. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Sim. |
+| Catálogo atualizado? | Sim (B6). |
+| Testes realizados | Novo `testes/passkey.mjs` (29: cadastro e entrada; recusa outra origem, sem verificação da pessoa, desafio repetido ou inventado, assinatura alterada ou de outra chave, contador voltando, passkey desconhecida ou removida, área trocada, pedido de outro site; redefinir senha apaga). Novo `testes/e2e-v65.mjs` (10, com leitor de digital simulado do Chromium). Contrato regravado (só as 2 tabelas novas e a migração 5). Bateria inteira. |
+| Pendências de validação | Testar no celular real da Yasmim depois de publicar (criar a passkey e entrar). |
 
 ## Versão 64
 

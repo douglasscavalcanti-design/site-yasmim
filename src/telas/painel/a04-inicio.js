@@ -119,6 +119,10 @@ function painel() {
   var avb = h("div", { class: "av-cel", hidden: "" });
   p.appendChild(avb);
   avisosDestaque(avb);
+  /* V65: destaque para criar passkey (entrar com digital ou rosto) */
+  var pkb = h("div", { class: "av-cel", hidden: "" });
+  p.appendChild(pkb);
+  passkeyDestaque(pkb);
   /* 1. Hoje: o que precisa de ação (preenchido por admin-ui.js) e a agenda próxima */
   p.appendChild(h("div", { "data-slot": "atencao" }));
   var pend = D.leads.filter(function (l) {

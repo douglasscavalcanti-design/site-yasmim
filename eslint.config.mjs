@@ -32,6 +32,7 @@ const navegador = {
   ...globals.browser,
   ...globals.es2024,
   YAUI: "readonly",
+  YAPK: "readonly",
   qrcode: "readonly",
   turnstile: "readonly"
 };

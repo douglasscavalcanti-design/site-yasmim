@@ -324,6 +324,19 @@ var MIGRACOES = [
         if (!/duplicate column/i.test(String(e && e.message || e))) throw e;
       }
     }
+  },
+  {
+    id: 5,
+    nome: "V65: passkeys (entrar com digital, rosto ou PIN do aparelho)",
+    rodar: async (db) => {
+      await db.prepare(
+        "CREATE TABLE IF NOT EXISTS passkeys(id INTEGER PRIMARY KEY AUTOINCREMENT, area TEXT NOT NULL, dono TEXT NOT NULL, cred TEXT NOT NULL UNIQUE, chave TEXT NOT NULL, alg INTEGER NOT NULL, contador INTEGER DEFAULT 0, nome TEXT, criado INTEGER, ultimo INTEGER)"
+      ).run();
+      await db.prepare("CREATE INDEX IF NOT EXISTS idx_passkeys_dono ON passkeys(area,dono)").run();
+      await db.prepare(
+        "CREATE TABLE IF NOT EXISTS passkey_desafios(hash TEXT PRIMARY KEY, area TEXT, tipo TEXT, dono TEXT, expira INTEGER)"
+      ).run();
+    }
   }
 ];
 var preparar = async (db) => {
@@ -766,7 +779,7 @@ function criarContexto({ req, env, ctx, url, p, m, db }) {
     else if (quando)
       await db.prepare("UPDATE lancamentos SET descricao=? WHERE referencia=? AND descricao<>?").bind("Deslocamento – " + quando, "desl:" + id, "Deslocamento – " + quando).run();
   };
-  const b64u = (u) => btoa(String.fromCharCode(...new Uint8Array(u))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const b64u2 = (u) => btoa(String.fromCharCode(...new Uint8Array(u))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   const vapid = async () => {
     let r = await db.prepare("SELECT v FROM config WHERE k='vapid'").first();
     if (!r) {
@@ -776,7 +789,7 @@ function criarContexto({ req, env, ctx, url, p, m, db }) {
       );
       const v = {
         jwk: await crypto.subtle.exportKey("jwk", kp.privateKey),
-        pub: b64u(await crypto.subtle.exportKey("raw", kp.publicKey))
+        pub: b64u2(await crypto.subtle.exportKey("raw", kp.publicKey))
       };
       await db.prepare("INSERT OR IGNORE INTO config(k,v) VALUES('vapid',?)").bind(JSON.stringify(v)).run();
       r = await db.prepare("SELECT v FROM config WHERE k='vapid'").first();
@@ -803,11 +816,11 @@ function criarContexto({ req, env, ctx, url, p, m, db }) {
           continue;
         }
         if (u.protocol !== "https:" || !PUSH_HOSTS.test(u.hostname)) continue;
-        const hd = b64u(enc2.encode(JSON.stringify({ typ: "JWT", alg: "ES256" }))), cl = b64u(
+        const hd = b64u2(enc2.encode(JSON.stringify({ typ: "JWT", alg: "ES256" }))), cl = b64u2(
           enc2.encode(
             JSON.stringify({ aud: u.origin, exp: Math.floor(Date.now() / 1e3) + 12 * 3600, sub: url.origin })
           )
-        ), sg = b64u(await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, key, enc2.encode(hd + "." + cl)));
+        ), sg = b64u2(await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, key, enc2.encode(hd + "." + cl)));
         const r = await fetch(sb.endpoint, {
           method: "POST",
           headers: {
@@ -1194,7 +1207,7 @@ function criarContexto({ req, env, ctx, url, p, m, db }) {
     lembrar,
     vincular,
     cobrar,
-    b64u,
+    b64u: b64u2,
     vapid,
     PUSH_HOSTS,
     empurrar,
@@ -1697,6 +1710,279 @@ async function publicas(c) {
   }
 }
 
+// src/base/passkey.js
+var b64u = (b) => {
+  let t = "";
+  for (const x of new Uint8Array(b)) t += String.fromCharCode(x);
+  return btoa(t).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+};
+var deB64u = (s) => {
+  s = String(s || "");
+  if (!/^[A-Za-z0-9_-]*$/.test(s) || s.length > 8192) throw new Error("b64");
+  const t = atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4));
+  const o = new Uint8Array(t.length);
+  for (let i = 0; i < t.length; i++) o[i] = t.charCodeAt(i);
+  return o;
+};
+function cbor(buf) {
+  let i = 0;
+  const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+  const tam = (ai) => {
+    if (ai < 24) return ai;
+    if (ai === 24) return buf[i++];
+    if (ai === 25) {
+      const v2 = dv.getUint16(i);
+      i += 2;
+      return v2;
+    }
+    if (ai === 26) {
+      const v2 = dv.getUint32(i);
+      i += 4;
+      return v2;
+    }
+    throw new Error("cbor");
+  };
+  const item = (prof) => {
+    if (prof > 8 || i >= buf.length) throw new Error("cbor");
+    const b = buf[i++], mt = b >> 5, ai = b & 31;
+    if (mt === 7) {
+      if (ai === 20) return false;
+      if (ai === 21) return true;
+      if (ai === 22) return null;
+      throw new Error("cbor");
+    }
+    const n = tam(ai);
+    if (mt === 0) return n;
+    if (mt === 1) return -1 - n;
+    if (mt === 2 || mt === 3) {
+      if (i + n > buf.length) throw new Error("cbor");
+      const v2 = buf.slice(i, i + n);
+      i += n;
+      return mt === 2 ? v2 : new TextDecoder().decode(v2);
+    }
+    if (mt === 4) {
+      const a = [];
+      for (let k = 0; k < n; k++) a.push(item(prof + 1));
+      return a;
+    }
+    if (mt === 5) {
+      const m = /* @__PURE__ */ new Map();
+      for (let k = 0; k < n; k++) {
+        const key = item(prof + 1);
+        m.set(key, item(prof + 1));
+      }
+      return m;
+    }
+    throw new Error("cbor");
+  };
+  const v = item(0);
+  return { v, fim: i };
+}
+var rpDe = (url) => String(url.hostname || "").replace(/^www\./, "");
+var origemOk = (o, url) => {
+  const rp = rpDe(url);
+  if (url.hostname === "localhost" || url.hostname === "127.0.0.1") return o === url.origin;
+  return o === "https://" + rp || o === "https://www." + rp;
+};
+function lerCliente(cdj, tipo, url) {
+  let c;
+  try {
+    c = JSON.parse(new TextDecoder().decode(cdj));
+  } catch (e) {
+    return null;
+  }
+  if (!c || c.type !== tipo || typeof c.challenge !== "string" || !origemOk(c.origin, url)) return null;
+  if (c.crossOrigin === true) return null;
+  return c.challenge;
+}
+async function lerAuth(ad, url, criar) {
+  if (!ad || ad.length < 37) return null;
+  const rph = await sha(rpDe(url));
+  for (let k = 0; k < 32; k++) if (ad[k] !== rph[k]) return null;
+  const fl = ad[32];
+  if (!(fl & 1) || !(fl & 4)) return null;
+  const cont = new DataView(ad.buffer, ad.byteOffset + 33, 4).getUint32(0);
+  if (!criar) return { cont };
+  if (!(fl & 64) || ad.length < 55) return null;
+  const n = ad[53] << 8 | ad[54];
+  if (n < 16 || n > 1023 || ad.length < 55 + n) return null;
+  const cred = ad.slice(55, 55 + n);
+  const { v: cose } = cbor(ad.slice(55 + n));
+  return { cont, cred, cose };
+}
+function coseJwk(cose) {
+  if (!(cose instanceof Map)) return null;
+  const kty = cose.get(1), alg = cose.get(3);
+  if (kty === 2 && alg === -7 && cose.get(-1) === 1) {
+    const x = cose.get(-2), y = cose.get(-3);
+    if (!(x instanceof Uint8Array) || !(y instanceof Uint8Array) || x.length !== 32 || y.length !== 32) return null;
+    return { alg: -7, jwk: { kty: "EC", crv: "P-256", x: b64u(x), y: b64u(y) } };
+  }
+  if (kty === 3 && alg === -257) {
+    const n = cose.get(-1), e = cose.get(-2);
+    if (!(n instanceof Uint8Array) || !(e instanceof Uint8Array) || n.length < 256) return null;
+    return { alg: -257, jwk: { kty: "RSA", n: b64u(n), e: b64u(e) } };
+  }
+  return null;
+}
+async function conferirCriacao(b, url) {
+  try {
+    const cdj = deB64u(b.clientDataJSON), ao = deB64u(b.attestationObject);
+    const desafio = lerCliente(cdj, "webauthn.create", url);
+    if (!desafio) return null;
+    const { v: att } = cbor(ao);
+    if (!(att instanceof Map) || !(att.get("authData") instanceof Uint8Array)) return null;
+    const a = await lerAuth(att.get("authData"), url, true);
+    if (!a) return null;
+    if (b64u(a.cred) !== String(b.id || "")) return null;
+    const k = coseJwk(a.cose);
+    if (!k) return null;
+    await importar(k.jwk, k.alg);
+    return { cred: b64u(a.cred), chave: JSON.stringify(k.jwk), alg: k.alg, cont: a.cont, desafio };
+  } catch (e) {
+    return null;
+  }
+}
+function importar(jwk, alg) {
+  return alg === -7 ? crypto.subtle.importKey("jwk", jwk, { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]) : crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+}
+function derRaw(sig) {
+  if (sig[0] !== 48) return null;
+  let i = 2;
+  const parte = () => {
+    if (sig[i++] !== 2) return null;
+    const n = sig[i++];
+    let v = sig.slice(i, i + n);
+    i += n;
+    while (v.length > 32 && v[0] === 0) v = v.slice(1);
+    if (v.length > 32) return null;
+    const o2 = new Uint8Array(32);
+    o2.set(v, 32 - v.length);
+    return o2;
+  };
+  const r = parte(), s = parte();
+  if (!r || !s) return null;
+  const o = new Uint8Array(64);
+  o.set(r);
+  o.set(s, 32);
+  return o;
+}
+function desafioEntrada(b, url) {
+  try {
+    return lerCliente(deB64u(b.clientDataJSON), "webauthn.get", url);
+  } catch (e) {
+    return null;
+  }
+}
+async function conferirEntrada(b, url, pk) {
+  try {
+    const cdj = deB64u(b.clientDataJSON), ad = deB64u(b.authenticatorData), sig = deB64u(b.signature);
+    if (!lerCliente(cdj, "webauthn.get", url)) return null;
+    const a = await lerAuth(ad, url, false);
+    if (!a) return null;
+    const ch = new Uint8Array(await crypto.subtle.digest("SHA-256", cdj)), dados = new Uint8Array(ad.length + 32);
+    dados.set(ad);
+    dados.set(ch, ad.length);
+    const alg = Number(pk.alg), key = await importar(JSON.parse(pk.chave), alg);
+    let ok;
+    if (alg === -7) {
+      const raw = derRaw(sig);
+      ok = !!raw && await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, key, raw, dados);
+    } else ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, sig, dados);
+    if (!ok) return null;
+    const ant = Number(pk.contador) || 0;
+    if (ant > 0 && a.cont <= ant) return null;
+    return { cont: a.cont };
+  } catch (e) {
+    return null;
+  }
+}
+var novoDesafio = () => b64u(crypto.getRandomValues(new Uint8Array(32)));
+
+// src/rotas/passkey.js
+var MAX_POR_DONO = 10;
+var VALIDADE = 5 * 6e4;
+async function guardarDesafio(db, area, tipo, dono) {
+  const d = novoDesafio(), now = Date.now();
+  await db.prepare("DELETE FROM passkey_desafios WHERE expira<?").bind(now).run();
+  await db.prepare("INSERT INTO passkey_desafios(hash,area,tipo,dono,expira) VALUES(?,?,?,?,?)").bind(hx(await sha(d)), area, tipo, dono, now + VALIDADE).run();
+  return d;
+}
+async function gastarDesafio(db, d, area, tipo, dono) {
+  if (!d) return false;
+  const r = await db.prepare("DELETE FROM passkey_desafios WHERE hash=? AND area=? AND tipo=? AND dono=? AND expira>?").bind(hx(await sha(d)), area, tipo, dono, Date.now()).run();
+  return !!(r.meta && r.meta.changes === 1);
+}
+async function passkeyEntrar(c, area, abrir, donoValido) {
+  const { p, m, db, url, body, rate, jsonPost } = c;
+  const base = "/api/" + area + "/passkey/";
+  if (!p.startsWith(base) || m !== "POST") return null;
+  if (p === base + "opcoes-entrar") {
+    if (!jsonPost()) return J({ erro: "requisicao_invalida" }, 403);
+    if (!await rate(area + "_pk_desafio", 30, 6e4)) return J({ erro: "muitas_tentativas" }, 429);
+    return J({ desafio: await guardarDesafio(db, area, "entrar", ""), rpId: rpDe(url) });
+  }
+  if (p === base + "entrar") {
+    if (!jsonPost()) return J({ erro: "requisicao_invalida" }, 403);
+    if (!await rate(area + "_pk_entrar", 12, 6e4)) return J({ erro: "muitas_tentativas" }, 429);
+    const b = await body();
+    if (!b || typeof b.id !== "string" || b.id.length > 1400) return J({ erro: "passkey_invalida" }, 400);
+    if (!await gastarDesafio(db, desafioEntrada(b, url), area, "entrar", ""))
+      return J({ erro: "passkey_invalida" }, 401);
+    const pk = await db.prepare("SELECT * FROM passkeys WHERE cred=? AND area=?").bind(b.id, area).first();
+    if (!pk) return J({ erro: "passkey_desconhecida" }, 401);
+    const ok = await conferirEntrada(b, url, pk);
+    if (!ok || !await donoValido(pk.dono)) return J({ erro: "passkey_invalida" }, 401);
+    await db.prepare("UPDATE passkeys SET contador=?, ultimo=? WHERE id=?").bind(ok.cont, Date.now(), pk.id).run();
+    return abrir(pk.dono, b);
+  }
+  return null;
+}
+async function passkeyConta(c, area, dono, nomeUsuario) {
+  const { p, m, db, url, body } = c;
+  if (p === "/api/" + area + "/passkeys" && m === "GET") {
+    const r = await db.prepare("SELECT id,nome,criado,ultimo FROM passkeys WHERE area=? AND dono=? ORDER BY id").bind(area, dono).all();
+    return J({ passkeys: r.results || [] }, 200, { "Cache-Control": "no-store" });
+  }
+  const base = "/api/" + area + "/passkey/";
+  if (!p.startsWith(base) || m !== "POST") return null;
+  if (p === base + "opcoes-criar") {
+    const r = await db.prepare("SELECT cred FROM passkeys WHERE area=? AND dono=?").bind(area, dono).all();
+    const ja = (r.results || []).map((x) => x.cred);
+    if (ja.length >= MAX_POR_DONO) return J({ erro: "limite_de_passkeys" }, 409);
+    return J({
+      desafio: await guardarDesafio(db, area, "criar", dono),
+      rpId: rpDe(url),
+      usuario: { id: b64u(enc.encode(area + "|" + dono)), nome: nomeUsuario, exibir: nomeUsuario },
+      excluir: ja
+    });
+  }
+  if (p === base + "criar") {
+    const b = await body();
+    if (!b) return J({ erro: "dados_invalidos" }, 400);
+    const v = await conferirCriacao(b, url);
+    if (!v || !await gastarDesafio(db, v.desafio, area, "criar", dono)) return J({ erro: "passkey_invalida" }, 400);
+    const nome = String(b.nome || "").replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, 60);
+    try {
+      await db.prepare(
+        "INSERT INTO passkeys(area,dono,cred,chave,alg,contador,nome,criado) SELECT ?,?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM passkeys WHERE area=? AND dono=?)<?"
+      ).bind(area, dono, v.cred, v.chave, v.alg, v.cont, nome || "Passkey", Date.now(), area, dono, MAX_POR_DONO).run();
+    } catch (e) {
+      if (/unique|constraint/i.test(String(e && e.message || e))) return J({ erro: "passkey_ja_cadastrada" }, 409);
+      throw e;
+    }
+    return J({ ok: 1 });
+  }
+  if (p === base + "remover") {
+    const b = await body();
+    const id = Number(b && b.id);
+    if (!Number.isSafeInteger(id) || id <= 0) return J({ erro: "id" }, 400);
+    const r = await db.prepare("DELETE FROM passkeys WHERE id=? AND area=? AND dono=?").bind(id, area, dono).run();
+    return r.meta && r.meta.changes ? J({ ok: 1 }) : J({ erro: "nao_encontrada" }, 404);
+  }
+  return null;
+}
+
 // src/rotas/paciente.js
 async function paciente(c) {
   const {
@@ -1771,6 +2057,21 @@ async function paciente(c) {
     await db.prepare("INSERT INTO portal_sessoes(paciente_id,token_hash,expira,criado) VALUES(?,?,?,?)").bind(iv.paciente_id, hx(await sha(st)), exp, Date.now()).run();
     return J({ ok: 1 }, 200, { "Set-Cookie": pckSet(st, 8 * 36e5) });
   }
+  const pkE = await passkeyEntrar(
+    c,
+    "paciente",
+    async (dono) => {
+      const st = token(), exp = Date.now() + 8 * 36e5;
+      await db.prepare("INSERT INTO portal_sessoes(paciente_id,token_hash,expira,criado) VALUES(?,?,?,?)").bind(Number(dono.slice(2)), hx(await sha(st)), exp, Date.now()).run();
+      return J({ ok: 1 }, 200, { "Set-Cookie": pckSet(st, 8 * 36e5) });
+    },
+    async (dono) => {
+      const id = Number(String(dono).slice(2));
+      if (!/^p:\d+$/.test(dono) || !Number.isSafeInteger(id)) return false;
+      return !!await db.prepare("SELECT paciente_id FROM portal_contas WHERE paciente_id=?").bind(id).first();
+    }
+  );
+  if (pkE) return pkE;
   if (p === "/api/paciente/login" && m === "POST") {
     if (!jsonPost()) return J({ erro: "requisicao_invalida" }, 403);
     if (!await rate("portal_login", 8, 9e5)) return J({ erro: "muitas_tentativas" }, 429);
@@ -1812,6 +2113,13 @@ async function paciente(c) {
   if (p.startsWith("/api/paciente/")) {
     const pid = await patientId();
     if (!pid) return J({ erro: "nao_autorizado" }, 401, { "Set-Cookie": pckClr });
+    if (p === "/api/paciente/passkeys" || p.startsWith("/api/paciente/passkey/")) {
+      if (m === "POST" && !jsonPost()) return J({ erro: "requisicao_invalida" }, 403);
+      const pc = await db.prepare("SELECT nome FROM pacientes WHERE id=?").bind(pid).first();
+      const nm = String(pc && pc.nome || "Paciente").trim().split(/\s+/)[0] + " - Área do Paciente";
+      const pkC = await passkeyConta(c, "paciente", "p:" + pid, nm);
+      if (pkC) return pkC;
+    }
     if (p === "/api/paciente/avisos" && m === "GET") {
       const novos = (await db.prepare(
         "SELECT id,texto,criado FROM portal_avisos WHERE paciente_id=? AND entregue=0 ORDER BY id DESC LIMIT 5"
@@ -2308,6 +2616,16 @@ async function paciente(c) {
 // src/rotas/admin.js
 async function admin(c) {
   const { req, env, ctx, url, p, m, db, ARQ, guardaArq, lerProva, chavesDe, soltarArq, body, dia, rate, REC, validDia, validHora, hmin, agCfg, hist, varrer, inicioLead, JANELA_LEMBRETE, lembrar, vincular, cobrar, avisar, vapid, PUSH_HOSTS, quandoTxt, plural, reais, hojeR, somaDias, catPadrao, catalogo, lerSnap, CONS, RES, PKST, pkLer, pkVer, pkHist, pkMover, LT, LZ, pkSync, posConsumo, varrerPacotes, criarPacoteDoLead, liberarReservas, cancelarPacote, calcDevolucao, novoHorarioDia, sameOrigin, jsonPost } = c;
+  const pkE = await passkeyEntrar(
+    c,
+    "admin",
+    async (dono, b) => {
+      const ms = b.manter ? 3 * 864e5 : 8 * 36e5, tk = await emitir(env, ms);
+      return J({ ok: 1 }, 200, { "Set-Cookie": ckSet(tk, ms) });
+    },
+    async (dono) => dono === "admin" && !!env.ADMIN_USER && !!env.ADMIN_KEY && String(env.ADMIN_KEY).length >= 16 && String(env.SESSION_SECRET || "").length >= 32
+  );
+  if (pkE) return pkE;
   if (p === "/api/admin/login" && m === "POST") {
     if (!jsonPost()) return J({ erro: "requisicao invalida" }, 403);
     const b = await body();
@@ -2344,6 +2662,8 @@ async function admin(c) {
   }
   if (!await autorizado(req, env, db)) return J({ erro: "nao autorizado" }, 401);
   if (m === "POST" && !jsonPost() && p !== "/api/admin/comprovante") return J({ erro: "requisicao invalida" }, 403);
+  const pkC = await passkeyConta(c, "admin", "admin", "Painel - Yasmim Araújo");
+  if (pkC) return pkC;
   if (p === "/api/admin/push" && m === "GET") {
     const v = await vapid(), n = await db.prepare("SELECT COUNT(*) n FROM admin_push").first();
     return J({ chave: v.pub, inscricoes: Number(n && n.n) || 0 });
@@ -2992,6 +3312,7 @@ async function admin(c) {
     await db.batch([
       db.prepare("DELETE FROM portal_contas WHERE paciente_id=?").bind(pid),
       db.prepare("DELETE FROM portal_sessoes WHERE paciente_id=?").bind(pid),
+      db.prepare("DELETE FROM passkeys WHERE area='paciente' AND dono=?").bind("p:" + pid),
       db.prepare("UPDATE portal_convites SET usado=1 WHERE paciente_id=? AND usado=0").bind(pid),
       db.prepare("INSERT INTO portal_convites(paciente_id,token_hash,expira,usado,criado) VALUES(?,?,?,0,?)").bind(pid, hx(await sha(raw)), exp, agora),
       db.prepare("INSERT INTO portal_eventos(paciente_id,acao,criado) VALUES(?,?,?)").bind(pid, tinhaSenha ? "redefinicao_senha" : "novo_convite", agora)
@@ -3015,6 +3336,7 @@ async function admin(c) {
         db.prepare("DELETE FROM portal_avisos WHERE paciente_id=?").bind(id),
         db.prepare("DELETE FROM portal_convites WHERE paciente_id=?").bind(id),
         db.prepare("DELETE FROM portal_contas WHERE paciente_id=?").bind(id),
+        db.prepare("DELETE FROM passkeys WHERE area='paciente' AND dono=?").bind("p:" + id),
         db.prepare("DELETE FROM sessoes WHERE paciente_id=?").bind(id),
         db.prepare("DELETE FROM pacotes WHERE paciente_id=?").bind(id),
         db.prepare("DELETE FROM pacientes WHERE id=?").bind(id)

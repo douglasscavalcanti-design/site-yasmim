@@ -42,7 +42,7 @@ h3{margin:0 0 10px;font:600 15px "Jost",system-ui}.k h3+*{margin-top:0}
 .lg .pw{position:relative}.lg .pw input{padding-right:60px}.lg .pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:transparent;color:#C9C3B3;padding:0;display:flex;align-items:center;justify-content:center}
 .lg-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:16px 0;flex-wrap:wrap}.lg-row label{display:flex;align-items:center;gap:10px;margin:0}.lg-row input[type=checkbox]{width:22px;height:22px;accent-color:#B8A06A}.lg-row a{color:#C9C3B3;text-decoration:underline}
 #err{min-height:22px;margin:4px 0 10px;color:#F0A89A}#err.ok{color:#D3BE8A}
-.lg-go{width:100%;padding:17px;border-radius:999px;background:#B8A06A;color:#1F2A17;font:600 16px "Jost",sans-serif;letter-spacing:.16em;text-transform:uppercase}.lg-go:disabled{opacity:.6}
+.lg-pk{margin-top:14px;text-align:center}.lg-ou{display:block;margin:0 0 10px;color:#8b8472;font-size:13px}.lg-pkb{width:100%;padding:14px;border-radius:999px;border:1.5px solid #B8A06A;background:transparent;color:inherit;font:500 15px "Jost",sans-serif;cursor:pointer}.lg-pkb:disabled{opacity:.6}.lg-go{width:100%;padding:17px;border-radius:999px;background:#B8A06A;color:#1F2A17;font:600 16px "Jost",sans-serif;letter-spacing:.16em;text-transform:uppercase}.lg-go:disabled{opacity:.6}
 @media(min-width:760px){.lg{align-items:center;justify-content:center}.lg-art{position:fixed;inset:0;height:auto}.lg-sheet{flex:none;margin:0;border-radius:28px;box-shadow:0 20px 60px #000a;padding:36px 34px}.lg-ic{top:24px}.lg-back{left:24px}.lg-tema{right:24px}}
 html[data-tema=escuro]{--g:#F0E9D8;--cr:#0C110A;--card:#161D12;--ln:#2E3A27;--mu:#A9B097;--chart:#D3BE8A}
 html[data-tema=escuro] input,html[data-tema=escuro] select,html[data-tema=escuro] textarea,html[data-tema=escuro] .pd button{background:#1D2618;color:#F0E9D8}
@@ -131,12 +131,13 @@ html[data-tema=escuro] .hz-h.res{background:#3A2429;color:#E8B8C0}
 <label for="lk">Senha</label><div class="pw"><input id="lk" type="password" autocomplete="current-password" required><button type="button" id="olho" aria-label="Mostrar senha"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
 <div id="l2" hidden><label for="l2c">Código do app autenticador (2FA)</label><input id="l2c" inputmode="numeric" autocomplete="one-time-code" maxlength="7" pattern="[0-9 ]{6,7}" placeholder="000000"></div>
 <div id="login-ts" class="login-ts" aria-label="Verificação de segurança"></div><div class="lg-row"><label class="chk"><input type="checkbox" id="lm"> Manter conectado por até 3 dias</label><a href="#" id="esq">Esqueci a senha</a></div>
-<p id="err" role="alert" aria-live="polite"></p><button class="lg-go" type="submit">Entrar</button></form></div>
+<p id="err" role="alert" aria-live="polite"></p><button class="lg-go" type="submit">Entrar</button><div id="pkw" class="lg-pk" hidden><span class="lg-ou">ou</span><button type="button" id="pkb" class="lg-pkb">Entrar com passkey (digital ou rosto)</button></div></form></div>
 <div id="app" hidden class="ap"><aside class="sb"><div class="br"><b>Yasmim Araújo</b><small>Práticas integrativas</small></div><div class="tabs"><button data-t="p" class="on">Início</button><span class="grp">Atendimento</span><button data-t="s">Solicitações</button><button data-t="h">Meus horários</button><button data-t="c">Pacientes</button><span class="grp">Gestão</span><button data-t="f">Financeiro</button><button data-t="k">Pacotes</button><span class="grp">Relacionamento</span><button data-t="a">Avaliações</button><button data-t="m">Mensagens</button><button data-t="i">Indicações e QR</button></div><div class="sbf"><a href="/" target="_blank" rel="noopener">Ver site ↗</a><button id="tema2" class="t" type="button">Tema escuro</button><button id="sair">Sair</button></div></aside><main class="mn"><div id="p"></div><div id="s" hidden></div><div id="h" hidden></div><div id="a" hidden></div><div id="m" hidden></div><div id="c" hidden></div><div id="f" hidden></div><div id="i" hidden></div><div id="k" hidden></div></main></div>
-<link rel="stylesheet" href="/admin-ui.css?v=64.1">
+<link rel="stylesheet" href="/admin-ui.css?v=65">
 <link rel="stylesheet" href="/css/ui-kit.css?v=44">
 <script src="/qrcode.js"></script>
 <script src="/js/ui-kit.js?v=44"></script>
+<script src="/js/passkey.js?v=65"></script>
 <script src="/admin.js?v=44"></script>
 <script src="/admin-ui.js?v=45"></script>
 <script src="/admin-horarios.js?v=44"></script>

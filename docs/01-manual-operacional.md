@@ -1,7 +1,7 @@
 ---
 titulo: Manual de Uso e Administração da Plataforma
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "64"
+versao: "65"
 data: 23/12/2026
 ---
 
@@ -108,6 +108,35 @@ O endereço do site é **https://yasmimaraujointegrativa.com.br** (desde a vers�
 | 1 | Usuário (ou e-mail) do painel |
 | 2 | Senha do painel |
 | 3 | Botão Entrar |
+
+### Entrar com digital ou rosto (passkey)
+
+**O que é?** A passkey é uma “chave” guardada no seu celular ou computador. Em vez de digitar usuário e senha, você toca no botão e confirma com a **digital**, o **rosto** ou o **PIN** do aparelho. Ela é mais segura que a senha: não pode ser copiada nem usada em sites falsos. A senha continua funcionando.
+
+**Onde encontrar?** Para criar: Início → quadro **Entre com a digital ou o rosto** → **Criar passkey** (o quadro aparece até você criar uma), ou Início → **Próximos atendimentos** → **Entrar com digital**. Para usar: na tela de entrada, botão **Entrar com passkey (digital ou rosto)**.
+
+**Como utilizar?**
+
+1. Entre no painel com a senha, no aparelho que você quer usar (por exemplo, seu celular).
+2. Toque em **Criar passkey** e depois em **Criar passkey neste aparelho**.
+3. Confirme com a digital, o rosto ou o PIN quando o aparelho pedir. Aparece “Pronto ✓”.
+4. Da próxima vez, na tela de entrada, toque em **Entrar com passkey (digital ou rosto)** e confirme. O painel abre sem digitar nada.
+
+**O que acontece depois?** A passkey aparece na lista com o nome do aparelho, a data em que foi criada e o último uso. Você pode criar uma em cada aparelho (até 10) e **Remover** a de um aparelho perdido ou vendido.
+
+**Cuidados importantes**
+
+- Se o celular guardar as passkeys na conta Google ou Apple, ela também funciona nos seus outros aparelhos dessa conta.
+- Perdeu o celular? Entre com a senha em outro aparelho e remova a passkey dele na lista.
+- Marcar **Manter conectado por até 3 dias** também vale para a entrada com passkey.
+
+![Entrar com passkey](img/doc-passkey-login-painel.png "maxW=380 maxH=700")
+
+*Figura – Tela de entrada com o botão da passkey. Dados fictícios.*
+
+![Passkey criada](img/doc-passkey-painel.png "maxW=420 maxH=600")
+
+*Figura – Passkey criada e listada. Dados fictícios.*
 
 ### Esqueci a senha
 
@@ -1130,6 +1159,11 @@ A Área do Paciente é um espaço reservado para quem a Yasmim cadastrou. Desde 
 1. Você envia o link de convite (ficha → Contato e acesso → Convidar).
 2. O paciente abre o link, cria uma **senha com no mínimo 10 caracteres**, confirma e clica em **Ativar meu acesso**.
 3. Nas próximas vezes: informa **WhatsApp cadastrado** e **Senha** e clica em **Entrar na minha área**.
+4. **Sem senha (passkey):** depois de entrar uma vez, o paciente pode ir em **Perfil → Entrar com digital ou rosto → Criar passkey neste aparelho**. Daí em diante, na tela de entrada, toca em **Entrar com digital ou rosto (passkey)** e confirma com a digital, o rosto ou o PIN do celular. A senha continua valendo. Quando você usa **Redefinir senha** na ficha, as passkeys desse paciente são apagadas também (útil se ele perdeu o celular).
+
+![Passkey na Área do Paciente](img/doc-passkey-paciente.png "maxW=420 maxH=500")
+
+*Figura – Passkey no Perfil da Área do Paciente. Dados fictícios.*
 
 **Cuidados importantes**
 

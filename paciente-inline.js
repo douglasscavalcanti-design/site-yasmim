@@ -2654,6 +2654,86 @@
     });
     pass.appendChild(pf);
     root.appendChild(pass);
+    root.appendChild(cardPasskey());
+  }
+
+  /* V65: passkey — entrar com a digital, o rosto ou o PIN do celular, sem digitar WhatsApp e senha. */
+  function cardPasskey() {
+    var c = card(
+      "Entrar com digital ou rosto",
+      "Crie uma passkey neste aparelho e entre na sua área com a digital, o rosto ou o PIN do celular, sem digitar a senha. Ela fica só no seu aparelho (ou na sua conta Google/Apple). A senha continua valendo."
+    );
+    var ls = el("div", "ps-lista"),
+      pm = el("p", "msg hidden", ""),
+      bt = button("Criar passkey neste aparelho", "secondary", function () {
+        bt.disabled = true;
+        msg(pm, "Siga o que aparecer no celular (digital, rosto ou PIN)…", "");
+        YAPK.criar("paciente", YAPK.aparelho())
+          .then(function () {
+            msg(pm, "Pronto ✓. Na próxima vez, toque em “Entrar com digital ou rosto”.", "ok");
+            lista();
+          })
+          .catch(function (e) {
+            var m = e && e.message;
+            msg(
+              pm,
+              e && e.cancelado
+                ? "Cancelado. Nada foi criado."
+                : m === "passkey_ja_cadastrada"
+                  ? "Este aparelho já tem uma passkey da sua área."
+                  : m === "sem_suporte"
+                    ? "Este navegador não permite passkey. Use o Chrome ou o Safari atualizados."
+                    : "Não foi possível criar a passkey. Tente de novo.",
+              e && e.cancelado ? "" : "err"
+            );
+          })
+          .finally(function () {
+            bt.disabled = false;
+          });
+      });
+    function lista() {
+      YAPK.lista("paciente")
+        .then(function (r) {
+          ls.textContent = "";
+          r.passkeys.forEach(function (k) {
+            var li = el("div", "ps-item");
+            li.append(
+              el("span", "", k.nome + " · criada em " + fmtData(k.criado)),
+              button("Remover", "ghost", function () {
+                pergunta({
+                  titulo: "Remover esta passkey?",
+                  texto: "Este aparelho volta a entrar só com a senha.",
+                  ok: "Remover",
+                  perigo: true
+                }).then(function (ok) {
+                  if (!ok) return;
+                  YAPK.remover("paciente", k.id)
+                    .then(function () {
+                      toast("Passkey removida.");
+                      lista();
+                    })
+                    .catch(function () {
+                      toast("Não foi possível remover. Tente de novo.", "err");
+                    });
+                });
+              })
+            );
+            ls.appendChild(li);
+          });
+        })
+        .catch(function () {});
+    }
+    if (!window.YAPK || !YAPK.existe()) {
+      c.appendChild(el("p", "muted", "Este navegador não permite passkey. Use o Chrome ou o Safari atualizados."));
+      return c;
+    }
+    c.append(ls, bt, pm);
+    lista();
+    return c;
+  }
+  function fmtData(ms) {
+    var d = new Date(Number(ms));
+    return isNaN(d.getTime()) ? "" : d.toLocaleDateString("pt-BR");
   }
 
   if (token) {
@@ -2677,6 +2757,31 @@
         b.disabled = false;
       });
   });
+  /* V65: entrar com passkey (digital, rosto ou PIN), sem WhatsApp e senha */
+  if (window.YAPK && YAPK.existe() && $("pkw")) {
+    $("pkw").classList.remove("hidden");
+    $("pkb").addEventListener("click", function () {
+      var b = this;
+      b.disabled = true;
+      YAPK.entrar("paciente")
+        .then(showPortal)
+        .catch(function (e) {
+          if (e && e.cancelado) return;
+          msg(
+            $("feedback"),
+            e && e.message === "passkey_desconhecida"
+              ? "Essa passkey não vale mais. Entre com WhatsApp e senha e crie outra no seu Perfil."
+              : e && e.message === "muitas_tentativas"
+                ? "Muitas tentativas. Aguarde um minuto e tente de novo."
+                : "Não foi possível entrar com a passkey. Tente de novo ou use WhatsApp e senha.",
+            "err"
+          );
+        })
+        .finally(function () {
+          b.disabled = false;
+        });
+    });
+  }
   $("activate").addEventListener("click", function () {
     var a = $("newpw").value;
     if (a.length < 10 || a !== $("confpw").value)
