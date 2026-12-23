@@ -111,7 +111,11 @@ export async function paciente(c) {
         .prepare("INSERT INTO portal_sessoes(paciente_id,token_hash,expira,criado) VALUES(?,?,?,?)")
         .bind(Number(dono.slice(2)), hx(await sha(st)), exp, Date.now())
         .run();
-      return J({ ok: 1 }, 200, { "Set-Cookie": pckSet(st, 8 * 3600000) });
+      const pc = await db
+        .prepare("SELECT nome FROM pacientes WHERE id=?")
+        .bind(Number(dono.slice(2)))
+        .first();
+      return J({ ok: 1, nome: String((pc && pc.nome) || "") }, 200, { "Set-Cookie": pckSet(st, 8 * 3600000) });
     },
     async (dono) => {
       const id = Number(String(dono).slice(2));
@@ -181,11 +185,19 @@ export async function paciente(c) {
     if (!pid) return J({ erro: "nao_autorizado" }, 401, { "Set-Cookie": pckClr });
     if (p === "/api/paciente/passkeys" || p.startsWith("/api/paciente/passkey/")) {
       if (m === "POST" && !jsonPost()) return J({ erro: "requisicao_invalida" }, 403);
-      const pc = await db.prepare("SELECT nome FROM pacientes WHERE id=?").bind(pid).first();
-      const nm =
-        String((pc && pc.nome) || "Paciente")
+      const pc = await db.prepare("SELECT nome,whatsapp FROM pacientes WHERE id=?").bind(pid).first();
+      const pt = String((pc && pc.nome) || "Paciente")
           .trim()
-          .split(/\s+/)[0] + " - Área do Paciente";
+          .split(/\s+/),
+        fim = String((pc && pc.whatsapp) || "")
+          .replace(/\D/g, "")
+          .slice(-4);
+      /* aparece na lista do celular: com inicial do sobrenome e final do WhatsApp, duas pessoas no mesmo aparelho não se confundem */
+      const nm =
+        pt[0] +
+        (pt.length > 1 ? " " + pt[pt.length - 1][0] + "." : "") +
+        (fim ? " · final " + fim : "") +
+        " - Área do Paciente";
       const pkC = await passkeyConta(c, "paciente", "p:" + pid, nm);
       if (pkC) return pkC;
     }

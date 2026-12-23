@@ -61,6 +61,7 @@ const pp=p.getByRole('button',{name:'Entrar com digital ou rosto (passkey)'});aw
 ck('tela de entrada da Área do Paciente tem "Entrar com digital ou rosto"',await pp.isVisible());
 await p.locator('#loginForm').screenshot({path:OUT+'/v65-login-paciente.png'});
 await pp.click();await p.waitForSelector('#portal:not(.hidden)',{timeout:10000});
+ck('mostra "Você entrou como Lucas Exemplo" (conferir que é a conta certa)',await p.getByText('Você entrou como Lucas Exemplo').first().isVisible().catch(()=>false));
 ck('paciente entrou sem digitar WhatsApp e senha',await p.locator('#portal').isVisible()&&(await c.cookies()).some(x=>x.name==='__Host-yp'));
 // remover
 await p.click('[data-page=profile]');const cp2=p.locator('section.card',{hasText:'Entrar com digital ou rosto'});await cp2.waitFor();

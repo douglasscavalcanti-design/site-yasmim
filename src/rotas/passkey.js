@@ -46,6 +46,10 @@ export async function passkeyEntrar(c, area, abrir, donoValido) {
       return J({ erro: "passkey_invalida" }, 401);
     const pk = await db.prepare("SELECT * FROM passkeys WHERE cred=? AND area=?").bind(b.id, area).first();
     if (!pk) return J({ erro: "passkey_desconhecida" }, 401);
+    /* trava extra contra conta trocada: o aparelho devolve a identidade gravada quando a passkey foi criada
+       (área + dono). Ela precisa ser exatamente a do dono desta passkey no banco. */
+    if (typeof b.userHandle !== "string" || b.userHandle !== b64u(enc.encode(area + "|" + pk.dono)))
+      return J({ erro: "passkey_invalida" }, 401);
     const ok = await conferirEntrada(b, url, pk);
     if (!ok || !(await donoValido(pk.dono))) return J({ erro: "passkey_invalida" }, 401);
     await db.prepare("UPDATE passkeys SET contador=?, ultimo=? WHERE id=?").bind(ok.cont, Date.now(), pk.id).run();

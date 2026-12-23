@@ -32,15 +32,15 @@ function cb(v){const hd=(mt,n)=>n<24?[mt<<5|n]:n<256?[mt<<5|24,n]:n<65536?[mt<<5
 async function novaChave(){const k=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);const j=await crypto.subtle.exportKey('jwk',k.publicKey);
   return {k,cose:new Map([[1,2],[3,-7],[-1,1],[-2,new Uint8Array(Buffer.from(j.x,'base64url'))],[-3,new Uint8Array(Buffer.from(j.y,'base64url'))]]),id:crypto.getRandomValues(new Uint8Array(32))}}
 async function authData(flags,cont,extra=[]){const h=await sha(enc.encode('localhost'));return new Uint8Array([...h,flags,(cont>>>24)&255,(cont>>16)&255,(cont>>8)&255,cont&255,...extra])}
-async function criar(area,ch,K,o={}){const cd=enc.encode(JSON.stringify({type:'webauthn.create',challenge:ch,origin:o.origin||ORIG}));
+async function criar(area,ch,K,o={},uh){if(uh)UH[b64u(K.id)]=uh;const cd=enc.encode(JSON.stringify({type:'webauthn.create',challenge:ch,origin:o.origin||ORIG}));
   const ad=await authData(o.flags??0x45,0,[...new Uint8Array(16),0,K.id.length,...K.id,...cb(K.cose)]);
   const ao=new Uint8Array(cb(new Map([['fmt','none'],['attStmt',new Map()],['authData',ad]])));
   return api('/api/'+area+'/passkey/criar',{id:b64u(K.id),clientDataJSON:b64u(cd),attestationObject:b64u(ao),nome:'Teste'})}
 function der(raw){const p=x=>{let i=0;while(i<31&&x[i]===0)i++;x=x.slice(i);if(x[0]&128)x=new Uint8Array([0,...x]);return [2,x.length,...x]};const r=p(raw.slice(0,32)),s=p(raw.slice(32));return new Uint8Array([0x30,r.length+s.length,...r,...s])}
-async function assinar(area,K,o={}){const ch=o.ch||(await api('/api/'+area+'/passkey/opcoes-entrar',{})).j.desafio;
+const UH={};async function assinar(area,K,o={}){const ch=o.ch||(await api('/api/'+area+'/passkey/opcoes-entrar',{})).j.desafio;
   const cd=enc.encode(JSON.stringify({type:'webauthn.get',challenge:ch,origin:o.origin||ORIG})),ad=await authData(o.flags??0x05,o.cont??0);
   const dados=new Uint8Array([...ad,...await sha(cd)]);let sig=new Uint8Array(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},(o.K2||K).k.privateKey,dados));
-  return {id:b64u(K.id),clientDataJSON:b64u(cd),authenticatorData:b64u(ad),signature:b64u(der(sig)),ch}}
+  return {id:b64u(K.id),clientDataJSON:b64u(cd),authenticatorData:b64u(ad),signature:b64u(der(sig)),userHandle:o.uh!==undefined?o.uh:(UH[b64u(K.id)]||''),ch}}
 await api('/api/public');
 // ---- painel
 let r=await api('/api/admin/passkey/opcoes-criar',{});ck('painel logado pede desafio para criar',r.s===200&&r.j.desafio&&r.j.rpId==='localhost',JSON.stringify(r));
@@ -49,7 +49,7 @@ ck('cadastro com outra origem é recusado',(await criar('admin',r.j.desafio,KA,{
 r=await api('/api/admin/passkey/opcoes-criar',{});
 ck('cadastro sem verificação do usuário (digital/rosto/PIN) é recusado',(await criar('admin',r.j.desafio,KA,{flags:0x41})).s===400);
 r=await api('/api/admin/passkey/opcoes-criar',{});const chA=r.j.desafio;
-ck('cadastro certo é aceito',(await criar('admin',chA,KA)).s===200);
+ck('cadastro certo é aceito',(await criar('admin',chA,KA,{},r.j.usuario.id)).s===200);
 ck('o mesmo desafio não serve de novo',(await criar('admin',chA,await novaChave())).s===400);
 ck('lista mostra 1 passkey do painel',(await api('/api/admin/passkeys')).j.passkeys.length===1);
 ADMC='';
@@ -72,12 +72,30 @@ ADMC=ADM;await api('/api/admin/paciente',{nome:'Ana Exemplo',whatsapp:'558197777
 const pid=db.raw.prepare("SELECT id FROM pacientes WHERE nome='Ana Exemplo'").get().id;
 const inv=await api('/api/admin/convite',{paciente_id:pid});const at=await api('/api/paciente/ativar',{token:inv.j.url.split('ativar=')[1],senha:'SenhaAna#2026x'});PC=(at.c||'').split(';')[0];
 r=await api('/api/paciente/passkey/opcoes-criar',{});const KP=await novaChave();
-ck('paciente cria passkey na sua área',r.s===200&&(await criar('paciente',r.j.desafio,KP)).s===200);
-ck('nome do aparelho mostra só o primeiro nome',/^Ana - Área do Paciente$/.test(r.j.usuario.nome),r.j.usuario.nome);
+ck('paciente cria passkey na sua área',r.s===200&&(await criar('paciente',r.j.desafio,KP,{},r.j.usuario.id)).s===200);
+ck('nome no celular separa pessoas: primeiro nome, inicial e final do WhatsApp',r.j.usuario.nome==='Ana E. · final 6666 - Área do Paciente',r.j.usuario.nome);
 PC='';
 r=await api('/api/paciente/passkey/entrar',await assinar('paciente',KP));
-ck('paciente entra com passkey',r.s===200&&/__Host-yp=/.test(r.c||''));
+ck('paciente entra com passkey e a resposta diz quem entrou',r.s===200&&/__Host-yp=/.test(r.c||'')&&r.j.nome==='Ana Exemplo');
 PC=(r.c||'').split(';')[0];ck('a sessão da paciente funciona',(await api('/api/paciente/dados')).s===200);PC='';
+// segunda paciente no mesmo aparelho: cada passkey só abre a própria conta
+ADMC=ADM;await api('/api/admin/paciente',{nome:'Ana Teste',whatsapp:'5581955554444',bairro:'Pina',endereco:'Rua B, 2'});
+const pid2=db.raw.prepare("SELECT id FROM pacientes WHERE nome='Ana Teste'").get().id;
+const inv2=await api('/api/admin/convite',{paciente_id:pid2});const at2=await api('/api/paciente/ativar',{token:inv2.j.url.split('ativar=')[1],senha:'SenhaAna2#2026x'});PC=(at2.c||'').split(';')[0];
+r=await api('/api/paciente/passkey/opcoes-criar',{});const KP2=await novaChave();await criar('paciente',r.j.desafio,KP2,{},r.j.usuario.id);
+ck('duas "Ana" no mesmo aparelho aparecem diferentes na lista do celular',r.j.usuario.nome==='Ana T. · final 4444 - Área do Paciente',r.j.usuario.nome);
+PC='';
+for(let i=0;i<3;i++){const r1=await api('/api/paciente/passkey/entrar',await assinar('paciente',KP)),r2=await api('/api/paciente/passkey/entrar',await assinar('paciente',KP2));
+  const s1=db.raw.prepare("SELECT paciente_id FROM portal_sessoes ORDER BY rowid DESC LIMIT 2").all();
+  if(i===2)ck('cada passkey abre SEMPRE a conta da própria pessoa (3 vezes seguidas)',r1.j.nome==='Ana Exemplo'&&r2.j.nome==='Ana Teste'&&s1[0].paciente_id===pid2&&s1[1].paciente_id===pid,JSON.stringify([r1.j,r2.j,s1]));}
+ck('identidade do aparelho de OUTRA paciente é recusada',(await api('/api/paciente/passkey/entrar',await assinar('paciente',KP,{uh:UH[b64u(KP2.id)]}))).s===401);
+ck('entrada sem a identidade do aparelho é recusada',(await api('/api/paciente/passkey/entrar',await assinar('paciente',KP,{uh:''}))).s===401);
+ck('assinatura de uma paciente com o código da passkey da outra é recusada',(await api('/api/paciente/passkey/entrar',await assinar('paciente',KP2,{K2:KP}))).s===401);
+ADMC=ADM;await api('/api/admin/paciente',{id:pid2,nome:'Ana Teste',whatsapp:'5581955554444',bairro:'Pina, Recife',endereco:'Rua B, 2'});
+ck('editar a ficha sem trocar o WhatsApp mantém a passkey',db.raw.prepare("SELECT COUNT(*) n FROM passkeys WHERE dono=?").get('p:'+pid2).n===1);
+await api('/api/admin/paciente',{id:pid2,nome:'Ana Teste',whatsapp:'81933332222',bairro:'Pina',endereco:'Rua B, 2'});
+ck('trocar o WhatsApp da ficha apaga as passkeys dela',db.raw.prepare("SELECT COUNT(*) n FROM passkeys WHERE dono=?").get('p:'+pid2).n===0);
+ADMC='';
 ck('passkey da paciente NÃO entra no painel',(await api('/api/admin/passkey/entrar',await assinar('admin',KP))).s===401);
 ck('passkey do painel NÃO entra na Área do Paciente',(await api('/api/paciente/passkey/entrar',await assinar('paciente',KA))).s===401);
 ADMC=ADM;const rid=db.raw.prepare("SELECT id FROM passkeys WHERE area='admin'").get().id;

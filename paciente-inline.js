@@ -2764,7 +2764,10 @@
       var b = this;
       b.disabled = true;
       YAPK.entrar("paciente")
-        .then(showPortal)
+        .then(function (r) {
+          showPortal();
+          if (r && r.nome) toast("Você entrou como " + r.nome + ". Não é você? Toque em Sair.");
+        })
         .catch(function (e) {
           if (e && e.cancelado) return;
           msg(

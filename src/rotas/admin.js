@@ -1102,6 +1102,10 @@ export async function admin(c) {
             .bind(wa, waAlt, id)
             .first();
           if (dono) return J({ erro: "whatsapp_em_uso", id: dono.id }, 409);
+          /* V65: se o WhatsApp mudou, as passkeys da ficha caem (o número pode ser de outra pessoa agora) */
+          const antes = await db.prepare("SELECT whatsapp FROM pacientes WHERE id=?").bind(id).first();
+          if (antes && String(antes.whatsapp || "").replace(/^55(?=\d{10,})/, "") !== wa.replace(/^55(?=\d{10,})/, ""))
+            await db.prepare("DELETE FROM passkeys WHERE area='paciente' AND dono=?").bind("p:" + id).run();
           await db
             .prepare("UPDATE pacientes SET nome=?,whatsapp=?,endereco=?,bairro=?,obs=? WHERE id=?")
             .bind(nome, wa, cut(b.endereco, 200), cut(b.bairro, 60), cut(b.obs, 500), id)

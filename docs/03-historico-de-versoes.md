@@ -704,7 +704,7 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Data | 23/12/2026 |
 | Objetivo | Passkey nos logins do painel e da Área do Paciente (pedido do proprietário). **Versão documentada.** |
 | Adicionado | Botão **Entrar com passkey** na entrada do painel e **Entrar com digital ou rosto** na Área do Paciente; criar, listar e remover passkeys (painel: destaque no Início e botão em Próximos atendimentos; paciente: Perfil). Servidor confere tudo sem biblioteca externa. Migração 5: tabelas `passkeys` e `passkey_desafios` (só acrescentando). |
-| Alterado | Redefinir senha e apagar paciente também apagam as passkeys dele. |
+| Alterado | Redefinir senha, trocar o WhatsApp da ficha e apagar paciente também apagam as passkeys dele. Travas contra conta trocada (pedido do proprietário: “extrema segurança” para ninguém entrar na conta errada): identidade do aparelho conferida, nome no celular com inicial e final do WhatsApp, aviso “Você entrou como (nome)”. 65.1/65.2: novo endereço do `js/passkey.js` (o Cloudflare guardou uma página de erro no endereço antigo durante a 1ª publicação). |
 | Removido (com autorização) | Nada. A senha continua valendo. |
 | Correções | Nenhuma. |
 | Mudanças de experiência | Um botão a mais nas telas de entrada e um quadro no Perfil/Início. |
@@ -712,7 +712,7 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Treinamento necessário | Não. |
 | Manual atualizado? | Sim. |
 | Catálogo atualizado? | Sim (B6). |
-| Testes realizados | Novo `testes/passkey.mjs` (29: cadastro e entrada; recusa outra origem, sem verificação da pessoa, desafio repetido ou inventado, assinatura alterada ou de outra chave, contador voltando, passkey desconhecida ou removida, área trocada, pedido de outro site; redefinir senha apaga). Novo `testes/e2e-v65.mjs` (10, com leitor de digital simulado do Chromium). Contrato regravado (só as 2 tabelas novas e a migração 5). Bateria inteira. |
+| Testes realizados | Novo `testes/passkey.mjs` (36: inclui duas pacientes “Ana” no mesmo aparelho, cada passkey abrindo sempre a própria conta, identidade de outra paciente recusada, troca de WhatsApp apagando as passkeys; cadastro e entrada; recusa outra origem, sem verificação da pessoa, desafio repetido ou inventado, assinatura alterada ou de outra chave, contador voltando, passkey desconhecida ou removida, área trocada, pedido de outro site; redefinir senha apaga). Novo `testes/e2e-v65.mjs` (10, com leitor de digital simulado do Chromium). Contrato regravado (só as 2 tabelas novas e a migração 5). Bateria inteira. |
 | Pendências de validação | Testar no celular real da Yasmim depois de publicar (criar a passkey e entrar). |
 
 ## Versão 64

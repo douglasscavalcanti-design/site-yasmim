@@ -1931,6 +1931,8 @@ async function passkeyEntrar(c, area, abrir, donoValido) {
       return J({ erro: "passkey_invalida" }, 401);
     const pk = await db.prepare("SELECT * FROM passkeys WHERE cred=? AND area=?").bind(b.id, area).first();
     if (!pk) return J({ erro: "passkey_desconhecida" }, 401);
+    if (typeof b.userHandle !== "string" || b.userHandle !== b64u(enc.encode(area + "|" + pk.dono)))
+      return J({ erro: "passkey_invalida" }, 401);
     const ok = await conferirEntrada(b, url, pk);
     if (!ok || !await donoValido(pk.dono)) return J({ erro: "passkey_invalida" }, 401);
     await db.prepare("UPDATE passkeys SET contador=?, ultimo=? WHERE id=?").bind(ok.cont, Date.now(), pk.id).run();
@@ -2063,7 +2065,8 @@ async function paciente(c) {
     async (dono) => {
       const st = token(), exp = Date.now() + 8 * 36e5;
       await db.prepare("INSERT INTO portal_sessoes(paciente_id,token_hash,expira,criado) VALUES(?,?,?,?)").bind(Number(dono.slice(2)), hx(await sha(st)), exp, Date.now()).run();
-      return J({ ok: 1 }, 200, { "Set-Cookie": pckSet(st, 8 * 36e5) });
+      const pc = await db.prepare("SELECT nome FROM pacientes WHERE id=?").bind(Number(dono.slice(2))).first();
+      return J({ ok: 1, nome: String(pc && pc.nome || "") }, 200, { "Set-Cookie": pckSet(st, 8 * 36e5) });
     },
     async (dono) => {
       const id = Number(String(dono).slice(2));
@@ -2115,8 +2118,9 @@ async function paciente(c) {
     if (!pid) return J({ erro: "nao_autorizado" }, 401, { "Set-Cookie": pckClr });
     if (p === "/api/paciente/passkeys" || p.startsWith("/api/paciente/passkey/")) {
       if (m === "POST" && !jsonPost()) return J({ erro: "requisicao_invalida" }, 403);
-      const pc = await db.prepare("SELECT nome FROM pacientes WHERE id=?").bind(pid).first();
-      const nm = String(pc && pc.nome || "Paciente").trim().split(/\s+/)[0] + " - Área do Paciente";
+      const pc = await db.prepare("SELECT nome,whatsapp FROM pacientes WHERE id=?").bind(pid).first();
+      const pt = String(pc && pc.nome || "Paciente").trim().split(/\s+/), fim = String(pc && pc.whatsapp || "").replace(/\D/g, "").slice(-4);
+      const nm = pt[0] + (pt.length > 1 ? " " + pt[pt.length - 1][0] + "." : "") + (fim ? " · final " + fim : "") + " - Área do Paciente";
       const pkC = await passkeyConta(c, "paciente", "p:" + pid, nm);
       if (pkC) return pkC;
     }
@@ -3359,6 +3363,9 @@ async function admin(c) {
       if (!Number.isSafeInteger(id) || id <= 0) return J({ erro: "id" }, 400);
       const dono = await db.prepare("SELECT id FROM pacientes WHERE whatsapp IN (?,?) AND id<>? LIMIT 1").bind(wa, waAlt, id).first();
       if (dono) return J({ erro: "whatsapp_em_uso", id: dono.id }, 409);
+      const antes = await db.prepare("SELECT whatsapp FROM pacientes WHERE id=?").bind(id).first();
+      if (antes && String(antes.whatsapp || "").replace(/^55(?=\d{10,})/, "") !== wa.replace(/^55(?=\d{10,})/, ""))
+        await db.prepare("DELETE FROM passkeys WHERE area='paciente' AND dono=?").bind("p:" + id).run();
       await db.prepare("UPDATE pacientes SET nome=?,whatsapp=?,endereco=?,bairro=?,obs=? WHERE id=?").bind(nome, wa, cut(b.endereco, 200), cut(b.bairro, 60), cut(b.obs, 500), id).run();
       const ls0 = (await db.prepare("SELECT id FROM leads WHERE paciente_id IS NULL AND whatsapp IN (?,?)").bind(wa, waAlt).all()).results;
       for (const x of ls0) await cobrar(x.id).catch(() => {

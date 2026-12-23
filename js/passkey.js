@@ -83,7 +83,8 @@
                   id: c.id,
                   clientDataJSON: b64u(r.clientDataJSON),
                   authenticatorData: b64u(r.authenticatorData),
-                  signature: b64u(r.signature)
+                  signature: b64u(r.signature),
+                  userHandle: r.userHandle ? b64u(r.userHandle) : ""
                 };
               for (var k in extra || {}) d[k] = extra[k];
               return post(base + "entrar", d);

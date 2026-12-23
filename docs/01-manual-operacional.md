@@ -1159,7 +1159,9 @@ A Área do Paciente é um espaço reservado para quem a Yasmim cadastrou. Desde 
 1. Você envia o link de convite (ficha → Contato e acesso → Convidar).
 2. O paciente abre o link, cria uma **senha com no mínimo 10 caracteres**, confirma e clica em **Ativar meu acesso**.
 3. Nas próximas vezes: informa **WhatsApp cadastrado** e **Senha** e clica em **Entrar na minha área**.
-4. **Sem senha (passkey):** depois de entrar uma vez, o paciente pode ir em **Perfil → Entrar com digital ou rosto → Criar passkey neste aparelho**. Daí em diante, na tela de entrada, toca em **Entrar com digital ou rosto (passkey)** e confirma com a digital, o rosto ou o PIN do celular. A senha continua valendo. Quando você usa **Redefinir senha** na ficha, as passkeys desse paciente são apagadas também (útil se ele perdeu o celular).
+4. **Sem senha (passkey):** depois de entrar uma vez, o paciente pode ir em **Perfil → Entrar com digital ou rosto → Criar passkey neste aparelho**. Daí em diante, na tela de entrada, toca em **Entrar com digital ou rosto (passkey)** e confirma com a digital, o rosto ou o PIN do celular. A senha continua valendo. Quando você usa **Redefinir senha** na ficha, ou troca o **WhatsApp** da ficha, as passkeys desse paciente são apagadas também (útil se ele perdeu o celular ou o número passou a ser de outra pessoa).
+
+**Segurança contra conta trocada:** cada passkey abre só a conta de quem a criou. O servidor confere a assinatura do aparelho com a chave daquela pessoa e também a identidade gravada no aparelho na hora em que a passkey foi criada; se qualquer uma não bater, a entrada é recusada. Se duas pessoas usam o mesmo celular, a lista do celular mostra cada uma de um jeito (ex.: “Ana E. · final 6666” e “Ana T. · final 4444”). Depois de entrar, a Área do Paciente mostra **“Você entrou como (nome)”**.
 
 ![Passkey na Área do Paciente](img/doc-passkey-paciente.png "maxW=420 maxH=500")
 
