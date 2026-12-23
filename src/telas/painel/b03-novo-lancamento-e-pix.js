@@ -36,15 +36,38 @@ function novoLancModal(preId, opt) {
         { k: "desl", t: "Deslocamento", s: "valor a combinar" },
         { k: "outro", t: "Outro valor", s: "cobrança avulsa, você define" }
       ]);
-    var cur = opt.tipo || (opt.servico ? "svc:" + opt.servico : "svc:" + (window.SVC || [[""]])[0][0]),
+    /* V62: as opções podem ser combinadas (atendimento + deslocamento + outro valor) numa cobrança só,
+       para o paciente pagar tudo num Pix. O pacote continua sozinho (ele cria o pacote na ficha). */
+    var pac = opt.tipo === "pacote",
+      svcK = pac || opt.tipo === "desl" || opt.tipo === "outro" ? "" : opt.servico || (window.SVC || [[""]])[0][0],
+      des = opt.tipo === "desl",
+      out = opt.tipo === "outro",
+      cur = "",
       grid = el("div", "opc"),
       bts = {};
+    function qtd() {
+      return (svcK ? 1 : 0) + (des ? 1 : 0) + (out ? 1 : 0);
+    }
+    function chaveAtual() {
+      return pac ? "pacote" : svcK ? "svc:" + svcK : des ? "desl" : out ? "outro" : "";
+    }
     OPC.forEach(function (o) {
       var b = el("button", "opc-b");
       b.type = "button";
       b.append(el("b", "", o.t), el("small", "", o.s));
       b.onclick = function () {
-        cur = o.k;
+        guardaUnico();
+        if (o.k === "pacote") {
+          pac = !pac;
+          if (pac) svcK = "";
+          if (pac) des = out = false;
+        } else {
+          pac = false;
+          if (o.svc) svcK = svcK === o.svc ? "" : o.svc;
+          else if (o.k === "desl") des = !des;
+          else out = !out;
+          if (o.svc && svcK) ivS.dataset.auto = "1";
+        }
         desc.dataset.auto = "1";
         val.dataset.auto = "1";
         aplica();
@@ -52,8 +75,9 @@ function novoLancModal(preId, opt) {
       bts[o.k] = b;
       grid.appendChild(b);
     });
-    var desc = inp("text", opt.descricao || "", "Ex.: Sessão – Relaxamento Terapêutico", { maxlength: 120 }),
+    var desc = inp("text", opt.descricao || "", "Ex.: Sessão – Relaxamento Terapêutico", { maxlength: 180 }),
       val = inp("number", opt.valor != null ? opt.valor : "", "0,00", { min: 0, step: "0.01", inputmode: "decimal" });
+    desc.classList.add("lc-desc");
     desc.dataset.auto = opt.descricao ? "0" : "1";
     val.dataset.auto = opt.valor != null ? "0" : "1";
     desc.oninput = function () {
@@ -63,6 +87,46 @@ function novoLancModal(preId, opt) {
       val.dataset.auto = "0";
       dica();
     };
+    /* Itens da cobrança combinada: um valor para cada parte. */
+    var num = function (ph) {
+        return inp("number", "", ph || "0,00", { min: 0, step: "0.01", inputmode: "decimal" });
+      },
+      ivS = num(),
+      ivD = num("A combinar"),
+      ivO = num(),
+      odO = inp("text", "", "O que é (ex.: Óleo essencial)", { maxlength: 60 });
+    ivS.dataset.auto = "1";
+    [ivS, ivD, ivO, odO].forEach(function (x) {
+      x.oninput = function () {
+        if (x === ivS) ivS.dataset.auto = "0";
+        aplica();
+      };
+    });
+    var lS = el("span", "cmb-n"),
+      rS = el("div", "cmb-l"),
+      rD = el("div", "cmb-l"),
+      rO = el("div", "cmb-l cmb-o");
+    rS.append(lS, ivS);
+    rD.append(el("span", "cmb-n", "Deslocamento"), ivD);
+    rO.append(odO, ivO);
+    var cmb = el("div", "cmb");
+    cmb.append(el("div", "fl", "Valor de cada parte"), rS, rD, rO);
+    function numv(x) {
+      return Number(String(x.value).replace(",", "."));
+    }
+    /* Ao passar de uma opção para duas, o valor e o texto já digitados acompanham. */
+    function guardaUnico() {
+      if (qtd() !== 1 || pac) return;
+      if (svcK && val.dataset.auto === "0") {
+        ivS.value = val.value;
+        ivS.dataset.auto = "0";
+      }
+      if (des && String(val.value).trim() !== "") ivD.value = val.value;
+      if (out) {
+        if (String(val.value).trim() !== "") ivO.value = val.value;
+        if (desc.dataset.auto === "0") odO.value = desc.value;
+      }
+    }
     var qt = inp("number", "5", "5", { min: 1, max: 100 }),
       psv = sel(
         [["", "Qualquer serviço"]].concat(
@@ -93,13 +157,16 @@ function novoLancModal(preId, opt) {
       dica();
     };
     var res = el("p", "muted opc-r");
+    var valw = fld("Valor (R$)", val);
     bd.append(
       fld("Paciente", sp),
       el("div", "fl", "O que você está cobrando?"),
+      el("p", "fh opc-dc", "Pode marcar mais de um (ex.: sessão + deslocamento): vira uma cobrança só."),
       grid,
       pkw,
+      cmb,
       fld("Descrição (aparece para o paciente)", desc),
-      fld("Valor (R$)", val),
+      valw,
       hint,
       pgl,
       fmw,
@@ -132,6 +199,37 @@ function novoLancModal(preId, opt) {
           v: null,
           info: "O deslocamento é a combinar: digite o valor que você combinou com o paciente."
         };
+      if (cur === "combinado") {
+        var partes = [],
+          tot = 0,
+          falta = false;
+        if (svcK) {
+          var vs = numv(ivS);
+          partes.push("Sessão – " + nomeSvc(svcK) + (vs > 0 ? " (" + brl(vs) + ")" : ""));
+          if (vs > 0) tot += vs;
+          else falta = true;
+        }
+        if (des) {
+          var vd = numv(ivD);
+          partes.push("Deslocamento" + (vd > 0 ? " (" + brl(vd) + ")" : ""));
+          if (vd > 0) tot += vd;
+          else falta = true;
+        }
+        if (out) {
+          var vo = numv(ivO);
+          partes.push((odO.value.trim() || "Outro") + (vo > 0 ? " (" + brl(vo) + ")" : ""));
+          if (vo > 0) tot += vo;
+          else falta = true;
+        }
+        return {
+          d: partes.join(" + "),
+          v: tot,
+          info: falta
+            ? "Preencha o valor de cada parte. O total é somado sozinho."
+            : "Total: " + brl(tot) + ". O paciente paga tudo de uma vez."
+        };
+      }
+      if (cur === "") return { d: "", v: null, info: "Escolha acima o que está cobrando (pode marcar mais de um)." };
       return { d: "", v: null, info: "Escreva o que está sendo cobrado e o valor." };
     }
     function dica() {
@@ -142,13 +240,29 @@ function novoLancModal(preId, opt) {
           ? "Fica registrado como pago."
           : cur === "pacote"
             ? "Cria o pacote na ficha do paciente e uma cobrança Pix de " + brl(v) + " na Área do Paciente."
-            : "Vai aparecer como cobrança Pix de " + brl(v) + " na Área do Paciente.";
+            : cur === "combinado"
+              ? "Vai aparecer como uma única cobrança Pix de " + brl(v) + " na Área do Paciente."
+              : "Vai aparecer como cobrança Pix de " + brl(v) + " na Área do Paciente.";
     }
     function aplica() {
+      cur = !pac && qtd() > 1 ? "combinado" : chaveAtual();
       Object.keys(bts).forEach(function (k) {
-        bts[k].classList.toggle("on", k === cur);
-        bts[k].setAttribute("aria-pressed", k === cur ? "true" : "false");
+        var on = k === "pacote" ? pac : k === "desl" ? des : k === "outro" ? out : k === "svc:" + svcK;
+        bts[k].classList.toggle("on", on);
+        bts[k].setAttribute("aria-pressed", on ? "true" : "false");
       });
+      var cb = cur === "combinado";
+      cmb.hidden = !cb;
+      rS.hidden = !svcK;
+      rD.hidden = !des;
+      rO.hidden = !out;
+      if (svcK) {
+        lS.textContent = "Sessão – " + nomeSvc(svcK);
+        if (ivS.dataset.auto === "1") ivS.value = precoSvc(svcK) || "";
+      }
+      val.readOnly = cb;
+      var vl = valw.querySelector(".fl");
+      if (vl) vl.textContent = cb ? "Total (R$)" : "Valor (R$)";
       var g = sugerido();
       pkw.hidden = cur !== "pacote";
       pgl.hidden = cur === "pacote";
@@ -157,7 +271,8 @@ function novoLancModal(preId, opt) {
         fmw.hidden = true;
       }
       if (desc.dataset.auto === "1") desc.value = g.d;
-      if (val.dataset.auto === "1") val.value = g.v != null ? g.v : "";
+      if (cb) val.value = g.v > 0 ? Math.round(g.v * 100) / 100 : "";
+      else if (val.dataset.auto === "1") val.value = g.v != null ? g.v : "";
       val.placeholder = cur === "desl" ? "A combinar" : "0,00";
       hint.textContent = g.info;
       dica();
@@ -169,6 +284,13 @@ function novoLancModal(preId, opt) {
       btn("Salvar lançamento", "s", function () {
         var v = Number(String(val.value).replace(",", "."));
         if (!sp.value) return toast("Escolha o paciente.", "err");
+        if (!cur) return toast("Escolha o que está cobrando.", "err");
+        if (cur === "combinado") {
+          if (svcK && !(numv(ivS) > 0)) return toast("Informe o valor da sessão.", "err");
+          if (des && !(numv(ivD) > 0)) return toast("Informe o valor do deslocamento.", "err");
+          if (out && !odO.value.trim()) return toast("Escreva o que é o outro valor.", "err");
+          if (out && !(numv(ivO) > 0)) return toast("Informe o outro valor.", "err");
+        }
         if (!desc.value.trim()) return toast("Informe a descrição.", "err");
         if (String(val.value).trim() === "" || !isFinite(v) || v < 0) return toast("Informe um valor válido.", "err");
         var b = this,
@@ -188,7 +310,7 @@ function novoLancModal(preId, opt) {
             "Pacote criado. A cobrança aparece na Área do Paciente."
           ).then(close);
         }
-        var svc = cur.indexOf("svc:") === 0 ? cur.slice(4) : cur === "desl" ? "Deslocamento" : "";
+        var svc = svcK || (des ? "Deslocamento" : "");
         run(
           b,
           api("/api/admin/lancamento", {
@@ -198,11 +320,11 @@ function novoLancModal(preId, opt) {
             tipo: "avulso",
             servico: svc,
             valor: v,
-            sessoes: svc && svc !== "Deslocamento" ? 1 : 0,
+            sessoes: svcK ? 1 : 0,
             pago: pg.checked,
             forma_pagamento: pg.checked ? fm.value : ""
           }),
-          "Lançamento criado."
+          cur === "combinado" ? "Cobrança única criada (" + brl(v) + ")." : "Lançamento criado."
         ).then(close);
       })
     );

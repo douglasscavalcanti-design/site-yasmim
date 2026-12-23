@@ -47,6 +47,23 @@ function renderFinance(sessions, packages) {
       });
     }
   });
+  /* V62: atendimento + deslocamento do mesmo pedido também viram um cartão só, com um Pix do total. */
+  open.forEach(function (x) {
+    var mr = /^lead:(\d+)$/.exec(String(x.referencia || ""));
+    if (!mr || x.tipo === "pacote" || noGrupo.indexOf(x.id) > -1 || !(Number(x.valor) > 0)) return;
+    var dl = open.filter(function (c) {
+      return (
+        c.referencia === "desl:" + mr[1] && c.status === x.status && Number(c.valor) > 0 && noGrupo.indexOf(c.id) < 0
+      );
+    });
+    if (dl.length) {
+      var g2 = [x].concat(dl);
+      grupos.push(g2);
+      g2.forEach(function (c) {
+        noGrupo.push(c.id);
+      });
+    }
+  });
   var stats = el("div", "stats three");
   [
     ["Em aberto", money(sum(aberto))],

@@ -1,7 +1,7 @@
 ---
 titulo: Manual de Uso e Administração da Plataforma
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "61"
+versao: "62"
 data: 23/12/2026
 ---
 
@@ -851,6 +851,7 @@ Na **Área do Paciente**, o paciente pode pedir novos horários (capítulo 8). E
    - **Pacote de sessões**: informe a **Quantidade de sessões** e o **Serviço do pacote**. O valor é calculado (ex.: 4 × R$ 75 = R$ 300). Se der desconto, é só mudar o valor. Para pacotes pedidos pelo site, a cobrança já é criada ao confirmar a solicitação (7.4).
    - **Deslocamento**: é a combinar, então o valor vem vazio; digite o que combinou com o paciente.
    - **Outro valor**: cobrança avulsa; escreva a descrição e o valor.
+   - **Combinar (uma cobrança só):** toque em mais de um quadrinho, por exemplo **Relaxamento Terapêutico** + **Deslocamento**. Aparece **Valor de cada parte**: confira o da sessão e digite o do deslocamento. O **Total** é somado sozinho e a descrição mostra cada parte. O paciente paga tudo num Pix só. Tocar de novo num quadrinho desmarca (para cobrar só o deslocamento, desmarque a sessão). **Pacote de sessões** é sempre cobrado sozinho.
 3. Confira a **Descrição** (é o que o paciente vê) e o **Valor**. Pode mudar os dois.
 4. Se já recebeu, marque **Já foi pago** e a forma de pagamento.
 5. Clique em **Salvar lançamento**.
@@ -859,12 +860,16 @@ Na **Área do Paciente**, o paciente pode pedir novos horários (capítulo 8). E
 
 **Cuidados importantes**
 
-- Ao confirmar um pedido do site, a cobrança do atendimento (e do deslocamento) é criada **sozinha**. Não lance de novo: use o Novo lançamento para cobranças extras.
+- Ao confirmar um pedido do site, a cobrança do atendimento (e do deslocamento) é criada **sozinha**. Não lance de novo: use o Novo lançamento para cobranças extras. Na Área do Paciente essas duas aparecem juntas, com **um total e um Pix só**.
 - Trocar de opção atualiza a descrição e o valor sugeridos.
 
 ![Novo lançamento](img/doc-novo-lancamento.png "maxW=420 maxH=700")
 
 *Figura – Novo lançamento com a opção Pacote de sessões. Dados de exemplo (pessoa fictícia); a tela é real.*
+
+![Novo lançamento combinado](img/doc-novo-lancamento-combinado.png "maxW=420 maxH=700")
+
+*Figura – Sessão + deslocamento numa cobrança só (total somado). Dados fictícios.*
 
 ### Planilha do Financeiro
 

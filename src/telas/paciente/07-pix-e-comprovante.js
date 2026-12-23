@@ -137,7 +137,8 @@ function finGrupo(itens, proofs) {
     top = el("div", "row"),
     left = el("div", "");
   left.appendChild(el("b", "", "Total a pagar: " + money(tot)));
-  left.appendChild(el("div", "muted", "Pacote + deslocamento da 1ª sessão"));
+  var ehPk = pk.tipo === "pacote";
+  left.appendChild(el("div", "muted", ehPk ? "Pacote + deslocamento da 1ª sessão" : "Atendimento + deslocamento"));
   var right = el("div", "right");
   right.appendChild(el("span", "status " + st[1], st[0]));
   top.append(left, right);
@@ -169,7 +170,11 @@ function finGrupo(itens, proofs) {
     var n2 = el(
       "p",
       "muted",
-      "Faça um único Pix de " + money(tot) + " e anexe um comprovante: ele quita o pacote e o deslocamento."
+      "Faça um único Pix de " +
+        money(tot) +
+        " e anexe um comprovante: ele quita " +
+        (ehPk ? "o pacote" : "o atendimento") +
+        " e o deslocamento."
     );
     n2.style.fontSize = "13px";
     it.appendChild(n2);

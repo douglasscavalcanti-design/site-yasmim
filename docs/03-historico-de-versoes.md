@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "61"
+versao: "62"
 data: 23/12/2026
 ---
 
@@ -70,7 +70,8 @@ Este documento registra, versão a versão, o que foi **adicionado, alterado, re
 | 58 | 22/12/2026 | Página de privacidade: uma única descrição para o Google, prévia de compartilhamento (WhatsApp/redes) e datas do mapa do site atualizadas. Pagamento informado como "Pix ou cartão em até 12x". |
 | 59 | 22/12/2026 | Preços novos pedidos pela Yasmim: avulso R$ 50/75/100; nos pacotes, cada sessão R$ 10 mais barata (R$ 20 na Integrada). |
 | 60 | 22/12/2026 | Seção Pacotes, "Como funcionam os pacotes" e o aviso do formulário passam a dizer "Pix ou cartão em até 12x". |
-| 61 | 23/12/2026 | Avisos no celular da Yasmim: pedido novo, comprovante, mensagem e lista de espera chegam como notificação, sem abrir o painel. **Versão documentada.** |
+| 61 | 23/12/2026 | Avisos no celular da Yasmim: pedido novo, comprovante, mensagem e lista de espera chegam como notificação, sem abrir o painel. |
+| 62 | 23/12/2026 | Novo lançamento com opções combinadas (sessão + deslocamento + outro valor) numa cobrança só; na Área do Paciente, atendimento + deslocamento do mesmo pedido viram um total e um Pix. **Versão documentada.** |
 
 Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Catálogo e Histórico criados em 17/12/2026.
 
@@ -692,6 +693,24 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Catálogo atualizado? | Sim (I10). |
 | Testes realizados | Contrato: antes e depois da divisão, 96 pedidos e 26 tabelas idênticos; o bloqueio de src/ mudou só as 3 respostas esperadas. Bateria inteira (39 arquivos). Simulador oficial do Cloudflare (wrangler pages dev) com banco local: páginas e APIs respondendo. |
 | Pendências de validação | Etapa 1, próximas partes: registro numerado de mudanças do banco; dividir o código do painel e da Área do Paciente. |
+
+## Versão 62
+
+| Campo | Registro |
+|---|---|
+| Data | 23/12/2026 |
+| Objetivo | O paciente fazer uma transação só quando a Yasmim cobra sessão e deslocamento (pedido do proprietário). **Versão documentada.** |
+| Adicionado | Novo lançamento: as opções podem ser marcadas juntas (um atendimento + Deslocamento + Outro valor). Aparece “Valor de cada parte”, o **Total** é somado sozinho e a descrição mostra cada parte com o valor (ex.: “Sessão – Relaxamento Terapêutico (R$ 50,00) + Deslocamento (R$ 20,00)”). Salva **um** lançamento com o total. Na Área do Paciente, a cobrança do atendimento e a do deslocamento do mesmo pedido (criadas ao confirmar) aparecem num cartão “Atendimento + deslocamento” com “Total a pagar”, um Pix e um comprovante que quita as duas. |
+| Alterado | Tocar num quadrinho marca/desmarca (antes trocava). Pacote de sessões continua sozinho. `admin-ui.css?v=62`. |
+| Removido (com autorização) | Nada. |
+| Correções | Nenhuma. |
+| Mudanças de experiência | Para cobrar só o deslocamento, desmarque a sessão que vem marcada. |
+| Mudanças nas instruções | Manual, Novo lançamento. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Sim. |
+| Catálogo atualizado? | Sim (E6). |
+| Testes realizados | Novo `testes/e2e-v62.mjs` (20: marcar duas e três partes, valor digitado acompanha, total, descrição, validação, desmarcar, pacote sozinho, celular, cartão único da paciente e comprovante que quita as duas). `e2e-v285` ajustado ao novo jeito de marcar; `e2e-local` agora espera um botão de comprovante com o total (R$ 65) em vez de dois. Bateria inteira. |
+| Pendências de validação | Nenhuma. |
 
 ## Versão 61
 
