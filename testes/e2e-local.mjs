@@ -34,7 +34,7 @@ let c=await ctx({width:1280,height:900}),p=await c.newPage();const errs=[];p.on(
 await p.goto(B+'/');await p.waitForSelector('#agbox:not([hidden])',{timeout:8000}).catch(()=>{});
 const tsT=await p.evaluate(()=>window.__tsTema||{});ck('caixa anti-robô usa o tema escuro dentro do cartão verde e claro fora dele',tsT.fl==='dark/dark'&&tsT.fa==='light/light',JSON.stringify(tsT));
 ck('calendário aparece porque há horários abertos',await p.locator('#agbox').isVisible());
-const dias=await p.locator('.ag-d').count();ck('só os dias abertos são tocáveis ('+dias+' dias)',dias>5&&await p.locator('.ag-x').first().isDisabled());
+const dias=await p.locator('.ag-d').count();ck('só os dias abertos são tocáveis ('+dias+' dias)',dias>0&&await p.locator('.ag-x').first().isDisabled());
 await p.locator('#fl').scrollIntoViewIfNeeded();
 await p.locator('.ag-d:not([aria-label^="Sáb"]):not([aria-label^="sáb"])').nth(1).click();ck('escolher o dia mostra manhã/tarde/noite',(await p.locator('.ag-hr').count())>=4&&await p.locator('.ag-s').first().isVisible());
 await p.locator('.ag-hr',{hasText:'14:00'}).first().click();

@@ -83,5 +83,5 @@ Arquivo privado (o Worker bloqueia `.md`). Leia inteiro antes de mexer em qualqu
 5. Cadastrar as pacientes reais no painel e enviar convite (as contas antigas foram apagadas).
 6. Por volta de 25/12/2026: conferir `site:yasmimaraujointegrativa.com.br` no Google; se após ~3 semanas ainda aparecer "Cloudflare", investigar.
 7. Pedidos ao usuário (V42): foto real da Yasmim para "Quem vai até você" e a imagem das ventosas em tamanho maior para o topo.
-8. **Crédito "Criado por DSC Tech" no rodapé** (pedido do usuário em 22/12/2026): só depois que ele confirmar que comprou o domínio dsctech.com.br (link para o site da DSC Tech, discreto, sem tirar foco da Yasmim).
+8. ~~Crédito DSC Tech no rodapé~~ feito em 25/12/2026 (V66): assinatura "Desenvolvido por DSC Tech" (`.rod-fim` + `.assina`, link https://dsctech.com.br) na página inicial e nas 4 páginas de técnicas (paginas.css?v=66). O teste do calendário em e2e-local passou a aceitar qualquer quantidade de dias abertos (no fim do mês o mês atual tem poucos dias).
 9. Ideias para depois: pagamento PagBank/Pix automático, foto real na seção Sobre, vale-presente, conteúdo de fisioterapia só quando ela tiver CREFITO.
