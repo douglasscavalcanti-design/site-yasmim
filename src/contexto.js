@@ -2,6 +2,7 @@ import { token } from "./base/cripto.js";
 import { ipHash } from "./base/rede.js";
 import { proofBytes, validProof } from "./base/arquivos.js";
 import { cfg, PRECOS, NOMES, PLANOS, CATPAD } from "./base/regras.js";
+import { cancelarCobrancas, reativarCobranca, cancelarCobrancasOrfas } from "./servicos/cobrancas.js";
 
 /* Contador do limpador de registros antigos (um por isolate). */
 let cleanupTick = 0;
@@ -161,6 +162,7 @@ export function criarContexto({ req, env, ctx, url, p, m, db }) {
           .all()
       ).results;
     if (!ex.length) return;
+    /* V67: a cobrança do pedido expirado é cancelada junto, no mesmo lote (antes ficava aberta e a paciente podia pagar por um horário já liberado) */
     for (const x of ex)
       if (x.paciente_id)
         await avisar(
@@ -176,7 +178,9 @@ export function criarContexto({ req, env, ctx, url, p, m, db }) {
           "UPDATE leads SET status='Cancelado' WHERE hdia<>'' AND status IN ('Novo','Em contato') AND reserva_expira>0 AND reserva_expira<?"
         )
         .bind(now),
-      ...ex.map((x) => hist(x.id, "sistema", "reserva_expirada", x.hdia + " " + x.hhora))
+      ...ex.map((x) => hist(x.id, "sistema", "reserva_expirada", x.hdia + " " + x.hhora)),
+      ...ex.map((x) => cancelarCobrancas(db, x.id, { seStatus: "Cancelado" })),
+      cancelarCobrancasOrfas(db)
     ]);
   };
   /* V28.5: lembrete automático ao paciente (aviso na Área do Paciente + notificação no celular) cerca de 1 dia antes do atendimento confirmado. Roda no máximo a cada 5 minutos, disparado pelo agendador do GitHub e pelo uso do painel/portal. */
@@ -285,6 +289,7 @@ export function criarContexto({ req, env, ctx, url, p, m, db }) {
           now
         )
         .run();
+    if (l.pacote_id) await reativarCobranca(db, id, 0).run();
     else {
       const v = Number(l.valor) > 0 ? Number(l.valor) : (PRECOS[l.servico] || 0) * (Number(l.pessoas) === 2 ? 2 : 1);
       if (v > 0) {
@@ -309,6 +314,8 @@ export function criarContexto({ req, env, ctx, url, p, m, db }) {
           )
           .run();
         if (!(Number(l.valor) > 0)) await db.prepare("UPDATE leads SET valor=? WHERE id=?").bind(v, id).run();
+        /* V67: pedido cancelado e confirmado de novo: a cobrança antiga (cancelada) volta a valer, em vez de o atendimento ficar sem cobrança */
+        await reativarCobranca(db, id, v).run();
       }
     }
     const d = Number(l.deslocamento) || 0,

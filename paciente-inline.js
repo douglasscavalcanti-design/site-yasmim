@@ -1539,7 +1539,9 @@
         )
       );
       agendaInfo(it, x);
-      if (["Novo", "Agendado"].includes(x.status)) {
+      /* V67: atendimento confirmado que já começou não mostra o botão de cancelar (o servidor também recusa) */
+      var jaFoi = x.status === "Agendado" && inicioMs(x) && inicioMs(x) <= Date.now();
+      if (["Novo", "Agendado"].includes(x.status) && !jaFoi) {
         it.appendChild(
           button("Solicitar cancelamento", "danger", function () {
             var b = this,
@@ -1590,7 +1592,13 @@
                 })
                 .catch(function (er) {
                   if (er && er.quieto) return;
-                  toast("Não foi possível cancelar: " + er.message, "err");
+                  toast(
+                    "Não foi possível cancelar: " +
+                      (er.message === "atendimento_ja_passou"
+                        ? "o horário deste atendimento já passou. Fale com a Yasmim."
+                        : er.message),
+                    "err"
+                  );
                 })
                 .finally(function () {
                   b.disabled = false;
@@ -1823,7 +1831,9 @@
                     "Não foi possível cancelar: " +
                       (er.message === "transicao_invalida"
                         ? "o pagamento já foi enviado. Fale com a Yasmim."
-                        : er.message),
+                        : er.message === "pacote_ja_usado"
+                          ? "este pacote já tem sessão realizada. Fale com a Yasmim."
+                          : er.message),
                     "err"
                   );
                 })

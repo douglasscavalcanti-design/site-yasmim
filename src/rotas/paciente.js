@@ -5,6 +5,8 @@ import { lenOk } from "../base/rede.js";
 import { toB64, fileResp, validProof } from "../base/arquivos.js";
 import { passkeyEntrar, passkeyConta } from "./passkey.js";
 import { cfg, cut, ATIVO, PRECOS, googleOk, NOMES } from "../base/regras.js";
+import { cancelarCobrancas } from "../servicos/cobrancas.js";
+import { bloqueioCancelarPaciente, bloqueioCancelarPacote } from "../regras/pedido.js";
 
 /* Rotas da Área do Paciente. Devolve uma resposta, ou nada para seguir às próximas rotas. */
 export async function paciente(c) {
@@ -442,7 +444,11 @@ export async function paciente(c) {
       const k = await db.prepare("SELECT id,status FROM pacotes WHERE id=? AND paciente_id=?").bind(id, pid).first();
       if (!k) return J({ erro: "pacote_nao_encontrado" }, 404);
       if (b.acao !== "cancelar") return J({ erro: "acao_invalida" }, 400);
-      if (k.status !== "aguardando_pagamento") return J({ erro: "transicao_invalida" }, 409);
+      {
+        const usadas = await db.prepare("SELECT COUNT(*) n FROM sessoes WHERE pacote_id=?").bind(id).first();
+        const bloqueio = bloqueioCancelarPacote(k, Number(usadas && usadas.n) || 0);
+        if (bloqueio) return J({ erro: bloqueio }, 409);
+      }
       const r = await cancelarPacote(id, "paciente", "cancelado pelo paciente antes do pagamento");
       return r === 200 ? J({ ok: 1 }) : J({ erro: "transicao_invalida" }, r);
     }
@@ -813,8 +819,10 @@ export async function paciente(c) {
         .bind(id, pid)
         .first();
       if (!item) return J({ erro: "solicitacao_nao_encontrada" }, 404);
-      if (!["Novo", "Em contato", "Agendado"].includes(item.status))
-        return J({ erro: "solicitacao_nao_pode_ser_cancelada" }, 409);
+      {
+        const bloqueio = bloqueioCancelarPaciente(item, inicioLead(item), Date.now());
+        if (bloqueio) return J({ erro: bloqueio }, 409);
+      }
       /* V30: sessão de pacote confirmada e cancelada pelo paciente com menos de 12h gasta a sessão. Avisa antes (ciente:true confirma). */
       let consome = 0,
         pkPre = null;
@@ -839,20 +847,30 @@ export async function paciente(c) {
         .bind(consome, id, pid)
         .run();
       if (!(up.meta && up.meta.changes)) return J({ erro: "solicitacao_nao_pode_ser_cancelada" }, 409);
-      if (pkPre && pkPre.lead_id === id && ["aguardando_pagamento", "em_conferencia"].includes(pkPre.status))
-        await cancelarPacote(pkPre.id, "paciente", "pedido cancelado pelo paciente");
+      /* V67: pacote com sessão já feita não é cancelado junto (a cobrança dele continua valendo) */
+      if (pkPre && pkPre.lead_id === id && ["aguardando_pagamento", "em_conferencia"].includes(pkPre.status)) {
+        const usadas = await db.prepare("SELECT COUNT(*) n FROM sessoes WHERE pacote_id=?").bind(pkPre.id).first();
+        if (!Number(usadas && usadas.n)) await cancelarPacote(pkPre.id, "paciente", "pedido cancelado pelo paciente");
+      }
       if (consome) await posConsumo(item.pacote_id);
       await hist(id, "paciente", "status", item.status + " → Cancelado").run();
-      await db
-        .prepare(
-          "UPDATE lancamentos SET status='cancelado',atualizado=? WHERE paciente_id=? AND referencia IN (?,?) AND status IN ('pendente','comprovante_enviado')"
-        )
-        .bind(Date.now(), pid, "lead:" + id, "desl:" + id)
-        .run();
+      /* V67: só a cobrança pendente é cancelada; a que já tem comprovante fica para a Yasmim conferir (devolver ou aprovar) */
+      await cancelarCobrancas(db, id).run();
       await db
         .prepare("INSERT INTO portal_eventos(paciente_id,acao,criado) VALUES(?,?,?)")
         .bind(pid, "solicitacao_cancelada", Date.now())
         .run();
+      /* V67: a tela diz que a Yasmim é avisada; agora ela é mesmo (no painel e no celular, se ativou) */
+      {
+        const pc = await db.prepare("SELECT nome FROM pacientes WHERE id=?").bind(pid).first();
+        const lx = await db.prepare("SELECT servico,hdia,hhora,agendado FROM leads WHERE id=?").bind(id).first();
+        await avisarYasmim(
+          "Cancelamento: " +
+            primeiroNome((pc && pc.nome) || "Paciente") +
+            (lx && lx.servico ? " · " + (NOMES[lx.servico] || lx.servico) : "") +
+            (lx ? " · " + quandoTxt(lx) : "")
+        );
+      }
       return J({ ok: 1 });
     }
     if (p === "/api/paciente/perfil" && m === "POST") {

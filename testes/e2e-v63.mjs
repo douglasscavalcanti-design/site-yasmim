@@ -84,7 +84,10 @@ ck('cobrança feita no Financeiro cria o atendimento no histórico (com o desloc
 ck('atendimento e cobrança ficam ligados (uma cobrança de R$ 70)',ln.referencia==='sessao:'+sn.id&&ln.valor===70,JSON.stringify(ln));
 await api('/api/admin/lancamento',{id:ln.id,status:'pago',forma_pagamento:'Pix'});
 ck('receber no Financeiro marca o atendimento como pago',db.raw.prepare('SELECT pago FROM sessoes WHERE id=?').get(sn.id).pago===1);
-await api('/api/admin/sessao',{id:sn.id,apagar:1});
+// V67: cobrança já paga só sai com confirmação
+const semConf=await api('/api/admin/sessao',{id:sn.id,apagar:1}).catch(e=>e);
+ck('excluir atendimento com cobrança paga pede confirmação',!!db.raw.prepare('SELECT id FROM lancamentos WHERE id=?').get(ln.id));
+await api('/api/admin/sessao',{id:sn.id,apagar:1,confirmar_pago:true});
 ck('excluir o atendimento tira a cobrança ligada',!db.raw.prepare('SELECT id FROM lancamentos WHERE id=?').get(ln.id));
 await p.click('[data-t=f]');await p.getByRole('button',{name:'+ Novo lançamento'}).click();m=p.locator('.mdl-box');await m.waitFor();
 await m.getByRole('button',{name:/Outro valor/}).click();await m.getByRole('button',{name:/Relaxamento/}).click();

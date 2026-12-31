@@ -507,6 +507,29 @@ var CATPAD = {
   "Ventosa + Liberação + Dry needling": [320, 640, 960]
 };
 
+// src/servicos/cobrancas.js
+var refsDoPedido = (id) => ["lead:" + id, "desl:" + id];
+function cancelarCobrancas(db, id, op = {}) {
+  const st = op.comComprovante ? "('pendente','comprovante_enviado')" : "('pendente')";
+  let sql = "UPDATE lancamentos SET status='cancelado',atualizado=? WHERE referencia IN (?,?) AND status IN " + st;
+  const args = [Date.now(), ...refsDoPedido(id)];
+  if (op.seStatus) {
+    sql += " AND EXISTS(SELECT 1 FROM leads WHERE id=? AND status=?)";
+    args.push(id, op.seStatus);
+  }
+  return db.prepare(sql).bind(...args);
+}
+function reativarCobranca(db, id, valor) {
+  return db.prepare(
+    "UPDATE lancamentos SET status=CASE WHEN tipo='pacote_sessao' THEN 'incluido_no_pacote' ELSE 'pendente' END,valor=CASE WHEN tipo='pacote_sessao' OR ?<=0 THEN valor ELSE ? END,atualizado=? WHERE referencia=? AND status='cancelado'"
+  ).bind(valor, valor, Date.now(), "lead:" + id);
+}
+function cancelarCobrancasOrfas(db) {
+  return db.prepare(
+    "UPDATE lancamentos SET status='cancelado',atualizado=? WHERE status='pendente' AND (referencia LIKE 'lead:%' OR referencia LIKE 'desl:%') AND EXISTS(SELECT 1 FROM leads l WHERE l.id=CAST(substr(lancamentos.referencia,6) AS INTEGER) AND l.status='Cancelado')"
+  ).bind(Date.now());
+}
+
 // src/contexto.js
 var cleanupTick = 0;
 function criarContexto({ req, env, ctx, url, p, m, db }) {
@@ -647,7 +670,9 @@ function criarContexto({ req, env, ctx, url, p, m, db }) {
       db.prepare(
         "UPDATE leads SET status='Cancelado' WHERE hdia<>'' AND status IN ('Novo','Em contato') AND reserva_expira>0 AND reserva_expira<?"
       ).bind(now),
-      ...ex.map((x) => hist(x.id, "sistema", "reserva_expirada", x.hdia + " " + x.hhora))
+      ...ex.map((x) => hist(x.id, "sistema", "reserva_expirada", x.hdia + " " + x.hhora)),
+      ...ex.map((x) => cancelarCobrancas(db, x.id, { seStatus: "Cancelado" })),
+      cancelarCobrancasOrfas(db)
     ]);
   };
   const inicioLead = (l) => {
@@ -724,6 +749,7 @@ function criarContexto({ req, env, ctx, url, p, m, db }) {
         "admin",
         now
       ).run();
+    if (l.pacote_id) await reativarCobranca(db, id, 0).run();
     else {
       const v = Number(l.valor) > 0 ? Number(l.valor) : (PRECOS[l.servico] || 0) * (Number(l.pessoas) === 2 ? 2 : 1);
       if (v > 0) {
@@ -743,6 +769,7 @@ function criarContexto({ req, env, ctx, url, p, m, db }) {
           now
         ).run();
         if (!(Number(l.valor) > 0)) await db.prepare("UPDATE leads SET valor=? WHERE id=?").bind(v, id).run();
+        await reativarCobranca(db, id, v).run();
       }
     }
     const d = Number(l.deslocamento) || 0, ex = await db.prepare("SELECT id,status FROM lancamentos WHERE referencia=?").bind("desl:" + id).first();
@@ -1985,6 +2012,18 @@ async function passkeyConta(c, area, dono, nomeUsuario) {
   return null;
 }
 
+// src/regras/pedido.js
+function bloqueioCancelarPaciente(pedido, inicio, agora) {
+  if (!["Novo", "Em contato", "Agendado"].includes(pedido.status)) return "solicitacao_nao_pode_ser_cancelada";
+  if (pedido.status === "Agendado" && inicio && inicio <= agora) return "atendimento_ja_passou";
+  return null;
+}
+function bloqueioCancelarPacote(pacote, usadas) {
+  if (pacote.status !== "aguardando_pagamento") return "transicao_invalida";
+  if (usadas > 0) return "pacote_ja_usado";
+  return null;
+}
+
 // src/rotas/paciente.js
 async function paciente(c) {
   const {
@@ -2268,7 +2307,11 @@ async function paciente(c) {
       const k = await db.prepare("SELECT id,status FROM pacotes WHERE id=? AND paciente_id=?").bind(id, pid).first();
       if (!k) return J({ erro: "pacote_nao_encontrado" }, 404);
       if (b.acao !== "cancelar") return J({ erro: "acao_invalida" }, 400);
-      if (k.status !== "aguardando_pagamento") return J({ erro: "transicao_invalida" }, 409);
+      {
+        const usadas = await db.prepare("SELECT COUNT(*) n FROM sessoes WHERE pacote_id=?").bind(id).first();
+        const bloqueio = bloqueioCancelarPacote(k, Number(usadas && usadas.n) || 0);
+        if (bloqueio) return J({ erro: bloqueio }, 409);
+      }
       const r = await cancelarPacote(id, "paciente", "cancelado pelo paciente antes do pagamento");
       return r === 200 ? J({ ok: 1 }) : J({ erro: "transicao_invalida" }, r);
     }
@@ -2559,8 +2602,10 @@ async function paciente(c) {
       if (!Number.isSafeInteger(id) || id <= 0) return J({ erro: "solicitacao_invalida" }, 400);
       const item = await db.prepare("SELECT id,status,pacote_id,hdia,hhora,agendado FROM leads WHERE id=? AND paciente_id=?").bind(id, pid).first();
       if (!item) return J({ erro: "solicitacao_nao_encontrada" }, 404);
-      if (!["Novo", "Em contato", "Agendado"].includes(item.status))
-        return J({ erro: "solicitacao_nao_pode_ser_cancelada" }, 409);
+      {
+        const bloqueio = bloqueioCancelarPaciente(item, inicioLead(item), Date.now());
+        if (bloqueio) return J({ erro: bloqueio }, 409);
+      }
       let consome = 0, pkPre = null;
       if (item.pacote_id) {
         pkPre = await db.prepare("SELECT id,status,lead_id FROM pacotes WHERE id=?").bind(item.pacote_id).first();
@@ -2574,14 +2619,21 @@ async function paciente(c) {
         "UPDATE leads SET status='Cancelado',consome=? WHERE id=? AND paciente_id=? AND status IN ('Novo','Em contato','Agendado')"
       ).bind(consome, id, pid).run();
       if (!(up.meta && up.meta.changes)) return J({ erro: "solicitacao_nao_pode_ser_cancelada" }, 409);
-      if (pkPre && pkPre.lead_id === id && ["aguardando_pagamento", "em_conferencia"].includes(pkPre.status))
-        await cancelarPacote(pkPre.id, "paciente", "pedido cancelado pelo paciente");
+      if (pkPre && pkPre.lead_id === id && ["aguardando_pagamento", "em_conferencia"].includes(pkPre.status)) {
+        const usadas = await db.prepare("SELECT COUNT(*) n FROM sessoes WHERE pacote_id=?").bind(pkPre.id).first();
+        if (!Number(usadas && usadas.n)) await cancelarPacote(pkPre.id, "paciente", "pedido cancelado pelo paciente");
+      }
       if (consome) await posConsumo(item.pacote_id);
       await hist(id, "paciente", "status", item.status + " → Cancelado").run();
-      await db.prepare(
-        "UPDATE lancamentos SET status='cancelado',atualizado=? WHERE paciente_id=? AND referencia IN (?,?) AND status IN ('pendente','comprovante_enviado')"
-      ).bind(Date.now(), pid, "lead:" + id, "desl:" + id).run();
+      await cancelarCobrancas(db, id).run();
       await db.prepare("INSERT INTO portal_eventos(paciente_id,acao,criado) VALUES(?,?,?)").bind(pid, "solicitacao_cancelada", Date.now()).run();
+      {
+        const pc = await db.prepare("SELECT nome FROM pacientes WHERE id=?").bind(pid).first();
+        const lx = await db.prepare("SELECT servico,hdia,hhora,agendado FROM leads WHERE id=?").bind(id).first();
+        avisarYasmim(
+          "Cancelamento: " + primeiroNome(pc && pc.nome || "Paciente") + (lx && lx.servico ? " · " + (NOMES[lx.servico] || lx.servico) : "") + (lx ? " · " + quandoTxt(lx) : "")
+        );
+      }
       return J({ ok: 1 });
     }
     if (p === "/api/paciente/perfil" && m === "POST") {
@@ -2975,9 +3027,12 @@ async function admin(c) {
     const id = Number(b.id);
     if (!Number.isSafeInteger(id) || id <= 0) return J({ erro: "id" }, 400);
     if (b.apagar) {
-      await db.prepare(
-        "UPDATE lancamentos SET status='cancelado',atualizado=? WHERE referencia IN (?,?) AND status IN ('pendente','comprovante_enviado')"
-      ).bind(Date.now(), "lead:" + id, "desl:" + id).run();
+      await cancelarCobrancas(db, id, { comComprovante: true }).run();
+      const pkA = await db.prepare("SELECT id FROM pacotes WHERE lead_id=? AND status IN ('aguardando_pagamento','em_conferencia')").bind(id).first();
+      if (pkA) {
+        const usadas = await db.prepare("SELECT COUNT(*) n FROM sessoes WHERE pacote_id=?").bind(pkA.id).first();
+        if (!Number(usadas && usadas.n)) await cancelarPacote(pkA.id, "admin", "pedido apagado pela Yasmim");
+      }
       await db.prepare("DELETE FROM leads WHERE id=?").bind(id).run();
       return J({ ok: 1 });
     }
@@ -3001,6 +3056,20 @@ async function admin(c) {
         const dd = novoHorarioDia(b) || lead.hdia;
         if (pk.vence && dd && dd > pk.vence) return J({ erro: "data_fora_da_validade" }, 409);
       }
+    }
+    if (["Novo", "Em contato", "Agendado"].includes(b.status) && !["Novo", "Em contato", "Agendado"].includes(lead.status) && lead.hdia && lead.hhora && !novoHorarioDia(b)) {
+      const c0 = await agCfg();
+      const choque = await db.prepare(
+        "SELECT 1 FROM leads WHERE id<>? AND hdia=? AND status IN " + ATIVO + " AND (CAST(substr(hhora,1,2) AS INTEGER)*60+CAST(substr(hhora,4,2) AS INTEGER))<?+? AND ?<(CAST(substr(hhora,1,2) AS INTEGER)*60+CAST(substr(hhora,4,2) AS INTEGER))+60*COALESCE(pessoas,1)+? LIMIT 1"
+      ).bind(
+        id,
+        lead.hdia,
+        hmin(lead.hhora),
+        60 * (Number(lead.pessoas) || 1) + c0.intervalo,
+        hmin(lead.hhora),
+        c0.intervalo
+      ).first();
+      if (choque) return J({ erro: "horario_indisponivel" }, 409);
     }
     let desl = null;
     if (b.deslocamento !== void 0 && b.deslocamento !== null && b.deslocamento !== "") {
@@ -3110,10 +3179,7 @@ async function admin(c) {
         "status",
         lead.status + " → " + b.status + (desl !== null && b.status === "Agendado" ? " (deslocamento R$ " + desl.toFixed(2) + ")" : "")
       ).run();
-    if (b.status === "Cancelado")
-      await db.prepare(
-        "UPDATE lancamentos SET status='cancelado',atualizado=? WHERE referencia IN (?,?) AND status IN ('pendente','comprovante_enviado')"
-      ).bind(Date.now(), "lead:" + id, "desl:" + id).run();
+    if (b.status === "Cancelado") await cancelarCobrancas(db, id, { comComprovante: true }).run();
     const motivo = cut(b.motivo, 200);
     if (b.status === "Cancelado" && lead.status !== "Cancelado" && motivo)
       await db.prepare("UPDATE leads SET motivo=? WHERE id=?").bind(motivo, id).run();
@@ -3342,11 +3408,23 @@ async function admin(c) {
         db.prepare("DELETE FROM portal_contas WHERE paciente_id=?").bind(id),
         db.prepare("DELETE FROM passkeys WHERE area='paciente' AND dono=?").bind("p:" + id),
         db.prepare("DELETE FROM sessoes WHERE paciente_id=?").bind(id),
+        db.prepare("DELETE FROM pacote_historico WHERE pacote_id IN (SELECT id FROM pacotes WHERE paciente_id=?)").bind(id),
         db.prepare("DELETE FROM pacotes WHERE paciente_id=?").bind(id),
+        /* V67: ficha de saúde (dado sensível), lista de espera, histórico do portal e avaliações também saem, como a política de privacidade promete */
+        db.prepare("DELETE FROM fichas_saude WHERE paciente_id=?").bind(id),
+        db.prepare("DELETE FROM lista_espera WHERE paciente_id=?").bind(id),
+        db.prepare("DELETE FROM portal_eventos WHERE paciente_id=?").bind(id),
+        db.prepare("DELETE FROM reviews WHERE paciente_id=?").bind(id),
+        db.prepare("DELETE FROM agenda_historico WHERE lead_id IN (SELECT id FROM leads WHERE paciente_id=?)").bind(id),
+        db.prepare("DELETE FROM leads WHERE paciente_id=?").bind(id),
         db.prepare("DELETE FROM pacientes WHERE id=?").bind(id)
       ];
       if (w) {
         ops.push(
+          db.prepare(
+            "DELETE FROM agenda_historico WHERE lead_id IN (SELECT id FROM leads WHERE whatsapp IN (?,?))"
+          ).bind(w, w2),
+          db.prepare("DELETE FROM lista_espera WHERE whatsapp IN (?,?)").bind(w, w2),
           db.prepare("DELETE FROM leads WHERE whatsapp IN (?,?)").bind(w, w2),
           db.prepare("DELETE FROM indicacoes WHERE whatsapp IN (?,?)").bind(w, w2)
         );
@@ -3589,9 +3667,19 @@ async function admin(c) {
       const id = Number(b.id);
       if (!Number.isSafeInteger(id) || id <= 0) return J({ erro: "id" }, 400);
       const s0 = await db.prepare("SELECT pacote_id FROM sessoes WHERE id=?").bind(id).first();
+      if (!s0) return J({ erro: "sessao nao encontrada" }, 404);
+      const lc = await db.prepare("SELECT id,status FROM lancamentos WHERE referencia=?").bind("sessao:" + id).first();
+      if (lc && ["pago", "comprovante_enviado"].includes(lc.status) && b.confirmar_pago !== true)
+        return J({ erro: "confirme_exclusao_de_pagamento" }, 409);
+      const soltar = lc ? await chavesDe("lancamento_id=?", lc.id) : [];
       const r = await db.prepare("DELETE FROM sessoes WHERE id=?").bind(id).run();
       if (!r.meta.changes) return J({ erro: "sessao nao encontrada" }, 404);
-      await db.prepare("DELETE FROM lancamentos WHERE referencia=?").bind("sessao:" + id).run();
+      if (lc)
+        await db.batch([
+          db.prepare("DELETE FROM comprovantes WHERE lancamento_id=?").bind(lc.id),
+          db.prepare("DELETE FROM lancamentos WHERE id=?").bind(lc.id)
+        ]);
+      await soltarArq(soltar);
       if (s0 && s0.pacote_id) {
         const k = pkVer(await pkLer(Number(s0.pacote_id)));
         if (k && k.status === "concluido" && k.consumidas < Number(k.total)) {

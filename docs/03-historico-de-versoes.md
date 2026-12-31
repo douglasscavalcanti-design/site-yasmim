@@ -1,8 +1,8 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "65"
-data: 23/12/2026
+versao: "67"
+data: 31/12/2026
 ---
 
 # Como ler este histórico
@@ -696,6 +696,42 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Catálogo atualizado? | Sim (I10). |
 | Testes realizados | Contrato: antes e depois da divisão, 96 pedidos e 26 tabelas idênticos; o bloqueio de src/ mudou só as 3 respostas esperadas. Bateria inteira (39 arquivos). Simulador oficial do Cloudflare (wrangler pages dev) com banco local: páginas e APIs respondendo. |
 | Pendências de validação | Etapa 1, próximas partes: registro numerado de mudanças do banco; dividir o código do painel e da Área do Paciente. |
+
+## Versão 67
+
+| Campo | Registro |
+|---|---|
+| Data | 31/12/2026 |
+| Objetivo | Corrigir os problemas graves de dinheiro e de exclusão de paciente apontados na revisão de 30/12/2026 (itens 1 a 6, mais 13 e 17), com autorização do proprietário para publicar se os testes passassem. **Versão documentada.** |
+| Adicionado | Arquivos `src/servicos/cobrancas.js` (um só lugar decide o que acontece com a cobrança quando o pedido muda) e `src/regras/pedido.js` (quando a paciente pode cancelar). Aviso no celular da Yasmim quando a paciente cancela um atendimento. |
+| Alterado | A paciente não consegue mais cancelar, pela Área do Paciente, um atendimento confirmado cujo horário já começou (o botão some; o servidor também recusa). Cancelar pela paciente só cancela a cobrança **pendente**: a que já tem comprovante fica para a Yasmim conferir (aprovar ou devolver). A paciente não cancela pacote que já tem sessão realizada. Excluir um atendimento cuja cobrança já foi paga (ou tem comprovante) pede confirmação, como no Financeiro, e apaga o comprovante junto. |
+| Removido (com autorização) | Nada. |
+| Correções | (1) Paciente apagava a própria dívida cancelando atendimento que já tinha acontecido. (2) Reserva expirada cancelava o pedido mas deixava a cobrança aberta (as que já tinham ficado abertas são consertadas sozinhas). (3) Cancelar e confirmar de novo deixava o atendimento sem cobrança; e a reconfirmação agora confere se outro atendimento ocupou o horário. (4) Excluir atendimento apagava cobrança paga sem perguntar e deixava o comprovante solto. (5) Cancelar pacote com sessão feita apagava a cobrança. (6) “Excluir tudo” deixava a ficha de saúde, a lista de espera, o histórico do portal, a avaliação e o histórico da agenda. (13) A tela dizia que a Yasmim era avisada do cancelamento, mas não era. (17) Apagar o pedido que criou um pacote não pago deixava pacote e cobrança pendentes. |
+| Mudanças de experiência | Paciente: sem botão de cancelar em atendimento que já passou. Yasmim: pergunta extra ao excluir atendimento pago; aviso de cancelamento no celular. |
+| Mudanças nas instruções | Manual: cancelamento pela paciente e exclusão de atendimento pago. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Sim. |
+| Catálogo atualizado? | Sim. |
+| Testes realizados | Novo `testes/v67-dinheiro.mjs` (19 checagens; na versão anterior 14 delas falham, o que confirma os problemas). `e2e-v63` ajustado (excluir atendimento pago agora pede confirmação). Bateria inteira. |
+| Pendências de validação | Nenhuma. |
+
+## Versão 66
+
+| Campo | Registro |
+|---|---|
+| Data | 25/12/2026 |
+| Objetivo | Assinatura da DSC Tech no rodapé (pedido do proprietário, depois do registro do domínio dsctech.com.br). |
+| Adicionado | “Desenvolvido por DSC Tech” no rodapé da página inicial e das 4 páginas de atendimento, com link para https://dsctech.com.br. |
+| Alterado | Teste do calendário aceita qualquer quantidade de dias abertos (no fim do mês o mês atual tem poucos dias). |
+| Removido (com autorização) | Nada. |
+| Correções | Nenhuma. |
+| Mudanças de experiência | Só a linha no rodapé. |
+| Mudanças nas instruções | Nenhuma. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Não precisou. |
+| Catálogo atualizado? | Não precisou. |
+| Testes realizados | Bateria inteira. |
+| Pendências de validação | Nenhuma. |
 
 ## Versão 65
 

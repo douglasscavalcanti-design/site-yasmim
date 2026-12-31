@@ -217,7 +217,9 @@ function pkCardPac(p) {
                   "Não foi possível cancelar: " +
                     (er.message === "transicao_invalida"
                       ? "o pagamento já foi enviado. Fale com a Yasmim."
-                      : er.message),
+                      : er.message === "pacote_ja_usado"
+                        ? "este pacote já tem sessão realizada. Fale com a Yasmim."
+                        : er.message),
                   "err"
                 );
               })

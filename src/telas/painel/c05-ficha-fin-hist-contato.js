@@ -119,7 +119,28 @@ function tabHist(P, body) {
               "Excluir",
               true,
               function () {
-                run(null, api("/api/admin/sessao", { id: s.id, apagar: 1 }), "Atendimento excluído.");
+                /* V67: se a cobrança deste atendimento já foi paga (ou tem comprovante), o servidor pede confirmação; pergunta de novo */
+                api("/api/admin/sessao", { id: s.id, apagar: 1 })
+                  .then(function () {
+                    toast("Atendimento excluído.", "ok");
+                    return load();
+                  })
+                  .catch(function (er) {
+                    if (!er || er.message !== "confirme_exclusao_de_pagamento") return toast(msgErr(er), "err");
+                    ask(
+                      "Este atendimento já tem pagamento",
+                      "A cobrança deste atendimento já foi paga ou tem comprovante enviado. Excluir também apaga o pagamento e o comprovante, e o total recebido vai diminuir. Excluir mesmo assim?",
+                      "Excluir com o pagamento",
+                      true,
+                      function () {
+                        run(
+                          null,
+                          api("/api/admin/sessao", { id: s.id, apagar: 1, confirmar_pago: true }),
+                          "Atendimento excluído."
+                        );
+                      }
+                    );
+                  });
               }
             );
           }

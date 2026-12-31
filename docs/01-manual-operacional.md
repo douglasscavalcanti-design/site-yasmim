@@ -1,7 +1,7 @@
 ---
 titulo: Manual de Uso e Administração da Plataforma
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "65"
+versao: "67"
 data: 23/12/2026
 ---
 
@@ -542,6 +542,13 @@ Paciente é quem tem ficha cadastrada. Quem apenas enviou uma solicitação aind
 | Concluído | Atendimento realizado. | Yasmim |
 | Cancelado | Pedido cancelado (pela pessoa, por você, ou porque a reserva ficou sem resposta além do prazo). | Yasmim, o paciente (enquanto estiver Aguardando ou Confirmado) ou o sistema |
 | Não compareceu | A pessoa faltou. O horário é liberado; nenhuma cobrança é cancelada automaticamente. | Yasmim |
+
+> [!NOTE]
+> **Cancelamentos e cobranças (versão 67).** O paciente só cancela pela Área do Paciente **antes** do horário do atendimento; depois que o horário começou, o botão some e ele precisa falar com você. Quando o paciente cancela, você recebe o aviso no celular (se ativou os avisos) e a cobrança **pendente** é cancelada; se ele já tinha mandado comprovante, a cobrança fica em **Conferir comprovante** para você aprovar ou devolver. Quando a reserva expira, a cobrança é cancelada junto. Se você cancelar e depois confirmar de novo o mesmo pedido, a cobrança volta a valer (e o painel recusa se outro atendimento já ocupou aquele horário). Apagar um pedido que criou um pacote ainda não pago cancela o pacote. Pacote com sessão já realizada não pode ser cancelado pelo paciente.
+>
+> **Excluir atendimento pago.** Na ficha, em Histórico, **Excluir registro** de um atendimento cuja cobrança já foi paga (ou tem comprovante) faz uma segunda pergunta: excluir apaga também o pagamento e o comprovante, e o total recebido diminui.
+>
+> **Excluir paciente.** “Excluir tudo” apaga também a ficha de saúde, a lista de espera, o histórico de acesso à Área do Paciente, a avaliação e o histórico da agenda dessa pessoa.
 
 ### Agendar um atendimento
 

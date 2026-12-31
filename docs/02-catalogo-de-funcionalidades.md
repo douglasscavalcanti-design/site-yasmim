@@ -1,7 +1,7 @@
 ---
 titulo: Catálogo de Funcionalidades e Regras de Negócio
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "65"
+versao: "67"
 data: 23/12/2026
 ---
 
@@ -258,6 +258,14 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Resultado esperado | Login só com senha + código. |
 | Limitações | Perda do celular exige suporte técnico. |
 | Status | **Implementada, depende de configuração** |
+
+### B7 Regras de dinheiro num só lugar (V67)
+
+- Quando um pedido muda de situação (paciente cancela, reserva expira, Yasmim cancela, confirma de novo ou apaga), o que acontece com as cobranças é decidido por `src/servicos/cobrancas.js`; quando a paciente pode cancelar, por `src/regras/pedido.js`.
+- Paciente não cancela atendimento confirmado depois do horário de início, nem pacote com sessão realizada; cobrança com comprovante enviado não é cancelada sozinha.
+- Reconfirmar pedido cancelado reativa a cobrança e confere conflito de horário. Reserva expirada cancela a cobrança junto; cobranças abertas de pedidos já cancelados são consertadas sozinhas.
+- Excluir atendimento com cobrança paga pede confirmação e apaga o comprovante. Excluir paciente apaga ficha de saúde, lista de espera, histórico do portal, avaliação e histórico da agenda.
+- Teste: `testes/v67-dinheiro.mjs`.
 
 ### B6 Passkey: entrar com digital, rosto ou PIN (V65)
 
