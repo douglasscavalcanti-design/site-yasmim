@@ -351,6 +351,20 @@ var MIGRACOES = [
       await db.prepare("CREATE INDEX IF NOT EXISTS idx_leads_status ON leads(status)").run();
       await db.prepare("CREATE INDEX IF NOT EXISTS idx_reviews_aprovada ON reviews(aprovada)").run();
     }
+  },
+  {
+    id: 7,
+    nome: "V71: código de envio (salvar duas vezes não duplica atendimento nem lançamento)",
+    rodar: async (db) => {
+      for (const t of ["sessoes", "lancamentos"]) {
+        try {
+          await db.prepare("ALTER TABLE " + t + " ADD COLUMN envio TEXT").run();
+        } catch (e) {
+          if (!/duplicate column/i.test(String(e && e.message || e))) throw e;
+        }
+        await db.prepare("CREATE INDEX IF NOT EXISTS idx_" + t + "_envio ON " + t + "(envio)").run();
+      }
+    }
   }
 ];
 var preparar = async (db) => {
@@ -647,7 +661,7 @@ function criarContexto({ req, env, ctx, url, p, m, db }) {
     return { dia: g("year") + "-" + g("month") + "-" + g("day"), hora: g("hour") + ":" + g("minute") };
   };
   const slotMs = (d, h) => Date.parse(d + "T" + h + ":00-03:00");
-  const validDia = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(d + "T00:00:00Z")) && (/* @__PURE__ */ new Date(d + "T00:00:00Z")).toISOString().slice(0, 10) === d;
+  const validDia = (d) => /^(20[2-9]\d|2100)-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(d + "T00:00:00Z")) && (/* @__PURE__ */ new Date(d + "T00:00:00Z")).toISOString().slice(0, 10) === d;
   const validHora = (h) => /^([01]\d|2[0-3]):[0-5]\d$/.test(h);
   const hmin = (h) => Number(h.slice(0, 2)) * 60 + Number(h.slice(3, 5));
   const agCfg = async () => {
@@ -718,11 +732,25 @@ function criarContexto({ req, env, ctx, url, p, m, db }) {
         const r = await db.prepare("UPDATE leads SET lembrete=? WHERE id=? AND COALESCE(lembrete,0)=0").bind(now, l.id).run();
         if (!(r.meta && r.meta.changes)) continue;
         const d = l.hdia || String(l.agendado).slice(0, 10), h = l.hhora || String(l.agendado).slice(11, 16), qd = d === hoje ? "hoje" : "amanhã (" + d.split("-").reverse().slice(0, 2).join("/") + ")";
-        await avisar(
-          l.paciente_id,
-          l.id,
-          "Lembrete: seu atendimento" + (l.servico ? " de " + (NOMES[l.servico] || l.servico) : "") + " é " + qd + " às " + h + ". Se precisar remarcar, fale com a Yasmim o quanto antes."
-        );
+        try {
+          await avisar(
+            l.paciente_id,
+            l.id,
+            "Lembrete: seu atendimento" + (l.servico ? " de " + (NOMES[l.servico] || l.servico) : "") + " é " + qd + " às " + h + ". Se precisar remarcar, fale com a Yasmim o quanto antes.",
+            false
+          );
+        } catch (e) {
+          await db.prepare("UPDATE leads SET lembrete=0 WHERE id=? AND lembrete=?").bind(l.id, now).run();
+          continue;
+        }
+        const chegou = await empurrar(l.paciente_id);
+        if (!chegou) {
+          await db.prepare("UPDATE leads SET lembrete=-2 WHERE id=? AND lembrete=?").bind(l.id, now).run();
+          const pn = await db.prepare("SELECT nome FROM pacientes WHERE id=?").bind(l.paciente_id).first();
+          await avisarYasmim(
+            "Lembrete não chegou ao celular de " + primeiroNome(pn && pn.nome) + " (" + qd + " às " + h + "): avise pelo WhatsApp."
+          );
+        }
         n++;
       }
       return n;
@@ -744,7 +772,7 @@ function criarContexto({ req, env, ctx, url, p, m, db }) {
     const l = await db.prepare(
       "SELECT id,paciente_id,pacote_id,servico,valor,status,hdia,hhora,agendado,deslocamento,pessoas FROM leads WHERE id=?"
     ).bind(id).first();
-    if (!l || !l.paciente_id || l.status !== "Agendado") return;
+    if (!l || !l.paciente_id || !["Agendado", "Concluído"].includes(l.status)) return;
     const now = Date.now(), quando = l.hdia ? l.hdia.split("-").reverse().join("/") + " " + l.hhora : String(l.agendado || "").replace("T", " ");
     if (l.pacote_id)
       await db.prepare(
@@ -841,13 +869,15 @@ function criarContexto({ req, env, ctx, url, p, m, db }) {
   const empurrar = async (pid) => {
     try {
       const subs = (await db.prepare("SELECT id,endpoint FROM push_inscricoes WHERE paciente_id=? LIMIT 5").bind(pid).all()).results;
-      await enviarPush(subs, "push_inscricoes");
+      return await enviarPush(subs, "push_inscricoes");
     } catch (e) {
+      return 0;
     }
   };
   const enviarPush = async (subs, tabela) => {
+    let chegou = 0;
     try {
-      if (!subs.length) return;
+      if (!subs.length) return 0;
       const v = await vapid(), key = await crypto.subtle.importKey("jwk", v.jwk, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]), enc2 = new TextEncoder();
       for (const sb of subs) {
         let u;
@@ -873,11 +903,14 @@ function criarContexto({ req, env, ctx, url, p, m, db }) {
         }).catch(() => null);
         if (r && (r.status === 404 || r.status === 410))
           await db.prepare("DELETE FROM " + tabela + " WHERE id=?").bind(sb.id).run();
-        else if (r && r.ok)
+        else if (r && r.ok) {
+          chegou++;
           await db.prepare("UPDATE " + tabela + " SET ultimo=? WHERE id=?").bind(Date.now(), sb.id).run();
+        }
       }
     } catch (e) {
     }
+    return chegou;
   };
   const primeiroNome = (n) => String(n || "").trim().split(/\s+/)[0] || "Alguém";
   const avisarYasmim = async (texto) => {
@@ -2368,7 +2401,8 @@ async function paciente(c) {
       const pessoas = Number(b.pessoas) === 2 ? 2 : 1, pessoa2 = pessoas === 2 ? cut(b.pessoa2, 80) : "";
       if (pessoas === 2 && !pessoa2) return J({ erro: "pessoa2" }, 400);
       if (pessoas === 2 && (b.pacote || b.pacote_id)) return J({ erro: "pacote_uma_pessoa" }, 400);
-      let servico = cut(b.servico, 80), turnoBase = cut(b.turno, 20), obs = cut(b.obs, 400), data = /^\d{4}-\d{2}-\d{2}$/.test(b.data) ? b.data : "", pacoteId = Number(b.pacote_id) || 0, hz = null;
+      if (b.data && !validDia(String(b.data))) return J({ erro: "data_invalida" }, 400);
+      let servico = cut(b.servico, 80), turnoBase = cut(b.turno, 20), obs = cut(b.obs, 400), data = b.data && validDia(String(b.data)) ? String(b.data) : "", pacoteId = Number(b.pacote_id) || 0, hz = null;
       if (b.horario != null && b.horario !== "") {
         const mm = /^(\d{4}-\d{2}-\d{2})T([0-2]\d:[0-5]\d)$/.exec(String(b.horario));
         if (!mm || !validDia(mm[1]) || !validHora(mm[2])) return J({ erro: "horario" }, 400);
@@ -3094,11 +3128,11 @@ async function admin(c) {
     }
     if (!ST.includes(b.status)) return J({ erro: "status" }, 400);
     const ag = String(b.agendado == null ? "" : b.agendado).trim();
-    if (ag && (!/^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2})?)?$/.test(ag) || Number.isNaN(Date.parse(ag.slice(0, 10) + "T00:00:00Z"))))
+    if (ag && (!/^\d{4}-\d{2}-\d{2}(?:T([01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?)?$/.test(ag) || !validDia(ag.slice(0, 10))))
       return J({ erro: "data_invalida" }, 400);
     if (b.status === "Concluído") await vincular(id);
     const lead = await db.prepare(
-      "SELECT id,paciente_id,pacote_id,valor,servico,status,hdia,hhora,pac_snap,pessoas FROM leads WHERE id=?"
+      "SELECT id,paciente_id,pacote_id,valor,servico,status,hdia,hhora,pac_snap,pessoas,agendado FROM leads WHERE id=?"
     ).bind(id).first();
     if (!lead) return J({ erro: "solicitacao_nao_encontrada" }, 404);
     const pkDoLead = lead.pacote_id ? await db.prepare("SELECT status FROM pacotes WHERE id=?").bind(lead.pacote_id).first() : null;
@@ -3178,6 +3212,11 @@ async function admin(c) {
       const l2 = await db.prepare("SELECT paciente_id FROM leads WHERE id=?").bind(id).first();
       lead.paciente_id = l2 && l2.paciente_id;
     }
+    if (b.status === "Concluído" && lead.status !== "Concluído" && !lead.paciente_id) {
+      await vincular(id);
+      const l3 = await db.prepare("SELECT paciente_id FROM leads WHERE id=?").bind(id).first();
+      lead.paciente_id = l3 && l3.paciente_id;
+    }
     if (b.status === "Concluído" && lead.status !== "Concluído" && lead.paciente_id) {
       const existing = await db.prepare("SELECT id FROM sessoes WHERE lead_id=?").bind(id).first();
       if (!existing) {
@@ -3220,10 +3259,27 @@ async function admin(c) {
     let ag2 = ag;
     if (b.status === "Agendado" && !ag2 && lead.hdia) ag2 = lead.hdia + "T" + lead.hhora;
     if (novoH && b.status === "Agendado") ag2 = novoH.dia + "T" + novoH.hora;
+    let ocupa = null;
+    if (b.status === "Agendado" && !novoH && /T\d{2}:\d{2}/.test(ag2) && ag2.slice(0, 16) !== (lead.hdia ? lead.hdia + "T" + lead.hhora : "")) {
+      ocupa = { dia: ag2.slice(0, 10), hora: ag2.slice(11, 16) };
+      const c3 = await agCfg();
+      const choque2 = await db.prepare(
+        "SELECT 1 FROM leads WHERE id<>? AND hdia=? AND status IN " + ATIVO + " AND (CAST(substr(hhora,1,2) AS INTEGER)*60+CAST(substr(hhora,4,2) AS INTEGER))<?+? AND ?<(CAST(substr(hhora,1,2) AS INTEGER)*60+CAST(substr(hhora,4,2) AS INTEGER))+60*COALESCE(pessoas,1)+? LIMIT 1"
+      ).bind(
+        id,
+        ocupa.dia,
+        hmin(ocupa.hora),
+        60 * (Number(lead.pessoas) || 1) + c3.intervalo,
+        hmin(ocupa.hora),
+        c3.intervalo
+      ).first();
+      if (choque2) return J({ erro: "horario_indisponivel" }, 409);
+    }
+    const dataMudou = b.status === "Agendado" && lead.status === "Agendado" && String(lead.agendado || "").slice(0, 16) !== String(ag2 || "").slice(0, 16);
     try {
       await db.prepare(
-        "UPDATE leads SET status=?,agendado=?,notas=?,deslocamento=COALESCE(?,deslocamento),reserva_expira=CASE WHEN ? IN ('Novo','Em contato') THEN reserva_expira ELSE 0 END WHERE id=?"
-      ).bind(b.status, ag2, cut(b.notas, 500), desl, b.status, id).run();
+        "UPDATE leads SET status=?,agendado=?,notas=?,deslocamento=COALESCE(?,deslocamento),reserva_expira=CASE WHEN ? IN ('Novo','Em contato') THEN reserva_expira ELSE 0 END,hdia=COALESCE(?,hdia),hhora=COALESCE(?,hhora) WHERE id=?"
+      ).bind(b.status, ag2, cut(b.notas, 500), desl, b.status, ocupa ? ocupa.dia : null, ocupa ? ocupa.hora : null, id).run();
     } catch (e) {
       if (/unique|constraint/i.test(String(e && e.message || e))) return J({ erro: "horario_indisponivel" }, 409);
       throw e;
@@ -3246,8 +3302,8 @@ async function admin(c) {
     }
     if ((b.status === "Concluído" || b.status === "Não compareceu") && lead.status !== b.status && lead.pacote_id)
       await posConsumo(lead.pacote_id);
-    if (b.status === "Agendado") await cobrar(id);
-    if (b.status !== lead.status || novoH) {
+    if (b.status === "Agendado" || b.status === "Concluído" && lead.status !== "Concluído") await cobrar(id);
+    if (b.status !== lead.status || novoH || dataMudou) {
       const L2 = await db.prepare("SELECT id,paciente_id,hdia,hhora,agendado FROM leads WHERE id=?").bind(id).first();
       if (L2 && L2.paciente_id) {
         const q = quandoTxt(L2);
@@ -3258,7 +3314,7 @@ async function admin(c) {
             "SELECT COALESCE(SUM(valor),0) v,COUNT(*) n FROM lancamentos WHERE referencia IN (?,?,?) AND status='pendente'"
           ).bind("lead:" + id, "desl:" + id, primeira ? "pacote:" + pk1.id : "-").first();
           t = (primeira ? "Agendamento confirmado: 1ª sessão do pacote " + pk1.nome + " (" + pk1.total + " sessões) em " + q + ". A validade começa a contar depois do pagamento. " : "Agendamento confirmado: " + q + ". ") + (Number(pend && pend.n) ? "Aguardando pagamento de " + reais(pend.v) + " por Pix" + (primeira ? " (total a pagar agora: pacote + deslocamento da 1ª sessão)" : "") + ". Pague e anexe o comprovante na Área do Paciente." : "Nada a pagar agora.");
-        } else if (novoH) t = "Seu horário foi alterado para " + q + ".";
+        } else if (novoH || dataMudou) t = "Seu horário foi alterado para " + q + ".";
         else if (b.status === "Cancelado")
           t = "Seu agendamento" + (q ? " de " + q : "") + " foi cancelado" + (lead.status === "Agendado" ? "" : " pela Yasmim") + "." + (motivo ? " Motivo: " + motivo + "." : "") + (lead.status !== "Agendado" ? " Nada foi cobrado." : "") + " Fale com a Yasmim se quiser remarcar.";
         else if (b.status === "Concluído")
@@ -3268,7 +3324,7 @@ async function admin(c) {
         if (t) await avisar(L2.paciente_id, id, t);
       }
     }
-    if (b.status === "Agendado" && (lead.status !== "Agendado" || novoH)) {
+    if (b.status === "Agendado" && (lead.status !== "Agendado" || novoH || dataMudou || ocupa)) {
       const L3 = await db.prepare("SELECT hdia,hhora,agendado FROM leads WHERE id=?").bind(id).first(), t3 = L3 ? inicioLead(L3) : 0;
       await db.prepare("UPDATE leads SET lembrete=? WHERE id=?").bind(t3 && t3 - Date.now() <= JANELA_LEMBRETE ? Date.now() : 0, id).run();
     }
@@ -3776,7 +3832,8 @@ async function admin(c) {
       }
       return J({ ok: 1 });
     }
-    const pid = Number(b.paciente_id), d = /^\d{4}-\d{2}-\d{2}$/.test(b.data) ? b.data : dia;
+    if (b.data && !validDia(String(b.data))) return J({ erro: "data_invalida" }, 400);
+    const pid = Number(b.paciente_id), d = b.data ? String(b.data) : dia;
     if (!Number.isSafeInteger(pid) || pid <= 0 || !await db.prepare("SELECT id FROM pacientes WHERE id=?").bind(pid).first())
       return J({ erro: "paciente" }, 400);
     if (b.pacote_id) {
@@ -3796,29 +3853,39 @@ async function admin(c) {
         if (Number(used && used.n) >= Number(pack.total)) return J({ erro: "pacote_sem_sessoes" }, 409);
       }
     }
-    const serv = cut(b.servico, 80), val = Math.max(0, Math.min(1e6, +b.valor || 0)), desl = Math.max(0, Math.min(1e5, Math.round((+b.deslocamento || 0) * 100) / 100)), now = Date.now(), sess = await db.prepare(
-      "INSERT INTO sessoes(paciente_id,pacote_id,data,servico,valor,pago,criado,deslocamento) VALUES(?,?,?,?,?,?,?,?)"
-    ).bind(pid, b.pacote_id ? Number(b.pacote_id) : null, d, serv, val, b.pago ? 1 : 0, now, desl).run();
-    if (b.pacote_id) await posConsumo(Number(b.pacote_id));
-    const brl2 = (n) => "R$ " + Number(n).toLocaleString("pt-BR", { minimumFractionDigits: 2 }), dtx = d.split("-").reverse().join("/");
-    if (!b.pacote_id || desl > 0) {
-      await db.prepare(
-        "INSERT INTO lancamentos(paciente_id,criado,descricao,tipo,valor,status,servico,sessoes,referencia,origem,atualizado) VALUES(?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(referencia) DO NOTHING"
-      ).bind(
-        pid,
-        now,
-        b.pacote_id ? "Deslocamento — atendimento do pacote (" + dtx + ")" : "Sessão avulsa — " + (NOMES[serv] || serv) + (desl > 0 ? " (" + brl2(val) + ") + Deslocamento (" + brl2(desl) + ")" : ""),
-        b.pacote_id ? "deslocamento" : "avulso",
-        b.pacote_id ? desl : Math.round((val + desl) * 100) / 100,
-        b.pago ? "pago" : "pendente",
-        b.pacote_id ? "Deslocamento" : serv,
-        b.pacote_id ? 0 : 1,
-        "sessao:" + sess.meta.last_row_id,
-        "administracao",
-        now
-      ).run();
+    const serv = cut(b.servico, 80), val = Math.max(0, Math.min(1e6, +b.valor || 0)), desl = Math.max(0, Math.min(1e5, Math.round((+b.deslocamento || 0) * 100) / 100)), now = Date.now();
+    const envio = /^[a-z0-9]{12,40}$/.test(String(b.envio || "")) ? String(b.envio) : null;
+    if (envio) {
+      const rep = await db.prepare("SELECT id FROM sessoes WHERE envio=?").bind(envio).first();
+      if (rep) return J({ ok: 1, id: rep.id, repetido: 1 });
     }
-    return J({ ok: 1, id: sess.meta.last_row_id });
+    const brl2 = (n) => "R$ " + Number(n).toLocaleString("pt-BR", { minimumFractionDigits: 2 }), dtx = d.split("-").reverse().join("/");
+    const passos = [
+      db.prepare(
+        "INSERT INTO sessoes(paciente_id,pacote_id,data,servico,valor,pago,criado,deslocamento,envio) VALUES(?,?,?,?,?,?,?,?,?)"
+      ).bind(pid, b.pacote_id ? Number(b.pacote_id) : null, d, serv, val, b.pago ? 1 : 0, now, desl, envio)
+    ];
+    if (!b.pacote_id || desl > 0) {
+      passos.push(
+        db.prepare(
+          "INSERT INTO lancamentos(paciente_id,criado,descricao,tipo,valor,status,servico,sessoes,referencia,origem,atualizado) VALUES(?,?,?,?,?,?,?,?,'sessao:'||last_insert_rowid(),?,?) ON CONFLICT(referencia) DO NOTHING"
+        ).bind(
+          pid,
+          now,
+          b.pacote_id ? "Deslocamento — atendimento do pacote (" + dtx + ")" : "Sessão avulsa — " + (NOMES[serv] || serv) + (desl > 0 ? " (" + brl2(val) + ") + Deslocamento (" + brl2(desl) + ")" : ""),
+          b.pacote_id ? "deslocamento" : "avulso",
+          b.pacote_id ? desl : Math.round((val + desl) * 100) / 100,
+          b.pago ? "pago" : "pendente",
+          b.pacote_id ? "Deslocamento" : serv,
+          b.pacote_id ? 0 : 1,
+          "administracao",
+          now
+        )
+      );
+    }
+    const rs = await db.batch(passos), sid = rs[0].meta.last_row_id;
+    if (b.pacote_id) await posConsumo(Number(b.pacote_id));
+    return J({ ok: 1, id: sid });
   }
   if (p === "/api/admin/lancamento" && m === "POST") {
     const b = await body();
@@ -3828,15 +3895,21 @@ async function admin(c) {
       const pid = Number(b.paciente_id), valor = Number(b.valor), descricao = cut(b.descricao, 180), tipo = cut(b.tipo || "avulso", 30), qtd = Math.max(0, Math.min(100, Number(b.sessoes) || 0));
       if (!Number.isSafeInteger(pid) || pid <= 0 || !await db.prepare("SELECT id FROM pacientes WHERE id=?").bind(pid).first() || !descricao || !Number.isFinite(valor) || valor < 0 || valor > 1e6)
         return J({ erro: "dados_lancamento_invalidos" }, 400);
-      let refL = "manual:" + token();
-      if (b.atendimento && !b.pacote_id && PRECOS[cut(b.servico, 80)] !== void 0) {
-        const dA = /^\d{4}-\d{2}-\d{2}$/.test(b.data) ? b.data : dia, vS = Math.max(0, Math.min(1e6, +b.valor_sessao || 0)), vD = Math.max(0, Math.min(1e5, Math.round((+b.deslocamento || 0) * 100) / 100)), ss = await db.prepare(
-          "INSERT INTO sessoes(paciente_id,pacote_id,data,servico,valor,pago,criado,deslocamento) VALUES(?,?,?,?,?,?,?,?)"
-        ).bind(pid, null, dA, cut(b.servico, 80), vS, b.pago ? 1 : 0, Date.now(), vD).run();
-        refL = "sessao:" + ss.meta.last_row_id;
+      const envioL = /^[a-z0-9]{12,40}$/.test(String(b.envio || "")) ? String(b.envio) : null;
+      if (envioL) {
+        const repL = await db.prepare("SELECT id FROM lancamentos WHERE envio=?").bind(envioL).first();
+        if (repL) return J({ ok: 1, id: repL.id, repetido: 1 });
       }
-      const r = await db.prepare(
-        "INSERT INTO lancamentos(paciente_id,criado,descricao,tipo,valor,status,pacote_id,servico,sessoes,referencia,origem,forma_pagamento,atualizado) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)"
+      let refL = "manual:" + token(), sessaoJunto = null;
+      if (b.atendimento && !b.pacote_id && PRECOS[cut(b.servico, 80)] !== void 0) {
+        if (b.data && !validDia(String(b.data))) return J({ erro: "data_invalida" }, 400);
+        const dA = b.data ? String(b.data) : dia, vS = Math.max(0, Math.min(1e6, +b.valor_sessao || 0)), vD = Math.max(0, Math.min(1e5, Math.round((+b.deslocamento || 0) * 100) / 100));
+        sessaoJunto = db.prepare(
+          "INSERT INTO sessoes(paciente_id,pacote_id,data,servico,valor,pago,criado,deslocamento) VALUES(?,?,?,?,?,?,?,?)"
+        ).bind(pid, null, dA, cut(b.servico, 80), vS, b.pago ? 1 : 0, Date.now(), vD);
+      }
+      const insL = db.prepare(
+        "INSERT INTO lancamentos(paciente_id,criado,descricao,tipo,valor,status,pacote_id,servico,sessoes,referencia,origem,forma_pagamento,atualizado,envio) VALUES(?,?,?,?,?,?,?,?,?," + (sessaoJunto ? "'sessao:'||last_insert_rowid()" : "?") + ",?,?,?,?)"
       ).bind(
         pid,
         Date.now(),
@@ -3847,12 +3920,14 @@ async function admin(c) {
         Number(b.pacote_id) || null,
         cut(b.servico, 80),
         qtd,
-        refL,
+        ...sessaoJunto ? [] : [refL],
         "administracao",
         cut(b.forma_pagamento, 40),
-        Date.now()
-      ).run();
-      return J({ ok: 1, id: r.meta.last_row_id });
+        Date.now(),
+        envioL
+      );
+      const rr = await db.batch(sessaoJunto ? [sessaoJunto, insL] : [insL]);
+      return J({ ok: 1, id: rr[rr.length - 1].meta.last_row_id });
     }
     if (!Number.isSafeInteger(id) || id <= 0) return J({ erro: "id_invalido" }, 400);
     const item = await db.prepare("SELECT id,paciente_id,referencia,tipo,status,pacote_id FROM lancamentos WHERE id=?").bind(id).first();

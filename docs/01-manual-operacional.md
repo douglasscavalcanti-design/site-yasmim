@@ -1,7 +1,7 @@
 ---
 titulo: Manual de Uso e Administração da Plataforma
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "70"
+versao: "71"
 data: 23/12/2026
 ---
 
@@ -128,6 +128,9 @@ O endereço do site é **https://yasmimaraujointegrativa.com.br** (desde a vers�
 
 - Se o celular guardar as passkeys na conta Google ou Apple, ela também funciona nos seus outros aparelhos dessa conta.
 - Perdeu o celular? Entre com a senha em outro aparelho e remova a passkey dele na lista.
+- Lembrete automático: se ele não chegar ao celular da paciente (ela não ativou as notificações), aparece em **Próximos atendimentos** “O lembrete automático não chegou ao celular: lembre pelo WhatsApp”, e você recebe um aviso no celular.
+- Pedido confirmado com dia e hora digitados (fora dos horários abertos) também ocupa a agenda do site: ninguém consegue pedir o mesmo horário. Se você mudar o dia ou a hora, a paciente é avisada e o lembrete é refeito.
+- Marcar como **Realizado** um pedido que ainda estava em “Novo” liga o pedido à ficha da paciente (mesmo WhatsApp) e gera a cobrança do atendimento.
 - Se a senha do painel for trocada, todas as passkeys antigas deixam de funcionar: entre com a senha nova e crie outra. O mesmo vale para as pacientes: ao trocar a senha (ou quando você redefine a senha dela), as passkeys dela param de funcionar.
 - Lista de espera: se alguém já está na lista, o formulário do site não altera mais os dados dessa pessoa (para ninguém mudar a inscrição de outra pessoa sabendo o WhatsApp dela). Para mudar, faça pelo painel.
 - Marcar **Manter conectado por até 3 dias** também vale para a entrada com passkey.
@@ -192,6 +195,8 @@ O menu lateral é dividido em grupos. Os números vermelhos indicam pendências:
 
 - O botão **Voltar** já vem selecionado: apertar Enter sem querer não confirma nada.
 - **Esc** ou um toque fora da janela também cancelam.
+- Desde a versão 71, se você tocar em salvar de novo depois de um erro de internet, o sistema reconhece que é o mesmo registro e **não duplica** o atendimento nem o lançamento.
+- Datas impossíveis (como 30/02 ou 45/13) são recusadas com o aviso de data inválida.
 - Desde a versão 69, se der erro ao salvar (sem internet, WhatsApp de outro paciente, problema no servidor), a janela **continua aberta** com o que você digitou: corrija ou espere a internet voltar e toque em salvar de novo.
 - Janela com borda vermelha = ação que desfaz algo (por exemplo, voltar para pendente).
 - Depois de cada ação aparece um aviso pequeno no canto (verde = deu certo, vermelho = erro). Ele some sozinho em alguns segundos; o **×** fecha na hora.

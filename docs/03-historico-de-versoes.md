@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "70"
+versao: "71"
 data: 31/12/2026
 ---
 
@@ -696,6 +696,24 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Catálogo atualizado? | Sim (I10). |
 | Testes realizados | Contrato: antes e depois da divisão, 96 pedidos e 26 tabelas idênticos; o bloqueio de src/ mudou só as 3 respostas esperadas. Bateria inteira (39 arquivos). Simulador oficial do Cloudflare (wrangler pages dev) com banco local: páginas e APIs respondendo. |
 | Pendências de validação | Etapa 1, próximas partes: registro numerado de mudanças do banco; dividir o código do painel e da Área do Paciente. |
+
+## Versão 71
+
+| Campo | Registro |
+|---|---|
+| Data | 31/12/2026 |
+| Objetivo | Itens 15, 16, 18, 19 e 20 da revisão de 30/12/2026. **Versão documentada.** |
+| Adicionado | Aviso “lembrete não chegou” no painel e no celular da Yasmim. Migração 7: código de envio em atendimentos e lançamentos. |
+| Alterado | Atendimento + cobrança gravados de uma vez só. Pedido confirmado com dia/hora digitados ocupa a agenda. |
+| Removido (com autorização) | Nada. |
+| Correções | (15) Pedido confirmado sem horário da agenda não bloqueava o site, e mudar a data não refazia o lembrete. (16) Concluir pedido direto de “Novo” não gerava cobrança. (18) Falha no meio deixava atendimento sem cobrança, e salvar de novo duplicava. (19) Lembrete que falhava ficava como enviado. (20) Datas impossíveis eram aceitas. |
+| Mudanças de experiência | Yasmim: aviso quando o lembrete não chega; salvar de novo não duplica. |
+| Mudanças nas instruções | Manual: lembrete que não chegou, pedido confirmado ocupa a agenda, concluir de “Novo”, datas, salvar de novo. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Sim. |
+| Catálogo atualizado? | Sim (B10). |
+| Testes realizados | Novo `testes/v71-funcionamento.mjs` (26; 18 falham na V70). Contrato regravado (só a coluna `envio` e a migração 7). Bateria inteira. |
+| Pendências de validação | Item 14 (cópia automática diária) depende de criar um banco extra no Cloudflare: pede aprovação. |
 
 ## Versão 70
 

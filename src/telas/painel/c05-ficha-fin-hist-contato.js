@@ -154,7 +154,8 @@ function tabHist(P, body) {
 }
 function sessaoModal(P, pkId) {
   modal("Registrar atendimento realizado", function (bd, close) {
-    var hoje0 = D.hoje || new Date().toISOString().slice(0, 10),
+    var envio = codigoEnvio(),
+      hoje0 = D.hoje || new Date().toISOString().slice(0, 10),
       d = inp("date", hoje0);
     d.max = hoje0;
     bd.appendChild(
@@ -263,7 +264,8 @@ function sessaoModal(P, pkId) {
             servico: sv.value,
             valor: +vl.value || 0,
             deslocamento: dlc.checked ? +dl.value || 0 : 0,
-            pago: pg.checked && (!sk.value || dlc.checked) ? 1 : 0
+            pago: pg.checked && (!sk.value || dlc.checked) ? 1 : 0,
+            envio: envio
           }),
           "Atendimento registrado."
         ).then(fecharSeDeuCerto(close));

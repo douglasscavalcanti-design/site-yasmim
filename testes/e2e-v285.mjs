@@ -9,7 +9,7 @@ fs.copyFileSync(ROOT+'_worker.js',TMP+'/worker.mjs');const worker=(await import(
 const db=makeD1(TMP+'/db.sqlite');const SECRET='s'.repeat(40);
 const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.png':'image/png','.svg':'image/svg+xml','.ico':'image/x-icon','.xml':'application/xml','.txt':'text/plain','.webmanifest':'application/manifest+json'};
 const env={DB:db,ADMIN_USER:'admin',ADMIN_KEY:'k'.repeat(20),SESSION_SECRET:SECRET,TURNSTILE_SECRET:'x',TURNSTILE_SITEKEY:'y',ASSETS:{fetch:async(r)=>{let p=new URL(r.url).pathname;if(p==='/')p='/index.html';if(p==='/admin')p='/admin.html';if(p==='/paciente')p='/paciente.html';if(p==='/privacidade')p='/privacidade.html';const f=ROOT+p.slice(1);if(!fs.existsSync(f)||fs.statSync(f).isDirectory())return new Response('nf',{status:404});return new Response(fs.readFileSync(f),{headers:{'content-type':MIME[path.extname(f)]||'application/octet-stream'}})}}};
-const realFetch=globalThis.fetch;globalThis.fetch=async(u,o)=>String(u).includes('siteverify')?new Response(JSON.stringify({success:true,hostname:'localhost'}),{status:200}):realFetch(u,o);
+const realFetch=globalThis.fetch;globalThis.fetch=async(u,o)=>String(u).includes('siteverify')?new Response(JSON.stringify({success:true,hostname:'localhost'}),{status:200}):String(u).startsWith('https://fcm.googleapis.com')?new Response('',{status:201}):realFetch(u,o);
 const enc=new TextEncoder();async function hmac(key,msg){const k=await crypto.subtle.importKey('raw',enc.encode(key),{name:'HMAC',hash:'SHA-256'},false,['sign']);return [...new Uint8Array(await crypto.subtle.sign('HMAC',k,enc.encode(msg)))].map(x=>x.toString(16).padStart(2,'0')).join('')}
 const i0=Date.now(),e0=i0+8*3600000,ADM='__Host-ya='+i0+'.'+e0+'.'+await hmac(SECRET,'adm|'+i0+'|'+e0);
 let seq=0,PC='';
@@ -45,6 +45,8 @@ let L=db.raw.prepare('SELECT * FROM leads WHERE id=?').get(LA.id);
 ck('confirmado a menos de 26 h: a própria confirmação já vale como lembrete (não repete)',Number(L.lembrete)>0);
 db.raw.prepare('UPDATE leads SET lembrete=0 WHERE id=?').run(LA.id);
 db.raw.prepare("DELETE FROM config WHERE k='lembretes_ultimo'").run();
+// V71: o lembrete só conta como enviado se chegar a um celular; a paciente tem as notificações ligadas
+db.raw.prepare("INSERT INTO push_inscricoes(paciente_id,endpoint,criado) VALUES(?,'https://fcm.googleapis.com/fcm/send/v285',1)").run(P.id);
 r=await api('/api/lembretes');
 ck('agendador envia o lembrete no prazo',r.status===200&&r.json.enviados===1,JSON.stringify(r));
 ck('resposta do agendador não traz dados pessoais',Object.keys(r.json).sort().join()==='enviados,ok');

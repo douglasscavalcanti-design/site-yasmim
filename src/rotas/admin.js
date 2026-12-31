@@ -572,15 +572,14 @@ export async function admin(c) {
         const ag = String(b.agendado == null ? "" : b.agendado).trim();
         if (
           ag &&
-          (!/^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2})?)?$/.test(ag) ||
-            Number.isNaN(Date.parse(ag.slice(0, 10) + "T00:00:00Z")))
+          (!/^\d{4}-\d{2}-\d{2}(?:T([01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?)?$/.test(ag) || !validDia(ag.slice(0, 10)))
         )
           return J({ erro: "data_invalida" }, 400);
         /* Pedido do site só entra na ficha do paciente por ação da Yasmim: ao confirmar (cobrar) ou ao concluir direto, que também registra o atendimento. */
         if (b.status === "Concluído") await vincular(id);
         const lead = await db
           .prepare(
-            "SELECT id,paciente_id,pacote_id,valor,servico,status,hdia,hhora,pac_snap,pessoas FROM leads WHERE id=?"
+            "SELECT id,paciente_id,pacote_id,valor,servico,status,hdia,hhora,pac_snap,pessoas,agendado FROM leads WHERE id=?"
           )
           .bind(id)
           .first();
@@ -693,6 +692,12 @@ export async function admin(c) {
           const l2 = await db.prepare("SELECT paciente_id FROM leads WHERE id=?").bind(id).first();
           lead.paciente_id = l2 && l2.paciente_id;
         }
+        /* V71: pedido concluído direto (sem passar por Agendado) também é ligado à ficha da paciente e gera a cobrança */
+        if (b.status === "Concluído" && lead.status !== "Concluído" && !lead.paciente_id) {
+          await vincular(id);
+          const l3 = await db.prepare("SELECT paciente_id FROM leads WHERE id=?").bind(id).first();
+          lead.paciente_id = l3 && l3.paciente_id;
+        }
         if (b.status === "Concluído" && lead.status !== "Concluído" && lead.paciente_id) {
           const existing = await db.prepare("SELECT id FROM sessoes WHERE lead_id=?").bind(id).first();
           if (!existing) {
@@ -753,12 +758,43 @@ export async function admin(c) {
         let ag2 = ag;
         if (b.status === "Agendado" && !ag2 && lead.hdia) ag2 = lead.hdia + "T" + lead.hhora;
         if (novoH && b.status === "Agendado") ag2 = novoH.dia + "T" + novoH.hora;
+        /* V71: confirmado com dia e hora digitados (sem horário da agenda): passa a ocupar a agenda do site,
+           para ninguém pedir o mesmo horário; recusa se já houver atendimento nesse horário. */
+        let ocupa = null;
+        if (
+          b.status === "Agendado" &&
+          !novoH &&
+          /T\d{2}:\d{2}/.test(ag2) &&
+          ag2.slice(0, 16) !== (lead.hdia ? lead.hdia + "T" + lead.hhora : "")
+        ) {
+          ocupa = { dia: ag2.slice(0, 10), hora: ag2.slice(11, 16) };
+          const c3 = await agCfg();
+          const choque2 = await db
+            .prepare(
+              "SELECT 1 FROM leads WHERE id<>? AND hdia=? AND status IN " +
+                ATIVO +
+                " AND (CAST(substr(hhora,1,2) AS INTEGER)*60+CAST(substr(hhora,4,2) AS INTEGER))<?+? AND ?<(CAST(substr(hhora,1,2) AS INTEGER)*60+CAST(substr(hhora,4,2) AS INTEGER))+60*COALESCE(pessoas,1)+? LIMIT 1"
+            )
+            .bind(
+              id,
+              ocupa.dia,
+              hmin(ocupa.hora),
+              60 * (Number(lead.pessoas) || 1) + c3.intervalo,
+              hmin(ocupa.hora),
+              c3.intervalo
+            )
+            .first();
+          if (choque2) return J({ erro: "horario_indisponivel" }, 409);
+        }
+        /* V71: mudou o dia/hora de um atendimento confirmado: o lembrete é refeito */
+        const dataMudou =
+          b.status === "Agendado" && lead.status === "Agendado" && String(lead.agendado || "").slice(0, 16) !== String(ag2 || "").slice(0, 16);
         try {
           await db
             .prepare(
-              "UPDATE leads SET status=?,agendado=?,notas=?,deslocamento=COALESCE(?,deslocamento),reserva_expira=CASE WHEN ? IN ('Novo','Em contato') THEN reserva_expira ELSE 0 END WHERE id=?"
+              "UPDATE leads SET status=?,agendado=?,notas=?,deslocamento=COALESCE(?,deslocamento),reserva_expira=CASE WHEN ? IN ('Novo','Em contato') THEN reserva_expira ELSE 0 END,hdia=COALESCE(?,hdia),hhora=COALESCE(?,hhora) WHERE id=?"
             )
-            .bind(b.status, ag2, cut(b.notas, 500), desl, b.status, id)
+            .bind(b.status, ag2, cut(b.notas, 500), desl, b.status, ocupa ? ocupa.dia : null, ocupa ? ocupa.hora : null, id)
             .run();
         } catch (e) {
           if (/unique|constraint/i.test(String((e && e.message) || e))) return J({ erro: "horario_indisponivel" }, 409);
@@ -786,8 +822,8 @@ export async function admin(c) {
         }
         if ((b.status === "Concluído" || b.status === "Não compareceu") && lead.status !== b.status && lead.pacote_id)
           await posConsumo(lead.pacote_id);
-        if (b.status === "Agendado") await cobrar(id);
-        if (b.status !== lead.status || novoH) {
+        if (b.status === "Agendado" || (b.status === "Concluído" && lead.status !== "Concluído")) await cobrar(id);
+        if (b.status !== lead.status || novoH || dataMudou) {
           const L2 = await db
             .prepare("SELECT id,paciente_id,hdia,hhora,agendado FROM leads WHERE id=?")
             .bind(id)
@@ -826,7 +862,7 @@ export async function admin(c) {
                     (primeira ? " (total a pagar agora: pacote + deslocamento da 1ª sessão)" : "") +
                     ". Pague e anexe o comprovante na Área do Paciente."
                   : "Nada a pagar agora.");
-            } else if (novoH) t = "Seu horário foi alterado para " + q + ".";
+            } else if (novoH || dataMudou) t = "Seu horário foi alterado para " + q + ".";
             else if (b.status === "Cancelado")
               t =
                 "Seu agendamento" +
@@ -848,7 +884,7 @@ export async function admin(c) {
             if (t) await avisar(L2.paciente_id, id, t);
           }
         }
-        if (b.status === "Agendado" && (lead.status !== "Agendado" || novoH)) {
+        if (b.status === "Agendado" && (lead.status !== "Agendado" || novoH || dataMudou || ocupa)) {
           const L3 = await db.prepare("SELECT hdia,hhora,agendado FROM leads WHERE id=?").bind(id).first(),
             t3 = L3 ? inicioLead(L3) : 0;
           await db
@@ -1581,8 +1617,9 @@ export async function admin(c) {
           }
           return J({ ok: 1 });
         }
+        if (b.data && !validDia(String(b.data))) return J({ erro: "data_invalida" }, 400);
         const pid = Number(b.paciente_id),
-          d = /^\d{4}-\d{2}-\d{2}$/.test(b.data) ? b.data : dia;
+          d = b.data ? String(b.data) : dia;
         if (
           !Number.isSafeInteger(pid) ||
           pid <= 0 ||
@@ -1620,20 +1657,29 @@ export async function admin(c) {
           /* V63: deslocamento no mesmo registro. Avulso: entra na mesma cobrança (um pagamento só).
              Pacote: o pacote cobre a sessão; o deslocamento vira a cobrança deste atendimento. */
           desl = Math.max(0, Math.min(100000, Math.round((+b.deslocamento || 0) * 100) / 100)),
-          now = Date.now(),
-          sess = await db
-            .prepare(
-              "INSERT INTO sessoes(paciente_id,pacote_id,data,servico,valor,pago,criado,deslocamento) VALUES(?,?,?,?,?,?,?,?)"
-            )
-            .bind(pid, b.pacote_id ? Number(b.pacote_id) : null, d, serv, val, b.pago ? 1 : 0, now, desl)
-            .run();
-        if (b.pacote_id) await posConsumo(Number(b.pacote_id));
+          now = Date.now();
+        /* V71: cada janela do painel manda um código de envio; o mesmo envio repetido (internet caiu e a Yasmim
+           tocou em salvar outra vez) devolve o registro já feito, sem duplicar */
+        const envio = /^[a-z0-9]{12,40}$/.test(String(b.envio || "")) ? String(b.envio) : null;
+        if (envio) {
+          const rep = await db.prepare("SELECT id FROM sessoes WHERE envio=?").bind(envio).first();
+          if (rep) return J({ ok: 1, id: rep.id, repetido: 1 });
+        }
         const brl2 = (n) => "R$ " + Number(n).toLocaleString("pt-BR", { minimumFractionDigits: 2 }),
           dtx = d.split("-").reverse().join("/");
-        if (!b.pacote_id || desl > 0) {
-          await db
+        /* V71: atendimento e cobrança gravados juntos (se um falhar, nenhum fica) */
+        const passos = [
+          db
             .prepare(
-              "INSERT INTO lancamentos(paciente_id,criado,descricao,tipo,valor,status,servico,sessoes,referencia,origem,atualizado) VALUES(?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(referencia) DO NOTHING"
+              "INSERT INTO sessoes(paciente_id,pacote_id,data,servico,valor,pago,criado,deslocamento,envio) VALUES(?,?,?,?,?,?,?,?,?)"
+            )
+            .bind(pid, b.pacote_id ? Number(b.pacote_id) : null, d, serv, val, b.pago ? 1 : 0, now, desl, envio)
+        ];
+        if (!b.pacote_id || desl > 0) {
+          passos.push(
+            db
+            .prepare(
+              "INSERT INTO lancamentos(paciente_id,criado,descricao,tipo,valor,status,servico,sessoes,referencia,origem,atualizado) VALUES(?,?,?,?,?,?,?,?,'sessao:'||last_insert_rowid(),?,?) ON CONFLICT(referencia) DO NOTHING"
             )
             .bind(
               pid,
@@ -1648,13 +1694,15 @@ export async function admin(c) {
               b.pago ? "pago" : "pendente",
               b.pacote_id ? "Deslocamento" : serv,
               b.pacote_id ? 0 : 1,
-              "sessao:" + sess.meta.last_row_id,
               "administracao",
               now
             )
-            .run();
+          );
         }
-        return J({ ok: 1, id: sess.meta.last_row_id });
+        const rs = await db.batch(passos),
+          sid = rs[0].meta.last_row_id;
+        if (b.pacote_id) await posConsumo(Number(b.pacote_id));
+        return J({ ok: 1, id: sid });
       }
       if (p === "/api/admin/lancamento" && m === "POST") {
         const b = await body();
@@ -1678,22 +1726,31 @@ export async function admin(c) {
             return J({ erro: "dados_lancamento_invalidos" }, 400);
           /* V63: cobrança de sessão feita no Financeiro também entra no histórico de atendimentos (espelho),
              ligada à mesma cobrança (referência sessao:N): pagar, excluir e contar ficam iguais nos dois lugares. */
-          let refL = "manual:" + token();
-          if (b.atendimento && !b.pacote_id && PRECOS[cut(b.servico, 80)] !== undefined) {
-            const dA = /^\d{4}-\d{2}-\d{2}$/.test(b.data) ? b.data : dia,
-              vS = Math.max(0, Math.min(1000000, +b.valor_sessao || 0)),
-              vD = Math.max(0, Math.min(100000, Math.round((+b.deslocamento || 0) * 100) / 100)),
-              ss = await db
-                .prepare(
-                  "INSERT INTO sessoes(paciente_id,pacote_id,data,servico,valor,pago,criado,deslocamento) VALUES(?,?,?,?,?,?,?,?)"
-                )
-                .bind(pid, null, dA, cut(b.servico, 80), vS, b.pago ? 1 : 0, Date.now(), vD)
-                .run();
-            refL = "sessao:" + ss.meta.last_row_id;
+          /* V71: o mesmo envio repetido (mesmo código da janela) devolve o lançamento já feito, sem duplicar */
+          const envioL = /^[a-z0-9]{12,40}$/.test(String(b.envio || "")) ? String(b.envio) : null;
+          if (envioL) {
+            const repL = await db.prepare("SELECT id FROM lancamentos WHERE envio=?").bind(envioL).first();
+            if (repL) return J({ ok: 1, id: repL.id, repetido: 1 });
           }
-          const r = await db
+          let refL = "manual:" + token(),
+            sessaoJunto = null;
+          if (b.atendimento && !b.pacote_id && PRECOS[cut(b.servico, 80)] !== undefined) {
+            if (b.data && !validDia(String(b.data))) return J({ erro: "data_invalida" }, 400);
+            const dA = b.data ? String(b.data) : dia,
+              vS = Math.max(0, Math.min(1000000, +b.valor_sessao || 0)),
+              vD = Math.max(0, Math.min(100000, Math.round((+b.deslocamento || 0) * 100) / 100));
+            sessaoJunto = db
+              .prepare(
+                "INSERT INTO sessoes(paciente_id,pacote_id,data,servico,valor,pago,criado,deslocamento) VALUES(?,?,?,?,?,?,?,?)"
+              )
+              .bind(pid, null, dA, cut(b.servico, 80), vS, b.pago ? 1 : 0, Date.now(), vD);
+          }
+          /* V71: atendimento e cobrança gravados juntos; a cobrança aponta para o atendimento recém-criado */
+          const insL = db
             .prepare(
-              "INSERT INTO lancamentos(paciente_id,criado,descricao,tipo,valor,status,pacote_id,servico,sessoes,referencia,origem,forma_pagamento,atualizado) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)"
+              "INSERT INTO lancamentos(paciente_id,criado,descricao,tipo,valor,status,pacote_id,servico,sessoes,referencia,origem,forma_pagamento,atualizado,envio) VALUES(?,?,?,?,?,?,?,?,?," +
+                (sessaoJunto ? "'sessao:'||last_insert_rowid()" : "?") +
+                ",?,?,?,?)"
             )
             .bind(
               pid,
@@ -1705,13 +1762,14 @@ export async function admin(c) {
               Number(b.pacote_id) || null,
               cut(b.servico, 80),
               qtd,
-              refL,
+              ...(sessaoJunto ? [] : [refL]),
               "administracao",
               cut(b.forma_pagamento, 40),
-              Date.now()
-            )
-            .run();
-          return J({ ok: 1, id: r.meta.last_row_id });
+              Date.now(),
+              envioL
+            );
+          const rr = await db.batch(sessaoJunto ? [sessaoJunto, insL] : [insL]);
+          return J({ ok: 1, id: rr[rr.length - 1].meta.last_row_id });
         }
         if (!Number.isSafeInteger(id) || id <= 0) return J({ erro: "id_invalido" }, 400);
         const item = await db

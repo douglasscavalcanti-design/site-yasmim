@@ -1,7 +1,7 @@
 ---
 titulo: Catálogo de Funcionalidades e Regras de Negócio
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "70"
+versao: "71"
 data: 23/12/2026
 ---
 
@@ -258,6 +258,15 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Resultado esperado | Login só com senha + código. |
 | Limitações | Perda do celular exige suporte técnico. |
 | Status | **Implementada, depende de configuração** |
+
+### B10 Funcionamento: datas, conclusão, lembretes e gravação (V71)
+
+- Datas: só datas que existem, entre 2020 e 2100, em atendimento registrado, lançamento com atendimento, confirmação de pedido (hora até 23:59) e pedido da paciente (`data_invalida`).
+- Concluir pedido que estava em “Novo”: liga à paciente pelo WhatsApp, cria o atendimento no histórico e a cobrança.
+- Confirmar pedido com dia e hora digitados ocupa a agenda (recusa conflito com `horario_indisponivel`); mudar dia/hora de pedido confirmado avisa a paciente e refaz o lembrete.
+- Lembrete: se gravar falhar, volta para a fila; se não chegar a nenhum celular, fica “não chegou” (−2), a Yasmim recebe aviso e o painel mostra em Próximos atendimentos.
+- Atendimento registrado e lançamento com atendimento: sessão e cobrança gravadas juntas (lote do banco); código de envio por janela (`envio`, migração 7) evita duplicar ao salvar de novo.
+- Teste: `testes/v71-funcionamento.mjs` (26; 18 falham na V70).
 
 ### B9 Segurança: passkey, lista de espera, formulário e cota (V70)
 

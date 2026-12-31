@@ -182,6 +182,7 @@ window.__ui = {
   kpi: kpi,
   msgErr: msgErr,
   fecharSeDeuCerto: fecharSeDeuCerto,
+  codigoEnvio: codigoEnvio,
   fStat: fStat,
   FORMAS: FORMAS,
   nomeSvc: nomeSvc,

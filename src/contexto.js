@@ -125,8 +125,9 @@ export function criarContexto({ req, env, ctx, url, p, m, db }) {
     return { dia: g("year") + "-" + g("month") + "-" + g("day"), hora: g("hour") + ":" + g("minute") };
   };
   const slotMs = (d, h) => Date.parse(d + "T" + h + ":00-03:00");
+  /* V71: além de existir no calendário, a data precisa estar entre 2020 e 2100 (9999-12-31 era aceita) */
   const validDia = (d) =>
-    /^\d{4}-\d{2}-\d{2}$/.test(d) &&
+    /^(20[2-9]\d|2100)-\d{2}-\d{2}$/.test(d) &&
     !Number.isNaN(Date.parse(d + "T00:00:00Z")) &&
     new Date(d + "T00:00:00Z").toISOString().slice(0, 10) === d;
   const validHora = (h) => /^([01]\d|2[0-3]):[0-5]\d$/.test(h);
@@ -225,17 +226,39 @@ export function criarContexto({ req, env, ctx, url, p, m, db }) {
         const d = l.hdia || String(l.agendado).slice(0, 10),
           h = l.hhora || String(l.agendado).slice(11, 16),
           qd = d === hoje ? "hoje" : "amanhã (" + d.split("-").reverse().slice(0, 2).join("/") + ")";
-        await avisar(
-          l.paciente_id,
-          l.id,
-          "Lembrete: seu atendimento" +
-            (l.servico ? " de " + (NOMES[l.servico] || l.servico) : "") +
-            " é " +
-            qd +
-            " às " +
-            h +
-            ". Se precisar remarcar, fale com a Yasmim o quanto antes."
-        );
+        /* V71: se gravar o aviso falhar, o lembrete volta para a fila (antes ficava marcado como enviado);
+           se não chegar a nenhum celular, fica marcado -2 e a Yasmim vê no painel que precisa lembrar pelo WhatsApp. */
+        try {
+          await avisar(
+            l.paciente_id,
+            l.id,
+            "Lembrete: seu atendimento" +
+              (l.servico ? " de " + (NOMES[l.servico] || l.servico) : "") +
+              " é " +
+              qd +
+              " às " +
+              h +
+              ". Se precisar remarcar, fale com a Yasmim o quanto antes.",
+            false
+          );
+        } catch (e) {
+          await db.prepare("UPDATE leads SET lembrete=0 WHERE id=? AND lembrete=?").bind(l.id, now).run();
+          continue;
+        }
+        const chegou = await empurrar(l.paciente_id);
+        if (!chegou) {
+          await db.prepare("UPDATE leads SET lembrete=-2 WHERE id=? AND lembrete=?").bind(l.id, now).run();
+          const pn = await db.prepare("SELECT nome FROM pacientes WHERE id=?").bind(l.paciente_id).first();
+          await avisarYasmim(
+            "Lembrete não chegou ao celular de " +
+              primeiroNome(pn && pn.nome) +
+              " (" +
+              qd +
+              " às " +
+              h +
+              "): avise pelo WhatsApp."
+          );
+        }
         n++;
       }
       return n;
@@ -264,7 +287,8 @@ export function criarContexto({ req, env, ctx, url, p, m, db }) {
       )
       .bind(id)
       .first();
-    if (!l || !l.paciente_id || l.status !== "Agendado") return;
+    /* V71: também ao concluir direto (pedido que estava em "Novo" e foi marcado como realizado) */
+    if (!l || !l.paciente_id || !["Agendado", "Concluído"].includes(l.status)) return;
     const now = Date.now(),
       quando = l.hdia
         ? l.hdia.split("-").reverse().join("/") + " " + l.hhora
@@ -399,12 +423,16 @@ export function criarContexto({ req, env, ctx, url, p, m, db }) {
       const subs = (
         await db.prepare("SELECT id,endpoint FROM push_inscricoes WHERE paciente_id=? LIMIT 5").bind(pid).all()
       ).results;
-      await enviarPush(subs, "push_inscricoes");
-    } catch (e) {}
+      return await enviarPush(subs, "push_inscricoes");
+    } catch (e) {
+      return 0;
+    }
   };
+  /* V71: devolve quantos aparelhos receberam (0 = não chegou a nenhum) */
   const enviarPush = async (subs, tabela) => {
+    let chegou = 0;
     try {
-      if (!subs.length) return;
+      if (!subs.length) return 0;
       const v = await vapid(),
         key = await crypto.subtle.importKey("jwk", v.jwk, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]),
         enc = new TextEncoder();
@@ -437,13 +465,16 @@ export function criarContexto({ req, env, ctx, url, p, m, db }) {
             .prepare("DELETE FROM " + tabela + " WHERE id=?")
             .bind(sb.id)
             .run();
-        else if (r && r.ok)
+        else if (r && r.ok) {
+          chegou++;
           await db
             .prepare("UPDATE " + tabela + " SET ultimo=? WHERE id=?")
             .bind(Date.now(), sb.id)
             .run();
+        }
       }
     } catch (e) {}
+    return chegou;
   };
   /* V61: aviso no celular da Yasmim (pedido novo, comprovante, mensagem, lista de espera).
      Como para as pacientes, a notificação sai vazia; o texto é buscado pelo aparelho dela, com a sessão do painel.

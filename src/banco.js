@@ -213,6 +213,20 @@ const MIGRACOES = [
       await db.prepare("CREATE INDEX IF NOT EXISTS idx_leads_status ON leads(status)").run();
       await db.prepare("CREATE INDEX IF NOT EXISTS idx_reviews_aprovada ON reviews(aprovada)").run();
     }
+  },
+  {
+    id: 7,
+    nome: "V71: código de envio (salvar duas vezes não duplica atendimento nem lançamento)",
+    rodar: async (db) => {
+      for (const t of ["sessoes", "lancamentos"]) {
+        try {
+          await db.prepare("ALTER TABLE " + t + " ADD COLUMN envio TEXT").run();
+        } catch (e) {
+          if (!/duplicate column/i.test(String((e && e.message) || e))) throw e;
+        }
+        await db.prepare("CREATE INDEX IF NOT EXISTS idx_" + t + "_envio ON " + t + "(envio)").run();
+      }
+    }
   }
 ];
 

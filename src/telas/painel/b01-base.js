@@ -90,6 +90,16 @@ function msgErr(er) {
       "."
   );
 }
+/* V71: código de envio de uma janela: salvar de novo depois de um erro de internet não duplica o registro */
+function codigoEnvio() {
+  var a = new Uint8Array(12);
+  (window.crypto || window.msCrypto).getRandomValues(a);
+  return Array.prototype.map
+    .call(a, function (x) {
+      return ("0" + x.toString(16)).slice(-2);
+    })
+    .join("");
+}
 /* V69: fecha a janela só quando a gravação deu certo; se deu erro, a janela fica aberta com o que foi digitado */
 function fecharSeDeuCerto(close) {
   return function (r) {

@@ -16,9 +16,10 @@ function precoSvc(s) {
 function novoLancModal(preId, opt) {
   opt = opt || {};
   modal("Novo lançamento", function (bd, close) {
-    var ps = (D.pacientes || []).slice().sort(function (a, b) {
-      return String(a.nome).localeCompare(String(b.nome), "pt-BR");
-    });
+    var envio = codigoEnvio(),
+      ps = (D.pacientes || []).slice().sort(function (a, b) {
+        return String(a.nome).localeCompare(String(b.nome), "pt-BR");
+      });
     var sp = sel(
       [["", "Escolha o paciente"]].concat(
         ps.map(function (p) {
@@ -334,6 +335,7 @@ function novoLancModal(preId, opt) {
           b,
           api("/api/admin/lancamento", {
             criar: 1,
+            envio: envio,
             paciente_id: pid,
             descricao: desc.value.trim(),
             tipo: "avulso",

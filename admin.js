@@ -2518,6 +2518,7 @@ function lembreteSit(l) {
   var t = iniMs(l),
     lb = Number(l.lembrete) || 0;
   if (!l.paciente_id) return ["Sem Área do Paciente: lembre pelo WhatsApp.", "attn"];
+  if (lb === -2) return ["O lembrete automático não chegou ao celular: lembre pelo WhatsApp.", "attn"];
   if (lb > 0) return ["Lembrete automático enviado ✓", "ok"];
   if (t && t - Date.now() <= 26 * 36e5) return ["Lembrete automático sai em instantes.", "info"];
   return ["Lembrete automático: 1 dia antes.", "info"];

@@ -475,10 +475,11 @@ export async function paciente(c) {
         pessoa2 = pessoas === 2 ? cut(b.pessoa2, 80) : "";
       if (pessoas === 2 && !pessoa2) return J({ erro: "pessoa2" }, 400);
       if (pessoas === 2 && (b.pacote || b.pacote_id)) return J({ erro: "pacote_uma_pessoa" }, 400);
+      if (b.data && !validDia(String(b.data))) return J({ erro: "data_invalida" }, 400);
       let servico = cut(b.servico, 80),
         turnoBase = cut(b.turno, 20),
         obs = cut(b.obs, 400),
-        data = /^\d{4}-\d{2}-\d{2}$/.test(b.data) ? b.data : "",
+        data = b.data && validDia(String(b.data)) ? String(b.data) : "",
         pacoteId = Number(b.pacote_id) || 0,
         hz = null;
       if (b.horario != null && b.horario !== "") {

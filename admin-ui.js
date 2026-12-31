@@ -96,6 +96,16 @@
         "."
     );
   }
+  /* V71: código de envio de uma janela: salvar de novo depois de um erro de internet não duplica o registro */
+  function codigoEnvio() {
+    var a = new Uint8Array(12);
+    (window.crypto || window.msCrypto).getRandomValues(a);
+    return Array.prototype.map
+      .call(a, function (x) {
+        return ("0" + x.toString(16)).slice(-2);
+      })
+      .join("");
+  }
   /* V69: fecha a janela só quando a gravação deu certo; se deu erro, a janela fica aberta com o que foi digitado */
   function fecharSeDeuCerto(close) {
     return function (r) {
@@ -968,9 +978,10 @@
   function novoLancModal(preId, opt) {
     opt = opt || {};
     modal("Novo lançamento", function (bd, close) {
-      var ps = (D.pacientes || []).slice().sort(function (a, b) {
-        return String(a.nome).localeCompare(String(b.nome), "pt-BR");
-      });
+      var envio = codigoEnvio(),
+        ps = (D.pacientes || []).slice().sort(function (a, b) {
+          return String(a.nome).localeCompare(String(b.nome), "pt-BR");
+        });
       var sp = sel(
         [["", "Escolha o paciente"]].concat(
           ps.map(function (p) {
@@ -1286,6 +1297,7 @@
             b,
             api("/api/admin/lancamento", {
               criar: 1,
+              envio: envio,
               paciente_id: pid,
               descricao: desc.value.trim(),
               tipo: "avulso",
@@ -1994,6 +2006,7 @@
     kpi: kpi,
     msgErr: msgErr,
     fecharSeDeuCerto: fecharSeDeuCerto,
+    codigoEnvio: codigoEnvio,
     fStat: fStat,
     FORMAS: FORMAS,
     nomeSvc: nomeSvc,
@@ -2048,6 +2061,7 @@ window.__ui.prazoPk = function (k) {
     dstr = U.dstr,
     msgErr = U.msgErr,
     fecharSeDeuCerto = U.fecharSeDeuCerto,
+    codigoEnvio = U.codigoEnvio,
     aprovarModal = U.aprovarModal,
     receberModal = U.receberModal;
   var cmp = function (a, b) {
@@ -3376,7 +3390,8 @@ window.__ui.prazoPk = function (k) {
   }
   function sessaoModal(P, pkId) {
     modal("Registrar atendimento realizado", function (bd, close) {
-      var hoje0 = D.hoje || new Date().toISOString().slice(0, 10),
+      var envio = codigoEnvio(),
+        hoje0 = D.hoje || new Date().toISOString().slice(0, 10),
         d = inp("date", hoje0);
       d.max = hoje0;
       bd.appendChild(
@@ -3485,7 +3500,8 @@ window.__ui.prazoPk = function (k) {
               servico: sv.value,
               valor: +vl.value || 0,
               deslocamento: dlc.checked ? +dl.value || 0 : 0,
-              pago: pg.checked && (!sk.value || dlc.checked) ? 1 : 0
+              pago: pg.checked && (!sk.value || dlc.checked) ? 1 : 0,
+              envio: envio
             }),
             "Atendimento registrado."
           ).then(fecharSeDeuCerto(close));
