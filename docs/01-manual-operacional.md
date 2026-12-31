@@ -1,7 +1,7 @@
 ---
 titulo: Manual de Uso e Administração da Plataforma
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "68"
+versao: "69"
 data: 23/12/2026
 ---
 
@@ -190,6 +190,7 @@ O menu lateral é dividido em grupos. Os números vermelhos indicam pendências:
 
 - O botão **Voltar** já vem selecionado: apertar Enter sem querer não confirma nada.
 - **Esc** ou um toque fora da janela também cancelam.
+- Desde a versão 69, se der erro ao salvar (sem internet, WhatsApp de outro paciente, problema no servidor), a janela **continua aberta** com o que você digitou: corrija ou espere a internet voltar e toque em salvar de novo.
 - Janela com borda vermelha = ação que desfaz algo (por exemplo, voltar para pendente).
 - Depois de cada ação aparece um aviso pequeno no canto (verde = deu certo, vermelho = erro). Ele some sozinho em alguns segundos; o **×** fecha na hora.
 

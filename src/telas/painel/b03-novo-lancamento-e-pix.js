@@ -325,7 +325,7 @@ function novoLancModal(preId, opt) {
               servico: psv.value
             }),
             "Pacote criado. A cobrança aparece na Área do Paciente."
-          ).then(close);
+          ).then(fecharSeDeuCerto(close));
         }
         var svc = svcK || (des ? "Deslocamento" : ""),
           cb2 = cur === "combinado";
@@ -349,7 +349,7 @@ function novoLancModal(preId, opt) {
           }),
           (cb2 ? "Cobrança única criada (" + brl(v) + ")." : "Lançamento criado.") +
             (svcK && atc.checked ? " Atendimento lançado no histórico." : "")
-        ).then(close);
+        ).then(fecharSeDeuCerto(close));
       })
     );
   });
@@ -400,7 +400,7 @@ function pixModal() {
           b,
           api("/api/admin/pix", { chave: normalizarChavePix(ch.value, tp.value), nome: nm.value.trim() }),
           "Chave Pix salva."
-        ).then(close);
+        ).then(fecharSeDeuCerto(close));
       })
     );
   });

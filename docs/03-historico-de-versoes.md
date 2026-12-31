@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "68"
+versao: "69"
 data: 31/12/2026
 ---
 
@@ -696,6 +696,24 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Catálogo atualizado? | Sim (I10). |
 | Testes realizados | Contrato: antes e depois da divisão, 96 pedidos e 26 tabelas idênticos; o bloqueio de src/ mudou só as 3 respostas esperadas. Bateria inteira (39 arquivos). Simulador oficial do Cloudflare (wrangler pages dev) com banco local: páginas e APIs respondendo. |
 | Pendências de validação | Etapa 1, próximas partes: registro numerado de mudanças do banco; dividir o código do painel e da Área do Paciente. |
+
+## Versão 69
+
+| Campo | Registro |
+|---|---|
+| Data | 31/12/2026 |
+| Objetivo | Itens 9 a 12 da revisão de 30/12/2026 (o 13 já entrou na V67). **Versão documentada.** |
+| Adicionado | Nada novo na tela. |
+| Alterado | O robô “Publicar no Cloudflare” só publica a partir da branch `main` (rodar à mão em outra branch não publica nada). |
+| Removido (com autorização) | Nada. As branches antigas já incorporadas continuam no GitHub: apagá-las ficou para o proprietário autorizar. |
+| Correções | (9) Quando a gravação falhava (sem internet, WhatsApp repetido, erro do servidor), o painel mostrava o erro, fechava a janela e perdia o que foi digitado; agora a janela fica aberta (cadastro e edição de paciente, pacotes, lançamentos, cobranças, recebimentos e histórico). (10) Atendimento para 2 pessoas aparecia com 1 hora na agenda do celular, e a 2ª hora parecia livre. (11) Um 2º pedido do mesmo WhatsApp em 10 minutos respondia “ok” e era descartado, mesmo para outro atendimento ou para um familiar; agora só o envio repetido de verdade (mesmo atendimento, turno e quantidade de pessoas) é ignorado. (12) Branches antigas podiam publicar em produção pelo botão “Run workflow”. |
+| Mudanças de experiência | Yasmim: em caso de erro, a janela continua aberta para tentar de novo. |
+| Mudanças nas instruções | Manual: nota sobre erro ao salvar. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Sim. |
+| Catálogo atualizado? | Não precisou. |
+| Testes realizados | Novo `testes/v69-painel.mjs` (10, com o painel aberto no Chromium e a internet cortada no meio do cadastro). Bateria inteira. |
+| Pendências de validação | As branches antigas no GitHub ainda podem publicar pelo botão “Run workflow” delas (a trava só existe na `main`); apagar as 40 já incorporadas depende de autorização. |
 
 ## Versão 68
 

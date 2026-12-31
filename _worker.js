@@ -1391,7 +1391,7 @@ async function publicas(c) {
     for (let i = 0; i < tk.length; i++) dif |= tk.charCodeAt(i) ^ c2.t.charCodeAt(i);
     if (dif) return new Response("Link inválido ou desativado.", { status: 404 });
     const desde = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10), ls = (await db.prepare(
-      "SELECT id,nome,whatsapp,servico,endereco,bairro,hdia,hhora,agendado,notas,deslocamento FROM leads WHERE status='Agendado' AND (hdia>=? OR substr(agendado,1,10)>=?) ORDER BY id DESC LIMIT 500"
+      "SELECT id,nome,whatsapp,servico,endereco,bairro,hdia,hhora,agendado,notas,deslocamento,pessoas FROM leads WHERE status='Agendado' AND (hdia>=? OR substr(agendado,1,10)>=?) ORDER BY id DESC LIMIT 500"
     ).bind(desde, desde).all()).results;
     const esc = (v) => String(v || "").replace(/[\\;,]/g, (c3) => "\\" + c3).replace(/\r?\n/g, "\\n"), u = (t) => new Date(t).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""), fold = (l) => {
       let o = "", x = l;
@@ -1421,7 +1421,8 @@ async function publicas(c) {
         "UID:lead-" + l.id + "@yasmim-araujo",
         "DTSTAMP:" + u(Date.now()),
         "DTSTART:" + u(t),
-        "DTEND:" + u(t + 36e5),
+        /* V69: atendimento para 2 pessoas ocupa 2 horas na agenda do celular (antes aparecia com 1 e a 2ª hora parecia livre) */
+        "DTEND:" + u(t + 36e5 * (Number(l.pessoas) === 2 ? 2 : 1)),
         "SUMMARY:" + esc(
           "Atendimento: " + String(l.nome || "").split(" ").slice(0, 2).join(" ") + (l.servico ? " – " + (NOMES[l.servico] || l.servico) : "")
         )
@@ -1557,7 +1558,9 @@ async function publicas(c) {
         return J({ ok: 1, horario: hz.dia + "T" + hz.hora, prazo_h: c0.prazo_h });
       }
     } else {
-      const dup = await db.prepare("SELECT id FROM leads WHERE whatsapp=? AND criado>?").bind(l.whatsapp, Date.now() - 6e5).first();
+      const dup = await db.prepare(
+        "SELECT id FROM leads WHERE whatsapp=? AND servico=? AND turno=? AND COALESCE(pessoas,1)=? AND criado>?"
+      ).bind(l.whatsapp, l.servico, l.turno, pessoas, Date.now() - 6e5).first();
       if (dup) return J({ ok: 1 });
     }
     let pacItem = "", pacSnap = "", valorPed = (PRECOS[l.servico] || 0) * pessoas;

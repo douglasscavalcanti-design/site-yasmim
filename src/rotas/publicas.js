@@ -85,7 +85,7 @@ export async function publicas(c) {
       ls = (
         await db
           .prepare(
-            "SELECT id,nome,whatsapp,servico,endereco,bairro,hdia,hhora,agendado,notas,deslocamento FROM leads WHERE status='Agendado' AND (hdia>=? OR substr(agendado,1,10)>=?) ORDER BY id DESC LIMIT 500"
+            "SELECT id,nome,whatsapp,servico,endereco,bairro,hdia,hhora,agendado,notas,deslocamento,pessoas FROM leads WHERE status='Agendado' AND (hdia>=? OR substr(agendado,1,10)>=?) ORDER BY id DESC LIMIT 500"
           )
           .bind(desde, desde)
           .all()
@@ -129,7 +129,8 @@ export async function publicas(c) {
         "UID:lead-" + l.id + "@yasmim-araujo",
         "DTSTAMP:" + u(Date.now()),
         "DTSTART:" + u(t),
-        "DTEND:" + u(t + 36e5),
+        /* V69: atendimento para 2 pessoas ocupa 2 horas na agenda do celular (antes aparecia com 1 e a 2ª hora parecia livre) */
+        "DTEND:" + u(t + 36e5 * (Number(l.pessoas) === 2 ? 2 : 1)),
         "SUMMARY:" +
           esc(
             "Atendimento: " +
@@ -307,9 +308,13 @@ export async function publicas(c) {
         return J({ ok: 1, horario: hz.dia + "T" + hz.hora, prazo_h: c0.prazo_h });
       }
     } else {
+      /* V69: só descarta o envio repetido de verdade (mesmo atendimento, mesmo turno, mesma quantidade de pessoas, em 10 min).
+         Antes, um 2º pedido do mesmo WhatsApp para outro atendimento ou para um familiar respondia "ok" e sumia. */
       const dup = await db
-        .prepare("SELECT id FROM leads WHERE whatsapp=? AND criado>?")
-        .bind(l.whatsapp, Date.now() - 600000)
+        .prepare(
+          "SELECT id FROM leads WHERE whatsapp=? AND servico=? AND turno=? AND COALESCE(pessoas,1)=? AND criado>?"
+        )
+        .bind(l.whatsapp, l.servico, l.turno, pessoas, Date.now() - 600000)
         .first();
       if (dup) return J({ ok: 1 });
     }

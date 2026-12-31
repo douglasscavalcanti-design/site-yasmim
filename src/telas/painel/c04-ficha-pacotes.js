@@ -334,7 +334,7 @@ function encerrarModal(k) {
               ok,
               api("/api/admin/pacote", { id: k.id, acao: "encerrar" }),
               "Pacote encerrado. Devolução de " + brl(r.devolucao) + " registrada."
-            ).then(close);
+            ).then(fecharSeDeuCerto(close));
           };
         })
         .catch(function (e) {
@@ -368,7 +368,7 @@ function cancelarPkModal(k) {
             b,
             api("/api/admin/pacote", { id: k.id, acao: "cancelar", motivo: mt.value.trim() }),
             "Pacote cancelado."
-          ).then(close);
+          ).then(fecharSeDeuCerto(close));
         })
       );
     },
@@ -484,7 +484,7 @@ function pacModal(P, k) {
           b,
           api("/api/admin/pacote", body_),
           k ? "Pacote atualizado." : "Pacote criado. O pagamento fica pendente até você confirmar."
-        ).then(close);
+        ).then(fecharSeDeuCerto(close));
       })
     );
   });

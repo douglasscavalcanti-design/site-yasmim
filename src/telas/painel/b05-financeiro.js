@@ -181,6 +181,7 @@ window.__ui = {
   abrirAba: abrirAba,
   kpi: kpi,
   msgErr: msgErr,
+  fecharSeDeuCerto: fecharSeDeuCerto,
   fStat: fStat,
   FORMAS: FORMAS,
   nomeSvc: nomeSvc,

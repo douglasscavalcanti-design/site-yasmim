@@ -5,7 +5,7 @@
 #   2. Ele roda os testes da pasta testes/. Se algum falhar, NADA é publicado.
 #   3. Se os testes passarem, envia os arquivos para o Cloudflare (produção).
 #
-# Também dá para rodar à mão: aba "Actions" > "Publicar no Cloudflare" > "Run workflow".
+# Também dá para rodar à mão: aba "Actions" > "Publicar no Cloudflare" > "Run workflow" (só na branch main).
 # As variáveis secretas e o banco D1 continuam configurados no painel do Cloudflare;
 # este robô não mexe neles.
 
@@ -26,6 +26,8 @@ permissions:
 
 jobs:
   publicar:
+    # V69: só publica a partir da main (rodar à mão em outra branch não publica nada antigo por engano)
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     env:
       CLOUDFLARE_ACCOUNT_ID: 3853a420d4e363862664d5cc81c985dd

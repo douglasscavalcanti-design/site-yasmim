@@ -220,7 +220,8 @@ function errosModal() {
     var acs = actions(bd);
     acs.append(btn("Fechar", "t", close));
     var ok = btn("Marcar como visto", "s", function () {
-      run(ok, api("/api/admin/erros", { todos: 1 }), "Erros marcados como vistos").then(function () {
+      run(ok, api("/api/admin/erros", { todos: 1 }), "Erros marcados como vistos").then(function (r) {
+        if (!r) return;
         close();
         if (window.painel) painel();
       });

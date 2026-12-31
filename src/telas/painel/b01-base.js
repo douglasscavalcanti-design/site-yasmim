@@ -90,6 +90,13 @@ function msgErr(er) {
       "."
   );
 }
+/* V69: fecha a janela só quando a gravação deu certo; se deu erro, a janela fica aberta com o que foi digitado */
+function fecharSeDeuCerto(close) {
+  return function (r) {
+    if (r) close();
+    return r;
+  };
+}
 /* executa uma ação, avisa e recarrega os dados */
 function run(btn, p, ok) {
   if (btn) btn.disabled = true;

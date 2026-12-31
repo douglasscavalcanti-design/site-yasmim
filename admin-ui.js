@@ -96,6 +96,13 @@
         "."
     );
   }
+  /* V69: fecha a janela só quando a gravação deu certo; se deu erro, a janela fica aberta com o que foi digitado */
+  function fecharSeDeuCerto(close) {
+    return function (r) {
+      if (r) close();
+      return r;
+    };
+  }
   /* executa uma ação, avisa e recarrega os dados */
   function run(btn, p, ok) {
     if (btn) btn.disabled = true;
@@ -885,7 +892,7 @@
               b,
               api("/api/admin/lancamento", { id: x.id, acao: "recusar", motivo: mt.value.trim() }),
               "Comprovante recusado. O paciente foi avisado."
-            ).then(close);
+            ).then(fecharSeDeuCerto(close));
           })
         );
       },
@@ -934,7 +941,7 @@
                   b,
                   api("/api/admin/lancamento", { id: x.id, status: "pago", forma_pagamento: fm.value }),
                   "Pagamento confirmado."
-                ).then(close);
+                ).then(fecharSeDeuCerto(close));
             });
           })
         );
@@ -1270,7 +1277,7 @@
                 servico: psv.value
               }),
               "Pacote criado. A cobrança aparece na Área do Paciente."
-            ).then(close);
+            ).then(fecharSeDeuCerto(close));
           }
           var svc = svcK || (des ? "Deslocamento" : ""),
             cb2 = cur === "combinado";
@@ -1294,7 +1301,7 @@
             }),
             (cb2 ? "Cobrança única criada (" + brl(v) + ")." : "Lançamento criado.") +
               (svcK && atc.checked ? " Atendimento lançado no histórico." : "")
-          ).then(close);
+          ).then(fecharSeDeuCerto(close));
         })
       );
     });
@@ -1345,7 +1352,7 @@
             b,
             api("/api/admin/pix", { chave: normalizarChavePix(ch.value, tp.value), nome: nm.value.trim() }),
             "Chave Pix salva."
-          ).then(close);
+          ).then(fecharSeDeuCerto(close));
         })
       );
     });
@@ -1986,6 +1993,7 @@
     abrirAba: abrirAba,
     kpi: kpi,
     msgErr: msgErr,
+    fecharSeDeuCerto: fecharSeDeuCerto,
     fStat: fStat,
     FORMAS: FORMAS,
     nomeSvc: nomeSvc,
@@ -2039,6 +2047,7 @@ window.__ui.prazoPk = function (k) {
   var nomeSvc = U.nomeSvc,
     dstr = U.dstr,
     msgErr = U.msgErr,
+    fecharSeDeuCerto = U.fecharSeDeuCerto,
     aprovarModal = U.aprovarModal,
     receberModal = U.receberModal;
   var cmp = function (a, b) {
@@ -3055,7 +3064,7 @@ window.__ui.prazoPk = function (k) {
                 ok,
                 api("/api/admin/pacote", { id: k.id, acao: "encerrar" }),
                 "Pacote encerrado. Devolução de " + brl(r.devolucao) + " registrada."
-              ).then(close);
+              ).then(fecharSeDeuCerto(close));
             };
           })
           .catch(function (e) {
@@ -3089,7 +3098,7 @@ window.__ui.prazoPk = function (k) {
               b,
               api("/api/admin/pacote", { id: k.id, acao: "cancelar", motivo: mt.value.trim() }),
               "Pacote cancelado."
-            ).then(close);
+            ).then(fecharSeDeuCerto(close));
           })
         );
       },
@@ -3205,7 +3214,7 @@ window.__ui.prazoPk = function (k) {
             b,
             api("/api/admin/pacote", body_),
             k ? "Pacote atualizado." : "Pacote criado. O pagamento fica pendente até você confirmar."
-          ).then(close);
+          ).then(fecharSeDeuCerto(close));
         })
       );
     });
@@ -3479,7 +3488,7 @@ window.__ui.prazoPk = function (k) {
               pago: pg.checked && (!sk.value || dlc.checked) ? 1 : 0
             }),
             "Atendimento registrado."
-          ).then(close);
+          ).then(fecharSeDeuCerto(close));
         })
       );
     });
@@ -3827,7 +3836,7 @@ window.__ui.prazoPk = function (k) {
             return r;
           }),
           P ? "Dados atualizados." : "Paciente cadastrado."
-        ).then(close);
+        ).then(fecharSeDeuCerto(close));
       })
     );
   }
@@ -4523,7 +4532,8 @@ window.__ui.prazoPk = function (k) {
       var acs = actions(bd);
       acs.append(btn("Fechar", "t", close));
       var ok = btn("Marcar como visto", "s", function () {
-        run(ok, api("/api/admin/erros", { todos: 1 }), "Erros marcados como vistos").then(function () {
+        run(ok, api("/api/admin/erros", { todos: 1 }), "Erros marcados como vistos").then(function (r) {
+          if (!r) return;
           close();
           if (window.painel) painel();
         });

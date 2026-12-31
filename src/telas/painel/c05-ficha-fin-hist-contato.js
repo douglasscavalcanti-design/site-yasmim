@@ -266,7 +266,7 @@ function sessaoModal(P, pkId) {
             pago: pg.checked && (!sk.value || dlc.checked) ? 1 : 0
           }),
           "Atendimento registrado."
-        ).then(close);
+        ).then(fecharSeDeuCerto(close));
       })
     );
   });

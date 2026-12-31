@@ -15,6 +15,7 @@ var U = window.__ui,
 var nomeSvc = U.nomeSvc,
   dstr = U.dstr,
   msgErr = U.msgErr,
+  fecharSeDeuCerto = U.fecharSeDeuCerto,
   aprovarModal = U.aprovarModal,
   receberModal = U.receberModal;
 var cmp = function (a, b) {

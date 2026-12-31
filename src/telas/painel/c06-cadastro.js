@@ -38,7 +38,7 @@ function pacForm(P, bd, close) {
           return r;
         }),
         P ? "Dados atualizados." : "Paciente cadastrado."
-      ).then(close);
+      ).then(fecharSeDeuCerto(close));
     })
   );
 }

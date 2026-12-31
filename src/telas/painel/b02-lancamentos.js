@@ -602,7 +602,7 @@ function recusarModal(id) {
             b,
             api("/api/admin/lancamento", { id: x.id, acao: "recusar", motivo: mt.value.trim() }),
             "Comprovante recusado. O paciente foi avisado."
-          ).then(close);
+          ).then(fecharSeDeuCerto(close));
         })
       );
     },
@@ -651,7 +651,7 @@ function receberModal(id) {
                 b,
                 api("/api/admin/lancamento", { id: x.id, status: "pago", forma_pagamento: fm.value }),
                 "Pagamento confirmado."
-              ).then(close);
+              ).then(fecharSeDeuCerto(close));
           });
         })
       );
