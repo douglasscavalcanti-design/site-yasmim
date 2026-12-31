@@ -2630,7 +2630,7 @@ async function paciente(c) {
       {
         const pc = await db.prepare("SELECT nome FROM pacientes WHERE id=?").bind(pid).first();
         const lx = await db.prepare("SELECT servico,hdia,hhora,agendado FROM leads WHERE id=?").bind(id).first();
-        avisarYasmim(
+        await avisarYasmim(
           "Cancelamento: " + primeiroNome(pc && pc.nome || "Paciente") + (lx && lx.servico ? " · " + (NOMES[lx.servico] || lx.servico) : "") + (lx ? " · " + quandoTxt(lx) : "")
         );
       }
