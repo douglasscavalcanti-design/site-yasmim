@@ -2840,7 +2840,11 @@ async function admin(c) {
         "tentativas",
         "portal_convites",
         "push_inscricoes",
-        "portal_contas"
+        "portal_contas",
+        /* V68: passkeys não vão na cópia (restaurar reviveria um acesso já removido) */
+        "passkeys",
+        "passkey_desafios",
+        "admin_push"
       ]), CFG_FORA = ["vapid", "totp_last", "sessions_revoked_before", "agenda_ics"];
       const nomes = (await db.prepare(
         "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%' AND name NOT LIKE 'd1_%' ORDER BY name"

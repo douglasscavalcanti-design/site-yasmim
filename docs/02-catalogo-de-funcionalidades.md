@@ -1,7 +1,7 @@
 ---
 titulo: Catálogo de Funcionalidades e Regras de Negócio
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "67"
+versao: "68"
 data: 23/12/2026
 ---
 
@@ -258,6 +258,12 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Resultado esperado | Login só com senha + código. |
 | Limitações | Perda do celular exige suporte técnico. |
 | Status | **Implementada, depende de configuração** |
+
+### B8 Restauração da cópia de segurança (V68)
+
+- `ferramentas/restaurar-copia.mjs` gera o arquivo de comandos para um banco novo. Reconhece o próprio arquivo também no Windows (antes gerava arquivo vazio sem erro). Texto com mais de 30 mil caracteres entra vazio e é completado em pedaços, para nenhum comando passar dos 100 mil bytes do D1; se algum passar, a ferramenta para com erro.
+- A cópia baixada pelo painel não leva passkeys nem o aparelho de avisos da Yasmim; a ferramenta também ignora essas tabelas em cópias antigas.
+- Ensaio: `testes/v68-restauracao.mjs` (cópia → comandos → banco novo → comprovante de 300 KB abre igual ao original). Também ensaiado no banco simulado do Cloudflare (wrangler `--local`): a versão antiga falha com “statement too long”, a nova restaura tudo.
 
 ### B7 Regras de dinheiro num só lugar (V67)
 

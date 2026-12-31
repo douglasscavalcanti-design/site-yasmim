@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "67"
+versao: "68"
 data: 31/12/2026
 ---
 
@@ -696,6 +696,24 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Catálogo atualizado? | Sim (I10). |
 | Testes realizados | Contrato: antes e depois da divisão, 96 pedidos e 26 tabelas idênticos; o bloqueio de src/ mudou só as 3 respostas esperadas. Bateria inteira (39 arquivos). Simulador oficial do Cloudflare (wrangler pages dev) com banco local: páginas e APIs respondendo. |
 | Pendências de validação | Etapa 1, próximas partes: registro numerado de mudanças do banco; dividir o código do painel e da Área do Paciente. |
+
+## Versão 68
+
+| Campo | Registro |
+|---|---|
+| Data | 31/12/2026 |
+| Objetivo | Garantir que a cópia de segurança possa mesmo ser restaurada (revisão de 30/12/2026, itens 7, 8 e 25). **Versão documentada.** |
+| Adicionado | Ensaio automático de restauração (`testes/v68-restauracao.mjs`). |
+| Alterado | A cópia de segurança deixa de levar as passkeys e o aparelho de avisos da Yasmim. A ferramenta de restauração grava textos grandes em pedaços e avisa quantos comandos gerou. |
+| Removido (com autorização) | Nada. |
+| Correções | (7) No Windows, a ferramenta terminava sem erro e gerava um arquivo vazio. (8) Comprovante guardado no banco acima de uns 75 KB gerava um comando maior que o limite do D1, e a restauração falhava. (25) Restaurar uma cópia trazia de volta passkeys já removidas. |
+| Mudanças de experiência | Nenhuma para a Yasmim nem para os pacientes. |
+| Mudanças nas instruções | Manual: nota sobre restauração. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Sim. |
+| Catálogo atualizado? | Sim (B8). |
+| Testes realizados | Novo `testes/v68-restauracao.mjs` (11; na versão anterior 4 falham e a ferramenta nem roda como programa). Ensaio no banco simulado do Cloudflare (wrangler 3.90 `--local`): versão antiga recusada com “statement too long”; versão nova restaurou o comprovante de 300 KB inteiro. Bateria inteira. |
+| Pendências de validação | Ensaio no Windows de verdade não foi feito (só simulado). |
 
 ## Versão 67
 

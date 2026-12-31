@@ -1,7 +1,7 @@
 ---
 titulo: Manual de Uso e Administração da Plataforma
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "67"
+versao: "68"
 data: 23/12/2026
 ---
 
@@ -1129,6 +1129,7 @@ Na Área do paciente, em **Meus pacotes**, o paciente vê a situação, as sess�
 - Os arquivos têm dados pessoais e de saúde dos pacientes: **não envie por WhatsApp nem por e-mail** e não deixe em computador compartilhado.
 - A cópia não leva senhas, acessos dos pacientes nem chaves internas. Depois de uma restauração, envie um novo convite de acesso para cada paciente.
 - Restaurar é um trabalho técnico (num banco novo, com a ferramenta do projeto). Não tente fazer sozinha: chame o suporte técnico.
+- Desde a versão 68, a restauração funciona também em computador Windows, aceita comprovantes grandes guardados no banco (são gravados em pedaços) e foi ensaiada num banco de teste. As passkeys **não** vão na cópia: depois de uma restauração, cada pessoa cria a passkey de novo (a senha continua valendo após o novo convite).
 
 **Se apresentar problema:** se aparecer “muitas requisições”, aguarde 1 minuto. Se o comprovante vier marcado como ilegível, ele já estava com defeito; peça ao paciente para reenviar.
 
