@@ -337,6 +337,20 @@ var MIGRACOES = [
         "CREATE TABLE IF NOT EXISTS passkey_desafios(hash TEXT PRIMARY KEY, area TEXT, tipo TEXT, dono TEXT, expira INTEGER)"
       ).run();
     }
+  },
+  {
+    id: 6,
+    nome: "V70: passkey presa à senha e índices das páginas públicas",
+    rodar: async (db) => {
+      try {
+        await db.prepare("ALTER TABLE passkeys ADD COLUMN marca TEXT").run();
+      } catch (e) {
+        if (!/duplicate column/i.test(String(e && e.message || e))) throw e;
+      }
+      await db.prepare("CREATE INDEX IF NOT EXISTS idx_leads_hdia ON leads(hdia)").run();
+      await db.prepare("CREATE INDEX IF NOT EXISTS idx_leads_status ON leads(status)").run();
+      await db.prepare("CREATE INDEX IF NOT EXISTS idx_reviews_aprovada ON reviews(aprovada)").run();
+    }
   }
 ];
 var preparar = async (db) => {
@@ -1370,7 +1384,7 @@ async function publicas(c) {
   };
   if (p === "/api/track" && m === "POST") {
     if (!jsonPost()) return J({ erro: "requisicao invalida" }, 403);
-    if (!await rate("track", 120, 6e4)) return J({ ok: 1 }, 202);
+    if (!await rate("track_dia", 300, 864e5) || !await rate("track", 30, 6e4)) return J({ ok: 1 }, 202);
     const b = await body();
     if (!b) return J({ erro: "dados invalidos" }, 400);
     const uid = String(b.uid || "").toLowerCase();
@@ -1497,10 +1511,10 @@ async function publicas(c) {
     const mes = url.searchParams.get("mes") || REC().dia.slice(0, 7), np = url.searchParams.get("pessoas") === "2" ? 2 : 1;
     if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(mes)) return J({ erro: "mes" }, 400);
     const cfg2 = await agCfg(), now = Date.now();
-    const ab = (await db.prepare("SELECT dia,hora FROM horarios WHERE dia LIKE ? ORDER BY dia,hora LIMIT 800").bind(mes + "-%").all()).results;
+    const ab = (await db.prepare("SELECT dia,hora FROM horarios WHERE dia>=? AND dia<=? ORDER BY dia,hora LIMIT 800").bind(mes + "-01", mes + "-31").all()).results;
     const oc = (await db.prepare(
-      "SELECT hdia,hhora,pessoas FROM leads WHERE hdia LIKE ? AND status IN " + ATIVO + " AND NOT(status IN ('Novo','Em contato') AND reserva_expira>0 AND reserva_expira<?)"
-    ).bind(mes + "-%", now).all()).results;
+      "SELECT hdia,hhora,pessoas FROM leads WHERE hdia>=? AND hdia<=? AND status IN " + ATIVO + " AND NOT(status IN ('Novo','Em contato') AND reserva_expira>0 AND reserva_expira<?)"
+    ).bind(mes + "-01", mes + "-31", now).all()).results;
     const dias = {};
     for (const x of ab) {
       if (slotMs(x.dia, x.hora) - now < cfg2.antecedencia_h * 36e5) continue;
@@ -1552,7 +1566,7 @@ async function publicas(c) {
     if (b.consent !== true) return J({ erro: "consentimento" }, 400);
     if (!await tsOk(env, b.cf, req, url.hostname)) return J({ erro: "verificacao" }, 403);
     if (hz) {
-      const ja = await db.prepare("SELECT id FROM leads WHERE whatsapp=? AND hdia=? AND hhora=? AND status IN " + ATIVO).bind(l.whatsapp, hz.dia, hz.hora).first();
+      const ja = await db.prepare("SELECT id FROM leads WHERE whatsapp=? AND hdia=? AND hhora=? AND criado>? AND status IN " + ATIVO).bind(l.whatsapp, hz.dia, hz.hora, Date.now() - 6e5).first();
       if (ja) {
         const c0 = await agCfg();
         return J({ ok: 1, horario: hz.dia + "T" + hz.hora, prazo_h: c0.prazo_h });
@@ -1686,9 +1700,7 @@ async function publicas(c) {
     if (b.consent !== true) return J({ erro: "consentimento" }, 400);
     if (!await tsOk(env, b.cf, req, url.hostname)) return J({ erro: "verificacao" }, 403);
     const now = Date.now(), ja = await db.prepare("SELECT id FROM lista_espera WHERE whatsapp=? AND status='aguardando'").bind(wa).first();
-    if (ja)
-      await db.prepare("UPDATE lista_espera SET nome=?,servico=?,turno=?,bairro=?,obs=?,atualizado=? WHERE id=?").bind(e.nome, e.servico, e.turno, e.bairro, e.obs, now, ja.id).run();
-    else {
+    if (!ja) {
       const n = await db.prepare("SELECT COUNT(*) n FROM lista_espera WHERE status='aguardando'").first();
       if (Number(n && n.n) >= 300) return J({ erro: "lista_cheia" }, 409);
       await db.prepare(
@@ -1943,7 +1955,7 @@ async function gastarDesafio(db, d, area, tipo, dono) {
   const r = await db.prepare("DELETE FROM passkey_desafios WHERE hash=? AND area=? AND tipo=? AND dono=? AND expira>?").bind(hx(await sha(d)), area, tipo, dono, Date.now()).run();
   return !!(r.meta && r.meta.changes === 1);
 }
-async function passkeyEntrar(c, area, abrir, donoValido) {
+async function passkeyEntrar(c, area, abrir, donoValido, marcaDe) {
   const { p, m, db, url, body, rate, jsonPost } = c;
   const base = "/api/" + area + "/passkey/";
   if (!p.startsWith(base) || m !== "POST") return null;
@@ -1965,13 +1977,15 @@ async function passkeyEntrar(c, area, abrir, donoValido) {
       return J({ erro: "passkey_invalida" }, 401);
     const ok = await conferirEntrada(b, url, pk);
     if (!ok || !await donoValido(pk.dono)) return J({ erro: "passkey_invalida" }, 401);
-    await db.prepare("UPDATE passkeys SET contador=?, ultimo=? WHERE id=?").bind(ok.cont, Date.now(), pk.id).run();
+    const marca = await marcaDe(pk.dono);
+    if (!marca || pk.marca && pk.marca !== marca) return J({ erro: "passkey_senha_trocada" }, 401);
+    await db.prepare("UPDATE passkeys SET contador=?, ultimo=?, marca=? WHERE id=?").bind(ok.cont, Date.now(), marca, pk.id).run();
     return abrir(pk.dono, b);
   }
   return null;
 }
-async function passkeyConta(c, area, dono, nomeUsuario) {
-  const { p, m, db, url, body } = c;
+async function passkeyConta(c, area, dono, nomeUsuario, seg) {
+  const { p, m, db, url, body, rate } = c;
   if (p === "/api/" + area + "/passkeys" && m === "GET") {
     const r = await db.prepare("SELECT id,nome,criado,ultimo FROM passkeys WHERE area=? AND dono=? ORDER BY id").bind(area, dono).all();
     return J({ passkeys: r.results || [] }, 200, { "Cache-Control": "no-store" });
@@ -1979,6 +1993,11 @@ async function passkeyConta(c, area, dono, nomeUsuario) {
   const base = "/api/" + area + "/passkey/";
   if (!p.startsWith(base) || m !== "POST") return null;
   if (p === base + "opcoes-criar") {
+    const bs = await body();
+    const senha = String(bs && bs.senha || "");
+    if (!senha || senha.length > 128) return J({ erro: "senha_necessaria" }, 400);
+    if (!await rate(area + "_pk_senha", 6, 15 * 6e4)) return J({ erro: "muitas_tentativas" }, 429);
+    if (!await seg.conferir(senha)) return J({ erro: "senha_incorreta" }, 401);
     const r = await db.prepare("SELECT cred FROM passkeys WHERE area=? AND dono=?").bind(area, dono).all();
     const ja = (r.results || []).map((x) => x.cred);
     if (ja.length >= MAX_POR_DONO) return J({ erro: "limite_de_passkeys" }, 409);
@@ -1997,8 +2016,21 @@ async function passkeyConta(c, area, dono, nomeUsuario) {
     const nome = String(b.nome || "").replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, 60);
     try {
       await db.prepare(
-        "INSERT INTO passkeys(area,dono,cred,chave,alg,contador,nome,criado) SELECT ?,?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM passkeys WHERE area=? AND dono=?)<?"
-      ).bind(area, dono, v.cred, v.chave, v.alg, v.cont, nome || "Passkey", Date.now(), area, dono, MAX_POR_DONO).run();
+        "INSERT INTO passkeys(area,dono,cred,chave,alg,contador,nome,criado,marca) SELECT ?,?,?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM passkeys WHERE area=? AND dono=?)<?"
+      ).bind(
+        area,
+        dono,
+        v.cred,
+        v.chave,
+        v.alg,
+        v.cont,
+        nome || "Passkey",
+        Date.now(),
+        await seg.marca(),
+        area,
+        dono,
+        MAX_POR_DONO
+      ).run();
     } catch (e) {
       if (/unique|constraint/i.test(String(e && e.message || e))) return J({ erro: "passkey_ja_cadastrada" }, 409);
       throw e;
@@ -2101,6 +2133,10 @@ async function paciente(c) {
     await db.prepare("INSERT INTO portal_sessoes(paciente_id,token_hash,expira,criado) VALUES(?,?,?,?)").bind(iv.paciente_id, hx(await sha(st)), exp, Date.now()).run();
     return J({ ok: 1 }, 200, { "Set-Cookie": pckSet(st, 8 * 36e5) });
   }
+  const marcaPaciente = async (id) => {
+    const ct = await db.prepare("SELECT senha_hash FROM portal_contas WHERE paciente_id=?").bind(id).first();
+    return ct && ct.senha_hash ? hx(await sha("pk-marca|" + ct.senha_hash)).slice(0, 32) : "";
+  };
   const pkE = await passkeyEntrar(
     c,
     "paciente",
@@ -2114,7 +2150,8 @@ async function paciente(c) {
       const id = Number(String(dono).slice(2));
       if (!/^p:\d+$/.test(dono) || !Number.isSafeInteger(id)) return false;
       return !!await db.prepare("SELECT paciente_id FROM portal_contas WHERE paciente_id=?").bind(id).first();
-    }
+    },
+    (dono) => marcaPaciente(Number(String(dono).slice(2)))
   );
   if (pkE) return pkE;
   if (p === "/api/paciente/login" && m === "POST") {
@@ -2163,7 +2200,13 @@ async function paciente(c) {
       const pc = await db.prepare("SELECT nome,whatsapp FROM pacientes WHERE id=?").bind(pid).first();
       const pt = String(pc && pc.nome || "Paciente").trim().split(/\s+/), fim = String(pc && pc.whatsapp || "").replace(/\D/g, "").slice(-4);
       const nm = pt[0] + (pt.length > 1 ? " " + pt[pt.length - 1][0] + "." : "") + (fim ? " · final " + fim : "") + " - Área do Paciente";
-      const pkC = await passkeyConta(c, "paciente", "p:" + pid, nm);
+      const pkC = await passkeyConta(c, "paciente", "p:" + pid, nm, {
+        conferir: async (senha) => {
+          const ct = await db.prepare("SELECT salt,senha_hash FROM portal_contas WHERE paciente_id=?").bind(pid).first();
+          return !!ct && await igual(await passHash(senha, ct.salt), ct.senha_hash);
+        },
+        marca: () => marcaPaciente(pid)
+      });
       if (pkC) return pkC;
     }
     if (p === "/api/paciente/avisos" && m === "GET") {
@@ -2665,6 +2708,7 @@ async function paciente(c) {
       const salt = token().slice(0, 32), hash = await passHash(nova, salt), agora = Date.now();
       await db.prepare("UPDATE portal_contas SET salt=?,senha_hash=?,alterado=? WHERE paciente_id=?").bind(salt, hash, agora, pid).run();
       await db.prepare("DELETE FROM portal_sessoes WHERE paciente_id=? AND token_hash<>?").bind(pid, hx(await sha(mm[1]))).run();
+      await db.prepare("DELETE FROM passkeys WHERE area='paciente' AND dono=?").bind("p:" + pid).run();
       await db.prepare("INSERT INTO portal_eventos(paciente_id,acao,criado) VALUES(?,?,?)").bind(pid, "senha_alterada", agora).run();
       return J({ ok: 1 });
     }
@@ -2675,6 +2719,7 @@ async function paciente(c) {
 // src/rotas/admin.js
 async function admin(c) {
   const { req, env, ctx, url, p, m, db, ARQ, guardaArq, lerProva, chavesDe, soltarArq, body, dia, rate, REC, validDia, validHora, hmin, agCfg, hist, varrer, inicioLead, JANELA_LEMBRETE, lembrar, vincular, cobrar, avisar, vapid, PUSH_HOSTS, quandoTxt, plural, reais, hojeR, somaDias, catPadrao, catalogo, lerSnap, CONS, RES, PKST, pkLer, pkVer, pkHist, pkMover, LT, LZ, pkSync, posConsumo, varrerPacotes, criarPacoteDoLead, liberarReservas, cancelarPacote, calcDevolucao, novoHorarioDia, sameOrigin, jsonPost } = c;
+  const marcaAdmin = async () => env.ADMIN_KEY && env.SESSION_SECRET ? (await hmac(String(env.SESSION_SECRET), "pk-marca|" + String(env.ADMIN_KEY))).slice(0, 32) : "";
   const pkE = await passkeyEntrar(
     c,
     "admin",
@@ -2682,7 +2727,8 @@ async function admin(c) {
       const ms = b.manter ? 3 * 864e5 : 8 * 36e5, tk = await emitir(env, ms);
       return J({ ok: 1 }, 200, { "Set-Cookie": ckSet(tk, ms) });
     },
-    async (dono) => dono === "admin" && !!env.ADMIN_USER && !!env.ADMIN_KEY && String(env.ADMIN_KEY).length >= 16 && String(env.SESSION_SECRET || "").length >= 32
+    async (dono) => dono === "admin" && !!env.ADMIN_USER && !!env.ADMIN_KEY && String(env.ADMIN_KEY).length >= 16 && String(env.SESSION_SECRET || "").length >= 32,
+    marcaAdmin
   );
   if (pkE) return pkE;
   if (p === "/api/admin/login" && m === "POST") {
@@ -2721,7 +2767,10 @@ async function admin(c) {
   }
   if (!await autorizado(req, env, db)) return J({ erro: "nao autorizado" }, 401);
   if (m === "POST" && !jsonPost() && p !== "/api/admin/comprovante") return J({ erro: "requisicao invalida" }, 403);
-  const pkC = await passkeyConta(c, "admin", "admin", "Painel - Yasmim Araújo");
+  const pkC = await passkeyConta(c, "admin", "admin", "Painel - Yasmim Araújo", {
+    conferir: async (senha) => !!env.ADMIN_KEY && await igual(senha, String(env.ADMIN_KEY)),
+    marca: marcaAdmin
+  });
   if (pkC) return pkC;
   if (p === "/api/admin/push" && m === "GET") {
     const v = await vapid(), n = await db.prepare("SELECT COUNT(*) n FROM admin_push").first();
@@ -4081,7 +4130,7 @@ var index_default = {
       }
       {
         const k = netKey(req.headers.get("cf-connecting-ip"));
-        if (!burst("api|" + k, 240, 6e4) || p === "/api/track" && !burst("trk|" + k, 90, 6e4) || /^\/api\/(admin\/login|paciente\/(login|ativar))$/.test(p) && !burst("aut|" + k, 30, 6e4))
+        if (!burst("api|" + k, 240, 6e4) || p === "/api/track" && !burst("trk|" + k, 30, 6e4) || /^\/api\/(admin\/login|paciente\/(login|ativar))$/.test(p) && !burst("aut|" + k, 30, 6e4))
           return J({ erro: "muitas_requisicoes" }, 429, { "Retry-After": "30" });
       }
       const MT = {

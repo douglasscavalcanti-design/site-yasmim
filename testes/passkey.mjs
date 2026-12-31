@@ -43,17 +43,17 @@ const UH={};async function assinar(area,K,o={}){const ch=o.ch||(await api('/api/
   return {id:b64u(K.id),clientDataJSON:b64u(cd),authenticatorData:b64u(ad),signature:b64u(der(sig)),userHandle:o.uh!==undefined?o.uh:(UH[b64u(K.id)]||''),ch}}
 await api('/api/public');
 // ---- painel
-let r=await api('/api/admin/passkey/opcoes-criar',{});ck('painel logado pede desafio para criar',r.s===200&&r.j.desafio&&r.j.rpId==='localhost',JSON.stringify(r));
+let r=await api('/api/admin/passkey/opcoes-criar',{senha:'k'.repeat(20)});ck('painel logado pede desafio para criar',r.s===200&&r.j.desafio&&r.j.rpId==='localhost',JSON.stringify(r));
 const KA=await novaChave();
 ck('cadastro com outra origem é recusado',(await criar('admin',r.j.desafio,KA,{origin:'https://site-falso.com'})).s===400);
-r=await api('/api/admin/passkey/opcoes-criar',{});
+r=await api('/api/admin/passkey/opcoes-criar',{senha:'k'.repeat(20)});
 ck('cadastro sem verificação do usuário (digital/rosto/PIN) é recusado',(await criar('admin',r.j.desafio,KA,{flags:0x41})).s===400);
-r=await api('/api/admin/passkey/opcoes-criar',{});const chA=r.j.desafio;
+r=await api('/api/admin/passkey/opcoes-criar',{senha:'k'.repeat(20)});const chA=r.j.desafio;
 ck('cadastro certo é aceito',(await criar('admin',chA,KA,{},r.j.usuario.id)).s===200);
 ck('o mesmo desafio não serve de novo',(await criar('admin',chA,await novaChave())).s===400);
 ck('lista mostra 1 passkey do painel',(await api('/api/admin/passkeys')).j.passkeys.length===1);
 ADMC='';
-ck('sem login não dá para criar passkey do painel',(await api('/api/admin/passkey/opcoes-criar',{})).s===401);
+ck('sem login não dá para criar passkey do painel',(await api('/api/admin/passkey/opcoes-criar',{senha:'k'.repeat(20)})).s===401);
 let a=await assinar('admin',KA);r=await api('/api/admin/passkey/entrar',a);
 ck('entrar com passkey abre o painel (cookie de sessão)',r.s===200&&/__Host-ya=/.test(r.c||''),JSON.stringify(r));
 const ck2=(r.c||'').split(';')[0];ADMC=ck2;ck('a sessão aberta pela passkey funciona',(await api('/api/admin/dados')).s===200);ADMC='';
@@ -71,7 +71,7 @@ ck('passkey desconhecida é recusada',(await api('/api/admin/passkey/entrar',awa
 ADMC=ADM;await api('/api/admin/paciente',{nome:'Ana Exemplo',whatsapp:'5581977776666',bairro:'Boa Viagem',endereco:'Rua A, 1'});
 const pid=db.raw.prepare("SELECT id FROM pacientes WHERE nome='Ana Exemplo'").get().id;
 const inv=await api('/api/admin/convite',{paciente_id:pid});const at=await api('/api/paciente/ativar',{token:inv.j.url.split('ativar=')[1],senha:'SenhaAna#2026x'});PC=(at.c||'').split(';')[0];
-r=await api('/api/paciente/passkey/opcoes-criar',{});const KP=await novaChave();
+r=await api('/api/paciente/passkey/opcoes-criar',{senha:'SenhaAna#2026x'});const KP=await novaChave();
 ck('paciente cria passkey na sua área',r.s===200&&(await criar('paciente',r.j.desafio,KP,{},r.j.usuario.id)).s===200);
 ck('nome no celular separa pessoas: primeiro nome, inicial e final do WhatsApp',r.j.usuario.nome==='Ana E. · final 6666 - Área do Paciente',r.j.usuario.nome);
 PC='';
@@ -82,7 +82,7 @@ PC=(r.c||'').split(';')[0];ck('a sessão da paciente funciona',(await api('/api/
 ADMC=ADM;await api('/api/admin/paciente',{nome:'Ana Teste',whatsapp:'5581955554444',bairro:'Pina',endereco:'Rua B, 2'});
 const pid2=db.raw.prepare("SELECT id FROM pacientes WHERE nome='Ana Teste'").get().id;
 const inv2=await api('/api/admin/convite',{paciente_id:pid2});const at2=await api('/api/paciente/ativar',{token:inv2.j.url.split('ativar=')[1],senha:'SenhaAna2#2026x'});PC=(at2.c||'').split(';')[0];
-r=await api('/api/paciente/passkey/opcoes-criar',{});const KP2=await novaChave();await criar('paciente',r.j.desafio,KP2,{},r.j.usuario.id);
+r=await api('/api/paciente/passkey/opcoes-criar',{senha:'SenhaAna2#2026x'});const KP2=await novaChave();await criar('paciente',r.j.desafio,KP2,{},r.j.usuario.id);
 ck('duas "Ana" no mesmo aparelho aparecem diferentes na lista do celular',r.j.usuario.nome==='Ana T. · final 4444 - Área do Paciente',r.j.usuario.nome);
 PC='';
 for(let i=0;i<3;i++){const r1=await api('/api/paciente/passkey/entrar',await assinar('paciente',KP)),r2=await api('/api/paciente/passkey/entrar',await assinar('paciente',KP2));

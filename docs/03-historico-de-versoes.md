@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "69"
+versao: "70"
 data: 31/12/2026
 ---
 
@@ -696,6 +696,24 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Catálogo atualizado? | Sim (I10). |
 | Testes realizados | Contrato: antes e depois da divisão, 96 pedidos e 26 tabelas idênticos; o bloqueio de src/ mudou só as 3 respostas esperadas. Bateria inteira (39 arquivos). Simulador oficial do Cloudflare (wrangler pages dev) com banco local: páginas e APIs respondendo. |
 | Pendências de validação | Etapa 1, próximas partes: registro numerado de mudanças do banco; dividir o código do painel e da Área do Paciente. |
+
+## Versão 70
+
+| Campo | Registro |
+|---|---|
+| Data | 31/12/2026 |
+| Objetivo | Itens 21 a 24 (segurança) da revisão de 30/12/2026. **Versão documentada.** |
+| Adicionado | Campo de senha ao criar passkey (painel e Área do Paciente). Migração 6: coluna `marca` nas passkeys e 3 índices. |
+| Alterado | Contador de visitas com limite de 30 por minuto e 300 por dia por pessoa. Calendário do site busca o mês por faixa de datas. |
+| Removido (com autorização) | Nada. |
+| Correções | (21) Passkey era criada sem pedir a senha e continuava valendo depois de trocar a senha. (22) Qualquer visitante que soubesse o WhatsApp de alguém trocava os dados dessa pessoa na lista de espera. (23) O formulário revelava se um WhatsApp tinha atendimento marcado em certo horário. (24) Uma pessoa só podia gastar boa parte da cota grátis do banco pelo contador de visitas e por consultas sem índice. |
+| Mudanças de experiência | Yasmim e pacientes: para criar passkey, digitar a senha. Quem trocar a senha precisa criar a passkey de novo. |
+| Mudanças nas instruções | Manual: criar passkey com a senha; senha trocada cancela passkeys; lista de espera não muda pelo site. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Sim. |
+| Catálogo atualizado? | Sim (B9). |
+| Testes realizados | Novo `testes/v70-seguranca.mjs` (23). Ajustados `passkey.mjs`, `e2e-v65.mjs` (digitam a senha), `v38.mjs` (lista de espera não muda) e `e2e-local.mjs` (2ª aba evita sábado, como a 1ª; falhava em 31/12 também na V69). Contrato regravado (só migração 6 e o limite diário). Bateria inteira. |
+| Pendências de validação | Regra de limite no Cloudflare (rate limiting) não criada: é mudança de configuração e depende de aprovação. As 40 branches antigas continuam no GitHub (exclusão recusada pelo GitHub nesta sessão). |
 
 ## Versão 69
 

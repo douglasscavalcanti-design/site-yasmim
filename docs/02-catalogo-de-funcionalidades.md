@@ -1,7 +1,7 @@
 ---
 titulo: Catálogo de Funcionalidades e Regras de Negócio
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "69"
+versao: "70"
 data: 23/12/2026
 ---
 
@@ -258,6 +258,14 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Resultado esperado | Login só com senha + código. |
 | Limitações | Perda do celular exige suporte técnico. |
 | Status | **Implementada, depende de configuração** |
+
+### B9 Segurança: passkey, lista de espera, formulário e cota (V70)
+
+- Criar passkey (painel e Área do Paciente) pede a senha atual; 6 tentativas a cada 15 minutos. A passkey guarda uma impressão da senha de quando foi criada: trocar a senha do painel (no Cloudflare) ou a da paciente (ela mesma ou a Yasmim redefinindo) faz as passkeys antigas pararem de entrar (`passkey_senha_trocada`). Trocar a senha na Área do Paciente também apaga as passkeys dela. Passkeys de antes da V70 ficam presas à senha atual no primeiro uso.
+- Lista de espera pelo site: se o WhatsApp já está na lista, nada é alterado (antes qualquer visitante trocava os dados).
+- Pedido com horário: o reenvio só é reconhecido nos 10 minutos seguintes; depois, o WhatsApp de uma paciente recebe a mesma resposta que qualquer pessoa (antes revelava se ela tinha atendimento naquele horário).
+- Cota grátis do banco: calendário lê só o mês pedido (faixa de datas com índice); índices novos em pedidos (data e situação) e avaliações; contador de visitas até 30 por minuto e 300 por dia por pessoa. Regra de limite no próprio Cloudflare não foi criada (mudança de configuração, pede aprovação).
+- Teste: `testes/v70-seguranca.mjs`.
 
 ### B8 Restauração da cópia de segurança (V68)
 

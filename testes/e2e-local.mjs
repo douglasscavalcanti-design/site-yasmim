@@ -45,7 +45,7 @@ const msg=await p.locator('#lm').textContent();ck('pedido com horário: mensagem
 ck('o horário reservado some do calendário',await p.evaluate(()=>!document.querySelector('.ag-hr.on')));
 await p.screenshot({path:OUT+'/02-site-pedido-enviado.png',clip:await p.locator('#fl').boundingBox()});
 // segunda pessoa tenta o mesmo horário (outra aba, calendário já carregado antes)
-const p2=await c.newPage();await p2.goto(B+'/');await p2.waitForSelector('#agbox:not([hidden])');await p2.locator('.ag-d').nth(1).click();await p2.locator('.ag-hr',{hasText:'14:00'}).first().click().catch(()=>{});
+const p2=await c.newPage();await p2.goto(B+'/');await p2.waitForSelector('#agbox:not([hidden])');await p2.locator('.ag-d:not([aria-label^="Sáb"]):not([aria-label^="sáb"])').nth(1).click();await p2.locator('.ag-hr',{hasText:'14:00'}).first().click().catch(()=>{});
 ck('o servidor já não oferece o horário reservado ao segundo paciente (ou vizinhos)',(await p2.locator('.ag-hr',{hasText:'14:00'}).count())===0);
 await p2.close();
 // ---- painel

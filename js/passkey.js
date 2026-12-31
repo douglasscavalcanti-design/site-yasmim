@@ -1,5 +1,5 @@
 /* V65: passkeys (entrar com digital, rosto ou PIN do aparelho). Usado pelo painel e pela Área do Paciente.
-   window.YAPK.suportado() → Promise<boolean>; entrar(area, extra) e criar(area, nome) → Promise (erro com .message). */
+   window.YAPK.suportado() → Promise<boolean>; entrar(area, extra) e criar(area, nome, senha) → Promise (erro com .message). */
 (function () {
   "use strict";
   function b64u(b) {
@@ -95,9 +95,10 @@
           );
       });
     },
-    criar: function (area, nome) {
+    /* V70: criar pede a senha atual (quem pegou o aparelho desbloqueado não consegue criar sem saber a senha) */
+    criar: function (area, nome, senha) {
       var base = "/api/" + area + "/passkey/";
-      return post(base + "opcoes-criar").then(function (o) {
+      return post(base + "opcoes-criar", { senha: senha || "" }).then(function (o) {
         return navigator.credentials
           .create({
             publicKey: {

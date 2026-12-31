@@ -5690,6 +5690,11 @@
     "id": 5,
     "nome": "V65: passkeys (entrar com digital, rosto ou PIN do aparelho)",
     "aplicada": 1797865201000
+   },
+   {
+    "id": 6,
+    "nome": "V70: passkey presa à senha e índices das páginas públicas",
+    "aplicada": 1797865201000
    }
   ],
   "pacientes": [
@@ -5821,6 +5826,11 @@
   ],
   "push_inscricoes": [],
   "rate_events": [
+   {
+    "ip": "c98414103c53043fecde04b68500645ffe73b494831ea973ae9249268fec366c",
+    "scope": "track_dia",
+    "ts": 1797865224000
+   },
    {
     "ip": "c98414103c53043fecde04b68500645ffe73b494831ea973ae9249268fec366c",
     "scope": "track",

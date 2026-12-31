@@ -32,7 +32,7 @@ const dq=p.locator('.av-cel',{hasText:'Entre com a digital ou o rosto'});await d
 ck('Início mostra o destaque "Entre com a digital ou o rosto"',await dq.getByRole('button',{name:'Criar passkey'}).isVisible());
 await dq.screenshot({path:OUT+'/v65-destaque.png'});
 await dq.getByRole('button',{name:'Criar passkey'}).click();const m=p.locator('.mdl-box');await m.waitFor();
-await m.getByRole('button',{name:'Criar passkey neste aparelho'}).click();
+await m.screenshot({path:OUT+'/v70-painel-pede-senha.png'});await m.locator('input[type=password]').fill('k'.repeat(20));await m.getByRole('button',{name:'Criar passkey neste aparelho'}).click();
 await m.getByText('Pronto ✓').waitFor({timeout:10000});
 ck('passkey do painel criada e listada',db.raw.prepare("SELECT COUNT(*) n FROM passkeys WHERE area='admin'").get().n===1&&/criada em/.test(await m.locator('.ps-lista').innerText()));
 await m.screenshot({path:OUT+'/v65-painel-criada.png'});
@@ -53,7 +53,7 @@ const inv=await api('/api/admin/convite',{paciente_id:pid});const at=await api('
 ({c,p}=await pagina({width:390,height:844}));await leitor(c,p);
 await p.goto('http://localhost:8867/paciente');await p.waitForSelector('[data-page=profile]',{timeout:10000});
 await p.click('[data-page=profile]');const cp=p.locator('section.card',{hasText:'Entrar com digital ou rosto'});await cp.waitFor();
-await cp.getByRole('button',{name:'Criar passkey neste aparelho'}).click();await cp.getByText('Pronto ✓').waitFor({timeout:10000});
+await cp.screenshot({path:OUT+'/v70-paciente-pede-senha.png'});await cp.locator('input.ps-senha').fill('SenhaLucas#2026');await cp.getByRole('button',{name:'Criar passkey neste aparelho'}).click();await cp.getByText('Pronto ✓').waitFor({timeout:10000});
 ck('paciente cria passkey no Perfil',db.raw.prepare("SELECT COUNT(*) n FROM passkeys WHERE area='paciente' AND dono=?").get('p:'+pid).n===1&&/criada em/.test(await cp.innerText()));
 await cp.screenshot({path:OUT+'/v65-perfil-paciente.png'});
 PC='';await c.clearCookies();await p.goto('http://localhost:8867/paciente');

@@ -28,7 +28,9 @@ async function gastarDesafio(db, d, area, tipo, dono) {
   return !!(r.meta && r.meta.changes === 1);
 }
 
-export async function passkeyEntrar(c, area, abrir, donoValido) {
+/* V70: "marca" = impressão da senha atual do dono. A passkey guarda a marca de quando foi criada;
+   se a senha mudar, a marca muda e a passkey antiga deixa de valer. Passkey antiga sem marca ganha a marca no 1º uso. */
+export async function passkeyEntrar(c, area, abrir, donoValido, marcaDe) {
   const { p, m, db, url, body, rate, jsonPost } = c;
   const base = "/api/" + area + "/passkey/";
   if (!p.startsWith(base) || m !== "POST") return null;
@@ -52,14 +54,20 @@ export async function passkeyEntrar(c, area, abrir, donoValido) {
       return J({ erro: "passkey_invalida" }, 401);
     const ok = await conferirEntrada(b, url, pk);
     if (!ok || !(await donoValido(pk.dono))) return J({ erro: "passkey_invalida" }, 401);
-    await db.prepare("UPDATE passkeys SET contador=?, ultimo=? WHERE id=?").bind(ok.cont, Date.now(), pk.id).run();
+    const marca = await marcaDe(pk.dono);
+    if (!marca || (pk.marca && pk.marca !== marca)) return J({ erro: "passkey_senha_trocada" }, 401);
+    await db
+      .prepare("UPDATE passkeys SET contador=?, ultimo=?, marca=? WHERE id=?")
+      .bind(ok.cont, Date.now(), marca, pk.id)
+      .run();
     return abrir(pk.dono, b);
   }
   return null;
 }
 
-export async function passkeyConta(c, area, dono, nomeUsuario) {
-  const { p, m, db, url, body } = c;
+/* V70: criar passkey pede a senha de novo (seg.conferir) e grava a marca da senha (seg.marca). */
+export async function passkeyConta(c, area, dono, nomeUsuario, seg) {
+  const { p, m, db, url, body, rate } = c;
   if (p === "/api/" + area + "/passkeys" && m === "GET") {
     const r = await db
       .prepare("SELECT id,nome,criado,ultimo FROM passkeys WHERE area=? AND dono=? ORDER BY id")
@@ -70,6 +78,11 @@ export async function passkeyConta(c, area, dono, nomeUsuario) {
   const base = "/api/" + area + "/passkey/";
   if (!p.startsWith(base) || m !== "POST") return null;
   if (p === base + "opcoes-criar") {
+    const bs = await body();
+    const senha = String((bs && bs.senha) || "");
+    if (!senha || senha.length > 128) return J({ erro: "senha_necessaria" }, 400);
+    if (!(await rate(area + "_pk_senha", 6, 15 * 60000))) return J({ erro: "muitas_tentativas" }, 429);
+    if (!(await seg.conferir(senha))) return J({ erro: "senha_incorreta" }, 401);
     const r = await db.prepare("SELECT cred FROM passkeys WHERE area=? AND dono=?").bind(area, dono).all();
     const ja = (r.results || []).map((x) => x.cred);
     if (ja.length >= MAX_POR_DONO) return J({ erro: "limite_de_passkeys" }, 409);
@@ -92,9 +105,22 @@ export async function passkeyConta(c, area, dono, nomeUsuario) {
     try {
       await db
         .prepare(
-          "INSERT INTO passkeys(area,dono,cred,chave,alg,contador,nome,criado) SELECT ?,?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM passkeys WHERE area=? AND dono=?)<?"
+          "INSERT INTO passkeys(area,dono,cred,chave,alg,contador,nome,criado,marca) SELECT ?,?,?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM passkeys WHERE area=? AND dono=?)<?"
         )
-        .bind(area, dono, v.cred, v.chave, v.alg, v.cont, nome || "Passkey", Date.now(), area, dono, MAX_POR_DONO)
+        .bind(
+          area,
+          dono,
+          v.cred,
+          v.chave,
+          v.alg,
+          v.cont,
+          nome || "Passkey",
+          Date.now(),
+          await seg.marca(),
+          area,
+          dono,
+          MAX_POR_DONO
+        )
         .run();
     } catch (e) {
       if (/unique|constraint/i.test(String((e && e.message) || e))) return J({ erro: "passkey_ja_cadastrada" }, 409);

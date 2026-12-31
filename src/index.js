@@ -59,7 +59,7 @@ export default {
         const k = netKey(req.headers.get("cf-connecting-ip"));
         if (
           !burst("api|" + k, 240, 60000) ||
-          (p === "/api/track" && !burst("trk|" + k, 90, 60000)) ||
+          (p === "/api/track" && !burst("trk|" + k, 30, 60000)) ||
           (/^\/api\/(admin\/login|paciente\/(login|ativar))$/.test(p) && !burst("aut|" + k, 30, 60000))
         )
           return J({ erro: "muitas_requisicoes" }, 429, { "Retry-After": "30" });

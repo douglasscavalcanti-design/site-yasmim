@@ -1,5 +1,5 @@
 import { J } from "../base/resposta.js";
-import { hx, sha, igual, token, b32 } from "../base/cripto.js";
+import { hx, sha, igual, hmac, token, b32 } from "../base/cripto.js";
 import { ckSet, ckClr, t2s, t2Check, t2Commit, emitir, autorizado } from "../base/sessao.js";
 import { netKey, ipHash, burst, lenOk, tsOk, linkSite } from "../base/rede.js";
 import { toB64, proofBytes, fileResp, validProof } from "../base/arquivos.js";
@@ -10,6 +10,11 @@ import { cancelarCobrancas } from "../servicos/cobrancas.js";
 /* Rotas do painel da Yasmim (login e tudo que exige login). Devolve uma resposta, ou nada para seguir às próximas rotas. */
 export async function admin(c) {
   const { req, env, ctx, url, p, m, db, ARQ, guardaArq, lerProva, chavesDe, soltarArq, body, dia, rate, REC, validDia, validHora, hmin, agCfg, hist, varrer, inicioLead, JANELA_LEMBRETE, lembrar, vincular, cobrar, avisar, vapid, PUSH_HOSTS, quandoTxt, plural, reais, hojeR, somaDias, catPadrao, catalogo, lerSnap, CONS, RES, PKST, pkLer, pkVer, pkHist, pkMover, LT, LZ, pkSync, posConsumo, varrerPacotes, criarPacoteDoLead, liberarReservas, cancelarPacote, calcDevolucao, novoHorarioDia, sameOrigin, jsonPost } = c;
+      /* V70: impressão da senha do painel (muda se a senha ADMIN_KEY for trocada no Cloudflare) */
+      const marcaAdmin = async () =>
+        env.ADMIN_KEY && env.SESSION_SECRET
+          ? (await hmac(String(env.SESSION_SECRET), "pk-marca|" + String(env.ADMIN_KEY))).slice(0, 32)
+          : "";
       /* V65: entrar no painel com passkey (digital, rosto ou PIN do aparelho). Vale como login completo:
          a passkey já exige o aparelho e a verificação da pessoa. */
       const pkE = await passkeyEntrar(
@@ -25,7 +30,8 @@ export async function admin(c) {
           !!env.ADMIN_USER &&
           !!env.ADMIN_KEY &&
           String(env.ADMIN_KEY).length >= 16 &&
-          String(env.SESSION_SECRET || "").length >= 32
+          String(env.SESSION_SECRET || "").length >= 32,
+        marcaAdmin
       );
       if (pkE) return pkE;
       if (p === "/api/admin/login" && m === "POST") {
@@ -85,7 +91,10 @@ export async function admin(c) {
       }
       if (!(await autorizado(req, env, db))) return J({ erro: "nao autorizado" }, 401);
       if (m === "POST" && !jsonPost() && p !== "/api/admin/comprovante") return J({ erro: "requisicao invalida" }, 403);
-      const pkC = await passkeyConta(c, "admin", "admin", "Painel - Yasmim Araújo");
+      const pkC = await passkeyConta(c, "admin", "admin", "Painel - Yasmim Araújo", {
+        conferir: async (senha) => !!env.ADMIN_KEY && (await igual(senha, String(env.ADMIN_KEY))),
+        marca: marcaAdmin
+      });
       if (pkC) return pkC;
       /* V61: notificações no celular da Yasmim. O aparelho guarda só o endereço do serviço de avisos (Google/Apple);
          o texto é buscado em /api/admin/avisos pelo próprio aparelho, com a sessão do painel. */

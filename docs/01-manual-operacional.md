@@ -1,7 +1,7 @@
 ---
 titulo: Manual de Uso e Administração da Plataforma
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "69"
+versao: "70"
 data: 23/12/2026
 ---
 
@@ -118,7 +118,7 @@ O endereço do site é **https://yasmimaraujointegrativa.com.br** (desde a vers�
 **Como utilizar?**
 
 1. Entre no painel com a senha, no aparelho que você quer usar (por exemplo, seu celular).
-2. Toque em **Criar passkey** e depois em **Criar passkey neste aparelho**.
+2. Toque em **Criar passkey**, digite a **senha do painel** no campo “Para criar, confirme a senha do painel” e toque em **Criar passkey neste aparelho**. (Desde a versão 70 a senha é pedida de novo: assim, quem pegar o celular desbloqueado por um minuto não consegue criar uma passkey.)
 3. Confirme com a digital, o rosto ou o PIN quando o aparelho pedir. Aparece “Pronto ✓”.
 4. Da próxima vez, na tela de entrada, toque em **Entrar com passkey (digital ou rosto)** e confirme. O painel abre sem digitar nada.
 
@@ -128,6 +128,8 @@ O endereço do site é **https://yasmimaraujointegrativa.com.br** (desde a vers�
 
 - Se o celular guardar as passkeys na conta Google ou Apple, ela também funciona nos seus outros aparelhos dessa conta.
 - Perdeu o celular? Entre com a senha em outro aparelho e remova a passkey dele na lista.
+- Se a senha do painel for trocada, todas as passkeys antigas deixam de funcionar: entre com a senha nova e crie outra. O mesmo vale para as pacientes: ao trocar a senha (ou quando você redefine a senha dela), as passkeys dela param de funcionar.
+- Lista de espera: se alguém já está na lista, o formulário do site não altera mais os dados dessa pessoa (para ninguém mudar a inscrição de outra pessoa sabendo o WhatsApp dela). Para mudar, faça pelo painel.
 - Marcar **Manter conectado por até 3 dias** também vale para a entrada com passkey.
 
 ![Entrar com passkey](img/doc-passkey-login-painel.png "maxW=380 maxH=700")

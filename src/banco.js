@@ -198,6 +198,21 @@ const MIGRACOES = [
         )
         .run();
     }
+  },
+  {
+    id: 6,
+    nome: "V70: passkey presa à senha e índices das páginas públicas",
+    rodar: async (db) => {
+      try {
+        await db.prepare("ALTER TABLE passkeys ADD COLUMN marca TEXT").run();
+      } catch (e) {
+        if (!/duplicate column/i.test(String((e && e.message) || e))) throw e;
+      }
+      /* índices para as páginas públicas lerem pouco do banco (cota gratuita) */
+      await db.prepare("CREATE INDEX IF NOT EXISTS idx_leads_hdia ON leads(hdia)").run();
+      await db.prepare("CREATE INDEX IF NOT EXISTS idx_leads_status ON leads(status)").run();
+      await db.prepare("CREATE INDEX IF NOT EXISTS idx_reviews_aprovada ON reviews(aprovada)").run();
+    }
   }
 ];
 

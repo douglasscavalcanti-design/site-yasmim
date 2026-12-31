@@ -52,7 +52,8 @@ export async function publicas(c) {
   };
   if (p === "/api/track" && m === "POST") {
     if (!jsonPost()) return J({ erro: "requisicao invalida" }, 403);
-    if (!(await rate("track", 120, 60000))) return J({ ok: 1 }, 202);
+    /* V70: limite por dia (bloqueado não grava nada) para uma pessoa só não esgotar a cota gratuita de gravações do banco */
+    if (!(await rate("track_dia", 300, 864e5)) || !(await rate("track", 30, 60000))) return J({ ok: 1 }, 202);
     const b = await body();
     if (!b) return J({ erro: "dados invalidos" }, 400);
     const uid = String(b.uid || "").toLowerCase();
@@ -228,18 +229,19 @@ export async function publicas(c) {
       now = Date.now();
     const ab = (
       await db
-        .prepare("SELECT dia,hora FROM horarios WHERE dia LIKE ? ORDER BY dia,hora LIMIT 800")
-        .bind(mes + "-%")
+        /* V70: faixa de datas (usa o índice) em vez de LIKE (lia a tabela inteira) */
+        .prepare("SELECT dia,hora FROM horarios WHERE dia>=? AND dia<=? ORDER BY dia,hora LIMIT 800")
+        .bind(mes + "-01", mes + "-31")
         .all()
     ).results;
     const oc = (
       await db
         .prepare(
-          "SELECT hdia,hhora,pessoas FROM leads WHERE hdia LIKE ? AND status IN " +
+          "SELECT hdia,hhora,pessoas FROM leads WHERE hdia>=? AND hdia<=? AND status IN " +
             ATIVO +
             " AND NOT(status IN ('Novo','Em contato') AND reserva_expira>0 AND reserva_expira<?)"
         )
-        .bind(mes + "-%", now)
+        .bind(mes + "-01", mes + "-31", now)
         .all()
     ).results;
     const dias = {};
@@ -299,9 +301,11 @@ export async function publicas(c) {
     if (b.consent !== true) return J({ erro: "consentimento" }, 400);
     if (!(await tsOk(env, b.cf, req, url.hostname))) return J({ erro: "verificacao" }, 403);
     if (hz) {
+      /* V70: só reconhece o envio repetido de quem acabou de pedir (10 min). Antes, qualquer pessoa digitando o WhatsApp
+         de outra descobria se ela tinha atendimento marcado naquele horário (resposta "ok" × "horário indisponível"). */
       const ja = await db
-        .prepare("SELECT id FROM leads WHERE whatsapp=? AND hdia=? AND hhora=? AND status IN " + ATIVO)
-        .bind(l.whatsapp, hz.dia, hz.hora)
+        .prepare("SELECT id FROM leads WHERE whatsapp=? AND hdia=? AND hhora=? AND criado>? AND status IN " + ATIVO)
+        .bind(l.whatsapp, hz.dia, hz.hora, Date.now() - 600000)
         .first();
       if (ja) {
         const c0 = await agCfg();
@@ -458,12 +462,9 @@ export async function publicas(c) {
     if (!(await tsOk(env, b.cf, req, url.hostname))) return J({ erro: "verificacao" }, 403);
     const now = Date.now(),
       ja = await db.prepare("SELECT id FROM lista_espera WHERE whatsapp=? AND status='aguardando'").bind(wa).first();
-    if (ja)
-      await db
-        .prepare("UPDATE lista_espera SET nome=?,servico=?,turno=?,bairro=?,obs=?,atualizado=? WHERE id=?")
-        .bind(e.nome, e.servico, e.turno, e.bairro, e.obs, now, ja.id)
-        .run();
-    else {
+    /* V70: quem já está na lista não é alterado por este formulário público. Antes, qualquer visitante que soubesse
+       o WhatsApp de alguém trocava o nome e os dados dessa pessoa na lista. Mudanças: pela Yasmim ou pela Área do Paciente. */
+    if (!ja) {
       const n = await db.prepare("SELECT COUNT(*) n FROM lista_espera WHERE status='aguardando'").first();
       if (Number(n && n.n) >= 300) return J({ erro: "lista_cheia" }, 409);
       await db

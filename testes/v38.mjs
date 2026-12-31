@@ -90,7 +90,7 @@ console.log('\n— Lista de espera');
 r=await call('POST','/api/espera',{body:{nome:'Ana',whatsapp:'81966660000',servico:'Relaxamento',turno:'Noite',bairro:'Boa Viagem',consent:false,cf:'t'}});ck('sem consentimento → 400',r.status===400);
 r=await call('POST','/api/espera',{body:{nome:'Ana',whatsapp:'123',consent:true,cf:'t'}});ck('WhatsApp inválido → 400',r.status===400);
 r=await call('POST','/api/espera',{body:{nome:'Ana',whatsapp:'(81) 96666-0000',servico:'Relaxamento',turno:'Noite',bairro:'Boa Viagem',consent:true,cf:'t'}});ck('entrar na lista pelo site → 200',r.status===200);
-r=await call('POST','/api/espera',{body:{nome:'Ana Souza',whatsapp:'5581966660000',turno:'Tarde',consent:true,cf:'t'}});ck('mesmo WhatsApp de novo atualiza (não duplica)',r.status===200&&db.raw.prepare("SELECT COUNT(*) n FROM lista_espera").get().n===1&&db.raw.prepare("SELECT turno FROM lista_espera").get().turno==='Tarde');
+r=await call('POST','/api/espera',{body:{nome:'Ana Souza',whatsapp:'5581966660000',turno:'Tarde',consent:true,cf:'t'}});ck('mesmo WhatsApp de novo não duplica nem altera os dados (V70: visitante não sobrescreve a lista de outra pessoa)',r.status===200&&db.raw.prepare("SELECT COUNT(*) n FROM lista_espera").get().n===1&&db.raw.prepare("SELECT turno FROM lista_espera").get().turno==='Noite');
 r=await call('POST','/api/paciente/espera',{cookie:c2,body:{servico:'Recuperação Integrada',turno:'Manhã'}});ck('entrar na lista pela Área do Paciente',r.status===200);
 d=await call('GET','/api/paciente/dados',{cookie:c2});ck('a Área do Paciente mostra que está na lista',d.json.espera&&d.json.espera.turno==='Manhã');
 ad=await call('GET','/api/admin/dados',{admin:true});ck('painel vê as 2 pessoas na lista',ad.json.espera.length===2);

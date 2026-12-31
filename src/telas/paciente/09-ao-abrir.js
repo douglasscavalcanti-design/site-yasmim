@@ -34,7 +34,7 @@ if (window.YAPK && YAPK.existe() && $("pkw")) {
         if (e && e.cancelado) return;
         msg(
           $("feedback"),
-          e && e.message === "passkey_desconhecida"
+          e && (e.message === "passkey_desconhecida" || e.message === "passkey_senha_trocada")
             ? "Essa passkey não vale mais. Entre com WhatsApp e senha e crie outra no seu Perfil."
             : e && e.message === "muitas_tentativas"
               ? "Muitas tentativas. Aguarde um minuto e tente de novo."

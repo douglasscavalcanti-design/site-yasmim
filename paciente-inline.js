@@ -2675,32 +2675,49 @@
     );
     var ls = el("div", "ps-lista"),
       pm = el("p", "msg hidden", ""),
-      bt = button("Criar passkey neste aparelho", "secondary", function () {
-        bt.disabled = true;
-        msg(pm, "Siga o que aparecer no celular (digital, rosto ou PIN)…", "");
-        YAPK.criar("paciente", YAPK.aparelho())
-          .then(function () {
-            msg(pm, "Pronto ✓. Na próxima vez, toque em “Entrar com digital ou rosto”.", "ok");
-            lista();
-          })
-          .catch(function (e) {
-            var m = e && e.message;
-            msg(
-              pm,
-              e && e.cancelado
-                ? "Cancelado. Nada foi criado."
-                : m === "passkey_ja_cadastrada"
-                  ? "Este aparelho já tem uma passkey da sua área."
-                  : m === "sem_suporte"
-                    ? "Este navegador não permite passkey. Use o Chrome ou o Safari atualizados."
-                    : "Não foi possível criar a passkey. Tente de novo.",
-              e && e.cancelado ? "" : "err"
-            );
-          })
-          .finally(function () {
-            bt.disabled = false;
-          });
-      });
+      sn = el("input");
+    sn.type = "password";
+    sn.autocomplete = "current-password";
+    sn.maxLength = 128;
+    sn.placeholder = "Sua senha";
+    sn.setAttribute("aria-label", "Confirme sua senha para criar a passkey");
+    sn.className = "ps-senha";
+    var bt = button("Criar passkey neste aparelho", "secondary", function () {
+      if (!sn.value) {
+        msg(pm, "Digite sua senha para criar a passkey.", "err");
+        sn.focus();
+        return;
+      }
+      bt.disabled = true;
+      msg(pm, "Siga o que aparecer no celular (digital, rosto ou PIN)…", "");
+      YAPK.criar("paciente", YAPK.aparelho(), sn.value)
+        .then(function () {
+          sn.value = "";
+          msg(pm, "Pronto ✓. Na próxima vez, toque em “Entrar com digital ou rosto”.", "ok");
+          lista();
+        })
+        .catch(function (e) {
+          var m = e && e.message;
+          msg(
+            pm,
+            e && e.cancelado
+              ? "Cancelado. Nada foi criado."
+              : m === "senha_incorreta"
+                ? "Senha incorreta. Nada foi criado."
+                : m === "muitas_tentativas"
+                  ? "Muitas tentativas. Espere 15 minutos."
+                  : m === "passkey_ja_cadastrada"
+                    ? "Este aparelho já tem uma passkey da sua área."
+                    : m === "sem_suporte"
+                      ? "Este navegador não permite passkey. Use o Chrome ou o Safari atualizados."
+                      : "Não foi possível criar a passkey. Tente de novo.",
+            e && e.cancelado ? "" : "err"
+          );
+        })
+        .finally(function () {
+          bt.disabled = false;
+        });
+    });
     function lista() {
       YAPK.lista("paciente")
         .then(function (r) {
@@ -2737,7 +2754,7 @@
       c.appendChild(el("p", "muted", "Este navegador não permite passkey. Use o Chrome ou o Safari atualizados."));
       return c;
     }
-    c.append(ls, bt, pm);
+    c.append(ls, sn, bt, pm);
     lista();
     return c;
   }
@@ -2782,7 +2799,7 @@
           if (e && e.cancelado) return;
           msg(
             $("feedback"),
-            e && e.message === "passkey_desconhecida"
+            e && (e.message === "passkey_desconhecida" || e.message === "passkey_senha_trocada")
               ? "Essa passkey não vale mais. Entre com WhatsApp e senha e crie outra no seu Perfil."
               : e && e.message === "muitas_tentativas"
                 ? "Muitas tentativas. Aguarde um minuto e tente de novo."

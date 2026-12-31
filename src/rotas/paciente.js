@@ -103,6 +103,11 @@ export async function paciente(c) {
     return J({ ok: 1 }, 200, { "Set-Cookie": pckSet(st, 8 * 3600000) });
   }
   /* V65: entrar na Área do Paciente com passkey (sem digitar WhatsApp e senha). */
+  /* V70: impressão da senha atual da paciente (muda quando ela troca a senha ou a Yasmim redefine) */
+  const marcaPaciente = async (id) => {
+    const ct = await db.prepare("SELECT senha_hash FROM portal_contas WHERE paciente_id=?").bind(id).first();
+    return ct && ct.senha_hash ? hx(await sha("pk-marca|" + ct.senha_hash)).slice(0, 32) : "";
+  };
   const pkE = await passkeyEntrar(
     c,
     "paciente",
@@ -123,7 +128,8 @@ export async function paciente(c) {
       const id = Number(String(dono).slice(2));
       if (!/^p:\d+$/.test(dono) || !Number.isSafeInteger(id)) return false;
       return !!(await db.prepare("SELECT paciente_id FROM portal_contas WHERE paciente_id=?").bind(id).first());
-    }
+    },
+    (dono) => marcaPaciente(Number(String(dono).slice(2)))
   );
   if (pkE) return pkE;
   if (p === "/api/paciente/login" && m === "POST") {
@@ -200,7 +206,16 @@ export async function paciente(c) {
         (pt.length > 1 ? " " + pt[pt.length - 1][0] + "." : "") +
         (fim ? " · final " + fim : "") +
         " - Área do Paciente";
-      const pkC = await passkeyConta(c, "paciente", "p:" + pid, nm);
+      const pkC = await passkeyConta(c, "paciente", "p:" + pid, nm, {
+        conferir: async (senha) => {
+          const ct = await db
+            .prepare("SELECT salt,senha_hash FROM portal_contas WHERE paciente_id=?")
+            .bind(pid)
+            .first();
+          return !!ct && (await igual(await passHash(senha, ct.salt), ct.senha_hash));
+        },
+        marca: () => marcaPaciente(pid)
+      });
       if (pkC) return pkC;
     }
     if (p === "/api/paciente/avisos" && m === "GET") {
@@ -914,6 +929,11 @@ export async function paciente(c) {
       await db
         .prepare("DELETE FROM portal_sessoes WHERE paciente_id=? AND token_hash<>?")
         .bind(pid, hx(await sha(mm[1])))
+        .run();
+      /* V70: trocar a senha cancela as passkeys (quem pegou o celular por um minuto perde o acesso) */
+      await db
+        .prepare("DELETE FROM passkeys WHERE area='paciente' AND dono=?")
+        .bind("p:" + pid)
         .run();
       await db
         .prepare("INSERT INTO portal_eventos(paciente_id,acao,criado) VALUES(?,?,?)")
