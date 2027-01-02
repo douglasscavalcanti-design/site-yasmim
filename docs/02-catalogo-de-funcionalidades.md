@@ -1,7 +1,7 @@
 ---
 titulo: Catálogo de Funcionalidades e Regras de Negócio
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "71"
+versao: "72"
 data: 23/12/2026
 ---
 
@@ -258,6 +258,13 @@ Este catálogo lista todas as funcionalidades encontradas na análise da platafo
 | Resultado esperado | Login só com senha + código. |
 | Limitações | Perda do celular exige suporte técnico. |
 | Status | **Implementada, depende de configuração** |
+
+### B11 Textos de privacidade (V72)
+
+- Perguntas frequentes “Quem não pode fazer?” e “Preciso informar minha saúde?” (também nos dados para o Google) pedem para avisar condições de saúde pelo WhatsApp, não pelo formulário; o exemplo do campo Observações não cita desconforto.
+- Política de privacidade (02/01/2027): pagamentos e comprovantes, passkey (biometria fica no aparelho), notificações no celular (serviço do fabricante recebe aviso vazio), prazos dessas informações e do registro de erros (60 dias), e “Acesso × eliminação” com confirmação pelo WhatsApp cadastrado.
+- Base legal não foi alterada: depende da assessoria jurídica (perguntas no relatório de revisão de 02/01/2027).
+- Teste: `testes/v72-privacidade.mjs`.
 
 ### B10 Funcionamento: datas, conclusão, lembretes e gravação (V71)
 

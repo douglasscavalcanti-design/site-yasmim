@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
  <style>@font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/hanken-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Newsreader";font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/newsreader-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}:root{--g:#1F2A17;--cr:#F3ECDD;--go:#B8A06A;--ln:#d9d2bf}body{margin:0;background:var(--cr);color:var(--g);font:400 17px/1.7 "Hanken Grotesk",system-ui,sans-serif}header{background:var(--g);color:var(--cr);padding:28px 20px}main,header div{max-width:760px;margin:0 auto}main{padding:24px 20px 60px}h1,h2{font-family:"Newsreader",Georgia,serif;font-weight:500;margin:0}h1{font-size:40px}h2{font-size:26px;margin-top:32px}h3{font-size:18px;font-weight:500;margin:22px 0 4px}a{color:var(--g)}header a{color:var(--go)}p,li{margin:10px 0}ul{padding-left:22px}table{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0}th,td{border-bottom:1px solid var(--ln);padding:9px 8px;text-align:left;vertical-align:top}th{font-weight:500}.aviso{background:#fff8e6;border-left:4px solid var(--go);padding:12px 16px;margin:18px 0}@media(max-width:520px){table{font-size:14px}h1{font-size:32px}}</style></head><body>
-<header><div><a href="/">← Voltar ao site</a><h1>Política de privacidade</h1><span>Atualizada em 22 de dezembro de 2026</span></div></header>
+<header><div><a href="/">← Voltar ao site</a><h1>Política de privacidade</h1><span>Atualizada em 2 de janeiro de 2027</span></div></header>
 <main>
 <p>Esta política explica como o site de Yasmim Araújo e a Área do Paciente tratam os dados pessoais, de acordo com a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018).</p>
 <div class="aviso"><b>Em resumo:</b> usamos seus dados para atender sua solicitação e organizar seus atendimentos. Não vendemos nem usamos seus dados para publicidade. A senha da Área do Paciente é guardada de forma irreversível, e ninguém da equipe consegue lê-la. Se você esquecer a senha, a profissional gera um novo acesso e a senha anterior deixa de funcionar.</div>
@@ -33,6 +33,12 @@
 <p>Nome e WhatsApp da pessoa que indica, além de um código de indicação gerado para ela. Quando alguém informa esse código ao solicitar atendimento, o pedido fica associado ao código, para que a indicação seja reconhecida. Quem recebe a indicação não tem acesso aos dados de quem indicou.</p>
 <h3>Na Área do Paciente</h3>
 <p>WhatsApp de acesso e senha. A senha nunca é guardada em texto: ela passa por um cálculo de mão única (PBKDF2-SHA256, com um código aleatório individual por conta). Além disso, ficam registrados o cadastro usado no atendimento (nome, WhatsApp, endereço e bairro), o histórico de pacotes e de sessões (data, tipo de atendimento e se o pagamento foi registrado) e as solicitações de atendimento que você fez.</p>
+<h3>Pagamentos e comprovantes</h3>
+<p>Na Área do Paciente ficam as cobranças (descrição, valor, situação e data do pagamento) e o comprovante de Pix que você enviar (imagem ou PDF). O comprovante pode mostrar seu nome, seu banco e parte do seu CPF, conforme o banco. Ele é usado só para a Yasmim conferir o pagamento e só ela e você têm acesso. O site não recebe senha de banco nem dados de cartão.</p>
+<h3>Entrar com digital ou rosto (passkey)</h3>
+<p>Se você criar uma passkey, a sua digital, o seu rosto ou o PIN <strong>ficam só no seu aparelho</strong> (ou na sua conta Google/Apple) e nunca são enviados ao site. O site guarda apenas uma chave pública, o nome do aparelho e as datas de criação e de último uso. Para criar, a senha é pedida de novo, e trocar a senha cancela as passkeys antigas. Você pode remover uma passkey no seu Perfil a qualquer momento.</p>
+<h3>Notificações no celular</h3>
+<p>Se você ativar as notificações, o site guarda o endereço técnico que o seu navegador fornece para receber avisos. A notificação é enviada vazia; o texto (por exemplo, um lembrete de atendimento) é buscado depois pelo próprio aparelho, já conectado à sua Área do Paciente. Você pode desativar quando quiser.</p>
 <h3>Dados técnicos e de segurança</h3>
 <p>O endereço IP de quem acessa é guardado apenas de forma codificada (hash), e as tentativas de login são contadas pelo WhatsApp informado, também codificado. Para medir visitas, o navegador recebe um identificador aleatório anônimo. Se você informar como conheceu a Yasmim (aviso no site ou QR code), essa origem é guardada junto à visita anônima. Quando você envia uma solicitação, a origem informada também fica guardada junto ao pedido.</p>
 
@@ -50,6 +56,7 @@
 <h2>Com quem os dados são compartilhados</h2>
 <p>Os dados são armazenados e processados na infraestrutura da Cloudflare (hospedagem, banco de dados e verificação anti-robô Turnstile). A Cloudflare pode processar dados técnicos fora do Brasil, com as garantias contratuais previstas no art. 33 da LGPD.</p>
 <p>Se a integração com planilha estiver ativa, as solicitações e mensagens enviadas pelos formulários também são encaminhadas ao serviço de planilha configurado pela profissional. Os dados do cadastro e do histórico da Área do Paciente não são enviados a esse serviço.</p>
+<p>As notificações no celular (as suas e as da Yasmim) passam pelo serviço de avisos do fabricante do navegador ou do aparelho (Google, Apple, Mozilla ou Microsoft), que recebe só um aviso vazio, sem o texto da mensagem.</p>
 <p>As páginas do site e a Área do Paciente usam fontes tipográficas guardadas no próprio site, sem acessar servidores do Google. Só o painel de gestão, usado pela profissional, carrega fontes do Google Fonts.</p>
 <p>Quando você clica nos links de WhatsApp ou Instagram, ou conversa com a Yasmim por eles, passa a valer também a política de privacidade desses serviços, que não são controlados por este site. Podemos compartilhar dados quando a lei ou uma ordem de autoridade exigir.</p>
 <p>Não vendemos dados nem os compartilhamos para publicidade.</p>
@@ -80,6 +87,10 @@
 <tr><td>Solicitações, mensagens e cadastro do paciente</td><td>Enquanto forem necessários ao atendimento e ao histórico; depois, são eliminados ou anonimizados, ressalvadas as hipóteses legais de guarda</td></tr>
 <tr><td>Ficha de saúde</td><td>Enquanto você for atendida(o) pela Yasmim; é apagada a seu pedido ou quando deixar de ser necessária</td></tr>
 <tr><td>Lista de espera</td><td>Até você agendar ou sair da lista</td></tr>
+<tr><td>Cobranças e comprovantes de pagamento</td><td>Junto com o histórico de atendimentos; você pode pedir a exclusão do comprovante, ressalvada a guarda de registros de pagamento exigida por lei</td></tr>
+<tr><td>Passkeys</td><td>Até você remover, trocar a senha ou ter o acesso removido</td></tr>
+<tr><td>Inscrição para notificações</td><td>Até você desativar, ou até o navegador deixar de aceitá-la</td></tr>
+<tr><td>Registro de erros técnicos do site (sem números de telefone e e-mails, que são mascarados)</td><td>60 dias</td></tr>
 <tr><td>Avaliações publicadas</td><td>Enquanto estiverem publicadas; você pode pedir a remoção a qualquer momento</td></tr>
 <tr><td>Dados do programa de indicação</td><td>Enquanto o código estiver ativo; o código pode ser excluído a pedido</td></tr>
 <tr><td>Histórico de atendimentos</td><td>Pelo período necessário ao atendimento e à guarda de registros exigida por lei ou pelo conselho profissional, quando aplicável</td></tr>
@@ -92,6 +103,7 @@
 <h2>Seus direitos</h2>
 <p>Você pode pedir a confirmação de que tratamos seus dados, o acesso a eles, a correção, a anonimização, o bloqueio ou a eliminação de dados desnecessários, a portabilidade, a informação sobre compartilhamentos e a revogação do consentimento, quando ele for a base legal. Os pedidos são feitos pelo e-mail ou pelo WhatsApp indicados nesta página e serão atendidos nos prazos do art. 19 da LGPD. Você também pode apresentar reclamação à Autoridade Nacional de Proteção de Dados (ANPD).</p>
 <p>Revogar o consentimento não afeta o tratamento já feito com base nele, e alguns dados podem ser mantidos quando a lei exigir.</p>
+<p><strong>Acesso × eliminação.</strong> Remover o seu acesso à Área do Paciente não apaga o seu histórico. Para eliminar os dados, peça pelo e-mail ou pelo WhatsApp. Para a sua segurança, a Yasmim confirma o pedido pelo WhatsApp cadastrado antes de apagar ou entregar qualquer informação. A ficha de saúde não aparece na Área do Paciente, mas você pode pedir uma cópia dela pelo mesmo canal.</p>
 
 <h2>Menores de idade</h2>
 <p>A Área do Paciente é destinada a pessoas maiores de 18 anos. Atendimento a menores só acontece com autorização do responsável, que faz a solicitação pelo mesmo canal.</p>

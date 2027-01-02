@@ -1,7 +1,7 @@
 ---
 titulo: Histórico de Versões
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "71"
+versao: "72"
 data: 31/12/2026
 ---
 
@@ -696,6 +696,24 @@ Datas relevantes: Política de Privacidade atualizada em 16/12/2026; Manual, Cat
 | Catálogo atualizado? | Sim (I10). |
 | Testes realizados | Contrato: antes e depois da divisão, 96 pedidos e 26 tabelas idênticos; o bloqueio de src/ mudou só as 3 respostas esperadas. Bateria inteira (39 arquivos). Simulador oficial do Cloudflare (wrangler pages dev) com banco local: páginas e APIs respondendo. |
 | Pendências de validação | Etapa 1, próximas partes: registro numerado de mudanças do banco; dividir o código do painel e da Área do Paciente. |
+
+## Versão 72
+
+| Campo | Registro |
+|---|---|
+| Data | 02/01/2027 |
+| Objetivo | Ações 1 e 2 da revisão de privacidade (LGPD) de 02/01/2027, pedida pelo usuário. **Versão documentada.** |
+| Adicionado | Política: seções Pagamentos e comprovantes, Passkey, Notificações no celular; 4 prazos novos; “Acesso × eliminação”. |
+| Alterado | 2 perguntas frequentes e o exemplo do campo Observações deixam de pedir dados de saúde no formulário. Data da política e do mapa do site. |
+| Removido (com autorização) | Nada. |
+| Correções | O site pedia para informar gravidez, pressão, medicamentos etc. “no agendamento”, contrariando a própria política. A política não citava comprovantes, passkey nem notificações. |
+| Mudanças de experiência | Pacientes: orientação para falar de saúde pelo WhatsApp. |
+| Mudanças nas instruções | Manual: saúde pelo WhatsApp; pedido de eliminação confirmado pelo WhatsApp cadastrado. |
+| Treinamento necessário | Não. |
+| Manual atualizado? | Sim. |
+| Catálogo atualizado? | Sim (B11). |
+| Testes realizados | Novo `testes/v72-privacidade.mjs` (10; 9 falham na V71). Bateria inteira. |
+| Pendências de validação | Base legal (consentimento × execução do serviço; tutela da saúde sem registro em conselho), prazos de guarda e plano de incidentes dependem da assessoria jurídica. Campo endereço (adiar para a confirmação) depende de confirmação da Yasmim. |
 
 ## Versão 71
 

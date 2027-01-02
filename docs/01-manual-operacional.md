@@ -1,7 +1,7 @@
 ---
 titulo: Manual de Uso e Administração da Plataforma
 subtitulo: Yasmim Araújo – Práticas Integrativas
-versao: "71"
+versao: "72"
 data: 23/12/2026
 ---
 
@@ -195,6 +195,8 @@ O menu lateral é dividido em grupos. Os números vermelhos indicam pendências:
 
 - O botão **Voltar** já vem selecionado: apertar Enter sem querer não confirma nada.
 - **Esc** ou um toque fora da janela também cancelam.
+- Desde a versão 72, o site orienta as pacientes a contar condições de saúde **pelo WhatsApp**, antes da sessão, e não pelo formulário. Se alguém escrever algo de saúde nas observações do pedido, use só para o atendimento e, se for para guardar, passe para a ficha de saúde (com a autorização dela).
+- Pedido de uma paciente para apagar ou receber os dados dela: a política diz que você **confirma pelo WhatsApp cadastrado** antes de apagar ou entregar qualquer informação. Remover o acesso à Área do Paciente não apaga o histórico; para apagar tudo, use **Excluir tudo** na ficha.
 - Desde a versão 71, se você tocar em salvar de novo depois de um erro de internet, o sistema reconhece que é o mesmo registro e **não duplica** o atendimento nem o lançamento.
 - Datas impossíveis (como 30/02 ou 45/13) são recusadas com o aviso de data inválida.
 - Desde a versão 69, se der erro ao salvar (sem internet, WhatsApp de outro paciente, problema no servidor), a janela **continua aberta** com o que você digitou: corrija ou espere a internet voltar e toque em salvar de novo.
